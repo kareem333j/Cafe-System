@@ -1,0 +1,380 @@
+import type {
+  Destination,
+  ItemDetails,
+  MenuItem,
+  MenuCategory,
+  MenuCommand,
+} from "@cafe/contracts";
+import { useState } from "react";
+import { amount, decimal, Picture, State } from "./fields.js";
+import { m } from "./ar.js";
+export type Editing = { item?: MenuItem; copy: boolean };
+type Props = {
+  initial: Editing;
+  categories: MenuCategory[];
+  destinations: Destination[];
+  category: string;
+  current: string;
+  sourceId: string;
+  blocked: boolean;
+  cancel: () => void;
+  save: (command: MenuCommand, destination?: Destination) => void;
+};
+const empty: ItemDetails = {
+  name: "",
+  price: 0,
+  state: "available",
+  sizes: [],
+  extras: [],
+  description: "",
+  allergens: "",
+  station: "bar",
+  image: "",
+  notes: true,
+};
+export function Editor({
+  initial: { item, copy },
+  categories,
+  destinations,
+  category,
+  current,
+  sourceId,
+  blocked,
+  cancel,
+  save,
+}: Props) {
+  const start = item?.details ?? empty;
+  const [details, set] = useState(start),
+    [price, setPrice] = useState(item ? decimal(start.price) : ""),
+    [section, setSection] = useState(
+      item?.category || category || categories[0]?.id || "",
+    ),
+    [destination, to] = useState(""),
+    [error, fail] = useState("");
+  const [sizes, resize] = useState(
+      start.sizes.map((s) => ({ ...s, price: decimal(s.price) })),
+    ),
+    [extras, modify] = useState(
+      start.extras.map((o) => ({ ...o, price: decimal(o.price) })),
+    );
+  const patch = (p: Partial<ItemDetails>) => set({ ...details, ...p });
+  function submit() {
+    try {
+      const data = {
+        ...details,
+        price: amount(price),
+        sizes: sizes.map((s) => ({ ...s, price: amount(s.price) })),
+        extras: extras.map((o) => ({ ...o, price: amount(o.price) })),
+      };
+      if (copy && item) {
+        const target = destinations.find((d) => d.branch_id === destination);
+        if (!target) {
+          fail(m.targetError);
+          return;
+        }
+        save(
+          {
+            kind: "copy",
+            id: item.id,
+            version: item.version,
+            source: sourceId,
+            changes: JSON.stringify(data) === JSON.stringify(start) ? {} : data,
+          },
+          target,
+        );
+      } else if (item)
+        save({
+          kind: "product",
+          id: item.id,
+          version: item.version,
+          category: section,
+          details: data,
+        });
+      else save({ kind: "product", category: section, details: data });
+    } catch {
+      fail(m.invalid);
+    }
+  }
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        submit();
+      }}
+    >
+      <fieldset disabled={blocked}>
+        <div className="editor-top">
+          <h2>{copy ? m.copy : item ? m.change : m.add}</h2>
+          <button type="button" onClick={cancel}>
+            {m.cancel}
+          </button>
+        </div>
+        {copy && (
+          <div className="note">
+            <b>
+              {m.copyFrom} {current}
+            </b>
+            <p>{m.independent}</p>
+            <label>
+              {m.destination}
+              <select
+                required
+                name="destination"
+                value={destination}
+                onChange={(e) => to(e.target.value)}
+              >
+                <option value="">{m.choose}</option>
+                {destinations.map((d) => (
+                  <option key={d.branch_id} value={d.branch_id}>
+                    {d.name} · {d.branch_id}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+        )}
+        <div className="grid">
+          <section>
+            <h3>{m.examples}</h3>
+            <label>
+              {m.name}
+              <input
+                name="product"
+                required
+                maxLength={100}
+                value={details.name}
+                onChange={(e) => patch({ name: e.target.value })}
+              />
+            </label>
+            <label>
+              {m.category}
+              <select
+                disabled={copy}
+                value={section}
+                onChange={(e) => setSection(e.target.value)}
+              >
+                {categories.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div className="pair">
+              <label>
+                {m.price}
+                <input
+                  required
+                  name="price"
+                  inputMode="decimal"
+                  value={price}
+                  onChange={(e) => setPrice(e.target.value)}
+                />
+              </label>
+              <label>
+                {m.availability}
+                <State
+                  value={details.state}
+                  change={(state) => patch({ state })}
+                />
+              </label>
+            </div>
+            <label>
+              {m.description}
+              <input
+                maxLength={500}
+                value={details.description}
+                onChange={(e) => patch({ description: e.target.value })}
+              />
+            </label>
+            <label>
+              {m.allergens}
+              <input
+                maxLength={250}
+                value={details.allergens}
+                onChange={(e) => patch({ allergens: e.target.value })}
+              />
+            </label>
+            <label>
+              {m.station}
+              <select
+                value={details.station}
+                onChange={(e) =>
+                  patch({
+                    station: e.target.value === "bar" ? "bar" : "kitchen",
+                  })
+                }
+              >
+                <option value="bar">{m.bar}</option>
+                <option value="kitchen">{m.kitchen}</option>
+              </select>
+            </label>
+            <label className="tick">
+              <input
+                type="checkbox"
+                checked={details.notes}
+                onChange={(e) => patch({ notes: e.target.checked })}
+              />
+              {m.notes}
+            </label>
+            <label>
+              {m.images}
+              <select
+                name="image"
+                value={details.image}
+                onChange={(e) => patch({ image: e.target.value })}
+              >
+                <option value="">{m.none}</option>
+                {(
+                  ["latte", "cappuccino", "cheesecake", "croissant"] as const
+                ).map((k) => (
+                  <option key={k} value={k}>
+                    {m[k]}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {details.image && (
+              <div className="samples">
+                {[96, 160, 320].map((w) => (
+                  <Picture key={details.image + w} item={details} width={w} />
+                ))}
+              </div>
+            )}
+          </section>
+          <section>
+            <h3>{m.sizes}</h3>
+            <p>{m.unit}</p>
+            {sizes.map((s, i) => (
+              <div className="choices" key={i}>
+                <label>
+                  {m.size}
+                  <input
+                    name="size"
+                    required
+                    maxLength={70}
+                    value={s.name}
+                    onChange={(e) =>
+                      resize(
+                        sizes.map((v, j) =>
+                          i === j ? { ...v, name: e.target.value } : v,
+                        ),
+                      )
+                    }
+                  />
+                </label>
+                <label>
+                  {m.newPrice}
+                  <input
+                    name="sizePrice"
+                    inputMode="decimal"
+                    required
+                    value={s.price}
+                    onChange={(e) =>
+                      resize(
+                        sizes.map((v, j) =>
+                          i === j ? { ...v, price: e.target.value } : v,
+                        ),
+                      )
+                    }
+                  />
+                </label>
+                <button
+                  type="button"
+                  onClick={() => resize(sizes.filter((_, j) => i !== j))}
+                >
+                  {m.remove}
+                </button>
+              </div>
+            ))}
+            <button
+              type="button"
+              className="plus"
+              disabled={sizes.length >= 60}
+              onClick={() => resize([...sizes, { name: "", price: "" }])}
+            >
+              ＋ {m.addSize}
+            </button>
+            <h3>{m.extras}</h3>
+            {extras.map((o, i) => {
+              const update = (p: Partial<typeof o>) =>
+                modify(extras.map((v, j) => (i === j ? { ...v, ...p } : v)));
+              return (
+                <div className="choices" key={i}>
+                  <label>
+                    {m.extra}
+                    <input
+                      name="extra"
+                      required
+                      maxLength={70}
+                      value={o.name}
+                      onChange={(e) => update({ name: e.target.value })}
+                    />
+                  </label>
+                  <label>
+                    {m.newPrice}
+                    <input
+                      name="extraPrice"
+                      inputMode="decimal"
+                      required
+                      value={o.price}
+                      onChange={(e) => update({ price: e.target.value })}
+                    />
+                  </label>
+                  <label>
+                    {m.limit}
+                    <input
+                      type="number"
+                      required
+                      min="1"
+                      max="99"
+                      value={o.limit || ""}
+                      onChange={(e) =>
+                        update({ limit: Number(e.target.value) })
+                      }
+                    />
+                  </label>
+                  <label className="tick">
+                    <input
+                      type="checkbox"
+                      checked={o.available}
+                      onChange={(e) => update({ available: e.target.checked })}
+                    />
+                    {m.available}
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => modify(extras.filter((_, j) => i !== j))}
+                  >
+                    {m.remove}
+                  </button>
+                </div>
+              );
+            })}
+            <button
+              type="button"
+              className="plus"
+              disabled={extras.length >= 60}
+              onClick={() =>
+                modify([
+                  ...extras,
+                  { name: "", price: "0", limit: 1, available: true },
+                ])
+              }
+            >
+              ＋ {m.addExtra}
+            </button>
+            {error && (
+              <p role="alert" className="bad">
+                {error}
+              </p>
+            )}
+            <button className="primary store">
+              {copy ? m.confirmCopy : m.save}
+            </button>
+          </section>
+        </div>
+      </fieldset>
+    </form>
+  );
+}

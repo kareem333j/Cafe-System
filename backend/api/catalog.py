@@ -1,0 +1,90 @@
+import json
+from uuid import UUID
+
+from django.core.exceptions import PermissionDenied
+from django.db import transaction
+from django.http import HttpRequest, JsonResponse
+from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_http_methods
+
+from core.src.modules.catalog.domain.menu import Conflict, Missing, identifier
+from core.src.modules.catalog.infrastructure.menu import Menu
+from core.src.modules.identity.infrastructure.management import grants
+from core.src.modules.identity.infrastructure.sessions import lock_live_session
+from core.src.modules.tenancy.infrastructure.branches import (
+    describe,
+    lock_catalog_branches,
+)
+from core.src.modules.tenancy.infrastructure.scope import bind_branch
+
+
+@transaction.atomic(durable=True)
+def execute(request: HttpRequest, grant_id: UUID, branch_id: UUID) -> dict[str, object]:
+    if not request.user.is_authenticated or not lock_live_session(
+        request.session.session_key
+    ):
+        raise PermissionDenied
+    uid = request.user.pk
+    allowed = grants(uid, request.session.get("admin_device"))
+    grant = next((g for g in allowed if g.pk == grant_id), None)
+    if not grant or (not grant.owner and grant.branch_id != branch_id):
+        raise PermissionDenied
+    tenant = grant.tenant_id
+    data: dict[str, object] = {}
+    source = None
+    if request.method == "POST":
+        if request.content_type != "application/json" or len(request.body) > 65536:
+            raise ValueError
+        data = json.loads(request.body)
+        if not isinstance(data, dict):
+            raise ValueError
+        if data.get("kind") == "copy":
+            source = identifier(data["source"])
+            if source == branch_id:
+                raise ValueError
+            if not any(
+                g.tenant_id == tenant and (g.owner or g.branch_id == source)
+                for g in allowed
+            ):
+                raise PermissionDenied
+    lock_catalog_branches(tenant, {branch_id, source} if source else {branch_id})
+    bind_branch(tenant, branch_id)
+    menu = Menu(tenant, branch_id)
+    if request.method == "GET":
+        customer = request.GET.get("view") == "customer"
+        result = menu.snapshot(customer)
+        if not customer and not grant.owner:
+            result["destinations"] = [
+                {**describe(tenant, g.branch_id), "grant": str(g.pk)}
+                for g in allowed
+                if g.tenant_id == tenant and g.branch_id and g.branch_id != branch_id
+            ]
+        return result
+
+    def load_source() -> tuple[str, dict[str, object]]:
+        if not source:
+            raise ValueError
+        bind_branch(tenant, source)
+        item = Menu(tenant, source).get_item(data)
+        result = item.category.name, item.details
+        bind_branch(tenant, branch_id)
+        return result
+
+    return menu.apply(
+        uid, identifier(request.headers.get("Idempotency-Key")), data, load_source
+    )
+
+
+@never_cache
+@require_http_methods(["GET", "POST"])
+def catalog(request: HttpRequest, grant_id: UUID, branch_id: UUID) -> JsonResponse:
+    try:
+        return JsonResponse(execute(request, grant_id, branch_id))
+    except PermissionDenied:
+        return JsonResponse({"code": "forbidden"}, status=403)
+    except Missing:
+        return JsonResponse({"code": "not_found"}, status=404)
+    except Conflict:
+        return JsonResponse({"code": "conflict"}, status=409)
+    except (ValueError, KeyError, RecursionError):
+        return JsonResponse({"code": "invalid_item"}, status=400)

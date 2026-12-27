@@ -1,9 +1,11 @@
 from django.urls import path
 
 from . import management, staff
+from .catalog import catalog
 from .views import branch_detail
 
 urlpatterns = [
+    path("api/v1/management/<uuid:grant_id>/catalog/<uuid:branch_id>/", catalog),
     path("api/v1/management/session/", management.setup),
     path("api/v1/management/login/", management.sign_in),
     path("api/v1/management/logout/", staff.sign_out),

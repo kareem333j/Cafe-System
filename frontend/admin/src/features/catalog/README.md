@@ -1,6 +1,10 @@
 # Web administration — Menu and customization
 
-Managers publish menus and customers choose products, sizes and modifiers.
+Open a saved branch in the administration app and choose its menu. Select an authorized branch or enter its full UUID. Add a category before creating a product. The copy editor accepts changes before saving a separate product in another authorized branch.
+
+The preview reflects visibility and availability. The build converts four design samples to WebP at four widths. User uploads and public publishing are pending.
+
+[Branch menu screenshot](../../../../../docs/design/admin/catalog.png)
 
 [Backend module](../../../../../backend/core/src/modules/catalog/README.md) · [Data contracts](../../../../../shared/contracts/src/catalog/README.md)
 

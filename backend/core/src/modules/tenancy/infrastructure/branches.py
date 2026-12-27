@@ -20,3 +20,16 @@ def describe(tenant_id: UUID, branch_id: UUID) -> dict[str, str]:
         "name": branch.name,
         "tenant": branch.tenant.name,
     }
+
+
+def lock_catalog_branches(tenant: UUID, ids: set[UUID]) -> None:
+    from django.core.exceptions import PermissionDenied
+
+    for branch in sorted(ids):
+        bind_branch(tenant, branch)
+        if (
+            not Branch.objects.select_for_update()
+            .filter(tenant_id=tenant, pk=branch)
+            .exists()
+        ):
+            raise PermissionDenied

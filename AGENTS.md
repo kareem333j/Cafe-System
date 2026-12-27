@@ -50,3 +50,7 @@
 ## README language
 
 Write and maintain every README in English, including headings, descriptions, tables, examples and link labels. Preserve identifiers, URLs, localized application strings and original design data. Check README language and link targets before committing documentation changes.
+
+## استقلال الفروع
+
+الإدارة المشتركة لا تعني مشاركة المنيو أو المخزون أو الطلبات. تحقق من معرّف الفرع الكامل ضمن تفويض حي. لا يمنح المعرف صلاحية. لكل فرع أقسام وأصناف وأسعار وأحجام وإضافات وحالات مستقلة. النسخ طلب صريح بصلاحية الفرعين ينشئ صنفًا جديدًا دون مزامنة. لا تُلبّ طلبًا من فرع آخر. المخفي لا يظهر، وغير المتاح والنافد يظهران بلا طلب. أعد التحقق على الخادم عند التسعير وتأكيد الطلب.

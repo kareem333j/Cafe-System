@@ -1,0 +1,43 @@
+export type Availability = "available" | "unavailable" | "sold_out" | "hidden";
+export type SizeChoice = { name: string; price: number };
+export type ExtraChoice = SizeChoice & { limit: number; available: boolean };
+export type ItemDetails = {
+  name: string;
+  description: string;
+  allergens: string;
+  station: "bar" | "kitchen";
+  notes: boolean;
+  image: string;
+  price: number;
+  state: Availability;
+  sizes: SizeChoice[];
+  extras: ExtraChoice[];
+};
+export type MenuCategory = { id: string; name: string; version: number };
+export type MenuItem = {
+  id: string;
+  category: string;
+  version: number;
+  details: ItemDetails;
+  orderable: boolean;
+};
+export type Destination = { branch_id: string; name: string; grant: string };
+export type BranchMenu = {
+  branch: string;
+  categories: MenuCategory[];
+  items: MenuItem[];
+  destinations?: Destination[];
+};
+type Versioned = { id: string; version: number };
+export type MenuCommand =
+  | ((
+      | { kind: "category"; name: string }
+      | { kind: "product"; details: ItemDetails; category: string }
+    ) &
+      (Versioned | { id?: never; version?: never }))
+  | (Versioned &
+      (
+        | { kind: "copy"; source: string; changes: Partial<ItemDetails> }
+        | { kind: "state"; state: Availability }
+        | { kind: "quote"; size: string; extras: Record<string, number> }
+      ));

@@ -34,3 +34,14 @@ export type {
   SetupChange,
   SetupResult,
 } from "./tenancy/setup.js";
+export type {
+  Availability,
+  SizeChoice,
+  ExtraChoice,
+  ItemDetails,
+  MenuCategory,
+  MenuItem,
+  Destination,
+  BranchMenu,
+  MenuCommand,
+} from "./catalog/menu.js";

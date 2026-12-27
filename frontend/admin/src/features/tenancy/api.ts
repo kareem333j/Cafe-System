@@ -13,9 +13,12 @@ async function send(
   path: string,
   body?: object,
   key?: string,
+  customer = false,
 ): Promise<Response> {
   const response = await fetch(
-    "/api/v1/management/" + encodeURIComponent(path) + "/",
+    "/api/v1/management/" +
+      path.split("/").map(encodeURIComponent).join("/") +
+      (customer ? "/?view=customer" : "/"),
     {
       method: body ? "POST" : "GET",
       cache: "no-store",
@@ -39,12 +42,13 @@ async function send(
   if (!response.ok) throw new Failure(response.status);
   return response;
 }
-async function request<T>(
+export async function request<T>(
   path: string,
   body?: object,
   key?: string,
+  customer = false,
 ): Promise<T> {
-  const response = await send(path, body, key);
+  const response = await send(path, body, key, customer);
   return response.json();
 }
 async function logout() {

@@ -1,0 +1,142 @@
+.catalog small,
+.catalog h2,
+.catalog .info,
+.catalog .mark {
+  overflow-wrap: anywhere;
+}
+.catalog aside form button {
+  margin-top: 10px;
+}
+.catalog [role="status"]:not(:empty) {
+  padding: 14px;
+  background: var(--paper);
+  margin-bottom: 18px;
+  border-inline-start: 4px solid var(--sun);
+}
+.actions,
+.editor-top,
+.choices,
+.samples,
+.product,
+.filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.editor-top,
+.filters {
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.filters input {
+  margin: 0;
+  max-width: 230px;
+}
+.filters form {
+  width: 100%;
+  border-top: 1px solid #eee;
+  padding-top: 16px;
+}
+.product,
+.note,
+.empty {
+  background: white;
+  border-radius: 18px;
+  padding: 20px;
+  margin: 14px 0;
+}
+.product {
+  gap: 22px;
+}
+.info {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.state {
+  width: auto;
+  margin: 0;
+  background: #edf7eb;
+  color: #185938;
+  border-radius: 12px;
+  padding: 10px;
+}
+.state.hidden {
+  background: #eee;
+  color: #414141;
+}
+.state.sold_out,
+.state.unavailable {
+  background: #ffede4;
+  color: #882c09;
+}
+.picture {
+  max-width: 100%;
+  aspect-ratio: 1;
+  flex: none;
+}
+.picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.choices {
+  align-items: end;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 14px;
+}
+.choices label {
+  flex: 1 1 110px;
+  min-width: 0;
+}
+.choices button {
+  color: #882c09;
+}
+.catalog .tick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tick input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+}
+.plus,
+.store,
+.samples {
+  margin: 18px 0;
+}
+.store {
+  width: 100%;
+}
+.catalog .grid section {
+  min-width: 0;
+}
+.catalog .pair label {
+  flex: 1 1 140px;
+  min-width: 0;
+}
+.catalog .pair select {
+  width: 100%;
+  margin-top: 6px;
+}
+@media (max-width: 650px) {
+  .catalog .actions {
+    width: 100%;
+  }
+  .catalog .actions > * {
+    flex: 1 1 auto;
+  }
+  .catalog .filters input {
+    max-width: 100%;
+  }
+  .product {
+    gap: 10px;
+    padding: 14px;
+  }
+  .catalog h1 {
+    font-size: 24px;
+  }
+}

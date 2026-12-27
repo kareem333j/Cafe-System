@@ -1,0 +1,126 @@
+from uuid import UUID
+
+STATES = ("available", "hidden", "unavailable", "sold_out")
+FIELDS = {
+    "name",
+    "description",
+    "allergens",
+    "station",
+    "image",
+    "state",
+    "price",
+    "sizes",
+    "extras",
+    "notes",
+}
+
+
+class Conflict(Exception):
+    pass
+
+
+class Missing(Exception):
+    pass
+
+
+def text(value: object, limit: int = 100, optional: bool = False) -> str:
+    if (
+        not isinstance(value, str)
+        or len(value) > limit
+        or not value.isprintable()
+        or (not optional and not value.strip())
+    ):
+        raise ValueError
+    return value.strip()
+
+
+def identifier(value: object) -> UUID:
+    return UUID(text(value, 36))
+
+
+def money(value: object) -> int:
+    if type(value) is not int or not 0 <= value <= 999999999:
+        raise ValueError
+    return value
+
+
+def version(value: object, actual: int) -> None:
+    if type(value) is not int:
+        raise ValueError
+    if value != actual:
+        raise Conflict
+
+
+def options(value: object, extra: bool) -> list[dict[str, object]]:
+    if not isinstance(value, list) or len(value) > 60:
+        raise ValueError
+    names = set()
+    result = []
+    for row in value:
+        required = (
+            {"name", "price", "limit", "available"} if extra else {"name", "price"}
+        )
+        if not isinstance(row, dict) or set(row) != required:
+            raise ValueError
+        name = text(row["name"], 70)
+        if name.casefold() in names:
+            raise ValueError
+        names.add(name.casefold())
+        if extra and (
+            type(row["limit"]) is not int
+            or not 1 <= row["limit"] <= 99
+            or not isinstance(row["available"], bool)
+        ):
+            raise ValueError
+        result.append({**row, "name": name, "price": money(row["price"])})
+    return result
+
+
+def product(data: object) -> dict[str, object]:
+    if not isinstance(data, dict) or set(data) != FIELDS:
+        raise ValueError
+    if (
+        data["state"] not in STATES
+        or data["station"] not in ("bar", "kitchen")
+        or not isinstance(data["notes"], bool)
+    ):
+        raise ValueError
+    if data["image"] not in ("", "latte", "cappuccino", "cheesecake", "croissant"):
+        raise ValueError
+    return {
+        **data,
+        "name": text(data["name"]),
+        "description": text(data["description"], 500, True),
+        "allergens": text(data["allergens"], 250, True),
+        "price": money(data["price"]),
+        "sizes": options(data["sizes"], False),
+        "extras": options(data["extras"], True),
+    }
+
+
+def estimate(details: dict[str, object], size: object, extras: object) -> int:
+    if details["state"] == "hidden":
+        raise Missing
+    if details["state"] != "available":
+        raise Conflict
+    sizes = {o["name"]: o["price"] for o in options(details["sizes"], False)}
+    if sizes:
+        price = money(sizes.get(text(size)))
+    else:
+        if size != "":
+            raise ValueError
+        price = money(details["price"])
+    variants = {o["name"]: o for o in options(details["extras"], True)}
+    if not isinstance(extras, dict):
+        raise ValueError
+    for name, count in extras.items():
+        option = variants.get(name)
+        if (
+            not option
+            or not option["available"]
+            or type(count) is not int
+            or not 1 <= count <= money(option["limit"])
+        ):
+            raise ValueError
+        price += count * money(option["price"])
+    return price

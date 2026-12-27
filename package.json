@@ -14,14 +14,14 @@
     "test:integration": "node --test tests/integration/*.test.mjs && uv run --directory backend --locked python manage.py makemigrations --check --dry-run && uv run --directory backend --locked python manage.py test tests",
     "test:e2e": "node --test tests/e2e/*.test.mjs",
     "check:structure": "node tools/workspace.mjs check",
-    "format:check": "prettier --check frontend/admin/index.html frontend/admin/src/app/admin.css desktop/pos/src/shell/index.html desktop/pos/src/shell/pos.css \"{frontend,desktop,shared}/**/*.{ts,tsx}\" \"tools/*.mjs\" \"tests/**/*.mjs\" eslint.config.mjs && uv run --directory backend --locked ruff format --check .",
+    "format:check": "prettier --check frontend/admin/index.html frontend/admin/build-media.mjs frontend/admin/src/features/catalog/menu.css frontend/admin/src/app/admin.css desktop/pos/src/shell/index.html desktop/pos/src/shell/pos.css \"{frontend,desktop,shared}/**/*.{ts,tsx}\" \"tools/*.mjs\" \"tests/**/*.mjs\" eslint.config.mjs && uv run --directory backend --locked ruff format --check .",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm test:integration && pnpm test:e2e && pnpm check:structure && pnpm format:check",
     "build:frontend": "tsc -b frontend && pnpm build:admin",
     "build:backend": "uv run --directory backend --locked python manage.py check",
     "build:desktop": "tsc -b desktop && node tools/build-pos.mjs",
     "build:shared": "tsc -b shared",
     "dev:desktop": "pnpm build:desktop && uv run --directory backend --locked python preview.py",
-    "build:admin": "pnpm --filter @cafe/admin exec vite build --base=/manage/ --outDir=dist/site",
+    "build:admin": "pnpm --filter @cafe/admin exec vite build --base=/manage/ --outDir=dist/site && node frontend/admin/build-media.mjs",
     "dev:admin": "pnpm build:frontend && uv run --directory backend --locked python preview.py"
   },
   "devDependencies": {

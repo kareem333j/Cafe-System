@@ -1,3 +1,5 @@
+import { Catalog } from "../features/catalog/Catalog.js";
+import { m } from "../features/catalog/ar.js";
 import { SignIn } from "../features/identity/SignIn.js";
 import { BranchFields } from "../features/tenancy/BranchFields.js";
 import { useState, useEffect, useRef, type FormEvent } from "react";
@@ -27,6 +29,7 @@ const blank = (): OperatingSettings => ({
 });
 type Pending = { scope: string; data: SetupChange; key: string };
 function App() {
+  const [catalog, setCatalog] = useState(false);
   const [grants, setGrants] = useState<ManagementGrant[]>([]),
     [scope, setScope] = useState(""),
     [place, setPlace] = useState<PlaceSetup>(),
@@ -56,6 +59,7 @@ function App() {
     pending.current = null;
   }
   function clear() {
+    setCatalog(false);
     setPlace(undefined);
     setScope("");
     setGrants([]);
@@ -196,6 +200,23 @@ function App() {
   );
   if (!place)
     return <SignIn signIn={signIn} msg={msg} frozen={frozen} busy={busy} />;
+  if (catalog && form.id)
+    return (
+      <Catalog
+        place={place}
+        initial={form.id}
+        scope={scope}
+        back={(id) => {
+          choose(place.branches.find((b) => b.id === id));
+          setCatalog(false);
+        }}
+        logout={signOut}
+        denied={() => {
+          clear();
+          setMessage(t.denied);
+        }}
+      />
+    );
   const title = form.name || t.new;
   return (
     <div className="layout">
@@ -220,6 +241,12 @@ function App() {
             ))}
           </select>
         </label>
+        <button
+          disabled={!form.id || frozen || changed}
+          onClick={() => setCatalog(true)}
+        >
+          {m.menu}
+        </button>
         <h3>{t.branches}</h3>
         {place.branches.map((b) => (
           <button

@@ -13,6 +13,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django_otp.plugins.otp_totp",
     "core.src.modules.tenancy",
+    "core.src.modules.catalog",
     "core.src.modules.identity",
     "core.src.modules.audit",
 ]
