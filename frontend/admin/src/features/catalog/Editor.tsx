@@ -1,3 +1,4 @@
+import { Upload } from "./Upload.js";
 import type {
   Destination,
   ItemDetails,
@@ -10,6 +11,8 @@ import { amount, decimal, Picture, State } from "./fields.js";
 import { m } from "./ar.js";
 export type Editing = { item?: MenuItem; copy: boolean };
 type Props = {
+  photoPath: string;
+  denied: () => void;
   initial: Editing;
   categories: MenuCategory[];
   destinations: Destination[];
@@ -33,6 +36,8 @@ const empty: ItemDetails = {
   notes: true,
 };
 export function Editor({
+  photoPath,
+  denied,
   initial: { item, copy },
   categories,
   destinations,
@@ -43,6 +48,7 @@ export function Editor({
   cancel,
   save,
 }: Props) {
+  const [reviewing, review] = useState(false);
   const start = item?.details ?? empty;
   const [details, set] = useState(start),
     [price, setPrice] = useState(item ? decimal(start.price) : ""),
@@ -59,6 +65,7 @@ export function Editor({
     );
   const patch = (p: Partial<ItemDetails>) => set({ ...details, ...p });
   function submit() {
+    if (reviewing) return;
     try {
       const data = {
         ...details,
@@ -221,10 +228,14 @@ export function Editor({
               {m.images}
               <select
                 name="image"
+                disabled={reviewing}
                 value={details.image}
                 onChange={(e) => patch({ image: e.target.value })}
               >
                 <option value="">{m.none}</option>
+                {details.image.includes(":") && (
+                  <option value={details.image}>{m.selectedPhoto}</option>
+                )}
                 {(
                   ["latte", "cappuccino", "cheesecake", "croissant"] as const
                 ).map((k) => (
@@ -234,10 +245,25 @@ export function Editor({
                 ))}
               </select>
             </label>
-            {details.image && (
+            {!copy && (
+              <Upload
+                path={photoPath}
+                initial={start.image}
+                value={details.image}
+                change={(image) => patch({ image })}
+                review={review}
+                denied={denied}
+              />
+            )}
+            {details.image && !reviewing && (
               <div className="samples">
                 {[96, 160, 320].map((w) => (
-                  <Picture key={details.image + w} item={details} width={w} />
+                  <Picture
+                    path={photoPath}
+                    key={details.image + w}
+                    item={details}
+                    width={w}
+                  />
                 ))}
               </div>
             )}
@@ -369,7 +395,7 @@ export function Editor({
                 {error}
               </p>
             )}
-            <button className="primary store">
+            <button disabled={reviewing} className="primary store">
               {copy ? m.confirmCopy : m.save}
             </button>
           </section>

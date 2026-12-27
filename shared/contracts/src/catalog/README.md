@@ -10,3 +10,9 @@ POST accepts one JSON command with CSRF and a UUID Idempotency-Key header. Repea
 - quote returns price and currency for one item. Prices are integer EGP piastres. A selected size replaces the base price. Use an empty size string only for products without sizes. Extras map option names to positive counts within local limits. A quote creates no order.
 
 Errors use 400 for invalid data, 403 for denied access, 404 for a missing resource and 409 for conflicting versions, retries or availability.
+
+## Private media
+
+Append photos/ to the authenticated branch endpoint. POST a multipart photo with CSRF and an Idempotency-Key UUID. Retry a lost response with the original key. A new key allows retry after processing failure. GET photos/{id}/ returns PhotoReview with queued, working, failed or ready status. Ready responses contain pixel dimensions and a map of generated file names to sizes in bytes, dimensions and budget flags. GET photos/{id}/{file}/ serves only listed variants under the same grant. These responses are private and not cacheable.
+
+Store a ready reference in the product image field as a canonical UUID followed by a colon and full or cut. The cut choice exists only for eligible images. Copying an item replaces the reference with a destination-local UUID. Original uploads are excluded from the copy.

@@ -1,9 +1,12 @@
 import os
 import secrets
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from django.contrib.auth.models import User
+from django.core.management import call_command
+from django.db import connections
 from django.test import LiveServerTestCase, override_settings
 from django_otp.oath import totp
 from django_otp.plugins.otp_totp.models import TOTPDevice
@@ -11,6 +14,8 @@ from playwright.sync_api import Route, expect, sync_playwright
 
 from core.src.modules.identity.models import ManagementGrant
 from core.src.modules.tenancy.models import Tenant
+
+from .test_photos import sample
 
 
 @override_settings(ROOT_URLCONF="api.pos_urls", STATIC_URL="/static/")
@@ -196,7 +201,69 @@ class ManagementBrowser(LiveServerTestCase):
                         )
                     page.locator("[name=image]").select_option("")
                     page.unroute(f"**/media/{asset}-*.webp", synthetic)
-                click("إلغاء")
+
+                def process_upload() -> None:
+                    try:
+                        call_command("photo_worker", once=True)
+                    finally:
+                        connections.close_all()
+
+                with page.expect_response(
+                    lambda r: r.url.endswith("/photos/") and r.request.method == "POST"
+                ) as received:
+                    page.locator("input[type=file]").set_input_files(
+                        {
+                            "name": "sample.png",
+                            "mimeType": "image/png",
+                            "buffer": sample(),
+                        }
+                    )
+                self.assertEqual(received.value.status, 200)
+                with ThreadPoolExecutor(max_workers=1) as pool:
+                    pool.submit(process_upload).result()
+                click("خلفية داكنة")
+                click("عزل الخلفية")
+                expect(page.locator(".upload .samples img")).to_have_count(3)
+                for preview in page.locator(".upload .samples img").all():
+                    preview.scroll_into_view_if_needed()
+                    preview.evaluate("i=>i.decode()")
+                self.assertTrue(
+                    page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+                )
+                if os.getenv("PHOTO_CAPTURE") == "1":
+                    page.locator(".upload").screenshot(
+                        path=Path(__file__).resolve().parents[2]
+                        / "docs/design/admin/review.png"
+                    )
+                click("استخدم العزل بعد مراجعة الحواف")
+                click("حفظ")
+                expect(page.locator("article .cut")).to_be_visible()
+                session = page.context.new_cdp_session(page)
+                session.send("Network.enable")
+                page.evaluate("performance.clearResourceTimings()")
+                session.send("Network.setCacheDisabled", {"cacheDisabled": True})
+                session.send(
+                    "Network.emulateNetworkConditions",
+                    {
+                        "offline": False,
+                        "latency": 400,
+                        "downloadThroughput": 50000,
+                        "uploadThroughput": 50000,
+                    },
+                )
+                click("معاينة العميل")
+                expect(page.locator("article")).to_contain_text("88.00")
+                image = page.locator("article img")
+                image.scroll_into_view_if_needed()
+                image.evaluate("i=>i.decode()")
+                self.assertIn("cut-96.webp", image.evaluate("i=>i.currentSrc"))
+                measured = image.evaluate(
+                    "i=>performance.getEntriesByName(i.currentSrc).at(-1).encodedBodySize"
+                )
+                self.assertGreater(measured, 0)
+                if os.getenv("PHOTO_CAPTURE") == "1":
+                    print("Transferred WebP bytes", measured)
+                session.detach()
                 page.locator(".exit").click()
                 expect(page.locator("[name=username]")).to_be_visible()
             finally:

@@ -6,6 +6,7 @@ dependencies = [
     "argon2-cffi==25.1.0",
     "Django==5.2.20",
     "django-otp==1.6.3",
+    "pillow==13.0.0",
     "psycopg[binary]==3.3.11",
 ]
 

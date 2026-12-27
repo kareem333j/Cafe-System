@@ -70,3 +70,20 @@ def grant_owner(tenant_id: UUID, owner: int) -> None:
     ManagementGrant.objects.create(
         pk=tenant_id, user_id=owner, tenant_id=tenant_id, owner=True
     )
+
+
+def photo_grants() -> list[UUID]:
+    return list(
+        ManagementGrant.objects.filter(active=True, user__is_active=True).values_list(
+            "pk", flat=True
+        )
+    )
+
+
+def live_grant(key: UUID) -> ManagementGrant | None:
+    return (
+        ManagementGrant.objects.select_for_update(of=("self", "user"))
+        .select_related("user")
+        .filter(pk=key, active=True, user__is_active=True)
+        .first()
+    )

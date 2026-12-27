@@ -41,3 +41,17 @@ export type MenuCommand =
         | { kind: "state"; state: Availability }
         | { kind: "quote"; size: string; extras: Record<string, number> }
       ));
+
+export type PhotoReview = { id: string } & (
+  | { status: "working" | "queued" | "failed" }
+  | {
+      status: "ready";
+      width: number;
+      height: number;
+      transparent: boolean;
+      files: Record<
+        string,
+        { width: number; height: number; bytes: number; over: boolean }
+      >;
+    }
+);

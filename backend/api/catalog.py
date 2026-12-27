@@ -9,8 +9,11 @@ from django.views.decorators.http import require_http_methods
 
 from core.src.modules.catalog.domain.menu import Conflict, Missing, identifier
 from core.src.modules.catalog.infrastructure.menu import Menu
+from core.src.modules.catalog.infrastructure.photos import checked
+from core.src.modules.catalog.models import Photo
 from core.src.modules.identity.infrastructure.management import grants
 from core.src.modules.identity.infrastructure.sessions import lock_live_session
+from core.src.modules.identity.models import ManagementGrant
 from core.src.modules.tenancy.infrastructure.branches import (
     describe,
     lock_catalog_branches,
@@ -18,8 +21,9 @@ from core.src.modules.tenancy.infrastructure.branches import (
 from core.src.modules.tenancy.infrastructure.scope import bind_branch
 
 
-@transaction.atomic(durable=True)
-def execute(request: HttpRequest, grant_id: UUID, branch_id: UUID) -> dict[str, object]:
+def authorize(
+    request: HttpRequest, grant_id: UUID, branch_id: UUID
+) -> tuple[int, ManagementGrant, list[ManagementGrant]]:
     if not request.user.is_authenticated or not lock_live_session(
         request.session.session_key
     ):
@@ -29,6 +33,12 @@ def execute(request: HttpRequest, grant_id: UUID, branch_id: UUID) -> dict[str, 
     grant = next((g for g in allowed if g.pk == grant_id), None)
     if not grant or (not grant.owner and grant.branch_id != branch_id):
         raise PermissionDenied
+    return uid, grant, allowed
+
+
+@transaction.atomic(durable=True)
+def execute(request: HttpRequest, grant_id: UUID, branch_id: UUID) -> dict[str, object]:
+    uid, grant, allowed = authorize(request, grant_id, branch_id)
     tenant = grant.tenant_id
     data: dict[str, object] = {}
     source = None
@@ -61,12 +71,16 @@ def execute(request: HttpRequest, grant_id: UUID, branch_id: UUID) -> dict[str, 
             ]
         return result
 
-    def load_source() -> tuple[str, dict[str, object]]:
+    def load_source() -> tuple[str, dict[str, object], Photo | None]:
         if not source:
             raise ValueError
         bind_branch(tenant, source)
         item = Menu(tenant, source).get_item(data)
-        result = item.category.name, item.details
+        result = (
+            item.category.name,
+            item.details,
+            checked(tenant, source, item.details["image"], True),
+        )
         bind_branch(tenant, branch_id)
         return result
 

@@ -13,7 +13,8 @@ from ..domain.menu import (
     text,
     version,
 )
-from ..models import CatalogEvent, Category, Product
+from ..models import CatalogEvent, Category, Photo, Product
+from .photos import checked, duplicate
 
 
 @dataclass(frozen=True)
@@ -69,7 +70,7 @@ class Menu:
         uid: int,
         key: UUID,
         data: dict[str, object],
-        load_source: Callable[[], tuple[str, dict[str, object]]],
+        load_source: Callable[[], tuple[str, dict[str, object], Photo | None]],
     ) -> dict[str, object]:
         kind = text(data["kind"], 20)
         if kind == "quote" and set(data) == {"kind", "id", "version", "size", "extras"}:
@@ -114,6 +115,7 @@ class Menu:
             )
             item.category = self.category(data["category"])
             item.details = product(data["details"])
+            checked(self.tenant, self.branch, item.details["image"])
             if edit:
                 item.version += 1
             target = item
@@ -132,8 +134,13 @@ class Menu:
             changes = data["changes"]
             if not isinstance(changes, dict):
                 raise ValueError
-            name, details = load_source()
+            name, details, photo = load_source()
             values = product({**details, **changes})
+            if photo and values["image"] == details["image"]:
+                values["image"] = duplicate(
+                    photo, self.tenant, self.branch, str(values["image"]).split(":")[1]
+                )
+            checked(self.tenant, self.branch, values["image"])
             existing = Category.objects.filter(
                 tenant_id=self.tenant, branch_id=self.branch, name__iexact=name
             ).first()

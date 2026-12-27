@@ -154,3 +154,11 @@ def provision(actor: int, owner: int, key: UUID, name: str) -> bool:
         version=1,
     )
     return True
+
+
+def assigned_branches(tenant: UUID, grant: UUID, branch: UUID | None) -> list[UUID]:
+    scope(tenant, grant, branch)
+    rows = Branch.objects.filter(tenant_id=tenant)
+    if branch:
+        rows = rows.filter(pk=branch)
+    return list(rows.values_list("pk", flat=True))

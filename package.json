@@ -22,7 +22,7 @@
     "build:shared": "tsc -b shared",
     "dev:desktop": "pnpm build:desktop && uv run --directory backend --locked python preview.py",
     "build:admin": "pnpm --filter @cafe/admin exec vite build --base=/manage/ --outDir=dist/site && node frontend/admin/build-media.mjs",
-    "dev:admin": "pnpm build:frontend && uv run --directory backend --locked python preview.py"
+    "dev:admin": "pnpm build:frontend && uv run --directory backend --locked python preview.py --photos"
   },
   "devDependencies": {
     "typescript": "5.9.2",

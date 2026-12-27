@@ -45,3 +45,5 @@ export type {
   BranchMenu,
   MenuCommand,
 } from "./catalog/menu.js";
+
+export type { PhotoReview } from "./catalog/menu.js";

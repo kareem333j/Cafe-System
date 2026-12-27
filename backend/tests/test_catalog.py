@@ -33,7 +33,7 @@ def sample() -> dict[str, object]:
     )
 
 
-class CatalogTests(TransactionTestCase):
+class CatalogFixture(TransactionTestCase):
     def setUp(self) -> None:
         self.user = User.objects.create_user("owner")
         device = TOTPDevice(user=self.user, confirmed=True)
@@ -77,6 +77,8 @@ class CatalogTests(TransactionTestCase):
             HTTP_IDEMPOTENCY_KEY=key or str(uuid4()),
         )
 
+
+class CatalogTests(CatalogFixture):
     def test_copy_is_explicit_and_independent(self) -> None:
         self.assertEqual(self.client.get(self.second).json()["items"], [])
         key = str(uuid4())

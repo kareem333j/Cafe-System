@@ -140,3 +140,61 @@
     font-size: 24px;
   }
 }
+
+.picture picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.picture.cut {
+  box-sizing: border-box;
+  background: #fff7e6;
+}
+.picture.cut {
+  border-radius: 12px;
+  overflow: hidden;
+}
+.picture.cut img {
+  padding: 5%;
+}
+.upload {
+  border-top: 1px solid #ddd;
+  margin-top: 16px;
+  padding-top: 16px;
+}
+.upload input[type="file"] {
+  font-size: 13px;
+}
+.upload .actions {
+  margin: 12px 0;
+}
+.compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.compare button {
+  margin-top: 8px;
+  width: 100%;
+}
+.upload .samples > div {
+  min-width: 0;
+  max-width: 100%;
+}
+.upload .picture {
+  background: #fff7e6;
+}
+.upload .dark .picture {
+  background: #302221;
+}
+.upload .samples p {
+  font-size: 12px;
+}
+.upload .compare > div {
+  min-width: 0;
+}
+.upload .picture img {
+  height: 100%;
+  object-fit: contain;
+}

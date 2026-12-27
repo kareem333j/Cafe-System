@@ -29,12 +29,14 @@ async function send(
       ...(body
         ? {
             headers: {
-              "Content-Type": "application/json",
+              ...(body instanceof FormData
+                ? {}
+                : { "Content-Type": "application/json" }),
               "X-CSRFToken":
                 document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/)?.[1] ?? "",
               ...(key ? { "Idempotency-Key": key } : {}),
             },
-            body: JSON.stringify(body),
+            body: body instanceof FormData ? body : JSON.stringify(body),
           }
         : {}),
     },

@@ -16,6 +16,7 @@ INSTALLED_APPS = [
     "core.src.modules.catalog",
     "core.src.modules.identity",
     "core.src.modules.audit",
+    "worker",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",

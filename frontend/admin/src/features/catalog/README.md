@@ -2,7 +2,9 @@
 
 Open a saved branch in the administration app and choose its menu. Select an authorized branch or enter its full UUID. Add a category before creating a product. The copy editor accepts changes before saving a separate product in another authorized branch.
 
-The preview reflects visibility and availability. The build converts four design samples to WebP at four widths. User uploads and public publishing are pending.
+The preview reflects visibility and availability. The build converts four design samples to WebP at four widths. To upload a private photo, edit a product in its own branch. Compare the full preview and any isolation candidate on light and dark backgrounds. Check all three preview sizes and select a version before saving the product. Use the complete image if the cutout loses detail. Cancel to keep the existing photo. Public publishing is pending.
+
+[Photo review screenshot](../../../../../docs/design/admin/review.png) · [Worker setup](../../../../../backend/README.md)
 
 [Branch menu screenshot](../../../../../docs/design/admin/catalog.png)
 

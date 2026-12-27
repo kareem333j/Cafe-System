@@ -44,3 +44,17 @@ uv run --directory backend --locked python manage.py create_place --help
 Supply --operator with the operator username, --owner-id with the existing owner user ID, --name with the place name and --request-id with a fresh UUIDv4. Reuse the same request ID and inputs after an uncertain response. The command prompts privately for the operator password and current code. It creates one tenant and one owner grant in a single transaction. It gives the operator no branch management permissions.
 
 Use an active ManagementGrant with owner false and a matching branch to delegate settings for that branch. POS BranchAccess grants are independent. Keep TOTP keys out of application logs, client bundles and exported fixtures. Before production, review authenticator enrollment, key storage and rotation, session lifetimes and separate administrative access. See [the decision record](../docs/adr/0007-branch-setup.md).
+
+## Private product photos
+
+After migrating the database, run pnpm dev:admin from the repository root. The preview starts a separate worker and stops it with the server. For a standalone management server, run the worker separately against the same PostgreSQL database.
+
+~~~sh
+uv run --directory backend --locked python manage.py photo_worker
+~~~
+
+Use --once for one sweep of eligible grants and branches. Each sweep processes at most one image per grant and branch. The worker polls when idle. Interrupted work becomes eligible again after five minutes. A revoked or disabled uploader cannot complete a job. An authorized manager can resubmit the file.
+
+Uploads are private and limited to 8 MiB. The worker accepts single-frame JPEG, PNG and WebP files between 64 and 8192 pixels per side and at most 16 million pixels. The database holds original bytes and generated previews under branch row security. No original download route exists. Restrict request size and worker resources at deployment. Define retention and migrate storage before scaling. See the [storage decision](../docs/adr/0009-private-photos.md).
+
+The dependency audit flags CVE-2026-137940 in Pillow 13.0.0. The worker does not use ImageMath and rejects TIFF. Review the [upstream advisory](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9) and upgrade when a patched release is available.

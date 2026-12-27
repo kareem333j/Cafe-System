@@ -50,3 +50,20 @@ class CatalogEvent(LocalRow):
                 name="local_menu_retry",
             )
         ]
+
+
+class Photo(LocalRow):
+    grant_id = models.UUIDField()
+    digest = models.CharField(max_length=64)
+    original = models.BinaryField()
+    status = models.CharField(max_length=16, default="queued")
+    lease = models.DateTimeField(null=True)
+    manifest = models.JSONField(default=dict)
+    bundle = models.BinaryField(default=bytes)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["tenant", "branch", "digest"], name="branch_photo_digest"
+            )
+        ]

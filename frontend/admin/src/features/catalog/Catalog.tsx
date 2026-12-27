@@ -247,6 +247,8 @@ function Workspace({
         {menu &&
           (editing ? (
             <Editor
+              photoPath={path() + "/photos"}
+              denied={denied}
               initial={editing}
               categories={menu.categories}
               destinations={destinations}
@@ -333,7 +335,7 @@ function Workspace({
                 const d = item.details;
                 return (
                   <article key={item.id} className="product">
-                    <Picture item={d} />
+                    <Picture key={d.image} path={path() + "/photos"} item={d} />
                     <div className="info">
                       <p>
                         {

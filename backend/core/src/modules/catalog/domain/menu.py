@@ -86,7 +86,9 @@ def product(data: object) -> dict[str, object]:
     ):
         raise ValueError
     if data["image"] not in ("", "latte", "cappuccino", "cheesecake", "croissant"):
-        raise ValueError
+        key, mode = text(data["image"]).split(":")
+        if str(identifier(key)) != key or mode not in ("full", "cut"):
+            raise ValueError
     return {
         **data,
         "name": text(data["name"]),
