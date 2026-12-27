@@ -1,4 +1,4 @@
-"""Serve the local desktop build and API together on loopback."""
+"""Serve the local POS and management builds and API together on loopback."""
 
 import os
 

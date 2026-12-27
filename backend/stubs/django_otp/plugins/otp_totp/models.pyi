@@ -1,0 +1,6 @@
+from django_otp.models import Device, ThrottlingMixin, TimestampMixin
+
+class TOTPDevice(TimestampMixin, ThrottlingMixin, Device):
+    @property
+    def bin_key(self) -> bytes: ...
+    def verify_token(self, token: str) -> bool: ...

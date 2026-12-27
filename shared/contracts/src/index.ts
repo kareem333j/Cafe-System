@@ -27,3 +27,10 @@ export type {
   StaffBranchResult,
   StaffError,
 } from "./identity/staff.js";
+export type {
+  ManagementGrant,
+  OperatingSettings,
+  PlaceSetup,
+  SetupChange,
+  SetupResult,
+} from "./tenancy/setup.js";

@@ -1,0 +1,313 @@
+@import "@fontsource-variable/alexandria/index.css";
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #f7f5f0;
+  color: var(--ink);
+  font:
+    500 15px/1.75 "Alexandria Variable",
+    Tahoma,
+    sans-serif;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 36px;
+  line-height: 1.6;
+}
+h2 {
+  font-size: 21px;
+}
+h3 {
+  font-size: 14px;
+}
+p,
+label,
+.line span {
+  color: var(--muted);
+  font-size: 14px;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: var(--ink);
+  border: 1px solid #d4c8ba;
+  border-radius: 12px;
+  background: #f7f5f0;
+  padding: 10px 14px;
+  max-width: 100%;
+  min-width: 0;
+}
+label {
+  display: block;
+  margin-top: 17px;
+}
+input,
+select {
+  display: block;
+  width: 100%;
+  height: 52px;
+  margin-top: 6px;
+  font-size: 16px;
+}
+input + span {
+  font-size: 13px;
+}
+button {
+  font-weight: 650;
+  cursor: pointer;
+  min-height: 45px;
+  background: white;
+}
+button:hover:not(:disabled) {
+  border-color: var(--ink);
+  background: var(--paper);
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.58;
+}
+button:focus-visible,
+input:focus,
+select:focus {
+  outline: 3px solid var(--success);
+  outline-offset: 3px;
+}
+button.primary,
+button.selected {
+  background: var(--sun);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+}
+header button.primary,
+.signin button {
+  min-width: 200px;
+  min-height: 56px;
+  box-shadow: 0 3px var(--ink);
+}
+.layout {
+  display: grid;
+  grid-template-columns: clamp(210px, 16.66vw, 270px) minmax(0, 1fr);
+  min-height: 100vh;
+}
+aside {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 30px 18px;
+}
+.mark {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 750;
+  color: var(--sun);
+}
+aside p {
+  text-align: center;
+  color: var(--paper);
+}
+aside label,
+aside h3 {
+  color: var(--paper);
+  margin-top: 20px;
+}
+aside select {
+  font-size: 13px;
+}
+aside button {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  word-break: break-word;
+  background: transparent;
+  color: var(--paper);
+  border-color: #795d51;
+  text-align: start;
+}
+aside button:hover:not(:disabled) {
+  color: var(--ink);
+}
+aside small {
+  font-size: 11px;
+  opacity: 0.8;
+}
+aside .exit {
+  margin-top: auto;
+  justify-content: center;
+}
+main {
+  padding: 32px clamp(18px, 2.78vw, 52px) 42px;
+  width: 100%;
+  max-width: 1500px;
+  margin: auto;
+  margin-top: 0;
+}
+header,
+.line,
+.pair {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+header {
+  border-bottom: 2px solid #e8e1d8;
+  padding-bottom: 26px;
+  margin-bottom: 26px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+section,
+#branch,
+.signin form {
+  border: 1px solid #e8e1d8;
+  padding: 25px;
+  border-radius: 22px;
+  background: white;
+  min-width: 0;
+}
+.line {
+  border-top: 1px solid #eee8df;
+  min-height: 82px;
+  padding: 14px 0;
+  overflow-wrap: anywhere;
+}
+.line:first-of-type {
+  margin-top: 18px;
+}
+.line button,
+.dates button {
+  color: var(--success);
+  border-color: var(--success);
+  font-size: 14px;
+}
+.note,
+.notice:not(:empty) {
+  background: var(--paper);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.notice:not(:empty) {
+  margin: 14px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+.bad,
+.notice {
+  color: var(--alert);
+}
+.notice.good {
+  color: var(--success);
+  background: #e1f2eb;
+}
+.pair {
+  align-items: end;
+}
+.pair label {
+  flex: 1;
+  min-width: 125px;
+}
+.chip {
+  margin: 10px 0 0 6px;
+  font-size: 14px;
+}
+.rename button {
+  margin: 12px 0 14px 8px;
+}
+.rename p,
+#branch p {
+  margin-top: 8px;
+  font-size: 13px;
+}
+.signin {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+.signin form {
+  width: min(440px, 100%);
+  padding: 30px;
+}
+.signin .mark {
+  background: var(--ink);
+  margin: -30px -30px 25px;
+  border-radius: 21px 21px 0 0;
+  padding: 20px;
+}
+.signin h1 {
+  font-size: 26px;
+}
+.signin button {
+  width: 100%;
+  margin-top: 22px;
+}
+@media (max-width: 1050px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .layout {
+    grid-template-columns: 205px minmax(0, 1fr);
+  }
+}
+@media (max-width: 740px) {
+  .layout {
+    display: block;
+  }
+  aside {
+    padding: 15px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  aside label {
+    width: 100%;
+    margin: 0;
+  }
+  aside h3 {
+    display: none;
+  }
+  aside button {
+    font-size: 13px;
+  }
+  aside .exit {
+    margin: 0;
+  }
+  h1 {
+    font-size: 28px;
+  }
+  section,
+  #branch {
+    padding: 18px;
+  }
+  header button.primary {
+    width: 100%;
+  }
+  main {
+    padding: 18px 14px;
+  }
+  .mark {
+    font-size: 21px;
+  }
+}

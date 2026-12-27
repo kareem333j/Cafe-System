@@ -1,0 +1,372 @@
+import { SignIn } from "../features/identity/SignIn.js";
+import { BranchFields } from "../features/tenancy/BranchFields.js";
+import { useState, useEffect, useRef, type FormEvent } from "react";
+import { createRoot } from "react-dom/client";
+import { brand } from "@cafe/ui-tokens";
+import type {
+  ManagementGrant,
+  OperatingSettings,
+  PlaceSetup,
+  SetupChange,
+} from "@cafe/contracts";
+import { api, Failure } from "../features/tenancy/api.js";
+import { ar as t } from "./ar.js";
+
+for (const [name, color] of Object.entries(brand))
+  document.documentElement.style.setProperty("--" + name, color);
+document.title = t.title;
+const blank = (): OperatingSettings => ({
+  name: "",
+  address: "",
+  opens: "",
+  closes: "",
+  day_start: "",
+  timezone: "Africa/Cairo",
+  closed_dates: [],
+  version: 0,
+});
+type Pending = { scope: string; data: SetupChange; key: string };
+function App() {
+  const [grants, setGrants] = useState<ManagementGrant[]>([]),
+    [scope, setScope] = useState(""),
+    [place, setPlace] = useState<PlaceSetup>(),
+    [form, setForm] = useState(blank),
+    [dirty, setDirty] = useState(false),
+    [date, setDate] = useState(""),
+    [editing, setEditing] = useState(false),
+    [name, setName] = useState(""),
+    [message, setMessage] = useState(""),
+    [busy, setBusy] = useState(true),
+    [success, setSuccess] = useState(false),
+    [retry, setRetry] = useState<"load" | "save" | "logout" | "">("");
+  const lock = useRef(false),
+    pending = useRef<Pending | null>(null);
+  const changed = dirty || editing || !!date;
+  function choose(value?: OperatingSettings) {
+    setForm(
+      value
+        ? { ...value, timezone: value.timezone || "Africa/Cairo" }
+        : blank(),
+    );
+    setDirty(false);
+    setDate("");
+    setEditing(false);
+    setMessage("");
+    setSuccess(false);
+    pending.current = null;
+  }
+  function clear() {
+    setPlace(undefined);
+    setScope("");
+    setGrants([]);
+    choose();
+  }
+  async function load(id: string, selected?: string) {
+    const data = await api.load(id);
+    setGrants((rows) =>
+      rows.map((row) => (row.id === id ? { ...row, name: data.name } : row)),
+    );
+    setScope(id);
+    setPlace(data);
+    setName(data.name);
+    choose(data.branches.find((b) => b.id === selected) ?? data.branches[0]);
+  }
+  async function init() {
+    const { grants: rows } = await api.session();
+    if (!rows.length) {
+      clear();
+      return;
+    }
+    setGrants(rows);
+    await load(rows.find((g) => g.id === scope)?.id ?? rows[0]!.id, form.id);
+  }
+  async function run(
+    operation: () => Promise<void>,
+    kind: "load" | "save" | "logout" | "login" = "load",
+  ) {
+    if (lock.current) return;
+    lock.current = true;
+    setBusy(true);
+    setMessage("");
+    setSuccess(false);
+    setRetry("");
+    try {
+      await operation();
+    } catch (e) {
+      const status = e instanceof Failure ? e.status : 0;
+      if (kind === "logout") {
+        clear();
+        setMessage(t.recheck);
+        setRetry("logout");
+      } else if (status === 403) {
+        clear();
+        setMessage(t.denied);
+        setRetry("load");
+      } else if (status === 401) setMessage(t.loginFail);
+      else if (status === 429) setMessage(t.rate);
+      else if (status === 400) {
+        setMessage(t.invalid);
+        pending.current = null;
+      } else if (status === 409) {
+        setMessage(t.conflict);
+        setRetry("load");
+        pending.current = null;
+      } else {
+        const save = kind === "save";
+        setMessage(save ? t.uncertain : t.offline);
+        setRetry(save ? "save" : "load");
+      }
+    } finally {
+      setBusy(false);
+      lock.current = false;
+    }
+  }
+  useEffect(() => {
+    void run(init);
+  }, []);
+  useEffect(() => {
+    if (!changed) return;
+    function warn(e: BeforeUnloadEvent) {
+      e.preventDefault();
+    }
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [changed]);
+  const leave = () => !changed || window.confirm(t.unsaved);
+  function signIn(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const f = event.currentTarget;
+    const data = new FormData(f);
+    f.reset();
+    void run(async () => {
+      await api.login(
+        String(data.get("username")),
+        String(data.get("password")),
+        String(data.get("token")),
+      );
+      await init();
+    }, "login");
+  }
+  function signOut() {
+    void run(async () => {
+      await api.logout();
+      clear();
+      await init();
+    }, "logout");
+  }
+  function commit(data?: SetupChange) {
+    if (lock.current || retry === "load") return;
+    if (data) pending.current = { scope, data, key: crypto.randomUUID() };
+    const command = pending.current;
+    if (!command) return;
+    void run(async () => {
+      const result = await api.save(command.scope, command.data, command.key);
+      await load(command.scope, result.id ?? form.id);
+      setSuccess(true);
+      setMessage(t.saved);
+    }, "save");
+  }
+  function change(patch: Partial<OperatingSettings>) {
+    setForm({ ...form, ...patch });
+    setDirty(true);
+    setMessage("");
+    setSuccess(false);
+  }
+  const same = !!form.opens && form.opens === form.closes;
+  const frozen = busy || !!retry;
+  const msg = (
+    <div role="status" className={success ? "notice good" : "notice"}>
+      {message}
+      {retry && (
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() =>
+            retry === "logout"
+              ? signOut()
+              : retry === "save"
+                ? commit()
+                : void run(init)
+          }
+        >
+          {retry === "load" && place ? t.reload : t.retry}
+        </button>
+      )}
+    </div>
+  );
+  if (!place)
+    return <SignIn signIn={signIn} msg={msg} frozen={frozen} busy={busy} />;
+  const title = form.name || t.new;
+  return (
+    <div className="layout">
+      <aside>
+        <div className="mark">{t.brand}</div>
+        <p>{t.title}</p>
+        <label>
+          {t.scope}
+          <select
+            disabled={frozen}
+            value={scope}
+            onChange={(e) => {
+              const id = e.target.value;
+              if (leave()) void run(() => load(id));
+            }}
+          >
+            {grants.map((g) => (
+              <option key={g.id} value={g.id}>
+                {g.name} · {g.owner ? t.owner : t.manager}
+                {grants.length > 1 ? " · " + g.id.slice(0, 6) : ""}
+              </option>
+            ))}
+          </select>
+        </label>
+        <h3>{t.branches}</h3>
+        {place.branches.map((b) => (
+          <button
+            className={b.id === form.id ? "selected" : ""}
+            disabled={frozen}
+            key={b.id}
+            onClick={() => {
+              if (leave()) choose(b);
+            }}
+          >
+            {b.name}
+            {place.branches.filter((row) => row.name === b.name).length > 1 && (
+              <small>{b.id?.slice(0, 6)}</small>
+            )}
+          </button>
+        ))}
+        {place.owner && (
+          <button
+            className={!form.id ? "selected" : ""}
+            disabled={frozen}
+            onClick={() => {
+              if (leave()) choose();
+            }}
+          >
+            ＋ {t.create}
+          </button>
+        )}
+        <button
+          className="exit"
+          disabled={busy}
+          onClick={() => {
+            if (leave()) signOut();
+          }}
+        >
+          {t.logout}
+        </button>
+      </aside>
+      <main>
+        <header>
+          <div>
+            <h1>{t.edit}</h1>
+            <p>
+              {place.name} / {title}
+            </p>
+          </div>
+          <button
+            className="primary"
+            form="branch"
+            disabled={frozen || !dirty || same || editing || !!date}
+          >
+            {busy ? t.saving : t.save}
+          </button>
+        </header>
+        {msg}
+        <div className="grid">
+          <form
+            id="branch"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (dirty && !same && !date && !editing) commit(form);
+            }}
+          >
+            <h2>{t.details}</h2>
+            <BranchFields
+              form={form}
+              change={change}
+              date={date}
+              setDate={setDate}
+              same={same}
+              disabled={frozen || editing}
+            />
+          </form>
+          <section>
+            <h2>{t.ready}</h2>
+            <div className="line">
+              <span>{t.tenant}</span>
+              <strong>{place.name}</strong>
+              {place.owner && !editing && (
+                <button
+                  disabled={dirty || frozen}
+                  onClick={() => {
+                    setEditing(true);
+                    setName(place.name);
+                    setMessage("");
+                  }}
+                >
+                  {t.rename}
+                </button>
+              )}
+            </div>
+            {editing && (
+              <form
+                className="rename"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  commit({ tenant_name: name, version: place.version });
+                }}
+              >
+                <fieldset disabled={frozen}>
+                  <label>
+                    {t.renameHint}
+                    <input
+                      value={name}
+                      name="tenant"
+                      required
+                      maxLength={160}
+                      onChange={(e) => setName(e.target.value)}
+                    />
+                  </label>
+                  <p>{t.placeImpact}</p>
+                  <button className="primary">{t.saveName}</button>
+                  <button type="button" onClick={() => setEditing(false)}>
+                    {t.cancel}
+                  </button>
+                </fieldset>
+              </form>
+            )}
+            <div className="line">
+              {t.selected}
+              <strong>{title}</strong>
+            </div>
+            <div className="line">
+              {t.hours}
+              <bdi>
+                {form.opens || "—"} – {form.closes || "—"}
+              </bdi>
+            </div>
+            <div className="line">
+              {t.service}
+              <span>{t.pending}</span>
+            </div>
+            <div className="line">
+              {t.tax}
+              <span>{t.pending}</span>
+            </div>
+            <div className="line">
+              {t.devices}
+              <span>{t.test}</span>
+            </div>
+            <div className="note">
+              {dirty && <b>{t.draft}</b>}
+              <p>{t.impact}</p>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  );
+}
+createRoot(document.getElementById("root")!).render(<App />);

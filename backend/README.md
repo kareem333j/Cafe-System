@@ -15,6 +15,8 @@ From the repository root, configure PGHOST, PGPORT, PGDATABASE, PGUSER and Postg
 uv sync --directory backend --locked
 uv run --directory backend --locked playwright install chromium
 pnpm build:backend
+pnpm build:frontend
+pnpm build:desktop
 uv run --directory backend --locked python manage.py test tests
 pnpm check
 ~~~
@@ -23,10 +25,22 @@ For a local server, set a stable private DJANGO_SECRET_KEY, use HTTPS for secure
 
 ## Staff access
 
-A pre-provisioned active Django user needs an active BranchAccess grant with can_read enabled. Django admin and superuser accounts are excluded. Credential provisioning and management MFA are pending. The [desktop sign-in screen](../desktop/pos/README.md) uses the session API. The staff API grants branch read access only.
+A pre-provisioned active Django user needs an active BranchAccess grant with can_read enabled. Django admin and superuser accounts are excluded. Credential and authenticator enrollment require trusted provisioning. The management console requires a password and a confirmed TOTP device. The [desktop sign-in screen](../desktop/pos/README.md) uses the session API. The staff API grants branch read access only.
 
 The current session lifetime is eight hours from sign-in. A branch switch preserves that deadline. Schedule Django clearsessions for expired sessions before deployment. Login attempts are limited to five per account bucket and thirty per direct IP bucket per minute, including successful attempts. The limiter uses bounded keyed buckets in PostgreSQL. Configure and test the trusted network boundary before deploying behind a proxy. Never trust a client-supplied forwarding header.
 
 ## Branch access
 
 See the [branch contract](../shared/contracts/src/tenancy/README.md). The service locks the membership, binds the branch scope for one transaction and writes the access decision before returning any data. The branch table enforces row security. Do not grant direct table access to clients.
+
+## Provision a place
+
+Use a trusted platform console with PostgreSQL 17 and the locked Python environment. Apply migrations on the intended development database first. The operator needs an active Django account with tenancy.add_tenant, a password and a confirmed six-digit django-otp TOTP device. The owner must be a different active user with a confirmed authenticator. Enrollment and billing are outside this command. Never pass passwords or TOTP secrets as command arguments.
+
+~~~sh
+uv run --directory backend --locked python manage.py create_place --help
+~~~
+
+Supply --operator with the operator username, --owner-id with the existing owner user ID, --name with the place name and --request-id with a fresh UUIDv4. Reuse the same request ID and inputs after an uncertain response. The command prompts privately for the operator password and current code. It creates one tenant and one owner grant in a single transaction. It gives the operator no branch management permissions.
+
+Use an active ManagementGrant with owner false and a matching branch to delegate settings for that branch. POS BranchAccess grants are independent. Keep TOTP keys out of application logs, client bundles and exported fixtures. Before production, review authenticator enrollment, key storage and rotation, session lifetimes and separate administrative access. See [the decision record](../docs/adr/0007-branch-setup.md).

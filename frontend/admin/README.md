@@ -17,3 +17,11 @@ Manage branches, staff permissions, QR settings, menus, and reports. Check role 
 - [Reports](src/features/reporting/README.md)
 - [Table service](src/features/service/README.md)
 - [Tenants and branches](src/features/tenancy/README.md)
+
+## Branch setup
+
+Run pnpm dev:admin after following the [backend setup](../../backend/README.md). Open [the loopback preview](http://localhost:8000/manage/) using localhost. Use a provisioned management account with an authenticator. The browser test provisions synthetic accounts in a disposable database.
+
+The React and Vite build is in frontend/admin/dist/site. Serve it under /manage/ on the same HTTPS origin as Django. Owner and branch roles use [management contracts](../../shared/contracts/src/tenancy/README.md). Changes stay in memory until explicit save. A failed response can be retried with the same request key. A conflicting version requires a reload. Changes do not activate ordering, open a shift or change historical sales.
+
+[Review the Edge capture](../../docs/design/admin/setup.png) · [Figma M01](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2631)
