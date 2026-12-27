@@ -1,11 +1,13 @@
-# الطاولات والزيارات
+# Tables and visits
 
-المدير يختار نوع الكود والعميل يحدد الطاولة والمسؤول يقفل الزيارة.
+Managers select a QR mode. Customers scan a table code or choose an available table. Authorized staff close visits.
 
-**اختبار القبول** — الكود الخاص ثابت والعام يعرض المتاح فقط. تعارض أول طلبين لا يفتح زيارتين. الإتاحة بعد الإقفال الناجح فقط.
+## Acceptance criteria
 
-النطاق هو المنشأة والفرع المصرّح بهما حسب العملية. استخدم بيانات تجريبية واختبر الرفض عند غياب الصلاحية.
+A table-specific code fixes the table. A shared code lists available tables only. Concurrent first orders must open at most one visit. Release the table only after successful checkout.
 
-[حدود الطبقات](../../../../../docs/architecture.md) · [تسلسل التنفيذ](../../../../../docs/roadmap.md)
+Use synthetic data scoped to the authorized tenant and branch. Test that callers without the required permission are denied.
 
-[فهرس الشاشات](../../../../../docs/design/screens.json) — 20 إطارًا.
+[Layer boundaries](../../../../../docs/architecture.md) · [Implementation roadmap](../../../../../docs/roadmap.md)
+
+[Design index](../../../../../docs/design/screens.json) — 20 frames.

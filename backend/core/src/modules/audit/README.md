@@ -1,11 +1,13 @@
-# سجل التدقيق
+# Audit log
 
-المسؤول يراجع أثر التغييرات الحساسة.
+Authorized reviewers inspect sensitive changes within their scope.
 
-**اختبار القبول** — منع ظهور أسرار أو ملاحظات أو هاتف في السجل.
+## Acceptance criteria
 
-النطاق هو المنشأة والفرع المصرّح بهما حسب العملية. استخدم بيانات تجريبية واختبر الرفض عند غياب الصلاحية.
+Verify that log entries exclude secrets, notes and phone numbers.
 
-[حدود الطبقات](../../../../../docs/architecture.md) · [تسلسل التنفيذ](../../../../../docs/roadmap.md)
+Use synthetic data scoped to the authorized tenant and branch. Test that callers without the required permission are denied.
 
-[فهرس الشاشات](../../../../../docs/design/screens.json) — 1 إطارًا.
+[Layer boundaries](../../../../../docs/architecture.md) · [Implementation roadmap](../../../../../docs/roadmap.md)
+
+[Design index](../../../../../docs/design/screens.json) — 1 frame.

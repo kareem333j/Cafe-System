@@ -1,13 +1,15 @@
-# menu
+# Customer menu
 
-تجربة العميل من مسح الكود حتى التتبع. احفظ مكتبات التشغيل خارج هذا التطبيق.
+Keep the mobile ordering flow lightweight. Load only the customer features needed for the current visit and keep operations libraries out of the customer bundle.
 
-[حدود الطبقات](../../docs/architecture.md) · [قائمة التنفيذ](../../docs/roadmap.md)
+[Architecture](../../docs/architecture.md) · [Implementation roadmap](../../docs/roadmap.md)
 
-- [الطاولات والزيارات](src/features/floor/README.md)
-- [المنيو والتخصيص](src/features/catalog/README.md)
-- [السلة والطلبات](src/features/orders/README.md)
-- [الحسابات والصلاحيات](src/features/identity/README.md)
-- [التسعير](src/features/pricing/README.md)
-- [خدمة الصالة](src/features/service/README.md)
-- [الولاء](src/features/loyalty/README.md)
+## Features
+
+- [Menu and customization](src/features/catalog/README.md)
+- [Tables and visits](src/features/floor/README.md)
+- [Accounts and permissions](src/features/identity/README.md)
+- [Loyalty](src/features/loyalty/README.md)
+- [Cart and orders](src/features/orders/README.md)
+- [Pricing](src/features/pricing/README.md)
+- [Table service](src/features/service/README.md)

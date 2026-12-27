@@ -1,11 +1,13 @@
-# التقارير
+# Reports
 
-المالك يقارن الفروع والمبيعات والتحصيل.
+Owners compare branch sales and collections.
 
-**اختبار القبول** — مطابقة الفترة بتوقيت الفرع دون جمع البيع والتحصيل مرتين.
+## Acceptance criteria
 
-النطاق هو المنشأة والفرع المصرّح بهما حسب العملية. استخدم بيانات تجريبية واختبر الرفض عند غياب الصلاحية.
+Reconcile periods in the branch time zone and avoid counting a sale and its collection twice.
 
-[حدود الطبقات](../../../../../docs/architecture.md) · [تسلسل التنفيذ](../../../../../docs/roadmap.md)
+Use synthetic data scoped to the authorized tenant and branch. Test that callers without the required permission are denied.
 
-[فهرس الشاشات](../../../../../docs/design/screens.json) — 3 إطارًا.
+[Layer boundaries](../../../../../docs/architecture.md) · [Implementation roadmap](../../../../../docs/roadmap.md)
+
+[Design index](../../../../../docs/design/screens.json) — 3 frames.

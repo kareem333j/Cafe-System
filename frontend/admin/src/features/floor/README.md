@@ -1,10 +1,10 @@
-# إدارة الويب | الطاولات والزيارات
+# Web administration — Tables and visits
 
-المدير يختار نوع الكود والعميل يحدد الطاولة والمسؤول يقفل الزيارة.
+Managers select a QR mode. Customers scan a table code or choose an available table. Authorized staff close visits.
 
-[وحدة الخادم](../../../../../backend/core/src/modules/floor/README.md) · [عقد البيانات](../../../../../shared/contracts/src/floor/README.md)
+[Backend module](../../../../../backend/core/src/modules/floor/README.md) · [Data contracts](../../../../../shared/contracts/src/floor/README.md)
 
-## الشاشات
+## Design frames
 
-- [M04 • أكواد الطاولات](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2967) · [بيانات 4:2967](../../../../../CafeSys-Handoff/screens/4-2967.json)
-- [M04b • كود واحد للفرع](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-4270) · [بيانات 12:4270](../../../../../CafeSys-Handoff/screens/12-4270.json)
+- [M04 — Table QR codes](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2967) · [Frame data 4:2967](../../../../../CafeSys-Handoff/screens/4-2967.json)
+- [M04b — Shared branch QR code](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-4270) · [Frame data 12:4270](../../../../../CafeSys-Handoff/screens/12-4270.json)

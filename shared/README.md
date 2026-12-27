@@ -1,7 +1,7 @@
-# المشترك
+# Shared packages
 
-- contracts لعقود نقل البيانات والأحداث حسب المجال.
-- ui-tokens لألوان الهوية.
-- config لإعدادات البناء المشتركة.
+- `contracts` defines public data and event schemas by business domain.
+- `ui-tokens` holds shared brand colors.
+- `config` holds TypeScript compiler settings.
 
-شغّل `pnpm build:shared` لبناء الحزم البرمجية. احتفظ بقواعد البيع داخل backend/core وتكامل الأجهزة داخل desktop/devices.
+Run `pnpm build:shared` from the repository root. Keep sales rules in `backend/core` and device integrations in `desktop/devices`.

@@ -1,11 +1,13 @@
-# خدمة الصالة
+# Table service
 
-العميل يطلب خدمة أو يقيّم الزيارة والموظف يستجيب.
+Customers request assistance or rate a visit. Staff respond to service requests.
 
-**اختبار القبول** — منع الطلب بعد انتهاء الزيارة ومنع تكرار النداء.
+## Acceptance criteria
 
-النطاق هو المنشأة والفرع المصرّح بهما حسب العملية. استخدم بيانات تجريبية واختبر الرفض عند غياب الصلاحية.
+Reject requests for a closed visit and prevent duplicate calls.
 
-[حدود الطبقات](../../../../../docs/architecture.md) · [تسلسل التنفيذ](../../../../../docs/roadmap.md)
+Use synthetic data scoped to the authorized tenant and branch. Test that callers without the required permission are denied.
 
-[فهرس الشاشات](../../../../../docs/design/screens.json) — 4 إطارًا.
+[Layer boundaries](../../../../../docs/architecture.md) · [Implementation roadmap](../../../../../docs/roadmap.md)
+
+[Design index](../../../../../docs/design/screens.json) — 4 frames.

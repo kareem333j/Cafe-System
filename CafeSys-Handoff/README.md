@@ -1,38 +1,38 @@
-# فنجان ووشّ | تسليم التصميم للتنفيذ
+# Cafe System design handoff
 
-لقطة ٢٧ ديسمبر ٢٠٢٦ من [ملف فيجما](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL). بيانات تجريبية. فك ضغط الحزمة أولًا.
+This [Figma snapshot](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL) from 27 December 2026 contains 210 frames and 206 recorded connections. All examples use demo data.
 
-## للفريق
+## Browse the design
 
-افتح index.html في المتصفح. ابحث برقم الإطار أو بجملة من الواجهة. استخدم رابط PDF للعرض ورابط Figma لفحص المكونات والتفاعلات. بعض قارئات PDF تتجاهل رابط الصفحة، وفي الحالة دي استخدم رقم الصفحة الظاهر في الفهرس. ملف CafeSys.fig نسخة أصلية قابلة للاستيراد. ملفات PDF وFIG ضمن الحزمة الكاملة فقط.
+Extract the package and open [index.html](index.html) locally. Search by frame ID or interface text. Use the PDF for review and Figma to inspect components and interactions. If your PDF viewer ignores page links, enter the page number from the index. The full package includes the importable CafeSys.fig source and three PDFs, each numbered from page 1.
 
-## ترتيب العمل
+Start on design page 3 with **S** for tables and accounts, then **V** for the menu, customization and cart. Q1 through Q4 simulate the same components with different table numbers. Implement them once. Use **M** for administration, **O** for operations and **T** for printing. Page 1 includes earlier flows, components and a receipt. Resolve discrepancies using the following rules and the files in `spec/`.
 
-ابدأ من S في الصفحة الثالثة لتحديد الترابيزة والحساب، ثم V للمنيو والتخصيص والسلة. Q1 إلى Q4 نسخ محاكاة لنفس المكونات بأرقام ترابيزات مختلفة، ولا تحتاج إلى أربع شاشات برمجية منفصلة. راجع M للإدارة وO للتشغيل وT للطباعة. الصفحة الأولى تعرض مسارات أقدم ومكونات وإيصالًا. عند الاختلاف استخدم قواعد الطاولات التالية مع ملفات spec.
+## Acceptance scenarios
 
-- [S01 • كود خاص | حساب مطلوب](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=11-157) — رقم الترابيزة من الكود ولا يوجد تغيير. عند الحاجة للحساب افتح اختيار التسجيل أو الدخول.
-- [S05 • كود خاص | جلسة سارية](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=11-161) — الجلسة السارية تفتح المنيو مباشرة.
-- [S06 • كود عام | المتاح فقط](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=11-162) — لا رقم مسبق. اعرض المتاح فقط ثم افحص الجلسة.
-- [S09 • كود عام | جلسة سارية](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-375) — احتفظ بالرقم المختار حتى التتبع. الأرقام ١ و٦ و٨ و١٠ عينة وليست قائمة ثابتة.
-- [O07 • خريطة الصالة](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-3759) — أول طلب محفوظ يشغل الطاولة. لا تحجزها عند المسح أو اختيار الرقم.
-- [O07a • تأكيد إقفال الزيارة](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-4492) — الإلغاء أو الفشل يبقي الطاولة مشغولة. المسؤول المخول يقفل الزيارة بعد التسوية.
-- [S10 • كود عام | بعد إقفال ١٢](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-376) — تعود ١٢ بعد نجاح الإقفال فقط. لا تكشف طلبات الزائر السابق.
-- [S12 • سبقك طلب تاني](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-4696) — عند تعارض أول طلبين لا تسجل الطلب الثاني. أعد تحميل المتاح.
-- [S11 • مفيش ترابيزات متاحة](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-4695) — عند غياب المتاح وفّر التحديث والمساعدة.
-- [S04 • الاتصال قطع](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=11-160) — تعطل الشبكة لا يعني انتهاء الجلسة. أتح إعادة المحاولة.
-- [V02 • آيس لاتيه](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=5-4679) — اعرض الصنف كاملًا بخلفية ممتدة، والسعر بعيدًا عن المنتج. لكل نسخة اختيارات وملاحظات مستقلة.
-- [V11 • طلبك جاهز](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=5-4997) — افصل طلبات المستخدمين حتى على نفس الطاولة. اختبر فرعًا ومنشأة أخرى.
+- [S01 · Table QR, account required](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=11-157) — Use the table number encoded in the QR code. Never offer a table switch. Offer registration or sign-in when required.
+- [S05 · Table QR, active session](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=11-161) — Open the menu directly.
+- [S06 · Shared QR](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=11-162) — Start with no table selected. Show only available tables, then check the session after selection.
+- [S09 · Shared QR, active session](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-375) — Keep the selected table through order tracking. Tables 1, 6, 8 and 10 are examples only.
+- [O07 · Floor map](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-3759) — The first saved order occupies the table. Scanning or selecting a table does not reserve it.
+- [O07a · Confirm checkout](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-4492) — Authorized staff close the visit after settlement. A failed or cancelled checkout leaves the table occupied.
+- [S10 · Table 12 after checkout](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-376) — Return table 12 to the list only after successful checkout. Keep previous orders private.
+- [S12 · Concurrent first orders](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-4696) — Reject the second competing order and refresh availability.
+- [S11 · No available tables](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-4695) — Offer refresh and assistance.
+- [S04 · Connection lost](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=11-160) — Allow retry. A network failure does not imply session expiry.
+- [V02 · Iced latte](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=5-4679) — Show the entire product on a continuous background. Keep the price clear of the product. Store options and notes separately for each item.
+- [V11 · Order ready](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=5-4997) — Isolate orders by customer even at the same table. Test across branches and businesses.
 
-## للمطورين وموديلات الذكاء الاصطناعي
+## For developers and AI assistants
 
-1. اقرأ spec/AGENTS.md وملفات الخطة والتصميم والهندسة وacceptance.json. حالات القبول متطلبات مقترحة للاختبار وليست نتائج اختبار تطبيق.
-2. اقرأ index.json لاختيار الشاشة، أو ابحث نصيًا في screens.jsonl. كل سطر يمثل إطارًا واحدًا. اتبع path إلى ملف JSON التفصيلي. ابدأ مثلًا من screens/11-162.json ثم اتبع links[].to في الفهرس. لا تعتمد على اسم الشاشة وحده.
-3. استخدم interactions.json أو CSV لتتبّع التفاعلات المسجّلة فقط. nearbyText تلميح هندسي من النص داخل حدود الزر. غياب وصلة لا يعني غياب الوظيفة المطلوبة. راجع السلوك مع مواصفات المشروع.
-4. box يحوي الموضع الأفقي والرأسي والعرض والارتفاع بالبكسل نسبة إلى الأب. موضع الإطار الأعلى يخص لوحة الرسم. استخدم transform عند الدوران. النص العربي بالترتيب المنطقي. احفظ الهوية من tokens.json وbrand.css وراجع ألوان كل طبقة. components.json يصف ستة مكونات. الصور الأربع في assets مراجع تصميم ولا تُرسل الأصول بالحجم الكامل للتطبيق.
-5. تحقّق من مراجعة السعر، الإتاحة والعزل على الخادم. لا تعتمد على إطارات فيجما كحالة تشغيل حية. اختبر ٦٠ و٧٠ و٨٥ و٧٥ للاتيه، و١١٥ مع الكرواسون و١٣٠ لكوبين مختلفين.
+1. Read `spec/AGENTS.md`, the plan, design and engineering documents, and `acceptance.json`. Acceptance scenarios describe proposed tests. They do not establish that the application passes them.
+2. Find a frame in `index.json` or search `screens.jsonl` (one frame per line). Follow `path` to the detailed JSON. Start with `screens/11-162.json` and resolve `links[].to` in the index. Names alone may be ambiguous.
+3. Use `interactions.json` or the CSV for recorded interactions. The `nearbyText` field is a hint inferred from text inside button bounds. Check the specifications for behavior missing from the prototype.
+4. The `box` values are x, y, width and height in pixels relative to the parent. Top-level positions use canvas coordinates. Apply `transform` for rotation. Keep Arabic text in logical order. Check layer colors against `tokens.json` and `brand.css`. The six components are in `components.json`. Use the four images in `assets/` as references and avoid shipping full-size originals.
+5. Validate prices, availability and access on the server. Test latte prices of 60, 70, 85 and 75, a total of 115 with a croissant and 130 for two differently configured drinks.
 
-## حدود التصدير
+## Export limits
 
-ملفات البيانات تمثّل الطبقات المرئية والنصوص والتنسيق الأساسي والروابط. ارجع إلى FIG للمسارات المتجهة الدقيقة والأقنعة والتأثيرات والطبقات المخفية. لم تُضمّن ملفات الخطوط. بعض الإطارات صور مستقلة وبعضها حالات ثابتة. التحقق هنا بنيوي ولا يثبت عمل خادم أو دفع أو طباعة. ملفات PDF مفصولة حسب صفحة التصميم وترقيمها يبدأ من ١ لكل ملف.
+The data covers visible layers, text, basic styles and links. Refer to the FIG source for precise vectors, masks, effects and hidden layers. Fonts are excluded. Some frames are standalone images or static states. Structural checks cannot verify server, payment or printing behavior.
 
-تنبيه للمقاسات. الرسم المستقل Mascot في صفحة ١٧ من ملف العرض الأول له مساحة PDF تقارب ٢٣٢ × ٢٣٤ مقابل إطار ٣٠٠ × ٣٠٠ في فيجما. استخدم مقاسات JSON للتنفيذ.
+On page 17 of the first PDF, the standalone Mascot measures about 232 × 234, while its Figma frame measures 300 × 300. Use the JSON dimensions for implementation.

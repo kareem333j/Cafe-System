@@ -1,11 +1,13 @@
-# الطباعة والأجهزة
+# Printing and devices
 
-الموظف يعاين التذكرة والإيصال ويعيد الطباعة بتصريح.
+Staff preview tickets and receipts and request authorized reprints.
 
-**اختبار القبول** — مراجعة العربية على ٥٨ و٨٠ مم دون أثر مالي جديد.
+## Acceptance criteria
 
-النطاق هو المنشأة والفرع المصرّح بهما حسب العملية. استخدم بيانات تجريبية واختبر الرفض عند غياب الصلاحية.
+Check Arabic output on 58 mm and 80 mm paper. A reprint must not create a financial transaction.
 
-[حدود الطبقات](../../../../../docs/architecture.md) · [تسلسل التنفيذ](../../../../../docs/roadmap.md)
+Use synthetic data scoped to the authorized tenant and branch. Test that callers without the required permission are denied.
 
-[فهرس الشاشات](../../../../../docs/design/screens.json) — 6 إطارًا.
+[Layer boundaries](../../../../../docs/architecture.md) · [Implementation roadmap](../../../../../docs/roadmap.md)
+
+[Design index](../../../../../docs/design/screens.json) — 6 frames.

@@ -1,5 +1,5 @@
-# api
+# API
 
-استقبال HTTP والاتصال اللحظي والتحقق من سياق الطلب وتجميع وحدات الخادم. لا منطق تسعير داخل النقل.
+Compose backend modules, validate request context, and handle HTTP and real-time connections here. Keep pricing rules in the domain layer.
 
-[حدود الطبقات](../../docs/architecture.md) · [قائمة التنفيذ](../../docs/roadmap.md)
+[Architecture](../../docs/architecture.md) · [Implementation roadmap](../../docs/roadmap.md)

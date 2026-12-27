@@ -1,11 +1,11 @@
-# خدمة الصالة
+# Customer menu — Table service
 
-العميل يطلب خدمة أو يقيّم الزيارة والموظف يستجيب.
+Customers request assistance or rate a visit. Staff respond to service requests.
 
-[وحدة الخادم](../../../../../backend/core/src/modules/service/README.md) · [عقد البيانات](../../../../../shared/contracts/src/service/README.md)
+[Backend module](../../../../../backend/core/src/modules/service/README.md) · [Data contracts](../../../../../shared/contracts/src/service/README.md)
 
-## الشاشات
+## Design frames
 
-- [C16 • محتاج إيه؟](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2178) · [بيانات 4:2178](../../../../../CafeSys-Handoff/screens/4-2178.json)
-- [C16b • طلبك وصل](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2209) · [بيانات 4:2209](../../../../../CafeSys-Handoff/screens/4-2209.json)
-- [C22 • تقييم الزيارة](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2423) · [بيانات 4:2423](../../../../../CafeSys-Handoff/screens/4-2423.json)
+- [C16 — Request assistance](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2178) · [Frame data 4:2178](../../../../../CafeSys-Handoff/screens/4-2178.json)
+- [C16b — Service request received](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2209) · [Frame data 4:2209](../../../../../CafeSys-Handoff/screens/4-2209.json)
+- [C22 — Rate visit](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2423) · [Frame data 4:2423](../../../../../CafeSys-Handoff/screens/4-2423.json)

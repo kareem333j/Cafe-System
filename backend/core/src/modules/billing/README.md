@@ -1,11 +1,13 @@
-# الحسابات والتحصيل
+# Payments and refunds
 
-الكاشير يسجل التحصيل والاسترداد.
+Cashiers record payments and refunds against a check.
 
-**اختبار القبول** — التصحيح بحركة عكسية وعدم تكرار التحصيل أو تحرير الطاولة بمجرد الدفع.
+## Acceptance criteria
 
-النطاق هو المنشأة والفرع المصرّح بهما حسب العملية. استخدم بيانات تجريبية واختبر الرفض عند غياب الصلاحية.
+Retry a payment without charging twice. Record corrections as reversing entries and preserve the original transaction.
 
-[حدود الطبقات](../../../../../docs/architecture.md) · [تسلسل التنفيذ](../../../../../docs/roadmap.md)
+Use synthetic data scoped to the authorized tenant and branch. Test that callers without the required permission are denied.
 
-[فهرس الشاشات](../../../../../docs/design/screens.json) — 2 إطارًا.
+[Layer boundaries](../../../../../docs/architecture.md) · [Implementation roadmap](../../../../../docs/roadmap.md)
+
+[Design index](../../../../../docs/design/screens.json) — 2 frames.

@@ -39,3 +39,7 @@
 ## متابعة المشروع على GitHub
 
 حسب طلب المالك، بعد إنجاز كل جزء مستقل راجع الفرق والملفات المضافة وافحص الأسرار وشغّل فحوص المشروع. أنشئ commit واضحًا للتغييرات الخاصة بالمهمة وارفعه إلى فرع العمل المتتبّع في origin على https://github.com/kareem333j/Cafe-System.git ثم تحقق من تطابق معرّف الالتزام محليًا وعن بُعد. احترم أي طلب لاحق بتأجيل الرفع أو العمل محليًا فقط. لا تضمّن تغييرات المستخدم غير المتعلقة بالمهمة، ولا تستخدم الدفع القسري أو تتجاوز تعارضًا مع تغييرات الفريق. رفع الكود لا يجيز نشر التطبيق للإنتاج.
+
+## README language
+
+Write and maintain every README in English, including headings, descriptions, tables, examples and link labels. Preserve identifiers, URLs, localized application strings and original design data. Check README language and link targets before committing documentation changes.

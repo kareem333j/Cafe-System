@@ -1,5 +1,5 @@
-# worker
+# Background worker
 
-تشغيل مهام الصور والطباعة والإشعارات وتسليم أحداث المعاملة مع التحقق من النطاق وإمكانية إعادة المحاولة.
+Process image, print, and notification jobs and deliver events after their transactions commit. Validate tenant and branch scope on every attempt and make retries safe.
 
-[حدود الطبقات](../../docs/architecture.md) · [قائمة التنفيذ](../../docs/roadmap.md)
+[Architecture](../../docs/architecture.md) · [Implementation roadmap](../../docs/roadmap.md)

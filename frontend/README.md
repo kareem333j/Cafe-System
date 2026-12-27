@@ -1,6 +1,6 @@
-# الواجهات الأمامية للويب
+# Web applications
 
-- [منيو العميل](menu/README.md) — شاشة الموبايل والتسجيل والسلة والتتبع.
-- [لوحة الإدارة](admin/README.md) — إعداد الفروع والصلاحيات والمنيو والتقارير.
+- [Customer menu](menu/README.md) covers mobile ordering, account access, the cart, and tracking.
+- [Web administration](admin/README.md) covers branches, permissions, menu management, and reports.
 
-شغّل `pnpm build:frontend` من الجذر. يستهلك التطبيقان العقود وألوان الهوية فقط من المجلد المشترك. يتصلان بالخادم عبر الواجهات العامة عند تنفيذها.
+Run `pnpm build:frontend` from the repository root. Both applications share contracts and brand tokens. Access backend functionality through the public API.

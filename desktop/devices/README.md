@@ -1,3 +1,3 @@
-# تكامل أجهزة الفرع
+# Branch device integration
 
-يعرّف DeviceCapabilities حالات دعم الطباعة والصوت. لا تفترض الجاهزية قبل اختبار الجهاز. ضع محوّلات الطباعة في printing والصوت في audio بعد قرار المنصة. لا تقبل أوامر طابعة خام من الواجهة ولا تحفظ بيانات زيارة ضمن إعدادات الأجهزة.
+`DeviceCapabilities` describes printing and audio support. Verify readiness on the target hardware. Put printer adapters in `printing` and audio adapters in `audio` once the platform is selected. Reject raw printer commands from the UI and keep visit data out of device settings.

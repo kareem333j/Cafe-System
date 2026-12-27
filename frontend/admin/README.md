@@ -1,15 +1,19 @@
-# إدارة الويب
+# Web administration
 
-مدير الفرع والمنشأة والمنصة. إعداد الطاولات وطباعة ملصقات الأكواد وإدارة المنيو والصلاحيات والتقارير.
+Manage branches, staff permissions, QR settings, menus, and reports. Check role and branch access before loading any restricted data.
 
-- [سجل التدقيق](src/features/audit/README.md)
-- [المنيو والتخصيص](src/features/catalog/README.md)
-- [الطاولات والزيارات](src/features/floor/README.md)
-- [الحسابات والصلاحيات](src/features/identity/README.md)
-- [الولاء](src/features/loyalty/README.md)
-- [صور المنتجات](src/features/media/README.md)
-- [إدارة المنصة](src/features/platform/README.md)
-- [الطباعة والأجهزة](src/features/printing/README.md)
-- [التقارير](src/features/reporting/README.md)
-- [خدمة الصالة](src/features/service/README.md)
-- [المنشآت والفروع](src/features/tenancy/README.md)
+[Architecture](../../docs/architecture.md) · [Implementation roadmap](../../docs/roadmap.md)
+
+## Features
+
+- [Audit log](src/features/audit/README.md)
+- [Menu and customization](src/features/catalog/README.md)
+- [Tables and visits](src/features/floor/README.md)
+- [Accounts and permissions](src/features/identity/README.md)
+- [Loyalty](src/features/loyalty/README.md)
+- [Product images](src/features/media/README.md)
+- [Platform administration](src/features/platform/README.md)
+- [Printing and devices](src/features/printing/README.md)
+- [Reports](src/features/reporting/README.md)
+- [Table service](src/features/service/README.md)
+- [Tenants and branches](src/features/tenancy/README.md)

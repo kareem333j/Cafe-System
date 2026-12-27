@@ -1,10 +1,10 @@
-# إدارة الويب | الحسابات والصلاحيات
+# Web administration — Accounts and permissions
 
-العميل يدخل والمالك يدعو موظفًا ويحدد نطاقه.
+Customers sign in. Owners invite staff and assign branch permissions.
 
-[وحدة الخادم](../../../../../backend/core/src/modules/identity/README.md) · [عقد البيانات](../../../../../shared/contracts/src/identity/README.md)
+[Backend module](../../../../../backend/core/src/modules/identity/README.md) · [Data contracts](../../../../../shared/contracts/src/identity/README.md)
 
-## الشاشات
+## Design frames
 
-- [M05 • صلاحيات الفريق](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-3079) · [بيانات 4:3079](../../../../../CafeSys-Handoff/screens/4-3079.json)
-- [M11 • دعوة موظف](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-4400) · [بيانات 4:4400](../../../../../CafeSys-Handoff/screens/4-4400.json)
+- [M05 — Team permissions](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-3079) · [Frame data 4:3079](../../../../../CafeSys-Handoff/screens/4-3079.json)
+- [M11 — Invite employee](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-4400) · [Frame data 4:4400](../../../../../CafeSys-Handoff/screens/4-4400.json)

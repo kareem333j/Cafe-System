@@ -1,3 +1,3 @@
-# الطاولات والزيارات
+# Tables and visits contracts
 
-عقود الطلبات والاستجابات والأحداث العامة الخاصة بـ `floor`. أضف المخططات عند تنفيذ أول حالة استخدام. لا تنقل كيانات المجال أو جداول التخزين إلى العميل.
+Define the public request, response and event schemas for `floor` here when implementing the first use case. Keep domain entities and database records on the server.

@@ -1,11 +1,13 @@
-# الورديات والخزنة
+# Shifts and cash drawers
 
-المسؤول يفتح الوردية ويطابق الدرج ويقفلها.
+Staff open shifts, reconcile cash drawers and close shifts.
 
-**اختبار القبول** — رفض حركة بعد الإقفال ومطابقة العجز والزيادة.
+## Acceptance criteria
 
-النطاق هو المنشأة والفرع المصرّح بهما حسب العملية. استخدم بيانات تجريبية واختبر الرفض عند غياب الصلاحية.
+Reject cash movements after closing and reconcile both shortages and surpluses.
 
-[حدود الطبقات](../../../../../docs/architecture.md) · [تسلسل التنفيذ](../../../../../docs/roadmap.md)
+Use synthetic data scoped to the authorized tenant and branch. Test that callers without the required permission are denied.
 
-[فهرس الشاشات](../../../../../docs/design/screens.json) — 3 إطارًا.
+[Layer boundaries](../../../../../docs/architecture.md) · [Implementation roadmap](../../../../../docs/roadmap.md)
+
+[Design index](../../../../../docs/design/screens.json) — 3 frames.

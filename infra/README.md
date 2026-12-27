@@ -1,3 +1,5 @@
-# التشغيل
+# Infrastructure
 
-docker لبيئة التطوير وصور التشغيل. terraform/modules للموارد القابلة لإعادة الاستخدام وterraform/environments لفصل التطوير والتجربة والإنتاج. monitoring للرصد المنقّى من البيانات الحساسة. راجع docs/runbooks قبل توثيق إجراءات الاستعادة والإصدار. لا بنية منشورة أو أسرار محفوظة هنا.
+Use `docker` for local environments and runtime images. Place reusable Terraform resources in `terraform/modules` and separate development, staging, and production settings in `terraform/environments`. Keep sensitive data out of monitoring. Document recovery and releases under `docs/runbooks`.
+
+These directories reserve space for infrastructure work. Do not commit secrets or deployment state.

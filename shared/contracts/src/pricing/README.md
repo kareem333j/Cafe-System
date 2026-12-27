@@ -1,3 +1,3 @@
-# التسعير
+# Pricing contracts
 
-عقود الطلبات والاستجابات والأحداث العامة الخاصة بـ `pricing`. أضف المخططات عند تنفيذ أول حالة استخدام. لا تنقل كيانات المجال أو جداول التخزين إلى العميل.
+Define the public request, response and event schemas for `pricing` here when implementing the first use case. Keep domain entities and database records on the server.

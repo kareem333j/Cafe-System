@@ -1,11 +1,13 @@
-# السلة والطلبات
+# Cart and orders
 
-العميل يراجع ويطلب والكاشير يقبل ويتابع التسليم.
+Customers review and submit orders. Cashiers accept them and track delivery.
 
-**اختبار القبول** — لا تكرار بعد قطع الاتصال ولا كشف طلبات زائر آخر بنفس الطاولة.
+## Acceptance criteria
 
-النطاق هو المنشأة والفرع المصرّح بهما حسب العملية. استخدم بيانات تجريبية واختبر الرفض عند غياب الصلاحية.
+Retry after a network interruption without duplicating an order. A customer must not see another guest’s order at the same table.
 
-[حدود الطبقات](../../../../../docs/architecture.md) · [تسلسل التنفيذ](../../../../../docs/roadmap.md)
+Use synthetic data scoped to the authorized tenant and branch. Test that callers without the required permission are denied.
 
-[فهرس الشاشات](../../../../../docs/design/screens.json) — 70 إطارًا.
+[Layer boundaries](../../../../../docs/architecture.md) · [Implementation roadmap](../../../../../docs/roadmap.md)
+
+[Design index](../../../../../docs/design/screens.json) — 70 frames.

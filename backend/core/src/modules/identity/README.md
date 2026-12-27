@@ -1,11 +1,13 @@
-# الحسابات والصلاحيات
+# Accounts and permissions
 
-العميل يدخل والمالك يدعو موظفًا ويحدد نطاقه.
+Customers sign in. Owners invite staff and assign branch permissions.
 
-**اختبار القبول** — منع عضوية ملغاة وجلسة من منشأة أخرى وإخفاء الهاتف والرموز.
+## Acceptance criteria
 
-النطاق هو المنشأة والفرع المصرّح بهما حسب العملية. استخدم بيانات تجريبية واختبر الرفض عند غياب الصلاحية.
+Reject revoked memberships and sessions from another tenant. Keep phone numbers and verification codes out of logs.
 
-[حدود الطبقات](../../../../../docs/architecture.md) · [تسلسل التنفيذ](../../../../../docs/roadmap.md)
+Use synthetic data scoped to the authorized tenant and branch. Test that callers without the required permission are denied.
 
-[فهرس الشاشات](../../../../../docs/design/screens.json) — 38 إطارًا.
+[Layer boundaries](../../../../../docs/architecture.md) · [Implementation roadmap](../../../../../docs/roadmap.md)
+
+[Design index](../../../../../docs/design/screens.json) — 38 frames.

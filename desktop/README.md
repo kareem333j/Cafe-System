@@ -1,12 +1,12 @@
-# تطبيق سطح المكتب
+# Desktop application
 
-[محطة الفرع](pos/README.md) فيها شاشات الكاشير والوردية والطلبات والتحضير. [طبقة الأجهزة](devices/README.md) تفصل واجهات الطباعة والصوت عن مكونات العرض.
+The [branch POS](pos/README.md) covers checkout, shifts, live orders, and preparation stations. The [device layer](devices/README.md) isolates printing and audio integrations from the UI.
 
-| المسار | المسؤولية عند التنفيذ |
-|---|---|
-| pos/src/shell | تشغيل نافذة التطبيق ودورة حياتها وربط قدرات الجهاز |
-| pos/src/features | شاشات التشغيل حسب المجال |
-| pos/src/connectivity | متابعة الاتصال وإعادة مزامنة الحالة مع الخادم |
-| devices/src | تعريف قدرات الجهاز ومحوّلاته |
+| Directory | Responsibility |
+| --- | --- |
+| `pos/src/shell` | Application lifecycle and device capabilities |
+| `pos/src/features` | Branch screens organized by business domain |
+| `pos/src/connectivity` | Connection status and server resynchronization |
+| `devices/src` | Capability definitions and device adapters |
 
-شغّل `pnpm build:desktop` من الجذر لبناء TypeScript. لم يُحسم إطار تشغيل سطح المكتب أو التغليف، ولا ينتج هذا الأمر حاليًا ملف تثبيت. لا اعتماد على حزمة الويب أو جداول الخادم.
+Run `pnpm build:desktop` from the repository root to compile TypeScript. The desktop runtime and packaging strategy are still open. This build does not produce an installer. Keep the desktop independent of web application code and backend database tables.

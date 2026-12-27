@@ -1,8 +1,8 @@
-# الخادم
+# Backend
 
-- [api](api/README.md) لتجميع الطلبات وHTTP والبث.
-- [worker](worker/README.md) للمهام ومعالجة الصور وتسليم الأحداث.
-- [core](core/src/modules) يملك قواعد الأعمال وحالات الاستخدام ويضم ١٧ وحدة.
-- [platform](core/src/platform) للبنية المشتركة للخادم مثل الاتصال والتخزين والترحيلات.
+- [API](api/README.md) handles HTTP and real-time connections.
+- [Worker](worker/README.md) processes background jobs and delivers committed events.
+- [Core modules](core/src/modules) own business rules and use cases across 17 domains.
+- [Platform](core/src/platform) contains shared server infrastructure for storage, connections, and migrations.
 
-شغّل `pnpm build:backend` من الجذر. كل عملية حساسة تستمد نطاقها الموثوق من الخادم حتى عندما يأتي الطلب من جهاز الفرع.
+Run `pnpm build:backend` from the repository root. Derive the scope of every sensitive operation from trusted server context, including requests from branch devices.

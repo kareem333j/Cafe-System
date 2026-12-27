@@ -1,11 +1,13 @@
-# المنيو والتخصيص
+# Menu and customization
 
-المدير ينشر المنيو والعميل يختار صنفًا وإضافات.
+Managers publish menus and customers choose products, sizes and modifiers.
 
-**اختبار القبول** — اختلاف التوفر بين فرعين وسلامة عرض المنتج في اتصال ضعيف.
+## Acceptance criteria
 
-النطاق هو المنشأة والفرع المصرّح بهما حسب العملية. استخدم بيانات تجريبية واختبر الرفض عند غياب الصلاحية.
+Use two branches with different availability. Check that the entire product stays visible on a slow connection.
 
-[حدود الطبقات](../../../../../docs/architecture.md) · [تسلسل التنفيذ](../../../../../docs/roadmap.md)
+Use synthetic data scoped to the authorized tenant and branch. Test that callers without the required permission are denied.
 
-[فهرس الشاشات](../../../../../docs/design/screens.json) — 46 إطارًا.
+[Layer boundaries](../../../../../docs/architecture.md) · [Implementation roadmap](../../../../../docs/roadmap.md)
+
+[Design index](../../../../../docs/design/screens.json) — 46 frames.

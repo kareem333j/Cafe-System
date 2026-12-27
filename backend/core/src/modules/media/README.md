@@ -1,11 +1,13 @@
-# صور المنتجات
+# Product images
 
-المدير يراجع عزل الصورة والمعاينات قبل النشر.
+Managers inspect background removal and review each preview before publishing.
 
-**اختبار القبول** — عدم قص المنتج أو كشف أصل الرفع الخاص في أي معاينة عامة.
+## Acceptance criteria
 
-النطاق هو المنشأة والفرع المصرّح بهما حسب العملية. استخدم بيانات تجريبية واختبر الرفض عند غياب الصلاحية.
+Preserve the entire product in every preview and keep the private source upload out of public responses.
 
-[حدود الطبقات](../../../../../docs/architecture.md) · [تسلسل التنفيذ](../../../../../docs/roadmap.md)
+Use synthetic data scoped to the authorized tenant and branch. Test that callers without the required permission are denied.
 
-[فهرس الشاشات](../../../../../docs/design/screens.json) — 2 إطارًا.
+[Layer boundaries](../../../../../docs/architecture.md) · [Implementation roadmap](../../../../../docs/roadmap.md)
+
+[Design index](../../../../../docs/design/screens.json) — 2 frames.

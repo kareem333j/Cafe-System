@@ -1,14 +1,14 @@
-# الاختبارات
+# Test coverage
 
-شغّل pnpm check من الجذر. عند تشغيل test:integration منفردًا شغّل build أولًا لإنشاء مخرجات الحزم.
+Run `pnpm check` from the repository root. Run `pnpm build` before invoking `pnpm test:integration` on its own.
 
-| المسار | التغطية |
-|---|---|
-| unit | اتجاه الاعتماد بين الطبقات وتحقق ESLint من استيراد محظور |
-| integration | ربط حزم TypeScript المبنية مع فهرس الوحدات والألوان |
-| e2e | تتبع وجهات التصميم المصدّر لمسارات QR والإقفال |
-| isolation وconcurrency | مخصصان لاختبارات عزل النطاق والطلبات المتزامنة مع قاعدة مؤقتة |
-| contracts وaccessibility وperformance | مخصصة لاختبارات العقود والإتاحة والأداء |
-| fixtures | بيانات اصطناعية لتجارب منشأتين وفروع وموظفين وعملاء منفصلين |
+| Directory | Coverage |
+| --- | --- |
+| `unit` | Dependency direction and prohibited imports across workspaces |
+| `integration` | Compiled packages, feature ownership, and shared brand colors |
+| `e2e` | Exported QR and checkout prototype transitions |
+| `isolation` and `concurrency` | Planned tests against a disposable database |
+| `contracts`, `accessibility`, and `performance` | Reserved for contract, accessibility, and load checks |
+| `fixtures` | Synthetic data for separate tenants, branches, staff, and customers |
 
-لا توجد اختبارات متصفح لتطبيق حي حتى الآن. فحص PostgreSQL في CI يختبر معاملة مؤقتة فقط. اربط اختبارات كل وحدة جديدة بأوامر الجذر عند إضافتها.
+The current design checks read exported frames. Live browser tests are pending. The PostgreSQL step in CI checks a temporary transaction only. Add new module tests to the root scripts as features are implemented.

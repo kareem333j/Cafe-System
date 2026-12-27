@@ -1,11 +1,13 @@
-# محطات التحضير
+# Preparation stations
 
-البار والمطبخ يستقبلان بنود المحطة ويؤكدان الجاهزية.
+Bar and kitchen staff receive their own items and mark them ready.
 
-**اختبار القبول** — إظهار الملاحظة الصحيحة لكل نسخة وعدم تكرار التذكرة.
+## Acceptance criteria
 
-النطاق هو المنشأة والفرع المصرّح بهما حسب العملية. استخدم بيانات تجريبية واختبر الرفض عند غياب الصلاحية.
+Route each note to the correct item and station. Retry delivery without producing duplicate tickets.
 
-[حدود الطبقات](../../../../../docs/architecture.md) · [تسلسل التنفيذ](../../../../../docs/roadmap.md)
+Use synthetic data scoped to the authorized tenant and branch. Test that callers without the required permission are denied.
 
-[فهرس الشاشات](../../../../../docs/design/screens.json) — 3 إطارًا.
+[Layer boundaries](../../../../../docs/architecture.md) · [Implementation roadmap](../../../../../docs/roadmap.md)
+
+[Design index](../../../../../docs/design/screens.json) — 3 frames.

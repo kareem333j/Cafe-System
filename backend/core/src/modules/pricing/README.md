@@ -1,11 +1,13 @@
-# التسعير
+# Pricing
 
-الخادم يحسب سعر النسخة والاختيارات للفرع.
+The server computes each item price from its branch, variant and selected options.
 
-**اختبار القبول** — حساب دقيق بوحدات صغرى واختبار التغيير قبل تأكيد البيع.
+## Acceptance criteria
 
-النطاق هو المنشأة والفرع المصرّح بهما حسب العملية. استخدم بيانات تجريبية واختبر الرفض عند غياب الصلاحية.
+Use integer minor units. Detect a price change and request confirmation before completing the sale.
 
-[حدود الطبقات](../../../../../docs/architecture.md) · [تسلسل التنفيذ](../../../../../docs/roadmap.md)
+Use synthetic data scoped to the authorized tenant and branch. Test that callers without the required permission are denied.
 
-[فهرس الشاشات](../../../../../docs/design/screens.json) — 2 إطارًا.
+[Layer boundaries](../../../../../docs/architecture.md) · [Implementation roadmap](../../../../../docs/roadmap.md)
+
+[Design index](../../../../../docs/design/screens.json) — 2 frames.

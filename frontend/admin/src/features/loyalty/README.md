@@ -1,9 +1,9 @@
-# إدارة الويب | الولاء
+# Web administration — Loyalty
 
-العميل يستعرض رصيده والمالك يضبط قواعد الاستحقاق.
+Customers check their balance and owners configure reward rules.
 
-[وحدة الخادم](../../../../../backend/core/src/modules/loyalty/README.md) · [عقد البيانات](../../../../../shared/contracts/src/loyalty/README.md)
+[Backend module](../../../../../backend/core/src/modules/loyalty/README.md) · [Data contracts](../../../../../shared/contracts/src/loyalty/README.md)
 
-## الشاشات
+## Design frames
 
-- [M06 • قواعد الولاء](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-3181) · [بيانات 4:3181](../../../../../CafeSys-Handoff/screens/4-3181.json)
+- [M06 — Loyalty rules](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-3181) · [Frame data 4:3181](../../../../../CafeSys-Handoff/screens/4-3181.json)

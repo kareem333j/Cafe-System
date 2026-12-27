@@ -1,3 +1,3 @@
-# الورديات والخزنة
+# Shifts and cash drawers contracts
 
-عقود الطلبات والاستجابات والأحداث العامة الخاصة بـ `shifts`. أضف المخططات عند تنفيذ أول حالة استخدام. لا تنقل كيانات المجال أو جداول التخزين إلى العميل.
+Define the public request, response and event schemas for `shifts` here when implementing the first use case. Keep domain entities and database records on the server.

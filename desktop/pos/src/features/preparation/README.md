@@ -1,11 +1,11 @@
-# ديسكتوب الفرع | محطات التحضير
+# Branch POS — Preparation stations
 
-البار والمطبخ يستقبلان بنود المحطة ويؤكدان الجاهزية.
+Bar and kitchen staff receive their own items and mark them ready.
 
-[وحدة الخادم](../../../../../backend/core/src/modules/preparation/README.md) · [عقد البيانات](../../../../../shared/contracts/src/preparation/README.md)
+[Backend module](../../../../../backend/core/src/modules/preparation/README.md) · [Data contracts](../../../../../shared/contracts/src/preparation/README.md)
 
-## الشاشات
+## Design frames
 
-- [O04 • محطات التحضير](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=3-25) · [بيانات 3:25](../../../../../CafeSys-Handoff/screens/3-25.json)
-- [O05 • تجميع الطلبات](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-3660) · [بيانات 4:3660](../../../../../CafeSys-Handoff/screens/4-3660.json)
-- [V21 • تجميع الطلب ١٨٤](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=5-5490) · [بيانات 5:5490](../../../../../CafeSys-Handoff/screens/5-5490.json)
+- [O04 — Preparation stations](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=3-25) · [Frame data 3:25](../../../../../CafeSys-Handoff/screens/3-25.json)
+- [O05 — Order assembly](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-3660) · [Frame data 4:3660](../../../../../CafeSys-Handoff/screens/4-3660.json)
+- [V21 — Assemble order 184](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=5-5490) · [Frame data 5:5490](../../../../../CafeSys-Handoff/screens/5-5490.json)

@@ -1,11 +1,13 @@
-# الإشعارات
+# Notifications
 
-عامل خلفي يتعامل مع رسائل الحالة بمزود تجريبي.
+The worker sends status updates through a test provider.
 
-**اختبار القبول** — إعادة المحاولة دون تكرار الرسالة أو تسجيل بيانات شخصية.
+## Acceptance criteria
 
-النطاق هو المنشأة والفرع المصرّح بهما حسب العملية. استخدم بيانات تجريبية واختبر الرفض عند غياب الصلاحية.
+Retry delivery without sending duplicate messages or logging personal information.
 
-[حدود الطبقات](../../../../../docs/architecture.md) · [تسلسل التنفيذ](../../../../../docs/roadmap.md)
+Use synthetic data scoped to the authorized tenant and branch. Test that callers without the required permission are denied.
 
-تعمل هذه الوحدة خلف الكواليس دون واجهة مخصصة حاليًا.
+[Layer boundaries](../../../../../docs/architecture.md) · [Implementation roadmap](../../../../../docs/roadmap.md)
+
+This module runs in the background and has no dedicated screen.

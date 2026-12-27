@@ -1,11 +1,11 @@
-# ديسكتوب الفرع | الورديات والخزنة
+# Branch POS — Shifts and cash drawers
 
-المسؤول يفتح الوردية ويطابق الدرج ويقفلها.
+Staff open shifts, reconcile cash drawers and close shifts.
 
-[وحدة الخادم](../../../../../backend/core/src/modules/shifts/README.md) · [عقد البيانات](../../../../../shared/contracts/src/shifts/README.md)
+[Backend module](../../../../../backend/core/src/modules/shifts/README.md) · [Data contracts](../../../../../shared/contracts/src/shifts/README.md)
 
-## الشاشات
+## Design frames
 
-- [O01 • فتح الوردية](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-3522) · [بيانات 4:3522](../../../../../CafeSys-Handoff/screens/4-3522.json)
-- [O11 • إقفال الوردية](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-4021) · [بيانات 4:4021](../../../../../CafeSys-Handoff/screens/4-4021.json)
-- [O14 • تفاصيل الوردية](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-4537) · [بيانات 4:4537](../../../../../CafeSys-Handoff/screens/4-4537.json)
+- [O01 — Open shift](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-3522) · [Frame data 4:3522](../../../../../CafeSys-Handoff/screens/4-3522.json)
+- [O11 — Close shift](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-4021) · [Frame data 4:4021](../../../../../CafeSys-Handoff/screens/4-4021.json)
+- [O14 — Shift details](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-4537) · [Frame data 4:4537](../../../../../CafeSys-Handoff/screens/4-4537.json)

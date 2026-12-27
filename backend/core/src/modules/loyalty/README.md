@@ -1,11 +1,13 @@
-# الولاء
+# Loyalty
 
-العميل يستعرض رصيده والمالك يضبط قواعد الاستحقاق.
+Customers check their balance and owners configure reward rules.
 
-**اختبار القبول** — لا قيد مكرر واختبار أثر الاسترداد.
+## Acceptance criteria
 
-النطاق هو المنشأة والفرع المصرّح بهما حسب العملية. استخدم بيانات تجريبية واختبر الرفض عند غياب الصلاحية.
+Retry a reward event without crediting it twice. Check how a refund affects the balance.
 
-[حدود الطبقات](../../../../../docs/architecture.md) · [تسلسل التنفيذ](../../../../../docs/roadmap.md)
+Use synthetic data scoped to the authorized tenant and branch. Test that callers without the required permission are denied.
 
-[فهرس الشاشات](../../../../../docs/design/screens.json) — 2 إطارًا.
+[Layer boundaries](../../../../../docs/architecture.md) · [Implementation roadmap](../../../../../docs/roadmap.md)
+
+[Design index](../../../../../docs/design/screens.json) — 2 frames.

@@ -1,10 +1,10 @@
-# إدارة الويب | إدارة المنصة
+# Web administration — Platform administration
 
-مشغل المنصة يدير الباقات وطلب وصول الدعم.
+Platform operators manage subscriptions and request temporary support access.
 
-[وحدة الخادم](../../../../../backend/core/src/modules/platform/README.md) · [عقد البيانات](../../../../../shared/contracts/src/platform/README.md)
+[Backend module](../../../../../backend/core/src/modules/platform/README.md) · [Data contracts](../../../../../shared/contracts/src/platform/README.md)
 
-## الشاشات
+## Design frames
 
-- [P01 • إدارة المنشآت](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-4175) · [بيانات 4:4175](../../../../../CafeSys-Handoff/screens/4-4175.json)
-- [P02 • وصول الدعم المؤقت](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-4247) · [بيانات 4:4247](../../../../../CafeSys-Handoff/screens/4-4247.json)
+- [P01 — Manage tenants](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-4175) · [Frame data 4:4175](../../../../../CafeSys-Handoff/screens/4-4175.json)
+- [P02 — Temporary support access](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-4247) · [Frame data 4:4247](../../../../../CafeSys-Handoff/screens/4-4247.json)

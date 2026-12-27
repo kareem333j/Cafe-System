@@ -1,11 +1,13 @@
-# إدارة المنصة
+# Platform administration
 
-مشغل المنصة يدير الباقات وطلب وصول الدعم.
+Platform operators manage subscriptions and request temporary support access.
 
-**اختبار القبول** — لا وصول تلقائي لبيانات العملاء. ينتهي الوصول المحدد بانتهاء الموافقة.
+## Acceptance criteria
 
-النطاق هو المنشأة والفرع المصرّح بهما حسب العملية. استخدم بيانات تجريبية واختبر الرفض عند غياب الصلاحية.
+Require explicit approval for customer data access and reject requests after the grant expires.
 
-[حدود الطبقات](../../../../../docs/architecture.md) · [تسلسل التنفيذ](../../../../../docs/roadmap.md)
+Use synthetic data scoped to the authorized tenant and branch. Test that callers without the required permission are denied.
 
-[فهرس الشاشات](../../../../../docs/design/screens.json) — 2 إطارًا.
+[Layer boundaries](../../../../../docs/architecture.md) · [Implementation roadmap](../../../../../docs/roadmap.md)
+
+[Design index](../../../../../docs/design/screens.json) — 2 frames.

@@ -1,38 +1,46 @@
-# cafe-sys | دليل المشروع
+# Cafe System
 
-اختر بيئة التنفيذ أولًا، ثم مجلد الميزة داخلها. المستودع يضم ١٠ مساحات عمل و١٧ وحدة أعمال. البنية جاهزة للبناء والفحص، ولم تُنفذ بعد شاشات التطبيق أو خدمات التشغيل.
+Cafe System is a TypeScript workspace for QR ordering, branch administration, and point-of-sale operations. It contains 10 workspaces, 17 business modules, and a [design handoff](CafeSys-Handoff/README.md) covering 210 Figma frames.
 
-| القسم | أين تبدأ | أمر البناء من الجذر |
-|---|---|---|
-| [frontend](frontend/README.md) | [منيو العميل](frontend/menu/README.md) و[إدارة الويب](frontend/admin/README.md) | pnpm build:frontend |
-| [backend](backend/README.md) | [API](backend/api/README.md) و[العامل](backend/worker/README.md) و[قواعد الأعمال](backend/core/src/modules) | pnpm build:backend |
-| [desktop](desktop/README.md) | [محطة الفرع](desktop/pos/README.md) و[الأجهزة](desktop/devices/README.md) | pnpm build:desktop |
-| [shared](shared/README.md) | العقود وخصائص الهوية وإعدادات البناء | pnpm build:shared |
+**Project status:** The workspace builds and the architecture checks run. The application screens, server endpoints, and desktop installer are still planned.
 
-## ابدأ من هنا
+## Getting started
 
-1. اقرأ [تعليمات المشروع](AGENTS.md) و[آخر حالة](STATUS.md)، ثم [الخطة](PLAN.md) و[التصميم](DESIGN.md) و[الهندسة](ENGINEERING.md).
-2. اختر وحدة من [قائمة التنفيذ](docs/roadmap.md). تجد في مجلدها السيناريو واختبار القبول، وفي كل واجهة روابط إطاراتها.
-3. راجع [حدود الطبقات](docs/architecture.md) و[قالب تسليم القسم](docs/feature-template.md).
-4. استخدم Node.js 24.21.0 وpnpm 10.15.0. من جذر المشروع نفّذ الأوامر التالية.
+Use Node.js 24.21.0 and pnpm 10.15.0. From the repository root, run
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm check
 ```
 
-## مثال — الطاولات
+The checks cover linting, type checking, builds, workspace boundaries, design flows, and formatting. See the [test guide](tests/README.md) for coverage and limitations.
 
-1. يختار المدير نوع الكود في [إدارة الويب](frontend/admin/src/features/floor/README.md).
-2. يمسح العميل الكود في [المنيو](frontend/menu/src/features/floor/README.md).
-3. يتابع الموظف الإشغال ويقفل الزيارة من [الديسكتوب](desktop/pos/src/features/floor/README.md).
-4. يتحقق [الخادم](backend/core/src/modules/floor/README.md) من النطاق والتوافر والإقفال عبر [العقود المشتركة](shared/contracts/src/floor/README.md).
+## Workspace map
 
-## للمطورين والموديلات
+| Area | Entry points | Build command |
+| --- | --- | --- |
+| [Frontend](frontend/README.md) | [Customer menu](frontend/menu/README.md) and [web administration](frontend/admin/README.md) | `pnpm build:frontend` |
+| [Backend](backend/README.md) | [API](backend/api/README.md), [worker](backend/worker/README.md), and [business modules](backend/core/src/modules) | `pnpm build:backend` |
+| [Desktop](desktop/README.md) | [Branch POS](desktop/pos/README.md) and [device adapters](desktop/devices/README.md) | `pnpm build:desktop` |
+| [Shared](shared/README.md) | Data contracts, design tokens, and compiler settings | `pnpm build:shared` |
 
-ابحث في [خريطة الشاشات](docs/design/screens.json) بمعرّف Figma. الحقل `path` لمجلد الواجهة و`source` لملف التصميم و`module` لمالك المنطق. [فهرس التسليم](CafeSys-Handoff/index.html) للمعاينة المحلية. النسخ المتكررة لأرقام الطاولات تستخدم نفس الميزة البرمجية. احتفظ بملفات JSON المصدّرة مع المستودع لأن اختبارات التصميم تقرؤها. أرشيفات ZIP وملفات FIG وPDF الكبيرة مستثناة من Git وتبقى محليًا.
+## Example workflow: table visits
 
-راجع [قرار التقسيم](docs/adr/0002-runtime-boundaries.md) قبل إضافة تطبيق جديد.
+1. A manager selects a QR mode in [web administration](frontend/admin/src/features/floor/README.md).
+2. The customer scans a code in the [menu](frontend/menu/src/features/floor/README.md). A table-specific code fixes the table automatically. A shared code lists available tables.
+3. The [backend](backend/core/src/modules/floor/README.md) validates scope and availability using [shared contracts](shared/contracts/src/floor/README.md). The first saved order marks the table as occupied.
+4. Authorized staff close the visit from the [desktop POS](desktop/pos/src/features/floor/README.md). The table becomes available again after checkout succeeds.
 
+## Finding a feature
 
-[الاختبارات](tests/README.md) · [البنية التحتية](infra/README.md) · [أدوات الفحص](tools)
+Look up the Figma node ID in the [screen map](docs/design/screens.json). The `path` field identifies the feature folder, `source` points to the frame data, and `module` identifies the business owner. Reuse the same feature for prototype variants with different table numbers.
+
+Open the [handoff index](CafeSys-Handoff/index.html) locally to browse frames. Keep the exported JSON files under version control for design checks. The large PDF, FIG, and ZIP files are distributed separately.
+
+## Contributing
+
+Read the [project instructions](AGENTS.md), [current status](STATUS.md), [plan](PLAN.md), [design brief](DESIGN.md), and [engineering guide](ENGINEERING.md). Choose a module from the [roadmap](docs/roadmap.md) and review its acceptance criteria, [layer boundaries](docs/architecture.md), and [feature checklist](docs/feature-template.md).
+
+Write all README files in English. Preserve the original language of product copy and design data. Review the [workspace decision](docs/adr/0002-runtime-boundaries.md) before adding an application.
+
+[Infrastructure](infra/README.md) · [Workspace tools](tools)

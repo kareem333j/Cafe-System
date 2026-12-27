@@ -1,3 +1,3 @@
-# سجل التدقيق
+# Audit log contracts
 
-عقود الطلبات والاستجابات والأحداث العامة الخاصة بـ `audit`. أضف المخططات عند تنفيذ أول حالة استخدام. لا تنقل كيانات المجال أو جداول التخزين إلى العميل.
+Define the public request, response and event schemas for `audit` here when implementing the first use case. Keep domain entities and database records on the server.
