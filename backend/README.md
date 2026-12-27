@@ -13,6 +13,7 @@ From the repository root, configure PGHOST, PGPORT, PGDATABASE, PGUSER and Postg
 
 ~~~sh
 uv sync --directory backend --locked
+uv run --directory backend --locked playwright install chromium
 pnpm build:backend
 uv run --directory backend --locked python manage.py test tests
 pnpm check
@@ -22,7 +23,7 @@ For a local server, set a stable private DJANGO_SECRET_KEY, use HTTPS for secure
 
 ## Staff access
 
-A pre-provisioned active Django user needs an active BranchAccess grant with can_read enabled. Django admin and superuser accounts are excluded. Credential provisioning, management MFA and the desktop sign-in screen are pending. The staff API grants branch read access only.
+A pre-provisioned active Django user needs an active BranchAccess grant with can_read enabled. Django admin and superuser accounts are excluded. Credential provisioning and management MFA are pending. The [desktop sign-in screen](../desktop/pos/README.md) uses the session API. The staff API grants branch read access only.
 
 The current session lifetime is eight hours from sign-in. A branch switch preserves that deadline. Schedule Django clearsessions for expired sessions before deployment. Login attempts are limited to five per account bucket and thirty per direct IP bucket per minute, including successful attempts. The limiter uses bounded keyed buckets in PostgreSQL. Configure and test the trusted network boundary before deploying behind a proxy. Never trust a client-supplied forwarding header.
 

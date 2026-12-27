@@ -36,4 +36,5 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Create isolated test role without RLS bypass
         run: docker exec ${{ job.services.postgres.id }} psql -U postgres -d cafe_test -v ON_ERROR_STOP=1 -c "CREATE ROLE cafe_test LOGIN CREATEDB" -c "ALTER DATABASE cafe_test OWNER TO cafe_test"
+      - run: uv run --directory backend --locked playwright install --with-deps chromium
       - run: pnpm check

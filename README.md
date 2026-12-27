@@ -2,7 +2,7 @@
 
 Cafe System is a Django and TypeScript project for QR ordering, branch administration, and point-of-sale operations. It contains 7 TypeScript workspaces, a Python backend, 17 business modules, and a [design handoff](CafeSys-Handoff/README.md) covering 210 Figma frames.
 
-**Project status:** The Django API supports [staff sign-in, session checks, branch selection and sign-out](shared/contracts/src/identity/README.md) with scoped branch reads. Sign-in screens, the ordering flow and the desktop installer are pending.
+**Project status:** The Django API supports [staff sign-in, session checks, branch selection and sign-out](shared/contracts/src/identity/README.md) with scoped branch reads. The [branch POS](desktop/pos/README.md) supports employee sign-in and branch confirmation. Opening a shift, the ordering flow and the desktop installer are pending.
 
 ## Getting started
 
@@ -11,6 +11,7 @@ Use Node.js 24.21.0, pnpm 10.15.0, Python 3.12 and uv 0.11.7. Configure a [dispo
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
 uv sync --directory backend --locked
+uv run --directory backend --locked playwright install chromium
 pnpm check
 ```
 

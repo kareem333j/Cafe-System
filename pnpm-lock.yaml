@@ -34,6 +34,9 @@ importers:
       '@cafe/ui-tokens':
         specifier: workspace:*
         version: link:../../shared/ui-tokens
+      '@fontsource-variable/alexandria':
+        specifier: 6.0.1
+        version: 6.0.1
 
   frontend/admin:
     dependencies:
@@ -96,6 +99,9 @@ packages:
   '@eslint/plugin-kit@0.7.3':
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
+
+  '@fontsource-variable/alexandria@6.0.1':
+    resolution: {integrity: sha512-/iPYvRsCdLiuTyTkCfuQX5qKC7BgWLSw6ySSES6MGkoVfLCcJrtDBbZm7Kk1PTz82A/0Kwg0shSUq4H/FpHk7Q==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -522,6 +528,8 @@ snapshots:
     dependencies:
       '@eslint/core': 1.2.1
       levn: 0.4.1
+
+  '@fontsource-variable/alexandria@6.0.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

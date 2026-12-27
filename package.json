@@ -10,16 +10,17 @@
     "lint": "eslint frontend desktop shared tools tests --max-warnings=0 && uv run --directory backend --locked ruff check .",
     "typecheck": "tsc -b --pretty false && uv run --directory backend --locked mypy .",
     "test": "node --test tests/unit/*.test.mjs",
-    "build": "tsc -b && node tools/workspace.mjs build && pnpm build:backend",
+    "build": "tsc -b && node tools/build-pos.mjs && node tools/workspace.mjs build && pnpm build:backend",
     "test:integration": "node --test tests/integration/*.test.mjs && uv run --directory backend --locked python manage.py makemigrations --check --dry-run && uv run --directory backend --locked python manage.py test tests",
     "test:e2e": "node --test tests/e2e/*.test.mjs",
     "check:structure": "node tools/workspace.mjs check",
-    "format:check": "prettier --check \"{frontend,desktop,shared}/**/*.{ts,tsx}\" \"tools/*.mjs\" \"tests/**/*.mjs\" eslint.config.mjs && uv run --directory backend --locked ruff format --check .",
+    "format:check": "prettier --check desktop/pos/src/shell/index.html desktop/pos/src/shell/pos.css \"{frontend,desktop,shared}/**/*.{ts,tsx}\" \"tools/*.mjs\" \"tests/**/*.mjs\" eslint.config.mjs && uv run --directory backend --locked ruff format --check .",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm test:integration && pnpm test:e2e && pnpm check:structure && pnpm format:check",
     "build:frontend": "tsc -b frontend",
     "build:backend": "uv run --directory backend --locked python manage.py check",
-    "build:desktop": "tsc -b desktop",
-    "build:shared": "tsc -b shared"
+    "build:desktop": "tsc -b desktop && node tools/build-pos.mjs",
+    "build:shared": "tsc -b shared",
+    "dev:desktop": "pnpm build:desktop && uv run --directory backend --locked python preview.py"
   },
   "devDependencies": {
     "typescript": "5.9.2",
