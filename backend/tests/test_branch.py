@@ -35,6 +35,7 @@ class AccessTests(TransactionTestCase):
     def login_as(self, user: User) -> None:
         self.client.force_login(user)
         session = self.client.session
+        session["branch_id"] = str(self.ids[0])
         session["tenant_id"] = str(self.tenant.pk)
         session.save()
 
@@ -74,6 +75,7 @@ class AccessTests(TransactionTestCase):
         self.client.force_login(self.staff)
         self.assertEqual(self.client.get(self.url).status_code, 403)
         session = self.client.session
+        session["branch_id"] = str(self.ids[0])
         session["tenant_id"] = str(self.other.pk)
         session.save()
         self.assertEqual(self.client.get(self.url).status_code, 404)
@@ -103,14 +105,16 @@ class AccessTests(TransactionTestCase):
             ),
             self.assertRaises(DatabaseError),
         ):
-            read_branch(self.staff.pk, self.tenant.pk, self.ids[0])
+            read_branch(self.staff.pk, self.tenant.pk, self.ids[0], self.ids[0])
         self.assertFalse(Branch.objects.exists())
         self.assertFalse(AccessDecision.objects.exists())
 
     def test_concurrent_revocation_wins_before_read(self) -> None:
         def concurrent_read() -> dict[str, str] | None:
             try:
-                return read_branch(self.staff.pk, self.tenant.pk, self.ids[0])
+                return read_branch(
+                    self.staff.pk, self.tenant.pk, self.ids[0], self.ids[0]
+                )
             finally:
                 connection.close()
 

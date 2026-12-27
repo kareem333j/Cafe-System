@@ -17,3 +17,9 @@ class BranchAccess(models.Model):
                 fields=["user", "tenant", "branch"], name="staff_branch_membership"
             )
         ]
+
+
+class LoginWindow(models.Model):
+    bucket = models.PositiveIntegerField(primary_key=True)
+    started = models.DateTimeField()
+    attempts = models.PositiveIntegerField(default=0)

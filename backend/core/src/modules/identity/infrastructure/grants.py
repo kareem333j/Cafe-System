@@ -9,6 +9,8 @@ def may_read(user_id: int, tenant_id: UUID, branch_id: UUID) -> bool:
         .filter(
             user_id=user_id,
             user__is_active=True,
+            user__is_staff=False,
+            user__is_superuser=False,
             tenant_id=tenant_id,
             branch_id=branch_id,
             active=True,
@@ -16,3 +18,22 @@ def may_read(user_id: int, tenant_id: UUID, branch_id: UUID) -> bool:
         )
         .exists()
     )
+
+
+def staff_choices(
+    user_id: int, branch_id: UUID | None = None
+) -> list[tuple[UUID, UUID]]:
+    grants = BranchAccess.objects.select_for_update(of=("self", "user")).filter(
+        user_id=user_id,
+        user__is_active=True,
+        user__is_staff=False,
+        user__is_superuser=False,
+        active=True,
+        can_read=True,
+    )
+    if branch_id is not None:
+        grants = grants.filter(branch_id=branch_id)
+    return [
+        (g.tenant_id, g.branch_id)
+        for g in grants.select_related("user").order_by("branch_id")
+    ]

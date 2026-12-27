@@ -18,7 +18,13 @@ uv run --directory backend --locked python manage.py test tests
 pnpm check
 ~~~
 
-For a local server, set a stable private DJANGO_SECRET_KEY, use HTTPS for secure session cookies, and run migrations on your development database before starting Django. Use separate migration and runtime roles for deployment. The runtime role must have no DDL, CREATEDB or BYPASSRLS privileges. The test suite supplies authenticated sessions with synthetic staff records. A public login flow is pending.
+For a local server, set a stable private DJANGO_SECRET_KEY, use HTTPS for secure session cookies, and run migrations on your development database before starting Django. Use separate migration and runtime roles for deployment. The runtime role must have no DDL, CREATEDB or BYPASSRLS privileges. The test suite exercises [staff authentication](../shared/contracts/src/identity/README.md) using synthetic records. Run the focused tests with uv run --directory backend --locked python manage.py test tests.test_staff.
+
+## Staff access
+
+A pre-provisioned active Django user needs an active BranchAccess grant with can_read enabled. Django admin and superuser accounts are excluded. Credential provisioning, management MFA and the desktop sign-in screen are pending. The staff API grants branch read access only.
+
+The current session lifetime is eight hours from sign-in. A branch switch preserves that deadline. Schedule Django clearsessions for expired sessions before deployment. Login attempts are limited to five per account bucket and thirty per direct IP bucket per minute, including successful attempts. The limiter uses bounded keyed buckets in PostgreSQL. Configure and test the trusted network boundary before deploying behind a proxy. Never trust a client-supplied forwarding header.
 
 ## Branch access
 
