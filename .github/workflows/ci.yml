@@ -1,0 +1,28 @@
+name: Workspace checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: cafe_test
+          POSTGRES_HOST_AUTH_METHOD: trust
+        options: >-
+          --health-cmd "pg_isready -U postgres -d cafe_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Check disposable database transaction
+        run: docker exec ${{ job.services.postgres.id }} psql -U postgres -d cafe_test -v ON_ERROR_STOP=1 -c 'BEGIN; CREATE TEMP TABLE probe (id int PRIMARY KEY); INSERT INTO probe VALUES (1); ROLLBACK;'
+      - run: pnpm check

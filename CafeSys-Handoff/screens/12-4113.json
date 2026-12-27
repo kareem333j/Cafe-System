@@ -1,0 +1,2073 @@
+{
+  "id": "12:4113",
+  "name": "عام ١٠ / C15 • تتبع الطلب / ٧٠",
+  "page": 1,
+  "pdf": "01-Ordering.pdf",
+  "pdfPage": 61,
+  "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-4113",
+  "width": 390,
+  "height": 844,
+  "path": "screens/12-4113.json",
+  "labels": [
+    "متابعة طلبك",
+    "‹",
+    "طلب رقم ١٨٥",
+    "بنحضّره!",
+    "حوالي ٨ دقايق",
+    "وصلنا طلبك",
+    "في التحضير",
+    "جاهز للتوصيل",
+    "وصل لترابيزتك",
+    "ترابيزة ١٠",
+    "٧٠ ج.م",
+    "ارجع للمنيو"
+  ],
+  "links": [],
+  "layer": {
+    "id": "12:4113",
+    "name": "عام ١٠ / C15 • تتبع الطلب / ٧٠",
+    "type": "FRAME",
+    "box": [
+      3880,
+      7320,
+      390,
+      844
+    ],
+    "transform": {
+      "m00": 1,
+      "m01": 0,
+      "m02": 3880,
+      "m10": 0,
+      "m11": 1,
+      "m12": 7320
+    },
+    "opacity": 1,
+    "fill": [
+      {
+        "type": "SOLID",
+        "color": "#FFF7E6",
+        "opacity": 1
+      }
+    ],
+    "children": [
+      {
+        "id": "12:4114",
+        "name": "متابعة طلبك",
+        "type": "TEXT",
+        "box": [
+          62,
+          25,
+          307,
+          58
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 62,
+          "m10": 0,
+          "m11": 1,
+          "m12": 25
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "متابعة طلبك",
+        "font": {
+          "family": "Lalezar",
+          "style": "Regular",
+          "size": 34,
+          "align": "RIGHT",
+          "vertical": "CENTER",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "12:4115",
+        "name": "‹",
+        "type": "FRAME",
+        "box": [
+          20,
+          30,
+          48,
+          44
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 20,
+          "m10": 0,
+          "m11": 1,
+          "m12": 30
+        },
+        "opacity": 1,
+        "radius": 16,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "stroke": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "weight": 2,
+        "children": [
+          {
+            "id": "12:4116",
+            "name": "‹",
+            "type": "TEXT",
+            "box": [
+              2,
+              0,
+              44,
+              44
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 2,
+              "m10": 0,
+              "m11": 1,
+              "m12": 0
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#371C19",
+                "opacity": 1
+              }
+            ],
+            "text": "‹",
+            "font": {
+              "family": "Alexandria",
+              "style": "ExtraBold",
+              "size": 26,
+              "align": "CENTER",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "12:4117",
+        "name": "Order 184",
+        "type": "FRAME",
+        "box": [
+          20,
+          104,
+          350,
+          219
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 20,
+          "m10": 0,
+          "m11": 1,
+          "m12": 104
+        },
+        "opacity": 1,
+        "radius": 24,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#FFDA39",
+            "opacity": 1
+          }
+        ],
+        "stroke": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "weight": 2.5,
+        "children": [
+          {
+            "id": "12:4118",
+            "name": "Mascot • فنجان",
+            "type": "FRAME",
+            "box": [
+              3,
+              30,
+              155,
+              155
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 3,
+              "m10": 0,
+              "m11": 1,
+              "m12": 30
+            },
+            "opacity": 1,
+            "fill": [],
+            "children": [
+              {
+                "id": "12:4119",
+                "name": "sparkles",
+                "type": "FRAME",
+                "box": [
+                  19.117,
+                  22.217,
+                  112.633,
+                  87.833
+                ],
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 19.117,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 22.217
+                },
+                "opacity": 1,
+                "children": [
+                  {
+                    "id": "12:4120",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "box": [
+                      98.683,
+                      0,
+                      13.95,
+                      17.567
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 98.683,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 0
+                    },
+                    "opacity": 1,
+                    "fill": [
+                      {
+                        "type": "SOLID",
+                        "color": "#F6B64C",
+                        "opacity": 1
+                      }
+                    ],
+                    "stroke": [
+                      {
+                        "type": "SOLID",
+                        "color": "#382019",
+                        "opacity": 1
+                      }
+                    ],
+                    "weight": 1.55
+                  },
+                  {
+                    "id": "12:4121",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "box": [
+                      0,
+                      74.4,
+                      10.85,
+                      13.433
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 0,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 74.4
+                    },
+                    "opacity": 1,
+                    "fill": [
+                      {
+                        "type": "SOLID",
+                        "color": "#F6B64C",
+                        "opacity": 1
+                      }
+                    ],
+                    "stroke": [
+                      {
+                        "type": "SOLID",
+                        "color": "#382019",
+                        "opacity": 1
+                      }
+                    ],
+                    "weight": 1.55
+                  }
+                ]
+              },
+              {
+                "id": "12:4122",
+                "name": "legs",
+                "type": "FRAME",
+                "box": [
+                  60.45,
+                  106.95,
+                  39.267,
+                  18.083
+                ],
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 60.45,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 106.95
+                },
+                "opacity": 1,
+                "children": [
+                  {
+                    "id": "12:4123",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "box": [
+                      0,
+                      0,
+                      6.838,
+                      18.083
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 0,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 0
+                    },
+                    "opacity": 1,
+                    "stroke": [
+                      {
+                        "type": "SOLID",
+                        "color": "#171313",
+                        "opacity": 1
+                      }
+                    ],
+                    "weight": 5.167
+                  },
+                  {
+                    "id": "12:4124",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "box": [
+                      28.933,
+                      0,
+                      10.333,
+                      17.567
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 28.933,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 0
+                    },
+                    "opacity": 1,
+                    "stroke": [
+                      {
+                        "type": "SOLID",
+                        "color": "#171313",
+                        "opacity": 1
+                      }
+                    ],
+                    "weight": 5.167
+                  }
+                ]
+              },
+              {
+                "id": "12:4125",
+                "name": "left-sneaker",
+                "type": "FRAME",
+                "box": [
+                  34.194,
+                  120.9,
+                  29.873,
+                  19.117
+                ],
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 34.194,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 120.9
+                },
+                "opacity": 1,
+                "children": [
+                  {
+                    "id": "12:4126",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "box": [
+                      17.989,
+                      0,
+                      10.333,
+                      8.783
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 17.989,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 0
+                    },
+                    "opacity": 1,
+                    "fill": [
+                      {
+                        "type": "SOLID",
+                        "color": "#FFF6E5",
+                        "opacity": 1
+                      }
+                    ],
+                    "stroke": [
+                      {
+                        "type": "SOLID",
+                        "color": "#382019",
+                        "opacity": 1
+                      }
+                    ],
+                    "weight": 2.067
+                  },
+                  {
+                    "id": "12:4127",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "box": [
+                      0,
+                      0.172,
+                      29.356,
+                      17.177
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 0,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 0.172
+                    },
+                    "opacity": 1,
+                    "fill": [
+                      {
+                        "type": "SOLID",
+                        "color": "#F28A34",
+                        "opacity": 1
+                      }
+                    ],
+                    "stroke": [
+                      {
+                        "type": "SOLID",
+                        "color": "#382019",
+                        "opacity": 1
+                      }
+                    ],
+                    "weight": 2.583
+                  },
+                  {
+                    "id": "12:4128",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "box": [
+                      0.216,
+                      10.85,
+                      29.657,
+                      8.267
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 0.216,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 10.85
+                    },
+                    "opacity": 1,
+                    "fill": [
+                      {
+                        "type": "SOLID",
+                        "color": "#FFF6E5",
+                        "opacity": 1
+                      }
+                    ],
+                    "stroke": [
+                      {
+                        "type": "SOLID",
+                        "color": "#382019",
+                        "opacity": 1
+                      }
+                    ],
+                    "weight": 2.067
+                  },
+                  {
+                    "id": "12:4129",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "box": [
+                      10.756,
+                      4.65,
+                      7.233,
+                      5.167
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 10.756,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 4.65
+                    },
+                    "opacity": 1,
+                    "stroke": [
+                      {
+                        "type": "SOLID",
+                        "color": "#FFF6E5",
+                        "opacity": 1
+                      }
+                    ],
+                    "weight": 2.067
+                  }
+                ]
+              },
+              {
+                "id": "12:4130",
+                "name": "right-sneaker",
+                "type": "FRAME",
+                "box": [
+                  94.033,
+                  120.383,
+                  29.45,
+                  19.138
+                ],
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 94.033,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 120.383
+                },
+                "opacity": 1,
+                "children": [
+                  {
+                    "id": "12:4131",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "box": [
+                      0,
+                      0,
+                      10.333,
+                      9.3
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 0,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 0
+                    },
+                    "opacity": 1,
+                    "fill": [
+                      {
+                        "type": "SOLID",
+                        "color": "#FFF6E5",
+                        "opacity": 1
+                      }
+                    ],
+                    "stroke": [
+                      {
+                        "type": "SOLID",
+                        "color": "#382019",
+                        "opacity": 1
+                      }
+                    ],
+                    "weight": 2.067
+                  },
+                  {
+                    "id": "12:4132",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "box": [
+                      1.033,
+                      2.067,
+                      28.135,
+                      16.669
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 1.033,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 2.067
+                    },
+                    "opacity": 1,
+                    "fill": [
+                      {
+                        "type": "SOLID",
+                        "color": "#F28A34",
+                        "opacity": 1
+                      }
+                    ],
+                    "stroke": [
+                      {
+                        "type": "SOLID",
+                        "color": "#382019",
+                        "opacity": 1
+                      }
+                    ],
+                    "weight": 2.583
+                  },
+                  {
+                    "id": "12:4133",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "box": [
+                      1.033,
+                      11.883,
+                      28.417,
+                      7.255
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 1.033,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 11.883
+                    },
+                    "opacity": 1,
+                    "fill": [
+                      {
+                        "type": "SOLID",
+                        "color": "#FFF6E5",
+                        "opacity": 1
+                      }
+                    ],
+                    "stroke": [
+                      {
+                        "type": "SOLID",
+                        "color": "#382019",
+                        "opacity": 1
+                      }
+                    ],
+                    "weight": 2.067
+                  },
+                  {
+                    "id": "12:4134",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "box": [
+                      7.233,
+                      6.2,
+                      7.75,
+                      4.65
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 7.233,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 6.2
+                    },
+                    "opacity": 1,
+                    "stroke": [
+                      {
+                        "type": "SOLID",
+                        "color": "#FFF6E5",
+                        "opacity": 1
+                      }
+                    ],
+                    "weight": 2.067
+                  }
+                ]
+              },
+              {
+                "id": "12:4135",
+                "name": "arms",
+                "type": "FRAME",
+                "box": [
+                  27.9,
+                  56.317,
+                  94.636,
+                  36.167
+                ],
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 27.9,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 56.317
+                },
+                "opacity": 1,
+                "children": [
+                  {
+                    "id": "12:4136",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "box": [
+                      0,
+                      0,
+                      22.733,
+                      21.193
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 0,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 0
+                    },
+                    "opacity": 1,
+                    "stroke": [
+                      {
+                        "type": "SOLID",
+                        "color": "#171313",
+                        "opacity": 1
+                      }
+                    ],
+                    "weight": 5.167
+                  },
+                  {
+                    "id": "12:4137",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "box": [
+                      76.467,
+                      13.433,
+                      18.169,
+                      22.733
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 76.467,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 13.433
+                    },
+                    "opacity": 1,
+                    "stroke": [
+                      {
+                        "type": "SOLID",
+                        "color": "#171313",
+                        "opacity": 1
+                      }
+                    ],
+                    "weight": 5.167
+                  }
+                ]
+              },
+              {
+                "id": "12:4138",
+                "name": "waving-glove",
+                "type": "FRAME",
+                "box": [
+                  14.208,
+                  23.537,
+                  28.56,
+                  35.923
+                ],
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 14.208,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 23.537
+                },
+                "opacity": 1,
+                "children": [
+                  {
+                    "id": "12:4139",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "box": [
+                      0,
+                      0,
+                      28.56,
+                      32.263
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 0,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 0
+                    },
+                    "opacity": 1,
+                    "fill": [
+                      {
+                        "type": "SOLID",
+                        "color": "#FFFBF0",
+                        "opacity": 1
+                      }
+                    ],
+                    "stroke": [
+                      {
+                        "type": "SOLID",
+                        "color": "#382019",
+                        "opacity": 1
+                      }
+                    ],
+                    "weight": 2.325
+                  },
+                  {
+                    "id": "12:4140",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "box": [
+                      8.008,
+                      19.974,
+                      9.3,
+                      2.989
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 8.008,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 19.974
+                    },
+                    "opacity": 1,
+                    "stroke": [
+                      {
+                        "type": "SOLID",
+                        "color": "#382019",
+                        "opacity": 1
+                      }
+                    ],
+                    "weight": 1.55
+                  },
+                  {
+                    "id": "12:4141",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "box": [
+                      6.975,
+                      27.613,
+                      12.917,
+                      8.31
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 6.975,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 27.613
+                    },
+                    "opacity": 1,
+                    "fill": [
+                      {
+                        "type": "SOLID",
+                        "color": "#FFFBF0",
+                        "opacity": 1
+                      }
+                    ],
+                    "stroke": [
+                      {
+                        "type": "SOLID",
+                        "color": "#382019",
+                        "opacity": 1
+                      }
+                    ],
+                    "weight": 2.067
+                  }
+                ]
+              },
+              {
+                "id": "12:4142",
+                "name": "cup-body",
+                "type": "FRAME",
+                "box": [
+                  45.983,
+                  47.533,
+                  63.033,
+                  66.133
+                ],
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 45.983,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 47.533
+                },
+                "opacity": 1,
+                "children": [
+                  {
+                    "id": "12:4143",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "box": [
+                      0,
+                      0,
+                      63.033,
+                      66.133
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 0,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 0
+                    },
+                    "opacity": 1,
+                    "fill": [
+                      {
+                        "type": "SOLID",
+                        "color": "#FFF3DB",
+                        "opacity": 1
+                      }
+                    ],
+                    "stroke": [
+                      {
+                        "type": "SOLID",
+                        "color": "#382019",
+                        "opacity": 1
+                      }
+                    ],
+                    "weight": 2.842
+                  },
+                  {
+                    "id": "12:4144",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "box": [
+                      34.617,
+                      3.1,
+                      26.35,
+                      61.483
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 34.617,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 3.1
+                    },
+                    "opacity": 1,
+                    "fill": [
+                      {
+                        "type": "SOLID",
+                        "color": "#E8D4B0",
+                        "opacity": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "12:4145",
+                "name": "coffee-lid",
+                "type": "FRAME",
+                "box": [
+                  42.367,
+                  30.483,
+                  70.267,
+                  21.183
+                ],
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 42.367,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 30.483
+                },
+                "opacity": 1,
+                "children": [
+                  {
+                    "id": "12:4146",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "box": [
+                      6.2,
+                      0,
+                      58.383,
+                      12.917
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 6.2,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 0
+                    },
+                    "opacity": 1,
+                    "fill": [
+                      {
+                        "type": "SOLID",
+                        "color": "#E84B32",
+                        "opacity": 1
+                      }
+                    ],
+                    "stroke": [
+                      {
+                        "type": "SOLID",
+                        "color": "#382019",
+                        "opacity": 1
+                      }
+                    ],
+                    "weight": 2.583
+                  },
+                  {
+                    "id": "12:4147",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "box": [
+                      11.883,
+                      3.1,
+                      45.467,
+                      2.583
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 11.883,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 3.1
+                    },
+                    "opacity": 1,
+                    "fill": [
+                      {
+                        "type": "SOLID",
+                        "color": "#F66A42",
+                        "opacity": 1
+                      }
+                    ]
+                  },
+                  {
+                    "id": "12:4148",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "box": [
+                      0,
+                      11.367,
+                      70.267,
+                      9.817
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 0,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 11.367
+                    },
+                    "opacity": 1,
+                    "fill": [
+                      {
+                        "type": "SOLID",
+                        "color": "#E84B32",
+                        "opacity": 1
+                      }
+                    ],
+                    "stroke": [
+                      {
+                        "type": "SOLID",
+                        "color": "#382019",
+                        "opacity": 1
+                      }
+                    ],
+                    "weight": 2.842
+                  }
+                ]
+              },
+              {
+                "id": "12:4149",
+                "name": "happy-face",
+                "type": "FRAME",
+                "box": [
+                  60.788,
+                  62.743,
+                  33.246,
+                  36.974
+                ],
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 60.788,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 62.743
+                },
+                "opacity": 1,
+                "children": [
+                  {
+                    "id": "12:4150",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "box": [
+                      0,
+                      0,
+                      9.867,
+                      15.902
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 0,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 0
+                    },
+                    "opacity": 1,
+                    "fill": [
+                      {
+                        "type": "SOLID",
+                        "color": "#382019",
+                        "opacity": 1
+                      }
+                    ]
+                  },
+                  {
+                    "id": "12:4151",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "box": [
+                      20.15,
+                      0,
+                      9.867,
+                      15.902
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 20.15,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 0
+                    },
+                    "opacity": 1,
+                    "fill": [
+                      {
+                        "type": "SOLID",
+                        "color": "#382019",
+                        "opacity": 1
+                      }
+                    ]
+                  },
+                  {
+                    "id": "12:4152",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "box": [
+                      2.762,
+                      20.957,
+                      27.9,
+                      16.017
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 2.762,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 20.957
+                    },
+                    "opacity": 1,
+                    "fill": [
+                      {
+                        "type": "SOLID",
+                        "color": "#382019",
+                        "opacity": 1
+                      }
+                    ],
+                    "stroke": [
+                      {
+                        "type": "SOLID",
+                        "color": "#382019",
+                        "opacity": 1
+                      }
+                    ],
+                    "weight": 1.808
+                  },
+                  {
+                    "id": "12:4153",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "box": [
+                      5.346,
+                      23.541,
+                      22.733,
+                      6.338
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 5.346,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 23.541
+                    },
+                    "opacity": 1,
+                    "fill": [
+                      {
+                        "type": "SOLID",
+                        "color": "#FFFBF0",
+                        "opacity": 1
+                      }
+                    ]
+                  },
+                  {
+                    "id": "12:4154",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "box": [
+                      12.062,
+                      31.1,
+                      12.917,
+                      4.78
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 12.062,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 31.1
+                    },
+                    "opacity": 1,
+                    "fill": [
+                      {
+                        "type": "SOLID",
+                        "color": "#E97859",
+                        "opacity": 1
+                      }
+                    ]
+                  },
+                  {
+                    "id": "12:4155",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "box": [
+                      0.696,
+                      18.891,
+                      32.55,
+                      4.133
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 0.696,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 18.891
+                    },
+                    "opacity": 1,
+                    "stroke": [
+                      {
+                        "type": "SOLID",
+                        "color": "#382019",
+                        "opacity": 1
+                      }
+                    ],
+                    "weight": 1.55
+                  }
+                ]
+              },
+              {
+                "id": "12:4156",
+                "name": "hip-glove",
+                "type": "FRAME",
+                "box": [
+                  98.683,
+                  84.475,
+                  19.117,
+                  20.455
+                ],
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 98.683,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 84.475
+                },
+                "opacity": 1,
+                "children": [
+                  {
+                    "id": "12:4157",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "box": [
+                      11.367,
+                      0.775,
+                      7.75,
+                      9.817
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 11.367,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 0.775
+                    },
+                    "opacity": 1,
+                    "fill": [
+                      {
+                        "type": "SOLID",
+                        "color": "#FFFBF0",
+                        "opacity": 1
+                      }
+                    ],
+                    "stroke": [
+                      {
+                        "type": "SOLID",
+                        "color": "#382019",
+                        "opacity": 1
+                      }
+                    ],
+                    "weight": 2.067
+                  },
+                  {
+                    "id": "12:4158",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "box": [
+                      0,
+                      0,
+                      15.707,
+                      20.455
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 0,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 0
+                    },
+                    "opacity": 1,
+                    "fill": [
+                      {
+                        "type": "SOLID",
+                        "color": "#FFFBF0",
+                        "opacity": 1
+                      }
+                    ],
+                    "stroke": [
+                      {
+                        "type": "SOLID",
+                        "color": "#382019",
+                        "opacity": 1
+                      }
+                    ],
+                    "weight": 2.325
+                  },
+                  {
+                    "id": "12:4159",
+                    "name": "Vector",
+                    "type": "VECTOR",
+                    "box": [
+                      2.584,
+                      12.142,
+                      5.683,
+                      4.65
+                    ],
+                    "transform": {
+                      "m00": 1,
+                      "m01": 0,
+                      "m02": 2.584,
+                      "m10": 0,
+                      "m11": 1,
+                      "m12": 12.142
+                    },
+                    "opacity": 1,
+                    "stroke": [
+                      {
+                        "type": "SOLID",
+                        "color": "#382019",
+                        "opacity": 1
+                      }
+                    ],
+                    "weight": 1.447
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "12:4160",
+            "name": "طلب رقم ١٨٤",
+            "type": "TEXT",
+            "box": [
+              128,
+              43,
+              200,
+              45
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 128,
+              "m10": 0,
+              "m11": 1,
+              "m12": 43
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#371C19",
+                "opacity": 1
+              }
+            ],
+            "text": "طلب رقم ١٨٥",
+            "font": {
+              "family": "Alexandria",
+              "style": "ExtraBold",
+              "size": 20,
+              "align": "RIGHT",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          },
+          {
+            "id": "12:4161",
+            "name": "بنحضّره!",
+            "type": "TEXT",
+            "box": [
+              128,
+              86,
+              200,
+              60
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 128,
+              "m10": 0,
+              "m11": 1,
+              "m12": 86
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#371C19",
+                "opacity": 1
+              }
+            ],
+            "text": "بنحضّره!",
+            "font": {
+              "family": "Lalezar",
+              "style": "Regular",
+              "size": 36,
+              "align": "RIGHT",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          },
+          {
+            "id": "12:4162",
+            "name": "حوالي ٨ دقايق",
+            "type": "TEXT",
+            "box": [
+              146,
+              146,
+              178,
+              35
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 146,
+              "m10": 0,
+              "m11": 1,
+              "m12": 146
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#371C19",
+                "opacity": 1
+              }
+            ],
+            "text": "حوالي ٨ دقايق",
+            "font": {
+              "family": "Alexandria",
+              "style": "Bold",
+              "size": 15,
+              "align": "RIGHT",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "12:4163",
+        "name": "Step",
+        "type": "FRAME",
+        "box": [
+          327,
+          368,
+          28,
+          28
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 327,
+          "m10": 0,
+          "m11": 1,
+          "m12": 368
+        },
+        "opacity": 1,
+        "radius": 14,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#126452",
+            "opacity": 1
+          }
+        ]
+      },
+      {
+        "id": "12:4164",
+        "name": "Line",
+        "type": "FRAME",
+        "box": [
+          340,
+          396,
+          2,
+          39
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 340,
+          "m10": 0,
+          "m11": 1,
+          "m12": 396
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#126452",
+            "opacity": 1
+          }
+        ]
+      },
+      {
+        "id": "12:4165",
+        "name": "وصلنا طلبك",
+        "type": "TEXT",
+        "box": [
+          30,
+          363,
+          280,
+          38
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 30,
+          "m10": 0,
+          "m11": 1,
+          "m12": 363
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#126452",
+            "opacity": 1
+          }
+        ],
+        "text": "وصلنا طلبك",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 17,
+          "align": "RIGHT",
+          "vertical": "CENTER",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "12:4166",
+        "name": "Step",
+        "type": "FRAME",
+        "box": [
+          327,
+          435,
+          28,
+          28
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 327,
+          "m10": 0,
+          "m11": 1,
+          "m12": 435
+        },
+        "opacity": 1,
+        "radius": 14,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#126452",
+            "opacity": 1
+          }
+        ]
+      },
+      {
+        "id": "12:4167",
+        "name": "Line",
+        "type": "FRAME",
+        "box": [
+          340,
+          463,
+          2,
+          39
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 340,
+          "m10": 0,
+          "m11": 1,
+          "m12": 463
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#DFD4C0",
+            "opacity": 1
+          }
+        ]
+      },
+      {
+        "id": "12:4168",
+        "name": "في التحضير",
+        "type": "TEXT",
+        "box": [
+          30,
+          430,
+          280,
+          38
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 30,
+          "m10": 0,
+          "m11": 1,
+          "m12": 430
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#126452",
+            "opacity": 1
+          }
+        ],
+        "text": "في التحضير",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 17,
+          "align": "RIGHT",
+          "vertical": "CENTER",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "12:4169",
+        "name": "Step",
+        "type": "FRAME",
+        "box": [
+          327,
+          502,
+          28,
+          28
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 327,
+          "m10": 0,
+          "m11": 1,
+          "m12": 502
+        },
+        "opacity": 1,
+        "radius": 14,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#DFD4C0",
+            "opacity": 1
+          }
+        ]
+      },
+      {
+        "id": "12:4170",
+        "name": "Line",
+        "type": "FRAME",
+        "box": [
+          340,
+          530,
+          2,
+          39
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 340,
+          "m10": 0,
+          "m11": 1,
+          "m12": 530
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#DFD4C0",
+            "opacity": 1
+          }
+        ]
+      },
+      {
+        "id": "12:4171",
+        "name": "جاهز للتوصيل",
+        "type": "TEXT",
+        "box": [
+          30,
+          497,
+          280,
+          38
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 30,
+          "m10": 0,
+          "m11": 1,
+          "m12": 497
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#795D51",
+            "opacity": 1
+          }
+        ],
+        "text": "جاهز للتوصيل",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 17,
+          "align": "RIGHT",
+          "vertical": "CENTER",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "12:4172",
+        "name": "Step",
+        "type": "FRAME",
+        "box": [
+          327,
+          569,
+          28,
+          28
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 327,
+          "m10": 0,
+          "m11": 1,
+          "m12": 569
+        },
+        "opacity": 1,
+        "radius": 14,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#DFD4C0",
+            "opacity": 1
+          }
+        ]
+      },
+      {
+        "id": "12:4173",
+        "name": "وصل لترابيزتك",
+        "type": "TEXT",
+        "box": [
+          30,
+          564,
+          280,
+          38
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 30,
+          "m10": 0,
+          "m11": 1,
+          "m12": 564
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#795D51",
+            "opacity": 1
+          }
+        ],
+        "text": "وصل لترابيزتك",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 17,
+          "align": "RIGHT",
+          "vertical": "CENTER",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "12:4174",
+        "name": "Divider",
+        "type": "FRAME",
+        "box": [
+          22,
+          641,
+          346,
+          1
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 22,
+          "m10": 0,
+          "m11": 1,
+          "m12": 641
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#DCC7B4",
+            "opacity": 1
+          }
+        ]
+      },
+      {
+        "id": "12:4175",
+        "name": "ترابيزة ١٠",
+        "type": "TEXT",
+        "box": [
+          160,
+          667,
+          205,
+          36
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 160,
+          "m10": 0,
+          "m11": 1,
+          "m12": 667
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "ترابيزة ١٠",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 19,
+          "align": "RIGHT",
+          "vertical": "CENTER",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "12:4176",
+        "name": "١١٥ ج.م",
+        "type": "TEXT",
+        "box": [
+          24,
+          667,
+          136,
+          36
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 24,
+          "m10": 0,
+          "m11": 1,
+          "m12": 667
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "٧٠ ج.م",
+        "font": {
+          "family": "Alexandria",
+          "style": "ExtraBold",
+          "size": 19,
+          "vertical": "CENTER",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "12:4177",
+        "name": "ارجع للمنيو",
+        "type": "FRAME",
+        "box": [
+          20,
+          742,
+          355,
+          60
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 20,
+          "m10": 0,
+          "m11": 1,
+          "m12": 742
+        },
+        "opacity": 1,
+        "radius": 16,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#FFDA39",
+            "opacity": 1
+          }
+        ],
+        "stroke": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "weight": 2.5,
+        "children": [
+          {
+            "id": "12:4178",
+            "name": "ارجع للمنيو",
+            "type": "TEXT",
+            "box": [
+              2.5,
+              0,
+              350,
+              60
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 2.5,
+              "m10": 0,
+              "m11": 1,
+              "m12": 0
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#371C19",
+                "opacity": 1
+              }
+            ],
+            "text": "ارجع للمنيو",
+            "font": {
+              "family": "Alexandria",
+              "style": "ExtraBold",
+              "size": 17,
+              "align": "CENTER",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

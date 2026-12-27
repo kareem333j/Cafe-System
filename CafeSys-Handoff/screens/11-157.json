@@ -1,0 +1,385 @@
+{
+  "id": "11:157",
+  "name": "S01 • كود خاص | حساب مطلوب",
+  "page": 3,
+  "pdf": "03-Customer.pdf",
+  "pdfPage": 5,
+  "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=11-157",
+  "width": 390,
+  "height": 844,
+  "flow": "خاص • حساب مطلوب",
+  "path": "screens/11-157.json",
+  "labels": [
+    "فنجان ووشّ",
+    "ترابيزة",
+    "١٢",
+    "الدقي   /   التراس",
+    "فنجان ووشّ   •   فرع الدقي",
+    "اتحددت ترابيزتك",
+    "لحظة، بنتأكد من جلستك…"
+  ],
+  "links": [
+    {
+      "from": "11:157",
+      "control": "11:157",
+      "label": "S01 • كود خاص | حساب مطلوب",
+      "trigger": "AFTER_TIMEOUT",
+      "delaySeconds": 0.65,
+      "to": "11:158",
+      "navigation": "NAVIGATE",
+      "transition": "INSTANT_TRANSITION"
+    }
+  ],
+  "layer": {
+    "id": "11:157",
+    "name": "S01 • كود خاص | حساب مطلوب",
+    "type": "FRAME",
+    "box": [
+      3800,
+      -1023,
+      390,
+      844
+    ],
+    "transform": {
+      "m00": 1,
+      "m01": 0,
+      "m02": 3800,
+      "m10": 0,
+      "m11": 1,
+      "m12": -1023
+    },
+    "opacity": 1,
+    "fill": [
+      {
+        "type": "SOLID",
+        "color": "#FFF8E9",
+        "opacity": 1
+      }
+    ],
+    "actions": [
+      {
+        "from": "11:157",
+        "control": "11:157",
+        "label": "S01 • كود خاص | حساب مطلوب",
+        "trigger": "AFTER_TIMEOUT",
+        "delaySeconds": 0.65,
+        "to": "11:158",
+        "navigation": "NAVIGATE",
+        "transition": "INSTANT_TRANSITION"
+      }
+    ],
+    "children": [
+      {
+        "id": "11:163",
+        "name": "فنجان ووشّ",
+        "type": "TEXT",
+        "box": [
+          14,
+          34,
+          362,
+          48
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 14,
+          "m10": 0,
+          "m11": 1,
+          "m12": 34
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#361E1C",
+            "opacity": 1
+          }
+        ],
+        "text": "فنجان ووشّ",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 25,
+          "align": "CENTER",
+          "vertical": "CENTER",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "11:164",
+        "name": "Table",
+        "type": "FRAME",
+        "box": [
+          22,
+          110,
+          346,
+          158
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 22,
+          "m10": 0,
+          "m11": 1,
+          "m12": 110
+        },
+        "opacity": 1,
+        "radius": 19,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#361E1C",
+            "opacity": 1
+          }
+        ],
+        "stroke": [
+          {
+            "type": "SOLID",
+            "color": "#361E1C",
+            "opacity": 1
+          }
+        ],
+        "weight": 2,
+        "children": [
+          {
+            "id": "11:165",
+            "name": "ترابيزة",
+            "type": "TEXT",
+            "box": [
+              14,
+              20,
+              318,
+              48
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 14,
+              "m10": 0,
+              "m11": 1,
+              "m12": 20
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#FFF8E9",
+                "opacity": 1
+              }
+            ],
+            "text": "ترابيزة",
+            "font": {
+              "family": "Alexandria",
+              "style": "Bold",
+              "size": 19,
+              "align": "CENTER",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          },
+          {
+            "id": "11:166",
+            "name": "١٢",
+            "type": "TEXT",
+            "box": [
+              14,
+              59,
+              318,
+              76
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 14,
+              "m10": 0,
+              "m11": 1,
+              "m12": 59
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#FFDB39",
+                "opacity": 1
+              }
+            ],
+            "text": "١٢",
+            "font": {
+              "family": "Alexandria",
+              "style": "Bold",
+              "size": 48,
+              "align": "CENTER",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "11:167",
+        "name": "الدقي / التراس",
+        "type": "TEXT",
+        "box": [
+          14,
+          277,
+          362,
+          48
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 14,
+          "m10": 0,
+          "m11": 1,
+          "m12": 277
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#361E1C",
+            "opacity": 1
+          }
+        ],
+        "text": "الدقي   /   التراس",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 16,
+          "align": "CENTER",
+          "vertical": "CENTER",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "11:168",
+        "name": "فنجان ووشّ   •   فرع الدقي",
+        "type": "TEXT",
+        "box": [
+          14,
+          769,
+          362,
+          48
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 14,
+          "m10": 0,
+          "m11": 1,
+          "m12": 769
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#361E1C",
+            "opacity": 1
+          }
+        ],
+        "text": "فنجان ووشّ   •   فرع الدقي",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 13,
+          "align": "CENTER",
+          "vertical": "CENTER",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "11:199",
+        "name": "اتحددت ترابيزتك",
+        "type": "TEXT",
+        "box": [
+          14,
+          360,
+          362,
+          48
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 14,
+          "m10": 0,
+          "m11": 1,
+          "m12": 360
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#361E1C",
+            "opacity": 1
+          }
+        ],
+        "text": "اتحددت ترابيزتك",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 30,
+          "align": "CENTER",
+          "vertical": "CENTER",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "11:200",
+        "name": "لحظة، بنتأكد من جلستك…",
+        "type": "TEXT",
+        "box": [
+          14,
+          421,
+          362,
+          48
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 14,
+          "m10": 0,
+          "m11": 1,
+          "m12": 421
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#361E1C",
+            "opacity": 1
+          }
+        ],
+        "text": "لحظة، بنتأكد من جلستك…",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 17,
+          "align": "CENTER",
+          "vertical": "CENTER",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      }
+    ]
+  }
+}

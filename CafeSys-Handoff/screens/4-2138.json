@@ -1,0 +1,726 @@
+{
+  "id": "4:2138",
+  "name": "C14b • الطلب مرفوض",
+  "page": 3,
+  "pdf": "03-Customer.pdf",
+  "pdfPage": 32,
+  "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2138",
+  "width": 390,
+  "height": 844,
+  "path": "screens/4-2138.json",
+  "labels": [
+    "‹",
+    "الطلب مرفوض",
+    "طلب رقم ١٨٤",
+    "!",
+    "المطبخ قفل",
+    "مفيش مبلغ اتحصّل منك",
+    "ممكن تطلب مشروبات",
+    "البار لسه بيستقبل طلبات",
+    "الدقي / التراس / ترابيزة ١٢",
+    "تعديل السلة"
+  ],
+  "links": [
+    {
+      "from": "4:2138",
+      "control": "4:2156",
+      "label": "Vector",
+      "trigger": "ON_CLICK",
+      "to": "4:1915",
+      "navigation": "NAVIGATE",
+      "nearbyText": "تعديل السلة"
+    }
+  ],
+  "layer": {
+    "id": "4:2138",
+    "name": "C14b • الطلب مرفوض",
+    "type": "FRAME",
+    "box": [
+      1848,
+      916,
+      390,
+      844
+    ],
+    "transform": {
+      "m00": 1,
+      "m01": 0,
+      "m02": 1848,
+      "m10": 0,
+      "m11": 1,
+      "m12": 916
+    },
+    "opacity": 1,
+    "children": [
+      {
+        "id": "4:2139",
+        "name": "Vector",
+        "type": "VECTOR",
+        "box": [
+          0,
+          0,
+          390,
+          844
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 0,
+          "m10": 0,
+          "m11": 1,
+          "m12": 0
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#FFF7E6",
+            "opacity": 1
+          }
+        ]
+      },
+      {
+        "id": "4:2140",
+        "name": "Vector",
+        "type": "VECTOR",
+        "box": [
+          21,
+          30,
+          46,
+          44
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 21,
+          "m10": 0,
+          "m11": 1,
+          "m12": 30
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ]
+      },
+      {
+        "id": "4:2141",
+        "name": "Vector",
+        "type": "VECTOR",
+        "box": [
+          20,
+          26,
+          46,
+          44
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 20,
+          "m10": 0,
+          "m11": 1,
+          "m12": 26
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "stroke": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "weight": 2.5
+      },
+      {
+        "id": "4:2142",
+        "name": "‹",
+        "type": "TEXT",
+        "box": [
+          39,
+          31.75,
+          8,
+          30
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 39,
+          "m10": 0,
+          "m11": 1,
+          "m12": 31.75
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "‹",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 25,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2143",
+        "name": "الطلب مرفوض",
+        "type": "TEXT",
+        "box": [
+          175,
+          35,
+          193,
+          32
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 175,
+          "m10": 0,
+          "m11": 1,
+          "m12": 35
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "الطلب مرفوض",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 26,
+          "align": "RIGHT",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2144",
+        "name": "طلب رقم ١٨٤",
+        "type": "TEXT",
+        "box": [
+          278,
+          97,
+          90,
+          18
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 278,
+          "m10": 0,
+          "m11": 1,
+          "m12": 97
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#795D51",
+            "opacity": 1
+          }
+        ],
+        "text": "طلب رقم ١٨٤",
+        "font": {
+          "family": "Alexandria",
+          "style": "Regular",
+          "size": 15,
+          "align": "RIGHT",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2145",
+        "name": "Vector",
+        "type": "VECTOR",
+        "box": [
+          21,
+          157,
+          348,
+          226
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 21,
+          "m10": 0,
+          "m11": 1,
+          "m12": 157
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#FFDFD7",
+            "opacity": 1
+          }
+        ],
+        "stroke": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "weight": 3
+      },
+      {
+        "id": "4:2146",
+        "name": "!",
+        "type": "TEXT",
+        "box": [
+          189.5,
+          195,
+          11,
+          48
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 189.5,
+          "m10": 0,
+          "m11": 1,
+          "m12": 195
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "!",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 39,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2147",
+        "name": "المطبخ قفل",
+        "type": "TEXT",
+        "box": [
+          126.5,
+          276,
+          137,
+          27
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 126.5,
+          "m10": 0,
+          "m11": 1,
+          "m12": 276
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "المطبخ قفل",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 22,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2148",
+        "name": "مفيش مبلغ اتحصّل منك",
+        "type": "TEXT",
+        "box": [
+          116.5,
+          328,
+          157,
+          17
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 116.5,
+          "m10": 0,
+          "m11": 1,
+          "m12": 328
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "مفيش مبلغ اتحصّل منك",
+        "font": {
+          "family": "Alexandria",
+          "style": "Regular",
+          "size": 14,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2149",
+        "name": "ممكن تطلب مشروبات",
+        "type": "FRAME",
+        "box": [
+          21,
+          434,
+          347,
+          101
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 21,
+          "m10": 0,
+          "m11": 1,
+          "m12": 434
+        },
+        "opacity": 1,
+        "children": [
+          {
+            "id": "4:2150",
+            "name": "Vector",
+            "type": "VECTOR",
+            "box": [
+              1,
+              3,
+              346,
+              98
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 1,
+              "m10": 0,
+              "m11": 1,
+              "m12": 3
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#371C19",
+                "opacity": 1
+              }
+            ]
+          },
+          {
+            "id": "4:2151",
+            "name": "Vector",
+            "type": "VECTOR",
+            "box": [
+              0,
+              0,
+              346,
+              98
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 0,
+              "m10": 0,
+              "m11": 1,
+              "m12": 0
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#FFFFFF",
+                "opacity": 1
+              }
+            ],
+            "stroke": [
+              {
+                "type": "SOLID",
+                "color": "#371C19",
+                "opacity": 1
+              }
+            ],
+            "weight": 2
+          },
+          {
+            "id": "4:2152",
+            "name": "ممكن تطلب مشروبات",
+            "type": "TEXT",
+            "box": [
+              131,
+              19,
+              197,
+              22
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 131,
+              "m10": 0,
+              "m11": 1,
+              "m12": 19
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#371C19",
+                "opacity": 1
+              }
+            ],
+            "text": "ممكن تطلب مشروبات",
+            "font": {
+              "family": "Alexandria",
+              "style": "Bold",
+              "size": 18,
+              "align": "RIGHT",
+              "vertical": "TOP",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          },
+          {
+            "id": "4:2153",
+            "name": "البار لسه بيستقبل طلبات",
+            "type": "TEXT",
+            "box": [
+              176,
+              56,
+              152,
+              17
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 176,
+              "m10": 0,
+              "m11": 1,
+              "m12": 56
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#795D51",
+                "opacity": 1
+              }
+            ],
+            "text": "البار لسه بيستقبل طلبات",
+            "font": {
+              "family": "Alexandria",
+              "style": "Regular",
+              "size": 14,
+              "align": "RIGHT",
+              "vertical": "TOP",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "4:2154",
+        "name": "الدقي / التراس / ترابيزة ١٢",
+        "type": "TEXT",
+        "box": [
+          111.5,
+          690,
+          167,
+          17
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 111.5,
+          "m10": 0,
+          "m11": 1,
+          "m12": 690
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#795D51",
+            "opacity": 1
+          }
+        ],
+        "text": "الدقي / التراس / ترابيزة ١٢",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 14,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2155",
+        "name": "Vector",
+        "type": "VECTOR",
+        "box": [
+          22,
+          744,
+          347,
+          62
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 22,
+          "m10": 0,
+          "m11": 1,
+          "m12": 744
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ]
+      },
+      {
+        "id": "4:2156",
+        "name": "Vector",
+        "type": "VECTOR",
+        "box": [
+          21,
+          740,
+          347,
+          62
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 21,
+          "m10": 0,
+          "m11": 1,
+          "m12": 740
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#FFDA39",
+            "opacity": 1
+          }
+        ],
+        "stroke": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "weight": 2.5,
+        "actions": [
+          {
+            "from": "4:2138",
+            "control": "4:2156",
+            "label": "Vector",
+            "trigger": "ON_CLICK",
+            "to": "4:1915",
+            "navigation": "NAVIGATE"
+          }
+        ]
+      },
+      {
+        "id": "4:2157",
+        "name": "تعديل السلة",
+        "type": "TEXT",
+        "box": [
+          142,
+          759.95,
+          105,
+          21
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 142,
+          "m10": 0,
+          "m11": 1,
+          "m12": 759.95
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "تعديل السلة",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 17,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      }
+    ]
+  }
+}

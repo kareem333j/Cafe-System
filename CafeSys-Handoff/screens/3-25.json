@@ -1,0 +1,1740 @@
+{
+  "id": "3:25",
+  "name": "O04 • محطات التحضير",
+  "page": 1,
+  "pdf": "01-Ordering.pdf",
+  "pdfPage": 19,
+  "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=3-25",
+  "width": 1440,
+  "height": 900,
+  "path": "screens/3-25.json",
+  "labels": [
+    "فنجان ووشّ",
+    "فرع الدقي   •   ٠١",
+    "الطلبات",
+    "التحضير",
+    "التسليم",
+    "الكاشير",
+    "الطاولات",
+    "الشيفتات",
+    "التقارير",
+    "الإعدادات",
+    "أحمد  /  كاشير",
+    "وردية المساء",
+    "محطات التحضير",
+    "السبت  ٢٦ ديسمبر     /     ١٠:٥٧ م",
+    "متصل  •  الصوت مفعّل",
+    "+   طلب يدوي",
+    "‹   رجوع",
+    "طلب  #١٨٤     /     التراس     /     ترابيزة ١٢",
+    "البار",
+    "١ × آيس لاتيه",
+    "وسط  •  سكر واحد  •  شوت",
+    "تلج قليل لو سمحت",
+    "قيد التحضير",
+    "المطبخ",
+    "١ × كرواسون",
+    "بالزبدة",
+    "تقديم على طبق",
+    "قيد التحضير",
+    "اكتمل تحضير الصنفين؟",
+    "راجع الملاحظات قبل تأكيد الجاهزية",
+    "جاهز للتسليم"
+  ],
+  "links": [
+    {
+      "from": "3:25",
+      "control": "3:135",
+      "label": "‹   رجوع",
+      "trigger": "ON_CLICK",
+      "to": "3:24",
+      "navigation": "NAVIGATE",
+      "transition": "DISSOLVE",
+      "durationSeconds": 0.18
+    },
+    {
+      "from": "3:25",
+      "control": "3:158",
+      "label": "جاهز للتسليم",
+      "trigger": "ON_CLICK",
+      "to": "3:26",
+      "navigation": "NAVIGATE",
+      "transition": "DISSOLVE",
+      "durationSeconds": 0.18
+    }
+  ],
+  "layer": {
+    "id": "3:25",
+    "name": "O04 • محطات التحضير",
+    "type": "FRAME",
+    "box": [
+      1550,
+      2080,
+      1440,
+      900
+    ],
+    "transform": {
+      "m00": 1,
+      "m01": 0,
+      "m02": 1550,
+      "m10": 0,
+      "m11": 1,
+      "m12": 2080
+    },
+    "opacity": 1,
+    "fill": [
+      {
+        "type": "SOLID",
+        "color": "#F7F5F0",
+        "opacity": 1
+      }
+    ],
+    "children": [
+      {
+        "id": "3:115",
+        "name": "Navigation / Staff",
+        "type": "INSTANCE",
+        "component": "3:29",
+        "box": [
+          1226,
+          0,
+          214,
+          900
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 1226,
+          "m10": 0,
+          "m11": 1,
+          "m12": 0
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "children": [
+          {
+            "id": "I3:115;3:30",
+            "name": "فنجان ووشّ",
+            "type": "TEXT",
+            "box": [
+              0,
+              26,
+              214,
+              69
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 0,
+              "m10": 0,
+              "m11": 1,
+              "m12": 26
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#FFDA39",
+                "opacity": 1
+              }
+            ],
+            "text": "فنجان ووشّ",
+            "font": {
+              "family": "Lalezar",
+              "style": "Regular",
+              "size": 35,
+              "align": "CENTER",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          },
+          {
+            "id": "I3:115;3:31",
+            "name": "فرع الدقي   •   ٠١",
+            "type": "TEXT",
+            "box": [
+              0,
+              99,
+              214,
+              36
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 0,
+              "m10": 0,
+              "m11": 1,
+              "m12": 99
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#FFF7E6",
+                "opacity": 1
+              }
+            ],
+            "text": "فرع الدقي   •   ٠١",
+            "font": {
+              "family": "Alexandria",
+              "style": "Medium",
+              "size": 15,
+              "align": "CENTER",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          },
+          {
+            "id": "I3:115;3:32",
+            "name": "الطلبات",
+            "type": "TEXT",
+            "box": [
+              14,
+              184,
+              167,
+              48
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 14,
+              "m10": 0,
+              "m11": 1,
+              "m12": 184
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#FFF7E6",
+                "opacity": 1
+              }
+            ],
+            "text": "الطلبات",
+            "font": {
+              "family": "Alexandria",
+              "style": "Bold",
+              "size": 18,
+              "align": "RIGHT",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          },
+          {
+            "id": "I3:115;3:33",
+            "name": "التحضير",
+            "type": "TEXT",
+            "box": [
+              14,
+              248,
+              167,
+              48
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 14,
+              "m10": 0,
+              "m11": 1,
+              "m12": 248
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#FFF7E6",
+                "opacity": 1
+              }
+            ],
+            "text": "التحضير",
+            "font": {
+              "family": "Alexandria",
+              "style": "Bold",
+              "size": 18,
+              "align": "RIGHT",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          },
+          {
+            "id": "I3:115;3:34",
+            "name": "التسليم",
+            "type": "TEXT",
+            "box": [
+              14,
+              312,
+              167,
+              48
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 14,
+              "m10": 0,
+              "m11": 1,
+              "m12": 312
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#FFF7E6",
+                "opacity": 1
+              }
+            ],
+            "text": "التسليم",
+            "font": {
+              "family": "Alexandria",
+              "style": "Bold",
+              "size": 18,
+              "align": "RIGHT",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          },
+          {
+            "id": "I3:115;3:35",
+            "name": "الكاشير",
+            "type": "TEXT",
+            "box": [
+              14,
+              376,
+              167,
+              48
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 14,
+              "m10": 0,
+              "m11": 1,
+              "m12": 376
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#FFF7E6",
+                "opacity": 1
+              }
+            ],
+            "text": "الكاشير",
+            "font": {
+              "family": "Alexandria",
+              "style": "Bold",
+              "size": 18,
+              "align": "RIGHT",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          },
+          {
+            "id": "I3:115;3:36",
+            "name": "الطاولات",
+            "type": "TEXT",
+            "box": [
+              14,
+              440,
+              167,
+              48
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 14,
+              "m10": 0,
+              "m11": 1,
+              "m12": 440
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#FFF7E6",
+                "opacity": 1
+              }
+            ],
+            "text": "الطاولات",
+            "font": {
+              "family": "Alexandria",
+              "style": "Bold",
+              "size": 18,
+              "align": "RIGHT",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          },
+          {
+            "id": "I3:115;3:37",
+            "name": "الشيفتات",
+            "type": "TEXT",
+            "box": [
+              14,
+              504,
+              167,
+              48
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 14,
+              "m10": 0,
+              "m11": 1,
+              "m12": 504
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#FFF7E6",
+                "opacity": 1
+              }
+            ],
+            "text": "الشيفتات",
+            "font": {
+              "family": "Alexandria",
+              "style": "Bold",
+              "size": 18,
+              "align": "RIGHT",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          },
+          {
+            "id": "I3:115;3:38",
+            "name": "التقارير",
+            "type": "TEXT",
+            "box": [
+              14,
+              568,
+              167,
+              48
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 14,
+              "m10": 0,
+              "m11": 1,
+              "m12": 568
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#FFF7E6",
+                "opacity": 1
+              }
+            ],
+            "text": "التقارير",
+            "font": {
+              "family": "Alexandria",
+              "style": "Bold",
+              "size": 18,
+              "align": "RIGHT",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          },
+          {
+            "id": "I3:115;3:39",
+            "name": "الإعدادات",
+            "type": "TEXT",
+            "box": [
+              14,
+              632,
+              167,
+              48
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 14,
+              "m10": 0,
+              "m11": 1,
+              "m12": 632
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#FFF7E6",
+                "opacity": 1
+              }
+            ],
+            "text": "الإعدادات",
+            "font": {
+              "family": "Alexandria",
+              "style": "Bold",
+              "size": 18,
+              "align": "RIGHT",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          },
+          {
+            "id": "I3:115;3:40",
+            "name": "أحمد  /  كاشير",
+            "type": "TEXT",
+            "box": [
+              0,
+              795,
+              214,
+              48
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 0,
+              "m10": 0,
+              "m11": 1,
+              "m12": 795
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#FFF7E6",
+                "opacity": 1
+              }
+            ],
+            "text": "أحمد  /  كاشير",
+            "font": {
+              "family": "Alexandria",
+              "style": "Bold",
+              "size": 16,
+              "align": "CENTER",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          },
+          {
+            "id": "I3:115;3:41",
+            "name": "وردية المساء",
+            "type": "TEXT",
+            "box": [
+              0,
+              841,
+              214,
+              32
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 0,
+              "m10": 0,
+              "m11": 1,
+              "m12": 841
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#FFDA39",
+                "opacity": 1
+              }
+            ],
+            "text": "وردية المساء",
+            "font": {
+              "family": "Alexandria",
+              "style": "Medium",
+              "size": 14,
+              "align": "CENTER",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "3:128",
+        "name": "active",
+        "type": "FRAME",
+        "box": [
+          1429,
+          254,
+          6,
+          36
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 1429,
+          "m10": 0,
+          "m11": 1,
+          "m12": 254
+        },
+        "opacity": 1,
+        "radius": 3,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#FFDA39",
+            "opacity": 1
+          }
+        ]
+      },
+      {
+        "id": "3:129",
+        "name": "محطات التحضير",
+        "type": "TEXT",
+        "box": [
+          640,
+          22,
+          546,
+          66
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 640,
+          "m10": 0,
+          "m11": 1,
+          "m12": 22
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "محطات التحضير",
+        "font": {
+          "family": "Alexandria",
+          "style": "ExtraBold",
+          "size": 37,
+          "align": "RIGHT",
+          "vertical": "CENTER",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "3:130",
+        "name": "السبت  ٢٦ ديسمبر     /     ١٠:٥٧ م",
+        "type": "TEXT",
+        "box": [
+          646,
+          91,
+          538,
+          38
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 646,
+          "m10": 0,
+          "m11": 1,
+          "m12": 91
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#795D51",
+            "opacity": 1
+          }
+        ],
+        "text": "السبت  ٢٦ ديسمبر     /     ١٠:٥٧ م",
+        "font": {
+          "family": "Alexandria",
+          "style": "Medium",
+          "size": 16,
+          "align": "RIGHT",
+          "vertical": "CENTER",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "3:131",
+        "name": "متصل  •  الصوت مفعّل",
+        "type": "FRAME",
+        "box": [
+          31,
+          40,
+          225,
+          54
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 31,
+          "m10": 0,
+          "m11": 1,
+          "m12": 40
+        },
+        "opacity": 1,
+        "radius": 16,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#D6F0E4",
+            "opacity": 1
+          }
+        ],
+        "children": [
+          {
+            "id": "3:132",
+            "name": "متصل  •  الصوت مفعّل",
+            "type": "TEXT",
+            "box": [
+              0,
+              0,
+              225,
+              54
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 0,
+              "m10": 0,
+              "m11": 1,
+              "m12": 0
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#371C19",
+                "opacity": 1
+              }
+            ],
+            "text": "متصل  •  الصوت مفعّل",
+            "font": {
+              "family": "Alexandria",
+              "style": "ExtraBold",
+              "size": 15,
+              "align": "CENTER",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "3:133",
+        "name": "+   طلب يدوي",
+        "type": "FRAME",
+        "box": [
+          272,
+          40,
+          178,
+          54
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 272,
+          "m10": 0,
+          "m11": 1,
+          "m12": 40
+        },
+        "opacity": 1,
+        "radius": 16,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#FFDA39",
+            "opacity": 1
+          }
+        ],
+        "stroke": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "weight": 2,
+        "children": [
+          {
+            "id": "3:134",
+            "name": "+   طلب يدوي",
+            "type": "TEXT",
+            "box": [
+              2,
+              0,
+              174,
+              54
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 2,
+              "m10": 0,
+              "m11": 1,
+              "m12": 0
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#371C19",
+                "opacity": 1
+              }
+            ],
+            "text": "+   طلب يدوي",
+            "font": {
+              "family": "Alexandria",
+              "style": "ExtraBold",
+              "size": 16,
+              "align": "CENTER",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "3:135",
+        "name": "‹   رجوع",
+        "type": "FRAME",
+        "box": [
+          30,
+          160,
+          130,
+          47
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 30,
+          "m10": 0,
+          "m11": 1,
+          "m12": 160
+        },
+        "opacity": 1,
+        "radius": 16,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "stroke": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "weight": 1,
+        "actions": [
+          {
+            "from": "3:25",
+            "control": "3:135",
+            "label": "‹   رجوع",
+            "trigger": "ON_CLICK",
+            "to": "3:24",
+            "navigation": "NAVIGATE",
+            "transition": "DISSOLVE",
+            "durationSeconds": 0.18
+          }
+        ],
+        "children": [
+          {
+            "id": "3:136",
+            "name": "‹   رجوع",
+            "type": "TEXT",
+            "box": [
+              1,
+              0,
+              128,
+              47
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 1,
+              "m10": 0,
+              "m11": 1,
+              "m12": 0
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#371C19",
+                "opacity": 1
+              }
+            ],
+            "text": "‹   رجوع",
+            "font": {
+              "family": "Alexandria",
+              "style": "ExtraBold",
+              "size": 15,
+              "align": "CENTER",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "3:138",
+        "name": "طلب  #١٨٤     /     التراس     /     ترابيزة ١٢",
+        "type": "TEXT",
+        "box": [
+          230,
+          147,
+          951,
+          68
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 230,
+          "m10": 0,
+          "m11": 1,
+          "m12": 147
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "طلب  #١٨٤     /     التراس     /     ترابيزة ١٢",
+        "font": {
+          "family": "Alexandria",
+          "style": "ExtraBold",
+          "size": 25,
+          "align": "RIGHT",
+          "vertical": "CENTER",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "3:139",
+        "name": "البار",
+        "type": "FRAME",
+        "box": [
+          630,
+          250,
+          552,
+          396
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 630,
+          "m10": 0,
+          "m11": 1,
+          "m12": 250
+        },
+        "opacity": 1,
+        "radius": 24,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "children": [
+          {
+            "id": "3:140",
+            "name": "آيس لاتيه",
+            "type": "FRAME",
+            "box": [
+              333,
+              29,
+              190,
+              190
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 333,
+              "m10": 0,
+              "m11": 1,
+              "m12": 29
+            },
+            "opacity": 1,
+            "radius": 18,
+            "fill": [
+              {
+                "type": "IMAGE",
+                "opacity": 1,
+                "mode": "FIT",
+                "image": "assets/latte.png",
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 0,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "3:141",
+            "name": "البار",
+            "type": "TEXT",
+            "box": [
+              22,
+              28,
+              280,
+              38
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 22,
+              "m10": 0,
+              "m11": 1,
+              "m12": 28
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#126452",
+                "opacity": 1
+              }
+            ],
+            "text": "البار",
+            "font": {
+              "family": "Alexandria",
+              "style": "ExtraBold",
+              "size": 18,
+              "align": "RIGHT",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          },
+          {
+            "id": "3:142",
+            "name": "١ × آيس لاتيه",
+            "type": "TEXT",
+            "box": [
+              21,
+              82,
+              280,
+              52
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 21,
+              "m10": 0,
+              "m11": 1,
+              "m12": 82
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#371C19",
+                "opacity": 1
+              }
+            ],
+            "text": "١ × آيس لاتيه",
+            "font": {
+              "family": "Alexandria",
+              "style": "ExtraBold",
+              "size": 26,
+              "align": "RIGHT",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          },
+          {
+            "id": "3:143",
+            "name": "وسط  •  سكر واحد  •  شوت",
+            "type": "TEXT",
+            "box": [
+              20,
+              149,
+              280,
+              46
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 20,
+              "m10": 0,
+              "m11": 1,
+              "m12": 149
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#795D51",
+                "opacity": 1
+              }
+            ],
+            "text": "وسط  •  سكر واحد  •  شوت",
+            "font": {
+              "family": "Alexandria",
+              "style": "Medium",
+              "size": 16,
+              "align": "RIGHT",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          },
+          {
+            "id": "3:144",
+            "name": "divider",
+            "type": "FRAME",
+            "box": [
+              24,
+              245,
+              502,
+              1
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 24,
+              "m10": 0,
+              "m11": 1,
+              "m12": 245
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#EFE8DD",
+                "opacity": 1
+              }
+            ]
+          },
+          {
+            "id": "3:145",
+            "name": "تلج قليل لو سمحت",
+            "type": "TEXT",
+            "box": [
+              27,
+              270,
+              490,
+              54
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 27,
+              "m10": 0,
+              "m11": 1,
+              "m12": 270
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#371C19",
+                "opacity": 1
+              }
+            ],
+            "text": "تلج قليل لو سمحت",
+            "font": {
+              "family": "Alexandria",
+              "style": "Bold",
+              "size": 21,
+              "align": "RIGHT",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          },
+          {
+            "id": "3:146",
+            "name": "قيد التحضير",
+            "type": "TEXT",
+            "box": [
+              20,
+              326,
+              497,
+              44
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 20,
+              "m10": 0,
+              "m11": 1,
+              "m12": 326
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#126452",
+                "opacity": 1
+              }
+            ],
+            "text": "قيد التحضير",
+            "font": {
+              "family": "Alexandria",
+              "style": "ExtraBold",
+              "size": 16,
+              "align": "RIGHT",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "3:147",
+        "name": "المطبخ",
+        "type": "FRAME",
+        "box": [
+          30,
+          250,
+          552,
+          396
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 30,
+          "m10": 0,
+          "m11": 1,
+          "m12": 250
+        },
+        "opacity": 1,
+        "radius": 24,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "children": [
+          {
+            "id": "3:148",
+            "name": "كرواسون",
+            "type": "FRAME",
+            "box": [
+              333,
+              29,
+              190,
+              190
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 333,
+              "m10": 0,
+              "m11": 1,
+              "m12": 29
+            },
+            "opacity": 1,
+            "radius": 18,
+            "fill": [
+              {
+                "type": "IMAGE",
+                "opacity": 1,
+                "mode": "FIT",
+                "image": "assets/croissant.png",
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 0,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "3:149",
+            "name": "المطبخ",
+            "type": "TEXT",
+            "box": [
+              22,
+              28,
+              280,
+              38
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 22,
+              "m10": 0,
+              "m11": 1,
+              "m12": 28
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#126452",
+                "opacity": 1
+              }
+            ],
+            "text": "المطبخ",
+            "font": {
+              "family": "Alexandria",
+              "style": "ExtraBold",
+              "size": 18,
+              "align": "RIGHT",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          },
+          {
+            "id": "3:150",
+            "name": "١ × كرواسون",
+            "type": "TEXT",
+            "box": [
+              21,
+              82,
+              280,
+              52
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 21,
+              "m10": 0,
+              "m11": 1,
+              "m12": 82
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#371C19",
+                "opacity": 1
+              }
+            ],
+            "text": "١ × كرواسون",
+            "font": {
+              "family": "Alexandria",
+              "style": "ExtraBold",
+              "size": 26,
+              "align": "RIGHT",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          },
+          {
+            "id": "3:151",
+            "name": "بالزبدة",
+            "type": "TEXT",
+            "box": [
+              20,
+              149,
+              280,
+              46
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 20,
+              "m10": 0,
+              "m11": 1,
+              "m12": 149
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#795D51",
+                "opacity": 1
+              }
+            ],
+            "text": "بالزبدة",
+            "font": {
+              "family": "Alexandria",
+              "style": "Medium",
+              "size": 16,
+              "align": "RIGHT",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          },
+          {
+            "id": "3:152",
+            "name": "divider",
+            "type": "FRAME",
+            "box": [
+              24,
+              245,
+              502,
+              1
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 24,
+              "m10": 0,
+              "m11": 1,
+              "m12": 245
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#EFE8DD",
+                "opacity": 1
+              }
+            ]
+          },
+          {
+            "id": "3:153",
+            "name": "تقديم على طبق",
+            "type": "TEXT",
+            "box": [
+              27,
+              270,
+              490,
+              54
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 27,
+              "m10": 0,
+              "m11": 1,
+              "m12": 270
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#371C19",
+                "opacity": 1
+              }
+            ],
+            "text": "تقديم على طبق",
+            "font": {
+              "family": "Alexandria",
+              "style": "Bold",
+              "size": 21,
+              "align": "RIGHT",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          },
+          {
+            "id": "3:154",
+            "name": "قيد التحضير",
+            "type": "TEXT",
+            "box": [
+              20,
+              326,
+              497,
+              44
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 20,
+              "m10": 0,
+              "m11": 1,
+              "m12": 326
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#126452",
+                "opacity": 1
+              }
+            ],
+            "text": "قيد التحضير",
+            "font": {
+              "family": "Alexandria",
+              "style": "ExtraBold",
+              "size": 16,
+              "align": "RIGHT",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "3:155",
+        "name": "الإجراء",
+        "type": "FRAME",
+        "box": [
+          30,
+          689,
+          1152,
+          148
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 30,
+          "m10": 0,
+          "m11": 1,
+          "m12": 689
+        },
+        "opacity": 1,
+        "radius": 22,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "children": [
+          {
+            "id": "3:156",
+            "name": "اكتمل تحضير الصنفين؟",
+            "type": "TEXT",
+            "box": [
+              490,
+              23,
+              622,
+              58
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 490,
+              "m10": 0,
+              "m11": 1,
+              "m12": 23
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#FFF7E6",
+                "opacity": 1
+              }
+            ],
+            "text": "اكتمل تحضير الصنفين؟",
+            "font": {
+              "family": "Alexandria",
+              "style": "ExtraBold",
+              "size": 26,
+              "align": "RIGHT",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          },
+          {
+            "id": "3:157",
+            "name": "راجع الملاحظات قبل تأكيد الجاهزية",
+            "type": "TEXT",
+            "box": [
+              420,
+              79,
+              692,
+              39
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 420,
+              "m10": 0,
+              "m11": 1,
+              "m12": 79
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#FFF7E6",
+                "opacity": 1
+              }
+            ],
+            "text": "راجع الملاحظات قبل تأكيد الجاهزية",
+            "font": {
+              "family": "Alexandria",
+              "style": "Medium",
+              "size": 17,
+              "align": "RIGHT",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          },
+          {
+            "id": "3:158",
+            "name": "جاهز للتسليم",
+            "type": "FRAME",
+            "box": [
+              30,
+              38,
+              363,
+              72
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 30,
+              "m10": 0,
+              "m11": 1,
+              "m12": 38
+            },
+            "opacity": 1,
+            "radius": 16,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#FFDA39",
+                "opacity": 1
+              }
+            ],
+            "actions": [
+              {
+                "from": "3:25",
+                "control": "3:158",
+                "label": "جاهز للتسليم",
+                "trigger": "ON_CLICK",
+                "to": "3:26",
+                "navigation": "NAVIGATE",
+                "transition": "DISSOLVE",
+                "durationSeconds": 0.18
+              }
+            ],
+            "children": [
+              {
+                "id": "3:159",
+                "name": "جاهز للتسليم",
+                "type": "TEXT",
+                "box": [
+                  0,
+                  0,
+                  363,
+                  72
+                ],
+                "transform": {
+                  "m00": 1,
+                  "m01": 0,
+                  "m02": 0,
+                  "m10": 0,
+                  "m11": 1,
+                  "m12": 0
+                },
+                "opacity": 1,
+                "fill": [
+                  {
+                    "type": "SOLID",
+                    "color": "#371C19",
+                    "opacity": 1
+                  }
+                ],
+                "text": "جاهز للتسليم",
+                "font": {
+                  "family": "Alexandria",
+                  "style": "ExtraBold",
+                  "size": 19,
+                  "align": "CENTER",
+                  "vertical": "CENTER",
+                  "lineHeight": {
+                    "value": 100,
+                    "units": "PERCENT"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+node_modules/
+dist/
+coverage/
+.next/
+.vite/
+.turbo/
+.cache/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+*.log
+playwright-report/
+test-results/
+.terraform/
+*.tfstate*
+*.tfvars
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+# Local design archives. Keep the handoff index and JSON files available for CI.
+/CafeSys-*.zip
+/CafeSys-Handoff/*.fig
+/CafeSys-Handoff/*.pdf

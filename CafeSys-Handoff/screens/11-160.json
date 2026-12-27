@@ -1,0 +1,461 @@
+{
+  "id": "11:160",
+  "name": "S04 • الاتصال قطع",
+  "page": 3,
+  "pdf": "03-Customer.pdf",
+  "pdfPage": 8,
+  "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=11-160",
+  "width": 390,
+  "height": 844,
+  "flow": "فقد الاتصال • إعادة المحاولة",
+  "path": "screens/11-160.json",
+  "labels": [
+    "فنجان ووشّ",
+    "ترابيزة",
+    "١٢",
+    "الدقي   /   التراس",
+    "فنجان ووشّ   •   طلب من الترابيزة",
+    "الاتصال قطع",
+    "مقدرناش نتأكد من جلستك. جرّب تاني",
+    "حاول تاني"
+  ],
+  "links": [
+    {
+      "from": "11:160",
+      "control": "11:238",
+      "label": "حاول تاني",
+      "trigger": "ON_CLICK",
+      "to": "5:4636",
+      "navigation": "NAVIGATE",
+      "transition": "INSTANT_TRANSITION"
+    }
+  ],
+  "layer": {
+    "id": "11:160",
+    "name": "S04 • الاتصال قطع",
+    "type": "FRAME",
+    "box": [
+      5234,
+      -1023,
+      390,
+      844
+    ],
+    "transform": {
+      "m00": 1,
+      "m01": 0,
+      "m02": 5234,
+      "m10": 0,
+      "m11": 1,
+      "m12": -1023
+    },
+    "opacity": 1,
+    "fill": [
+      {
+        "type": "SOLID",
+        "color": "#FFF8E9",
+        "opacity": 1
+      }
+    ],
+    "children": [
+      {
+        "id": "11:181",
+        "name": "فنجان ووشّ",
+        "type": "TEXT",
+        "box": [
+          14,
+          34,
+          362,
+          48
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 14,
+          "m10": 0,
+          "m11": 1,
+          "m12": 34
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#361E1C",
+            "opacity": 1
+          }
+        ],
+        "text": "فنجان ووشّ",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 25,
+          "align": "CENTER",
+          "vertical": "CENTER",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "11:182",
+        "name": "Table",
+        "type": "FRAME",
+        "box": [
+          22,
+          110,
+          346,
+          158
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 22,
+          "m10": 0,
+          "m11": 1,
+          "m12": 110
+        },
+        "opacity": 1,
+        "radius": 19,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#361E1C",
+            "opacity": 1
+          }
+        ],
+        "stroke": [
+          {
+            "type": "SOLID",
+            "color": "#361E1C",
+            "opacity": 1
+          }
+        ],
+        "weight": 2,
+        "children": [
+          {
+            "id": "11:183",
+            "name": "ترابيزة",
+            "type": "TEXT",
+            "box": [
+              14,
+              20,
+              318,
+              48
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 14,
+              "m10": 0,
+              "m11": 1,
+              "m12": 20
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#FFF8E9",
+                "opacity": 1
+              }
+            ],
+            "text": "ترابيزة",
+            "font": {
+              "family": "Alexandria",
+              "style": "Bold",
+              "size": 19,
+              "align": "CENTER",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          },
+          {
+            "id": "11:184",
+            "name": "١٢",
+            "type": "TEXT",
+            "box": [
+              14,
+              59,
+              318,
+              76
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 14,
+              "m10": 0,
+              "m11": 1,
+              "m12": 59
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#FFDB39",
+                "opacity": 1
+              }
+            ],
+            "text": "١٢",
+            "font": {
+              "family": "Alexandria",
+              "style": "Bold",
+              "size": 48,
+              "align": "CENTER",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "11:185",
+        "name": "الدقي / التراس",
+        "type": "TEXT",
+        "box": [
+          14,
+          277,
+          362,
+          48
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 14,
+          "m10": 0,
+          "m11": 1,
+          "m12": 277
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#361E1C",
+            "opacity": 1
+          }
+        ],
+        "text": "الدقي   /   التراس",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 16,
+          "align": "CENTER",
+          "vertical": "CENTER",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "11:186",
+        "name": "فنجان ووشّ • طلب من الترابيزة",
+        "type": "TEXT",
+        "box": [
+          14,
+          769,
+          362,
+          48
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 14,
+          "m10": 0,
+          "m11": 1,
+          "m12": 769
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#361E1C",
+            "opacity": 1
+          }
+        ],
+        "text": "فنجان ووشّ   •   طلب من الترابيزة",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 13,
+          "align": "CENTER",
+          "vertical": "CENTER",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "11:236",
+        "name": "الاتصال قطع",
+        "type": "TEXT",
+        "box": [
+          14,
+          358,
+          362,
+          48
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 14,
+          "m10": 0,
+          "m11": 1,
+          "m12": 358
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#361E1C",
+            "opacity": 1
+          }
+        ],
+        "text": "الاتصال قطع",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 28,
+          "align": "CENTER",
+          "vertical": "CENTER",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "11:237",
+        "name": "مقدرناش نتأكد من جلستك. جرّب تاني",
+        "type": "TEXT",
+        "box": [
+          14,
+          426,
+          362,
+          48
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 14,
+          "m10": 0,
+          "m11": 1,
+          "m12": 426
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#361E1C",
+            "opacity": 1
+          }
+        ],
+        "text": "مقدرناش نتأكد من جلستك. جرّب تاني",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 16,
+          "align": "CENTER",
+          "vertical": "CENTER",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "11:238",
+        "name": "حاول تاني",
+        "type": "FRAME",
+        "box": [
+          22,
+          555,
+          346,
+          65
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 22,
+          "m10": 0,
+          "m11": 1,
+          "m12": 555
+        },
+        "opacity": 1,
+        "radius": 19,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#FFDB39",
+            "opacity": 1
+          }
+        ],
+        "stroke": [
+          {
+            "type": "SOLID",
+            "color": "#361E1C",
+            "opacity": 1
+          }
+        ],
+        "weight": 2,
+        "actions": [
+          {
+            "from": "11:160",
+            "control": "11:238",
+            "label": "حاول تاني",
+            "trigger": "ON_CLICK",
+            "to": "5:4636",
+            "navigation": "NAVIGATE",
+            "transition": "INSTANT_TRANSITION"
+          }
+        ],
+        "children": [
+          {
+            "id": "11:239",
+            "name": "حاول تاني",
+            "type": "TEXT",
+            "box": [
+              14,
+              0,
+              318,
+              65
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 14,
+              "m10": 0,
+              "m11": 1,
+              "m12": 0
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#361E1C",
+                "opacity": 1
+              }
+            ],
+            "text": "حاول تاني",
+            "font": {
+              "family": "Alexandria",
+              "style": "Bold",
+              "size": 18,
+              "align": "CENTER",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

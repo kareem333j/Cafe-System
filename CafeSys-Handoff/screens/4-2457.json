@@ -1,0 +1,610 @@
+{
+  "id": "4:2457",
+  "name": "T02 • تذكرة البار",
+  "page": 3,
+  "pdf": "03-Customer.pdf",
+  "pdfPage": 54,
+  "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2457",
+  "width": 390,
+  "height": 844,
+  "path": "screens/4-2457.json",
+  "labels": [
+    "فنجان ووشّ",
+    "البار / طلب ١٨٤",
+    "ترابيزة ١٢ • التراس",
+    "١٠:٥٧ مساءً",
+    "ــــــــــــــــــــــــــ",
+    "١ × آيس لاتيه",
+    "الحجم / وسط",
+    "سكر واحد",
+    "شوت إضافي",
+    "تلج قليل لو سمحت",
+    "ــــــــــــــــــــــــــ",
+    "تسليم للنادل",
+    "T02 • تذكرة البار"
+  ],
+  "links": [],
+  "layer": {
+    "id": "4:2457",
+    "name": "T02 • تذكرة البار",
+    "type": "FRAME",
+    "box": [
+      1848,
+      2748,
+      390,
+      844
+    ],
+    "transform": {
+      "m00": 1,
+      "m01": 0,
+      "m02": 1848,
+      "m10": 0,
+      "m11": 1,
+      "m12": 2748
+    },
+    "opacity": 1,
+    "children": [
+      {
+        "id": "4:2458",
+        "name": "Vector",
+        "type": "VECTOR",
+        "box": [
+          0,
+          0,
+          390,
+          844
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 0,
+          "m10": 0,
+          "m11": 1,
+          "m12": 0
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#EEE8DF",
+            "opacity": 1
+          }
+        ]
+      },
+      {
+        "id": "4:2459",
+        "name": "Vector",
+        "type": "VECTOR",
+        "box": [
+          43,
+          75,
+          304,
+          675
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 43,
+          "m10": 0,
+          "m11": 1,
+          "m12": 75
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ]
+      },
+      {
+        "id": "4:2460",
+        "name": "فنجان ووشّ",
+        "type": "TEXT",
+        "box": [
+          132.5,
+          110,
+          125,
+          26
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 132.5,
+          "m10": 0,
+          "m11": 1,
+          "m12": 110
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "فنجان ووشّ",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 21,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2461",
+        "name": "البار / طلب ١٨٤",
+        "type": "TEXT",
+        "box": [
+          142,
+          170,
+          106,
+          18
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 142,
+          "m10": 0,
+          "m11": 1,
+          "m12": 170
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "البار / طلب ١٨٤",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 15,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2462",
+        "name": "ترابيزة ١٢ • التراس",
+        "type": "TEXT",
+        "box": [
+          141.5,
+          214,
+          107,
+          18
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 141.5,
+          "m10": 0,
+          "m11": 1,
+          "m12": 214
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "ترابيزة ١٢ • التراس",
+        "font": {
+          "family": "Alexandria",
+          "style": "Regular",
+          "size": 15,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2463",
+        "name": "١٠:٥٧ مساءً",
+        "type": "TEXT",
+        "box": [
+          157.5,
+          258,
+          75,
+          18
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 157.5,
+          "m10": 0,
+          "m11": 1,
+          "m12": 258
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "١٠:٥٧ مساءً",
+        "font": {
+          "family": "Alexandria",
+          "style": "Regular",
+          "size": 15,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2464",
+        "name": "ــــــــــــــــــــــــــ",
+        "type": "TEXT",
+        "box": [
+          161,
+          302,
+          68,
+          18
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 161,
+          "m10": 0,
+          "m11": 1,
+          "m12": 302
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "ــــــــــــــــــــــــــ",
+        "font": {
+          "family": "Alexandria",
+          "style": "Regular",
+          "size": 15,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2465",
+        "name": "١ × آيس لاتيه",
+        "type": "TEXT",
+        "box": [
+          153,
+          346,
+          84,
+          18
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 153,
+          "m10": 0,
+          "m11": 1,
+          "m12": 346
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "١ × آيس لاتيه",
+        "font": {
+          "family": "Alexandria",
+          "style": "Regular",
+          "size": 15,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2466",
+        "name": "الحجم / وسط",
+        "type": "TEXT",
+        "box": [
+          151.5,
+          390,
+          87,
+          18
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 151.5,
+          "m10": 0,
+          "m11": 1,
+          "m12": 390
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "الحجم / وسط",
+        "font": {
+          "family": "Alexandria",
+          "style": "Regular",
+          "size": 15,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2467",
+        "name": "سكر واحد",
+        "type": "TEXT",
+        "box": [
+          164,
+          434,
+          62,
+          18
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 164,
+          "m10": 0,
+          "m11": 1,
+          "m12": 434
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "سكر واحد",
+        "font": {
+          "family": "Alexandria",
+          "style": "Regular",
+          "size": 15,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2468",
+        "name": "شوت إضافي",
+        "type": "TEXT",
+        "box": [
+          152,
+          478,
+          86,
+          18
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 152,
+          "m10": 0,
+          "m11": 1,
+          "m12": 478
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "شوت إضافي",
+        "font": {
+          "family": "Alexandria",
+          "style": "Regular",
+          "size": 15,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2469",
+        "name": "تلج قليل لو سمحت",
+        "type": "TEXT",
+        "box": [
+          131,
+          522,
+          128,
+          18
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 131,
+          "m10": 0,
+          "m11": 1,
+          "m12": 522
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "تلج قليل لو سمحت",
+        "font": {
+          "family": "Alexandria",
+          "style": "Regular",
+          "size": 15,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2470",
+        "name": "ــــــــــــــــــــــــــ",
+        "type": "TEXT",
+        "box": [
+          161,
+          566,
+          68,
+          18
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 161,
+          "m10": 0,
+          "m11": 1,
+          "m12": 566
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "ــــــــــــــــــــــــــ",
+        "font": {
+          "family": "Alexandria",
+          "style": "Regular",
+          "size": 15,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2471",
+        "name": "تسليم للنادل",
+        "type": "TEXT",
+        "box": [
+          152.5,
+          610,
+          85,
+          18
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 152.5,
+          "m10": 0,
+          "m11": 1,
+          "m12": 610
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "تسليم للنادل",
+        "font": {
+          "family": "Alexandria",
+          "style": "Regular",
+          "size": 15,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2472",
+        "name": "T02 • تذكرة البار",
+        "type": "TEXT",
+        "box": [
+          139,
+          790,
+          112,
+          18
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 139,
+          "m10": 0,
+          "m11": 1,
+          "m12": 790
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "T02 • تذكرة البار",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 15,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,3133 @@
+{
+  "snapshot": "2026-12-27",
+  "file": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL",
+  "coordinates": "Figma px. box = [x,y,width,height] in parent space. Root x,y in canvas. Text in logical order. See .fig for full paths and effects.",
+  "pageNumbers": "1-based within each named PDF",
+  "pages": [
+    {
+      "id": "0:1",
+      "name": "01   /   فنجان ووشّ     •     تجربة الطلب",
+      "pdf": "01-Ordering.pdf",
+      "count": 62
+    },
+    {
+      "id": "4:72",
+      "name": "02  /  الإدارة والتشغيل",
+      "pdf": "02-Operations.pdf",
+      "count": 30
+    },
+    {
+      "id": "4:1873",
+      "name": "03  /  العميل والخدمة والطباعة",
+      "pdf": "03-Customer.pdf",
+      "count": 118
+    }
+  ],
+  "entryPoints": [
+    "11:157",
+    "11:161",
+    "11:162",
+    "12:375",
+    "12:376",
+    "4:2967",
+    "12:4270",
+    "4:3759",
+    "12:4492",
+    "12:4382",
+    "5:4636",
+    "6:5564"
+  ],
+  "screens": [
+    {
+      "id": "1:15",
+      "name": "C01 • كود خاص | ترابيزة ثابتة",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 1,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=1-15",
+      "width": 390,
+      "height": 844,
+      "flow": "كود خاص • ترابيزة ثابتة",
+      "path": "screens/1-15.json",
+      "linkCount": 1,
+      "targets": [
+        "1:16"
+      ]
+    },
+    {
+      "id": "1:16",
+      "name": "C04 • المنيو",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 2,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=1-16",
+      "width": 390,
+      "height": 844,
+      "path": "screens/1-16.json",
+      "linkCount": 3,
+      "targets": [
+        "1:17",
+        "1:17",
+        "1:17"
+      ]
+    },
+    {
+      "id": "1:17",
+      "name": "C06 • آيس لاتيه",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 3,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=1-17",
+      "width": 390,
+      "height": 844,
+      "path": "screens/1-17.json",
+      "linkCount": 2,
+      "targets": [
+        "1:16",
+        "1:18"
+      ]
+    },
+    {
+      "id": "1:18",
+      "name": "C08 • السلة",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 4,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=1-18",
+      "width": 390,
+      "height": 844,
+      "path": "screens/1-18.json",
+      "linkCount": 3,
+      "targets": [
+        "1:17",
+        "2:152",
+        "2:368"
+      ]
+    },
+    {
+      "id": "1:19",
+      "name": "C10 • تسجيل الدخول",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 5,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=1-19",
+      "width": 390,
+      "height": 844,
+      "path": "screens/1-19.json",
+      "linkCount": 2,
+      "targets": [
+        "2:152",
+        "1:20"
+      ]
+    },
+    {
+      "id": "1:20",
+      "name": "C13 • مراجعة",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 6,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=1-20",
+      "width": 390,
+      "height": 844,
+      "path": "screens/1-20.json",
+      "linkCount": 2,
+      "targets": [
+        "2:152",
+        "1:21"
+      ]
+    },
+    {
+      "id": "1:21",
+      "name": "C15 • تتبع الطلب",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 7,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=1-21",
+      "width": 390,
+      "height": 844,
+      "path": "screens/1-21.json",
+      "linkCount": 2,
+      "targets": [
+        "1:16",
+        "1:16"
+      ]
+    },
+    {
+      "id": "1:2",
+      "name": "Photography / 0",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 8,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=1-2",
+      "width": 500,
+      "height": 500,
+      "path": "screens/1-2.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "1:4",
+      "name": "Photography / 1",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 9,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=1-4",
+      "width": 500,
+      "height": 500,
+      "path": "screens/1-4.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "1:3",
+      "name": "Photography / 2",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 10,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=1-3",
+      "width": 500,
+      "height": 500,
+      "path": "screens/1-3.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "1:5",
+      "name": "Photography / 3",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 11,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=1-5",
+      "width": 500,
+      "height": 500,
+      "path": "screens/1-5.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "1:22",
+      "name": "C02 • كود عام | الترابيزات المتاحة",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 12,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=1-22",
+      "width": 390,
+      "height": 844,
+      "flow": "كود عام • اختار ترابيزتك",
+      "path": "screens/1-22.json",
+      "linkCount": 4,
+      "targets": [
+        "12:2261",
+        "12:2757",
+        "12:3253",
+        "12:3749"
+      ]
+    },
+    {
+      "id": "2:152",
+      "name": "C09 • بعد الإضافة",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 13,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=2-152",
+      "width": 390,
+      "height": 844,
+      "path": "screens/2-152.json",
+      "linkCount": 3,
+      "targets": [
+        "1:17",
+        "1:18",
+        "1:19"
+      ]
+    },
+    {
+      "id": "2:368",
+      "name": "C10 • تسجيل الدخول / ٧٠",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 14,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=2-368",
+      "width": 390,
+      "height": 844,
+      "path": "screens/2-368.json",
+      "linkCount": 2,
+      "targets": [
+        "1:18",
+        "2:425"
+      ]
+    },
+    {
+      "id": "2:425",
+      "name": "C13 • مراجعة / ٧٠",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 15,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=2-425",
+      "width": 390,
+      "height": 844,
+      "path": "screens/2-425.json",
+      "linkCount": 2,
+      "targets": [
+        "1:18",
+        "2:456"
+      ]
+    },
+    {
+      "id": "2:456",
+      "name": "C15 • تتبع الطلب / ٧٠",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 16,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=2-456",
+      "width": 390,
+      "height": 844,
+      "path": "screens/2-456.json",
+      "linkCount": 2,
+      "targets": [
+        "1:16",
+        "1:16"
+      ]
+    },
+    {
+      "id": "1:26",
+      "name": "Mascot • فنجان",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 17,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=1-26",
+      "width": 300,
+      "height": 300,
+      "path": "screens/1-26.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "3:24",
+      "name": "O02 • الطلبات الحية",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 18,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=3-24",
+      "width": 1440,
+      "height": 900,
+      "flow": "03 • الكاشير | الطلب ١٨٤",
+      "path": "screens/3-24.json",
+      "linkCount": 1,
+      "targets": [
+        "3:25"
+      ]
+    },
+    {
+      "id": "3:25",
+      "name": "O04 • محطات التحضير",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 19,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=3-25",
+      "width": 1440,
+      "height": 900,
+      "path": "screens/3-25.json",
+      "linkCount": 2,
+      "targets": [
+        "3:24",
+        "3:26"
+      ]
+    },
+    {
+      "id": "3:26",
+      "name": "O06 • التسليم",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 20,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=3-26",
+      "width": 1440,
+      "height": 900,
+      "path": "screens/3-26.json",
+      "linkCount": 2,
+      "targets": [
+        "3:25",
+        "3:27"
+      ]
+    },
+    {
+      "id": "3:27",
+      "name": "O09 • تحصيل الحساب",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 21,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=3-27",
+      "width": 1440,
+      "height": 900,
+      "path": "screens/3-27.json",
+      "linkCount": 2,
+      "targets": [
+        "3:26",
+        "3:28"
+      ]
+    },
+    {
+      "id": "3:28",
+      "name": "Print • إيصال ٨٠ مم",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 22,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=3-28",
+      "width": 304,
+      "height": 675,
+      "path": "screens/3-28.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:2261",
+      "name": "عام ١ / C04 • المنيو",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 23,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-2261",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-2261.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:2365",
+      "name": "عام ١ / C06 • آيس لاتيه",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 24,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-2365",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-2365.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:2401",
+      "name": "عام ١ / C08 • السلة",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 25,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-2401",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-2401.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:2427",
+      "name": "عام ١ / C09 • بعد الإضافة",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 26,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-2427",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-2427.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:2455",
+      "name": "عام ١ / C10 • تسجيل الدخول / ٧٠",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 27,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-2455",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-2455.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:2512",
+      "name": "عام ١ / C10 • تسجيل الدخول",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 28,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-2512",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-2512.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:2569",
+      "name": "عام ١ / C13 • مراجعة / ٧٠",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 29,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-2569",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-2569.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:2594",
+      "name": "عام ١ / C13 • مراجعة",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 30,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-2594",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-2594.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:2625",
+      "name": "عام ١ / C15 • تتبع الطلب / ٧٠",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 31,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-2625",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-2625.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:2691",
+      "name": "عام ١ / C15 • تتبع الطلب",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 32,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-2691",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-2691.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:2757",
+      "name": "عام ٦ / C04 • المنيو",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 33,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-2757",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-2757.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:2861",
+      "name": "عام ٦ / C06 • آيس لاتيه",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 34,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-2861",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-2861.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:2897",
+      "name": "عام ٦ / C08 • السلة",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 35,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-2897",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-2897.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:2923",
+      "name": "عام ٦ / C09 • بعد الإضافة",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 36,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-2923",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-2923.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:2951",
+      "name": "عام ٦ / C10 • تسجيل الدخول / ٧٠",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 37,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-2951",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-2951.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:3008",
+      "name": "عام ٦ / C10 • تسجيل الدخول",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 38,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-3008",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-3008.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:3065",
+      "name": "عام ٦ / C13 • مراجعة / ٧٠",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 39,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-3065",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-3065.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:3090",
+      "name": "عام ٦ / C13 • مراجعة",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 40,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-3090",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-3090.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:3121",
+      "name": "عام ٦ / C15 • تتبع الطلب / ٧٠",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 41,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-3121",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-3121.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:3187",
+      "name": "عام ٦ / C15 • تتبع الطلب",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 42,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-3187",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-3187.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:3253",
+      "name": "عام ٨ / C04 • المنيو",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 43,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-3253",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-3253.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:3357",
+      "name": "عام ٨ / C06 • آيس لاتيه",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 44,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-3357",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-3357.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:3393",
+      "name": "عام ٨ / C08 • السلة",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 45,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-3393",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-3393.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:3419",
+      "name": "عام ٨ / C09 • بعد الإضافة",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 46,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-3419",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-3419.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:3447",
+      "name": "عام ٨ / C10 • تسجيل الدخول / ٧٠",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 47,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-3447",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-3447.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:3504",
+      "name": "عام ٨ / C10 • تسجيل الدخول",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 48,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-3504",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-3504.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:3561",
+      "name": "عام ٨ / C13 • مراجعة / ٧٠",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 49,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-3561",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-3561.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:3586",
+      "name": "عام ٨ / C13 • مراجعة",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 50,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-3586",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-3586.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:3617",
+      "name": "عام ٨ / C15 • تتبع الطلب / ٧٠",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 51,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-3617",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-3617.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:3683",
+      "name": "عام ٨ / C15 • تتبع الطلب",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 52,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-3683",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-3683.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:3749",
+      "name": "عام ١٠ / C04 • المنيو",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 53,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-3749",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-3749.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:3853",
+      "name": "عام ١٠ / C06 • آيس لاتيه",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 54,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-3853",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-3853.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:3889",
+      "name": "عام ١٠ / C08 • السلة",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 55,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-3889",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-3889.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:3915",
+      "name": "عام ١٠ / C09 • بعد الإضافة",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 56,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-3915",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-3915.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:3943",
+      "name": "عام ١٠ / C10 • تسجيل الدخول / ٧٠",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 57,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-3943",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-3943.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:4000",
+      "name": "عام ١٠ / C10 • تسجيل الدخول",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 58,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-4000",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-4000.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:4057",
+      "name": "عام ١٠ / C13 • مراجعة / ٧٠",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 59,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-4057",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-4057.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:4082",
+      "name": "عام ١٠ / C13 • مراجعة",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 60,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-4082",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-4082.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:4113",
+      "name": "عام ١٠ / C15 • تتبع الطلب / ٧٠",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 61,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-4113",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-4113.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:4179",
+      "name": "عام ١٠ / C15 • تتبع الطلب",
+      "page": 1,
+      "pdf": "01-Ordering.pdf",
+      "pdfPage": 62,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-4179",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-4179.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:2515",
+      "name": "M00 • نظرة عامة",
+      "page": 2,
+      "pdf": "02-Operations.pdf",
+      "pdfPage": 1,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2515",
+      "width": 1440,
+      "height": 900,
+      "path": "screens/4-2515.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:2631",
+      "name": "M01 • إعداد الفرع",
+      "page": 2,
+      "pdf": "02-Operations.pdf",
+      "pdfPage": 2,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2631",
+      "width": 1440,
+      "height": 900,
+      "path": "screens/4-2631.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:2705",
+      "name": "M02 • إدارة المنيو",
+      "page": 2,
+      "pdf": "02-Operations.pdf",
+      "pdfPage": 3,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2705",
+      "width": 1440,
+      "height": 900,
+      "flow": "Flow 1",
+      "path": "screens/4-2705.json",
+      "linkCount": 1,
+      "targets": [
+        "4:2803"
+      ]
+    },
+    {
+      "id": "4:2803",
+      "name": "M02b • تعديل آيس لاتيه",
+      "page": 2,
+      "pdf": "02-Operations.pdf",
+      "pdfPage": 4,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2803",
+      "width": 1440,
+      "height": 900,
+      "path": "screens/4-2803.json",
+      "linkCount": 1,
+      "targets": [
+        "4:2877"
+      ]
+    },
+    {
+      "id": "4:2877",
+      "name": "M03 • مراجعة النشر",
+      "page": 2,
+      "pdf": "02-Operations.pdf",
+      "pdfPage": 5,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2877",
+      "width": 1440,
+      "height": 900,
+      "path": "screens/4-2877.json",
+      "linkCount": 1,
+      "targets": [
+        "4:2705"
+      ]
+    },
+    {
+      "id": "4:2967",
+      "name": "M04 • أكواد الطاولات",
+      "page": 2,
+      "pdf": "02-Operations.pdf",
+      "pdfPage": 6,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2967",
+      "width": 1440,
+      "height": 900,
+      "flow": "المدير • طريقة تحديد الطاولة",
+      "path": "screens/4-2967.json",
+      "linkCount": 1,
+      "targets": [
+        "12:4270"
+      ]
+    },
+    {
+      "id": "4:3079",
+      "name": "M05 • صلاحيات الفريق",
+      "page": 2,
+      "pdf": "02-Operations.pdf",
+      "pdfPage": 7,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-3079",
+      "width": 1440,
+      "height": 900,
+      "flow": "Flow 2",
+      "path": "screens/4-3079.json",
+      "linkCount": 1,
+      "targets": [
+        "4:4400"
+      ]
+    },
+    {
+      "id": "4:3181",
+      "name": "M06 • قواعد الولاء",
+      "page": 2,
+      "pdf": "02-Operations.pdf",
+      "pdfPage": 8,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-3181",
+      "width": 1440,
+      "height": 900,
+      "path": "screens/4-3181.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:3255",
+      "name": "M07 • تقرير المبيعات",
+      "page": 2,
+      "pdf": "02-Operations.pdf",
+      "pdfPage": 9,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-3255",
+      "width": 1440,
+      "height": 900,
+      "path": "screens/4-3255.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:3358",
+      "name": "M08 • إعدادات الخدمة",
+      "page": 2,
+      "pdf": "02-Operations.pdf",
+      "pdfPage": 10,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-3358",
+      "width": 1440,
+      "height": 900,
+      "path": "screens/4-3358.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:3432",
+      "name": "M09 • سجل النشاط",
+      "page": 2,
+      "pdf": "02-Operations.pdf",
+      "pdfPage": 11,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-3432",
+      "width": 1440,
+      "height": 900,
+      "path": "screens/4-3432.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:3522",
+      "name": "O01 • فتح الوردية",
+      "page": 2,
+      "pdf": "02-Operations.pdf",
+      "pdfPage": 12,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-3522",
+      "width": 1440,
+      "height": 900,
+      "path": "screens/4-3522.json",
+      "linkCount": 1,
+      "targets": [
+        "4:3759"
+      ]
+    },
+    {
+      "id": "4:3588",
+      "name": "O03 • مراجعة الطلب ١٨٤",
+      "page": 2,
+      "pdf": "02-Operations.pdf",
+      "pdfPage": 13,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-3588",
+      "width": 1440,
+      "height": 900,
+      "flow": "Flow 3",
+      "path": "screens/4-3588.json",
+      "linkCount": 1,
+      "targets": [
+        "4:3660"
+      ]
+    },
+    {
+      "id": "4:3660",
+      "name": "O05 • تجميع الطلبات",
+      "page": 2,
+      "pdf": "02-Operations.pdf",
+      "pdfPage": 14,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-3660",
+      "width": 1440,
+      "height": 900,
+      "path": "screens/4-3660.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:3759",
+      "name": "O07 • خريطة الصالة",
+      "page": 2,
+      "pdf": "02-Operations.pdf",
+      "pdfPage": 15,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-3759",
+      "width": 1440,
+      "height": 900,
+      "flow": "الكاشير • إقفال الزيارة",
+      "path": "screens/4-3759.json",
+      "linkCount": 3,
+      "targets": [
+        "4:3869",
+        "12:4492",
+        "12:4638"
+      ]
+    },
+    {
+      "id": "4:3869",
+      "name": "O08 • طلب يدوي",
+      "page": 2,
+      "pdf": "02-Operations.pdf",
+      "pdfPage": 16,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-3869",
+      "width": 1440,
+      "height": 900,
+      "path": "screens/4-3869.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:3952",
+      "name": "O10 • استرداد مبلغ",
+      "page": 2,
+      "pdf": "02-Operations.pdf",
+      "pdfPage": 17,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-3952",
+      "width": 1440,
+      "height": 900,
+      "path": "screens/4-3952.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:4021",
+      "name": "O11 • إقفال الوردية",
+      "page": 2,
+      "pdf": "02-Operations.pdf",
+      "pdfPage": 18,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-4021",
+      "width": 1440,
+      "height": 900,
+      "path": "screens/4-4021.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:4093",
+      "name": "O12 • مركز الأعطال",
+      "page": 2,
+      "pdf": "02-Operations.pdf",
+      "pdfPage": 19,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-4093",
+      "width": 1440,
+      "height": 900,
+      "path": "screens/4-4093.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:4175",
+      "name": "P01 • إدارة المنشآت",
+      "page": 2,
+      "pdf": "02-Operations.pdf",
+      "pdfPage": 20,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-4175",
+      "width": 1440,
+      "height": 900,
+      "path": "screens/4-4175.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:4247",
+      "name": "P02 • وصول الدعم المؤقت",
+      "page": 2,
+      "pdf": "02-Operations.pdf",
+      "pdfPage": 21,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-4247",
+      "width": 1440,
+      "height": 900,
+      "path": "screens/4-4247.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:4308",
+      "name": "M10 • تحليل الشهر",
+      "page": 2,
+      "pdf": "02-Operations.pdf",
+      "pdfPage": 22,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-4308",
+      "width": 1440,
+      "height": 900,
+      "path": "screens/4-4308.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:4400",
+      "name": "M11 • دعوة موظف",
+      "page": 2,
+      "pdf": "02-Operations.pdf",
+      "pdfPage": 23,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-4400",
+      "width": 1440,
+      "height": 900,
+      "path": "screens/4-4400.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:4471",
+      "name": "O13 • نقل طاولة",
+      "page": 2,
+      "pdf": "02-Operations.pdf",
+      "pdfPage": 24,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-4471",
+      "width": 1440,
+      "height": 900,
+      "path": "screens/4-4471.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:4537",
+      "name": "O14 • تفاصيل الوردية",
+      "page": 2,
+      "pdf": "02-Operations.pdf",
+      "pdfPage": 25,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-4537",
+      "width": 1440,
+      "height": 900,
+      "flow": "Flow 5",
+      "path": "screens/4-4537.json",
+      "linkCount": 1,
+      "targets": [
+        "4:4021"
+      ]
+    },
+    {
+      "id": "12:4270",
+      "name": "M04b • كود واحد للفرع",
+      "page": 2,
+      "pdf": "02-Operations.pdf",
+      "pdfPage": 26,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-4270",
+      "width": 1440,
+      "height": 900,
+      "path": "screens/12-4270.json",
+      "linkCount": 1,
+      "targets": [
+        "4:2967"
+      ]
+    },
+    {
+      "id": "12:4492",
+      "name": "O07a • تأكيد إقفال الزيارة",
+      "page": 2,
+      "pdf": "02-Operations.pdf",
+      "pdfPage": 27,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-4492",
+      "width": 1440,
+      "height": 900,
+      "flow": "Flow 4",
+      "path": "screens/12-4492.json",
+      "linkCount": 2,
+      "targets": [
+        "12:4382",
+        "4:3759"
+      ]
+    },
+    {
+      "id": "12:4382",
+      "name": "O07b • بعد الإقفال | ١٢ متاحة",
+      "page": 2,
+      "pdf": "02-Operations.pdf",
+      "pdfPage": 28,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-4382",
+      "width": 1440,
+      "height": 900,
+      "flow": "Flow 4",
+      "path": "screens/12-4382.json",
+      "linkCount": 1,
+      "targets": [
+        "12:4665"
+      ]
+    },
+    {
+      "id": "12:4638",
+      "name": "قبل الإقفال • إخفاء ١٢",
+      "page": 2,
+      "pdf": "02-Operations.pdf",
+      "pdfPage": 29,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-4638",
+      "width": 390,
+      "height": 844,
+      "flow": "عام • جلسة سارية",
+      "path": "screens/12-4638.json",
+      "linkCount": 1,
+      "targets": [
+        "4:3759"
+      ]
+    },
+    {
+      "id": "12:4665",
+      "name": "بعد الإقفال • ظهور ١٢",
+      "page": 2,
+      "pdf": "02-Operations.pdf",
+      "pdfPage": 30,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-4665",
+      "width": 390,
+      "height": 844,
+      "flow": "عام • بعد إقفال ١٢",
+      "path": "screens/12-4665.json",
+      "linkCount": 1,
+      "targets": [
+        "12:4382"
+      ]
+    },
+    {
+      "id": "12:4696",
+      "name": "S12 • سبقك طلب تاني",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 1,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-4696",
+      "width": 390,
+      "height": 844,
+      "flow": "عام • تعارض وقت الطلب",
+      "path": "screens/12-4696.json",
+      "linkCount": 1,
+      "targets": [
+        "12:375"
+      ]
+    },
+    {
+      "id": "12:375",
+      "name": "S09 • كود عام | جلسة سارية",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 2,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-375",
+      "width": 390,
+      "height": 844,
+      "flow": "عام • جلسة سارية",
+      "path": "screens/12-375.json",
+      "linkCount": 4,
+      "targets": [
+        "12:466",
+        "12:918",
+        "12:1370",
+        "12:1822"
+      ]
+    },
+    {
+      "id": "12:376",
+      "name": "S10 • كود عام | بعد إقفال ١٢",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 3,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-376",
+      "width": 390,
+      "height": 844,
+      "flow": "عام • بعد إقفال ١٢",
+      "path": "screens/12-376.json",
+      "linkCount": 5,
+      "targets": [
+        "12:466",
+        "12:918",
+        "12:1370",
+        "12:1822",
+        "5:4636"
+      ]
+    },
+    {
+      "id": "12:4695",
+      "name": "S11 • مفيش ترابيزات متاحة",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 4,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-4695",
+      "width": 390,
+      "height": 844,
+      "flow": "عام • الكل مشغول",
+      "path": "screens/12-4695.json",
+      "linkCount": 1,
+      "targets": [
+        "12:375"
+      ]
+    },
+    {
+      "id": "11:157",
+      "name": "S01 • كود خاص | حساب مطلوب",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 5,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=11-157",
+      "width": 390,
+      "height": 844,
+      "flow": "خاص • حساب مطلوب",
+      "path": "screens/11-157.json",
+      "linkCount": 1,
+      "targets": [
+        "11:158"
+      ]
+    },
+    {
+      "id": "11:158",
+      "name": "S02 • أهلاً بيك",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 6,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=11-158",
+      "width": 390,
+      "height": 844,
+      "path": "screens/11-158.json",
+      "linkCount": 2,
+      "targets": [
+        "11:104",
+        "11:159"
+      ]
+    },
+    {
+      "id": "11:159",
+      "name": "S03 • تسجيل الدخول",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 7,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=11-159",
+      "width": 390,
+      "height": 844,
+      "path": "screens/11-159.json",
+      "linkCount": 2,
+      "targets": [
+        "5:4636",
+        "11:158"
+      ]
+    },
+    {
+      "id": "11:160",
+      "name": "S04 • الاتصال قطع",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 8,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=11-160",
+      "width": 390,
+      "height": 844,
+      "flow": "فقد الاتصال • إعادة المحاولة",
+      "path": "screens/11-160.json",
+      "linkCount": 1,
+      "targets": [
+        "5:4636"
+      ]
+    },
+    {
+      "id": "11:161",
+      "name": "S05 • كود خاص | جلسة سارية",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 9,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=11-161",
+      "width": 390,
+      "height": 844,
+      "flow": "خاص • جلسة سارية",
+      "path": "screens/11-161.json",
+      "linkCount": 1,
+      "targets": [
+        "5:4636"
+      ]
+    },
+    {
+      "id": "11:162",
+      "name": "S06 • كود عام | المتاح فقط",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 10,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=11-162",
+      "width": 390,
+      "height": 844,
+      "flow": "عام • حساب مطلوب",
+      "path": "screens/11-162.json",
+      "linkCount": 4,
+      "targets": [
+        "12:377",
+        "12:829",
+        "12:1281",
+        "12:1733"
+      ]
+    },
+    {
+      "id": "11:104",
+      "name": "S07 • اعمل حساب",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 11,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=11-104",
+      "width": 390,
+      "height": 844,
+      "flow": "حساب جديد • تأكيد الرقم",
+      "path": "screens/11-104.json",
+      "linkCount": 3,
+      "targets": [
+        "11:127",
+        "11:158",
+        "11:159"
+      ]
+    },
+    {
+      "id": "11:127",
+      "name": "S08 • تأكيد الرقم",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 12,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=11-127",
+      "width": 390,
+      "height": 844,
+      "path": "screens/11-127.json",
+      "linkCount": 3,
+      "targets": [
+        "5:4636",
+        "11:104",
+        "11:104"
+      ]
+    },
+    {
+      "id": "4:1875",
+      "name": "C03 • الكود مش شغّال",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 13,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-1875",
+      "width": 390,
+      "height": 844,
+      "path": "screens/4-1875.json",
+      "linkCount": 1,
+      "targets": [
+        "4:1915"
+      ]
+    },
+    {
+      "id": "4:1895",
+      "name": "C03b • الفرع مقفول",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 14,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-1895",
+      "width": 390,
+      "height": 844,
+      "path": "screens/4-1895.json",
+      "linkCount": 1,
+      "targets": [
+        "4:1915"
+      ]
+    },
+    {
+      "id": "4:1915",
+      "name": "C05 • دور في المنيو",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 15,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-1915",
+      "width": 390,
+      "height": 844,
+      "path": "screens/4-1915.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:1943",
+      "name": "C07 • ظبّط قهوتك",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 16,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-1943",
+      "width": 390,
+      "height": 844,
+      "path": "screens/4-1943.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:1977",
+      "name": "C09b • السعر اتغيّر",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 17,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-1977",
+      "width": 390,
+      "height": 844,
+      "path": "screens/4-1977.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:1998",
+      "name": "C09c • الصنف خلص",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 18,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-1998",
+      "width": 390,
+      "height": 844,
+      "path": "screens/4-1998.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:2024",
+      "name": "C11 • اعمل حساب",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 19,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2024",
+      "width": 390,
+      "height": 844,
+      "flow": "Flow 1",
+      "path": "screens/4-2024.json",
+      "linkCount": 1,
+      "targets": [
+        "4:2047"
+      ]
+    },
+    {
+      "id": "5:4636",
+      "name": "V01 • دور في المنيو",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 20,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=5-4636",
+      "width": 390,
+      "height": 844,
+      "flow": "Flow 5",
+      "path": "screens/5-4636.json",
+      "linkCount": 4,
+      "targets": [
+        "5:4679",
+        "5:4679",
+        "5:5166",
+        "5:4807"
+      ]
+    },
+    {
+      "id": "5:4679",
+      "name": "V02 • آيس لاتيه",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 21,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=5-4679",
+      "width": 390,
+      "height": 844,
+      "path": "screens/5-4679.json",
+      "linkCount": 1,
+      "targets": [
+        "5:4721"
+      ]
+    },
+    {
+      "id": "5:4721",
+      "name": "V03 • آيس لاتيه",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 22,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=5-4721",
+      "width": 390,
+      "height": 844,
+      "path": "screens/5-4721.json",
+      "linkCount": 2,
+      "targets": [
+        "5:4679",
+        "5:4764"
+      ]
+    },
+    {
+      "id": "5:4764",
+      "name": "V04 • آيس لاتيه",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 23,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=5-4764",
+      "width": 390,
+      "height": 844,
+      "path": "screens/5-4764.json",
+      "linkCount": 1,
+      "targets": [
+        "5:4807"
+      ]
+    },
+    {
+      "id": "5:4807",
+      "name": "V05 • سلة الطلبات",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 24,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=5-4807",
+      "width": 390,
+      "height": 844,
+      "path": "screens/5-4807.json",
+      "linkCount": 2,
+      "targets": [
+        "5:5133",
+        "5:5166"
+      ]
+    },
+    {
+      "id": "5:4841",
+      "name": "V06 • مراجعة الطلب",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 25,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=5-4841",
+      "width": 390,
+      "height": 844,
+      "flow": "Flow 6",
+      "path": "screens/5-4841.json",
+      "linkCount": 1,
+      "targets": [
+        "5:4931"
+      ]
+    },
+    {
+      "id": "5:4874",
+      "name": "V07 • السعر اتغيّر",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 26,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=5-4874",
+      "width": 390,
+      "height": 844,
+      "path": "screens/5-4874.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "5:4902",
+      "name": "V08 • صنف خلص",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 27,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=5-4902",
+      "width": 390,
+      "height": 844,
+      "path": "screens/5-4902.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:2047",
+      "name": "C12 • تأكيد الرقم",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 28,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2047",
+      "width": 390,
+      "height": 844,
+      "path": "screens/4-2047.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:2077",
+      "name": "C12b • نسيت كلمة المرور؟",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 29,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2077",
+      "width": 390,
+      "height": 844,
+      "path": "screens/4-2077.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:2096",
+      "name": "C12c • كلمة مرور جديدة",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 30,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2096",
+      "width": 390,
+      "height": 844,
+      "path": "screens/4-2096.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:2118",
+      "name": "C14 • بنتأكد من طلبك",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 31,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2118",
+      "width": 390,
+      "height": 844,
+      "path": "screens/4-2118.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:2138",
+      "name": "C14b • الطلب مرفوض",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 32,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2138",
+      "width": 390,
+      "height": 844,
+      "path": "screens/4-2138.json",
+      "linkCount": 1,
+      "targets": [
+        "4:1915"
+      ]
+    },
+    {
+      "id": "4:2158",
+      "name": "C15b • طلبك جاهز",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 33,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2158",
+      "width": 390,
+      "height": 844,
+      "path": "screens/4-2158.json",
+      "linkCount": 1,
+      "targets": [
+        "4:2229"
+      ]
+    },
+    {
+      "id": "4:2178",
+      "name": "C16 • محتاج إيه؟",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 34,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2178",
+      "width": 390,
+      "height": 844,
+      "flow": "Flow 2",
+      "path": "screens/4-2178.json",
+      "linkCount": 2,
+      "targets": [
+        "4:2229",
+        "4:2209"
+      ]
+    },
+    {
+      "id": "5:4931",
+      "name": "V09 • بنتأكد من طلبك",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 35,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=5-4931",
+      "width": 390,
+      "height": 844,
+      "path": "screens/5-4931.json",
+      "linkCount": 1,
+      "targets": [
+        "5:4964"
+      ]
+    },
+    {
+      "id": "5:4964",
+      "name": "V10 • الطلب ١٨٤",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 36,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=5-4964",
+      "width": 390,
+      "height": 844,
+      "path": "screens/5-4964.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "5:4997",
+      "name": "V11 • طلبك جاهز",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 37,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=5-4997",
+      "width": 390,
+      "height": 844,
+      "flow": "Flow 7",
+      "path": "screens/5-4997.json",
+      "linkCount": 1,
+      "targets": [
+        "5:5030"
+      ]
+    },
+    {
+      "id": "5:5030",
+      "name": "V12 • حسابي",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 38,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=5-5030",
+      "width": 390,
+      "height": 844,
+      "path": "screens/5-5030.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "5:5063",
+      "name": "V13 • طلباتي",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 39,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=5-5063",
+      "width": 390,
+      "height": 844,
+      "path": "screens/5-5063.json",
+      "linkCount": 1,
+      "targets": [
+        "5:4721"
+      ]
+    },
+    {
+      "id": "5:5098",
+      "name": "V14 • المفضلة",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 40,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=5-5098",
+      "width": 390,
+      "height": 844,
+      "path": "screens/5-5098.json",
+      "linkCount": 1,
+      "targets": [
+        "5:4636"
+      ]
+    },
+    {
+      "id": "5:5133",
+      "name": "V15 • كوبين بطريقتين",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 41,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=5-5133",
+      "width": 390,
+      "height": 844,
+      "path": "screens/5-5133.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "5:5166",
+      "name": "V16 • كرواسون",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 42,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=5-5166",
+      "width": 390,
+      "height": 844,
+      "path": "screens/5-5166.json",
+      "linkCount": 2,
+      "targets": [
+        "5:4841",
+        "5:4841"
+      ]
+    },
+    {
+      "id": "4:2209",
+      "name": "C16b • طلبك وصل",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 43,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2209",
+      "width": 390,
+      "height": 844,
+      "path": "screens/4-2209.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:2229",
+      "name": "C16c • حسابي",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 44,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2229",
+      "width": 390,
+      "height": 844,
+      "path": "screens/4-2229.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:2255",
+      "name": "C17 • طلباتي",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 45,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2255",
+      "width": 390,
+      "height": 844,
+      "path": "screens/4-2255.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:2281",
+      "name": "C17b • المفضلة",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 46,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2281",
+      "width": 390,
+      "height": 844,
+      "flow": "Flow 4",
+      "path": "screens/4-2281.json",
+      "linkCount": 1,
+      "targets": [
+        "4:1915"
+      ]
+    },
+    {
+      "id": "4:2307",
+      "name": "C18 • عضويتي",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 47,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2307",
+      "width": 390,
+      "height": 844,
+      "flow": "Flow 3",
+      "path": "screens/4-2307.json",
+      "linkCount": 1,
+      "targets": [
+        "4:2255"
+      ]
+    },
+    {
+      "id": "4:2332",
+      "name": "C18b • حسابي",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 48,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2332",
+      "width": 390,
+      "height": 844,
+      "path": "screens/4-2332.json",
+      "linkCount": 1,
+      "targets": [
+        "4:1915"
+      ]
+    },
+    {
+      "id": "4:2363",
+      "name": "C19 • السلة فاضية",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 49,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2363",
+      "width": 390,
+      "height": 844,
+      "path": "screens/4-2363.json",
+      "linkCount": 1,
+      "targets": [
+        "4:1915"
+      ]
+    },
+    {
+      "id": "4:2383",
+      "name": "C20 • مش متاح",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 50,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2383",
+      "width": 390,
+      "height": 844,
+      "path": "screens/4-2383.json",
+      "linkCount": 1,
+      "targets": [
+        "4:2255"
+      ]
+    },
+    {
+      "id": "4:2403",
+      "name": "C21 • بنحمّل المنيو",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 51,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2403",
+      "width": 390,
+      "height": 844,
+      "path": "screens/4-2403.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:2423",
+      "name": "C22 • تقييم الزيارة",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 52,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2423",
+      "width": 390,
+      "height": 844,
+      "path": "screens/4-2423.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:2441",
+      "name": "T01 • إيصال ٥٨ مم",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 53,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2441",
+      "width": 390,
+      "height": 844,
+      "path": "screens/4-2441.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:2457",
+      "name": "T02 • تذكرة البار",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 54,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2457",
+      "width": 390,
+      "height": 844,
+      "path": "screens/4-2457.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:2473",
+      "name": "T03 • طلب حساب",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 55,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2473",
+      "width": 390,
+      "height": 844,
+      "path": "screens/4-2473.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "4:2488",
+      "name": "T04 • ملصق الطاولة",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 56,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2488",
+      "width": 390,
+      "height": 844,
+      "path": "screens/4-2488.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "5:5186",
+      "name": "V17 • منيو الفرع",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 57,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=5-5186",
+      "width": 1440,
+      "height": 900,
+      "flow": "Flow 8",
+      "path": "screens/5-5186.json",
+      "linkCount": 1,
+      "targets": [
+        "5:5258"
+      ]
+    },
+    {
+      "id": "5:5258",
+      "name": "V18 • تخصيص آيس لاتيه",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 58,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=5-5258",
+      "width": 1440,
+      "height": 900,
+      "path": "screens/5-5258.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "5:5348",
+      "name": "V19 • مكتبة الصور",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 59,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=5-5348",
+      "width": 1440,
+      "height": 900,
+      "path": "screens/5-5348.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "5:5420",
+      "name": "V20 • طلب يدوي",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 60,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=5-5420",
+      "width": 1440,
+      "height": 900,
+      "path": "screens/5-5420.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "5:5490",
+      "name": "V21 • تجميع الطلب ١٨٤",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 61,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=5-5490",
+      "width": 1440,
+      "height": 900,
+      "path": "screens/5-5490.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "6:5564",
+      "name": "V22 • مراجعة عزل الصورة",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 62,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=6-5564",
+      "width": 1440,
+      "height": 900,
+      "path": "screens/6-5564.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:377",
+      "name": "Q1 • ١ / S02 • أهلاً بيك",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 63,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-377",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-377.json",
+      "linkCount": 3,
+      "targets": [
+        "12:407",
+        "12:391",
+        "11:162"
+      ]
+    },
+    {
+      "id": "12:391",
+      "name": "Q1 • ١ / S03 • تسجيل الدخول",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 64,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-391",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-391.json",
+      "linkCount": 2,
+      "targets": [
+        "12:466",
+        "12:377"
+      ]
+    },
+    {
+      "id": "12:407",
+      "name": "Q1 • ١ / S07 • اعمل حساب",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 65,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-407",
+      "width": 390,
+      "height": 844,
+      "flow": "حساب جديد • تأكيد الرقم",
+      "path": "screens/12-407.json",
+      "linkCount": 3,
+      "targets": [
+        "12:433",
+        "12:377",
+        "12:391"
+      ]
+    },
+    {
+      "id": "12:433",
+      "name": "Q1 • ١ / S08 • تأكيد الرقم",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 66,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-433",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-433.json",
+      "linkCount": 3,
+      "targets": [
+        "12:466",
+        "12:407",
+        "12:407"
+      ]
+    },
+    {
+      "id": "12:466",
+      "name": "Q1 • ١ / V01 • دور في المنيو",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 67,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-466",
+      "width": 390,
+      "height": 844,
+      "flow": "Flow 5",
+      "path": "screens/12-466.json",
+      "linkCount": 4,
+      "targets": [
+        "12:509",
+        "12:509",
+        "12:683",
+        "12:649"
+      ]
+    },
+    {
+      "id": "12:509",
+      "name": "Q1 • ١ / V02 • آيس لاتيه",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 68,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-509",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-509.json",
+      "linkCount": 1,
+      "targets": [
+        "12:555"
+      ]
+    },
+    {
+      "id": "12:555",
+      "name": "Q1 • ١ / V03 • آيس لاتيه",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 69,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-555",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-555.json",
+      "linkCount": 2,
+      "targets": [
+        "12:509",
+        "12:602"
+      ]
+    },
+    {
+      "id": "12:602",
+      "name": "Q1 • ١ / V04 • آيس لاتيه",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 70,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-602",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-602.json",
+      "linkCount": 1,
+      "targets": [
+        "12:649"
+      ]
+    },
+    {
+      "id": "12:649",
+      "name": "Q1 • ١ / V05 • سلة الطلبات",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 71,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-649",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-649.json",
+      "linkCount": 2,
+      "targets": [
+        "12:4713",
+        "12:683"
+      ]
+    },
+    {
+      "id": "12:683",
+      "name": "Q1 • ١ / V16 • كرواسون",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 72,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-683",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-683.json",
+      "linkCount": 1,
+      "targets": [
+        "12:707"
+      ]
+    },
+    {
+      "id": "12:707",
+      "name": "Q1 • ١ / V06 • مراجعة الطلب",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 73,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-707",
+      "width": 390,
+      "height": 844,
+      "flow": "Flow 6",
+      "path": "screens/12-707.json",
+      "linkCount": 1,
+      "targets": [
+        "12:740"
+      ]
+    },
+    {
+      "id": "12:740",
+      "name": "Q1 • ١ / V09 • بنتأكد من طلبك",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 74,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-740",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-740.json",
+      "linkCount": 1,
+      "targets": [
+        "12:773"
+      ]
+    },
+    {
+      "id": "12:773",
+      "name": "Q1 • ١ / V10 • الطلب ١٨٤",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 75,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-773",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-773.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:4713",
+      "name": "Q1 • ١ / V15 • كوبين",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 76,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-4713",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-4713.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:829",
+      "name": "Q2 • ٦ / S02 • أهلاً بيك",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 77,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-829",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-829.json",
+      "linkCount": 3,
+      "targets": [
+        "12:859",
+        "12:843",
+        "11:162"
+      ]
+    },
+    {
+      "id": "12:843",
+      "name": "Q2 • ٦ / S03 • تسجيل الدخول",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 78,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-843",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-843.json",
+      "linkCount": 2,
+      "targets": [
+        "12:918",
+        "12:829"
+      ]
+    },
+    {
+      "id": "12:859",
+      "name": "Q2 • ٦ / S07 • اعمل حساب",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 79,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-859",
+      "width": 390,
+      "height": 844,
+      "flow": "حساب جديد • تأكيد الرقم",
+      "path": "screens/12-859.json",
+      "linkCount": 3,
+      "targets": [
+        "12:885",
+        "12:829",
+        "12:843"
+      ]
+    },
+    {
+      "id": "12:885",
+      "name": "Q2 • ٦ / S08 • تأكيد الرقم",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 80,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-885",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-885.json",
+      "linkCount": 3,
+      "targets": [
+        "12:918",
+        "12:859",
+        "12:859"
+      ]
+    },
+    {
+      "id": "12:918",
+      "name": "Q2 • ٦ / V01 • دور في المنيو",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 81,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-918",
+      "width": 390,
+      "height": 844,
+      "flow": "Flow 5",
+      "path": "screens/12-918.json",
+      "linkCount": 4,
+      "targets": [
+        "12:961",
+        "12:961",
+        "12:1135",
+        "12:1101"
+      ]
+    },
+    {
+      "id": "12:961",
+      "name": "Q2 • ٦ / V02 • آيس لاتيه",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 82,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-961",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-961.json",
+      "linkCount": 1,
+      "targets": [
+        "12:1007"
+      ]
+    },
+    {
+      "id": "12:1007",
+      "name": "Q2 • ٦ / V03 • آيس لاتيه",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 83,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-1007",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-1007.json",
+      "linkCount": 2,
+      "targets": [
+        "12:961",
+        "12:1054"
+      ]
+    },
+    {
+      "id": "12:1054",
+      "name": "Q2 • ٦ / V04 • آيس لاتيه",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 84,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-1054",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-1054.json",
+      "linkCount": 1,
+      "targets": [
+        "12:1101"
+      ]
+    },
+    {
+      "id": "12:1101",
+      "name": "Q2 • ٦ / V05 • سلة الطلبات",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 85,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-1101",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-1101.json",
+      "linkCount": 2,
+      "targets": [
+        "12:4747",
+        "12:1135"
+      ]
+    },
+    {
+      "id": "12:1135",
+      "name": "Q2 • ٦ / V16 • كرواسون",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 86,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-1135",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-1135.json",
+      "linkCount": 1,
+      "targets": [
+        "12:1159"
+      ]
+    },
+    {
+      "id": "12:1159",
+      "name": "Q2 • ٦ / V06 • مراجعة الطلب",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 87,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-1159",
+      "width": 390,
+      "height": 844,
+      "flow": "Flow 6",
+      "path": "screens/12-1159.json",
+      "linkCount": 1,
+      "targets": [
+        "12:1192"
+      ]
+    },
+    {
+      "id": "12:1192",
+      "name": "Q2 • ٦ / V09 • بنتأكد من طلبك",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 88,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-1192",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-1192.json",
+      "linkCount": 1,
+      "targets": [
+        "12:1225"
+      ]
+    },
+    {
+      "id": "12:1225",
+      "name": "Q2 • ٦ / V10 • الطلب ١٨٤",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 89,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-1225",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-1225.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:4747",
+      "name": "Q2 • ٦ / V15 • كوبين",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 90,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-4747",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-4747.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:1281",
+      "name": "Q3 • ٨ / S02 • أهلاً بيك",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 91,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-1281",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-1281.json",
+      "linkCount": 3,
+      "targets": [
+        "12:1311",
+        "12:1295",
+        "11:162"
+      ]
+    },
+    {
+      "id": "12:1295",
+      "name": "Q3 • ٨ / S03 • تسجيل الدخول",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 92,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-1295",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-1295.json",
+      "linkCount": 2,
+      "targets": [
+        "12:1370",
+        "12:1281"
+      ]
+    },
+    {
+      "id": "12:1311",
+      "name": "Q3 • ٨ / S07 • اعمل حساب",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 93,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-1311",
+      "width": 390,
+      "height": 844,
+      "flow": "حساب جديد • تأكيد الرقم",
+      "path": "screens/12-1311.json",
+      "linkCount": 3,
+      "targets": [
+        "12:1337",
+        "12:1281",
+        "12:1295"
+      ]
+    },
+    {
+      "id": "12:1337",
+      "name": "Q3 • ٨ / S08 • تأكيد الرقم",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 94,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-1337",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-1337.json",
+      "linkCount": 3,
+      "targets": [
+        "12:1370",
+        "12:1311",
+        "12:1311"
+      ]
+    },
+    {
+      "id": "12:1370",
+      "name": "Q3 • ٨ / V01 • دور في المنيو",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 95,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-1370",
+      "width": 390,
+      "height": 844,
+      "flow": "Flow 5",
+      "path": "screens/12-1370.json",
+      "linkCount": 4,
+      "targets": [
+        "12:1413",
+        "12:1413",
+        "12:1587",
+        "12:1553"
+      ]
+    },
+    {
+      "id": "12:1413",
+      "name": "Q3 • ٨ / V02 • آيس لاتيه",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 96,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-1413",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-1413.json",
+      "linkCount": 1,
+      "targets": [
+        "12:1459"
+      ]
+    },
+    {
+      "id": "12:1459",
+      "name": "Q3 • ٨ / V03 • آيس لاتيه",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 97,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-1459",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-1459.json",
+      "linkCount": 2,
+      "targets": [
+        "12:1413",
+        "12:1506"
+      ]
+    },
+    {
+      "id": "12:1506",
+      "name": "Q3 • ٨ / V04 • آيس لاتيه",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 98,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-1506",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-1506.json",
+      "linkCount": 1,
+      "targets": [
+        "12:1553"
+      ]
+    },
+    {
+      "id": "12:1553",
+      "name": "Q3 • ٨ / V05 • سلة الطلبات",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 99,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-1553",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-1553.json",
+      "linkCount": 2,
+      "targets": [
+        "12:4781",
+        "12:1587"
+      ]
+    },
+    {
+      "id": "12:1587",
+      "name": "Q3 • ٨ / V16 • كرواسون",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 100,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-1587",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-1587.json",
+      "linkCount": 1,
+      "targets": [
+        "12:1611"
+      ]
+    },
+    {
+      "id": "12:1611",
+      "name": "Q3 • ٨ / V06 • مراجعة الطلب",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 101,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-1611",
+      "width": 390,
+      "height": 844,
+      "flow": "Flow 6",
+      "path": "screens/12-1611.json",
+      "linkCount": 1,
+      "targets": [
+        "12:1644"
+      ]
+    },
+    {
+      "id": "12:1644",
+      "name": "Q3 • ٨ / V09 • بنتأكد من طلبك",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 102,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-1644",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-1644.json",
+      "linkCount": 1,
+      "targets": [
+        "12:1677"
+      ]
+    },
+    {
+      "id": "12:1677",
+      "name": "Q3 • ٨ / V10 • الطلب ١٨٤",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 103,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-1677",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-1677.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:4781",
+      "name": "Q3 • ٨ / V15 • كوبين",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 104,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-4781",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-4781.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:1733",
+      "name": "Q4 • ١٠ / S02 • أهلاً بيك",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 105,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-1733",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-1733.json",
+      "linkCount": 3,
+      "targets": [
+        "12:1763",
+        "12:1747",
+        "11:162"
+      ]
+    },
+    {
+      "id": "12:1747",
+      "name": "Q4 • ١٠ / S03 • تسجيل الدخول",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 106,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-1747",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-1747.json",
+      "linkCount": 2,
+      "targets": [
+        "12:1822",
+        "12:1733"
+      ]
+    },
+    {
+      "id": "12:1763",
+      "name": "Q4 • ١٠ / S07 • اعمل حساب",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 107,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-1763",
+      "width": 390,
+      "height": 844,
+      "flow": "حساب جديد • تأكيد الرقم",
+      "path": "screens/12-1763.json",
+      "linkCount": 3,
+      "targets": [
+        "12:1789",
+        "12:1733",
+        "12:1747"
+      ]
+    },
+    {
+      "id": "12:1789",
+      "name": "Q4 • ١٠ / S08 • تأكيد الرقم",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 108,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-1789",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-1789.json",
+      "linkCount": 3,
+      "targets": [
+        "12:1822",
+        "12:1763",
+        "12:1763"
+      ]
+    },
+    {
+      "id": "12:1822",
+      "name": "Q4 • ١٠ / V01 • دور في المنيو",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 109,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-1822",
+      "width": 390,
+      "height": 844,
+      "flow": "Flow 5",
+      "path": "screens/12-1822.json",
+      "linkCount": 4,
+      "targets": [
+        "12:1865",
+        "12:1865",
+        "12:2039",
+        "12:2005"
+      ]
+    },
+    {
+      "id": "12:1865",
+      "name": "Q4 • ١٠ / V02 • آيس لاتيه",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 110,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-1865",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-1865.json",
+      "linkCount": 1,
+      "targets": [
+        "12:1911"
+      ]
+    },
+    {
+      "id": "12:1911",
+      "name": "Q4 • ١٠ / V03 • آيس لاتيه",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 111,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-1911",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-1911.json",
+      "linkCount": 2,
+      "targets": [
+        "12:1865",
+        "12:1958"
+      ]
+    },
+    {
+      "id": "12:1958",
+      "name": "Q4 • ١٠ / V04 • آيس لاتيه",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 112,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-1958",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-1958.json",
+      "linkCount": 1,
+      "targets": [
+        "12:2005"
+      ]
+    },
+    {
+      "id": "12:2005",
+      "name": "Q4 • ١٠ / V05 • سلة الطلبات",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 113,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-2005",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-2005.json",
+      "linkCount": 2,
+      "targets": [
+        "12:4815",
+        "12:2039"
+      ]
+    },
+    {
+      "id": "12:2039",
+      "name": "Q4 • ١٠ / V16 • كرواسون",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 114,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-2039",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-2039.json",
+      "linkCount": 1,
+      "targets": [
+        "12:2063"
+      ]
+    },
+    {
+      "id": "12:2063",
+      "name": "Q4 • ١٠ / V06 • مراجعة الطلب",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 115,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-2063",
+      "width": 390,
+      "height": 844,
+      "flow": "Flow 6",
+      "path": "screens/12-2063.json",
+      "linkCount": 1,
+      "targets": [
+        "12:2096"
+      ]
+    },
+    {
+      "id": "12:2096",
+      "name": "Q4 • ١٠ / V09 • بنتأكد من طلبك",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 116,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-2096",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-2096.json",
+      "linkCount": 1,
+      "targets": [
+        "12:2129"
+      ]
+    },
+    {
+      "id": "12:2129",
+      "name": "Q4 • ١٠ / V10 • الطلب ١٨٤",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 117,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-2129",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-2129.json",
+      "linkCount": 0,
+      "targets": []
+    },
+    {
+      "id": "12:4815",
+      "name": "Q4 • ١٠ / V15 • كوبين",
+      "page": 3,
+      "pdf": "03-Customer.pdf",
+      "pdfPage": 118,
+      "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-4815",
+      "width": 390,
+      "height": 844,
+      "path": "screens/12-4815.json",
+      "linkCount": 0,
+      "targets": []
+    }
+  ]
+}

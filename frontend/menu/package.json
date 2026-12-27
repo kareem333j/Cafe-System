@@ -1,0 +1,13 @@
+{
+  "name": "@cafe/menu",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@cafe/contracts": "workspace:*",
+    "@cafe/ui-tokens": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsc -b"
+  }
+}

@@ -1,0 +1,570 @@
+{
+  "id": "4:2473",
+  "name": "T03 • طلب حساب",
+  "page": 3,
+  "pdf": "03-Customer.pdf",
+  "pdfPage": 55,
+  "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2473",
+  "width": 390,
+  "height": 844,
+  "path": "screens/4-2473.json",
+  "labels": [
+    "فنجان ووشّ",
+    "طلب حساب / غير مدفوع",
+    "الدقي • ترابيزة ١٢",
+    "طلب رقم ١٨٤",
+    "١ × آيس لاتيه ٦٠ ج.م",
+    "١ × شوت ١٠ ج.م",
+    "١ × كرواسون ٤٥ ج.م",
+    "خدمة وضريبة ٠ ج.م",
+    "الإجمالي ١١٥ ج.م",
+    "المتبقي ١١٥ ج.م",
+    "الدفع عند الكاشير",
+    "T03 • طلب حساب"
+  ],
+  "links": [],
+  "layer": {
+    "id": "4:2473",
+    "name": "T03 • طلب حساب",
+    "type": "FRAME",
+    "box": [
+      2310,
+      2748,
+      390,
+      844
+    ],
+    "transform": {
+      "m00": 1,
+      "m01": 0,
+      "m02": 2310,
+      "m10": 0,
+      "m11": 1,
+      "m12": 2748
+    },
+    "opacity": 1,
+    "children": [
+      {
+        "id": "4:2474",
+        "name": "Vector",
+        "type": "VECTOR",
+        "box": [
+          0,
+          0,
+          390,
+          844
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 0,
+          "m10": 0,
+          "m11": 1,
+          "m12": 0
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#EEE8DF",
+            "opacity": 1
+          }
+        ]
+      },
+      {
+        "id": "4:2475",
+        "name": "Vector",
+        "type": "VECTOR",
+        "box": [
+          43,
+          75,
+          304,
+          675
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 43,
+          "m10": 0,
+          "m11": 1,
+          "m12": 75
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ]
+      },
+      {
+        "id": "4:2476",
+        "name": "فنجان ووشّ",
+        "type": "TEXT",
+        "box": [
+          132.5,
+          110,
+          125,
+          26
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 132.5,
+          "m10": 0,
+          "m11": 1,
+          "m12": 110
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "فنجان ووشّ",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 21,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2477",
+        "name": "طلب حساب / غير مدفوع",
+        "type": "TEXT",
+        "box": [
+          107,
+          170,
+          176,
+          18
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 107,
+          "m10": 0,
+          "m11": 1,
+          "m12": 170
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "طلب حساب / غير مدفوع",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 15,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2478",
+        "name": "الدقي • ترابيزة ١٢",
+        "type": "TEXT",
+        "box": [
+          142,
+          214,
+          106,
+          18
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 142,
+          "m10": 0,
+          "m11": 1,
+          "m12": 214
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "الدقي • ترابيزة ١٢",
+        "font": {
+          "family": "Alexandria",
+          "style": "Regular",
+          "size": 15,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2479",
+        "name": "طلب رقم ١٨٤",
+        "type": "TEXT",
+        "box": [
+          150,
+          258,
+          90,
+          18
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 150,
+          "m10": 0,
+          "m11": 1,
+          "m12": 258
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "طلب رقم ١٨٤",
+        "font": {
+          "family": "Alexandria",
+          "style": "Regular",
+          "size": 15,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2480",
+        "name": "١ × آيس لاتيه ٦٠ ج.م",
+        "type": "TEXT",
+        "box": [
+          130,
+          302,
+          130,
+          18
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 130,
+          "m10": 0,
+          "m11": 1,
+          "m12": 302
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "١ × آيس لاتيه ٦٠ ج.م",
+        "font": {
+          "family": "Alexandria",
+          "style": "Regular",
+          "size": 15,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2481",
+        "name": "١ × شوت ١٠ ج.م",
+        "type": "TEXT",
+        "box": [
+          146,
+          346,
+          98,
+          18
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 146,
+          "m10": 0,
+          "m11": 1,
+          "m12": 346
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "١ × شوت ١٠ ج.م",
+        "font": {
+          "family": "Alexandria",
+          "style": "Regular",
+          "size": 15,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2482",
+        "name": "١ × كرواسون ٤٥ ج.م",
+        "type": "TEXT",
+        "box": [
+          130,
+          390,
+          130,
+          18
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 130,
+          "m10": 0,
+          "m11": 1,
+          "m12": 390
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "١ × كرواسون ٤٥ ج.م",
+        "font": {
+          "family": "Alexandria",
+          "style": "Regular",
+          "size": 15,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2483",
+        "name": "خدمة وضريبة ٠ ج.م",
+        "type": "TEXT",
+        "box": [
+          130.5,
+          434,
+          129,
+          18
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 130.5,
+          "m10": 0,
+          "m11": 1,
+          "m12": 434
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "خدمة وضريبة ٠ ج.م",
+        "font": {
+          "family": "Alexandria",
+          "style": "Regular",
+          "size": 15,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2484",
+        "name": "الإجمالي ١١٥ ج.م",
+        "type": "TEXT",
+        "box": [
+          140,
+          478,
+          110,
+          18
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 140,
+          "m10": 0,
+          "m11": 1,
+          "m12": 478
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "الإجمالي ١١٥ ج.م",
+        "font": {
+          "family": "Alexandria",
+          "style": "Regular",
+          "size": 15,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2485",
+        "name": "المتبقي ١١٥ ج.م",
+        "type": "TEXT",
+        "box": [
+          141.5,
+          522,
+          107,
+          18
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 141.5,
+          "m10": 0,
+          "m11": 1,
+          "m12": 522
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "المتبقي ١١٥ ج.م",
+        "font": {
+          "family": "Alexandria",
+          "style": "Regular",
+          "size": 15,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2486",
+        "name": "الدفع عند الكاشير",
+        "type": "TEXT",
+        "box": [
+          137.5,
+          566,
+          115,
+          18
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 137.5,
+          "m10": 0,
+          "m11": 1,
+          "m12": 566
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "الدفع عند الكاشير",
+        "font": {
+          "family": "Alexandria",
+          "style": "Regular",
+          "size": 15,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2487",
+        "name": "T03 • طلب حساب",
+        "type": "TEXT",
+        "box": [
+          131,
+          790,
+          128,
+          18
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 131,
+          "m10": 0,
+          "m11": 1,
+          "m12": 790
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "T03 • طلب حساب",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 15,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      }
+    ]
+  }
+}

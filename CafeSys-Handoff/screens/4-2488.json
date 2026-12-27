@@ -1,0 +1,373 @@
+{
+  "id": "4:2488",
+  "name": "T04 • ملصق الطاولة",
+  "page": 3,
+  "pdf": "03-Customer.pdf",
+  "pdfPage": 56,
+  "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2488",
+  "width": 390,
+  "height": 844,
+  "path": "screens/4-2488.json",
+  "labels": [
+    "فنجان ووشّ",
+    "امسح الكود واطلب",
+    "مكان كود الطاولة",
+    "معاينة غير قابلة للمسح",
+    "ترابيزة ١٢",
+    "الدقي / التراس"
+  ],
+  "links": [],
+  "layer": {
+    "id": "4:2488",
+    "name": "T04 • ملصق الطاولة",
+    "type": "FRAME",
+    "box": [
+      2772,
+      2748,
+      390,
+      844
+    ],
+    "transform": {
+      "m00": 1,
+      "m01": 0,
+      "m02": 2772,
+      "m10": 0,
+      "m11": 1,
+      "m12": 2748
+    },
+    "opacity": 1,
+    "children": [
+      {
+        "id": "4:2489",
+        "name": "Vector",
+        "type": "VECTOR",
+        "box": [
+          0,
+          0,
+          390,
+          844
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 0,
+          "m10": 0,
+          "m11": 1,
+          "m12": 0
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#FFF7E6",
+            "opacity": 1
+          }
+        ]
+      },
+      {
+        "id": "4:2490",
+        "name": "Vector",
+        "type": "VECTOR",
+        "box": [
+          18,
+          60,
+          354,
+          700
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 18,
+          "m10": 0,
+          "m11": 1,
+          "m12": 60
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#FFDA39",
+            "opacity": 1
+          }
+        ],
+        "stroke": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "weight": 3
+      },
+      {
+        "id": "4:2491",
+        "name": "فنجان ووشّ",
+        "type": "TEXT",
+        "box": [
+          94.5,
+          112,
+          201,
+          41
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 94.5,
+          "m10": 0,
+          "m11": 1,
+          "m12": 112
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "فنجان ووشّ",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 34,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2492",
+        "name": "امسح الكود واطلب",
+        "type": "TEXT",
+        "box": [
+          89,
+          191,
+          212,
+          28
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 89,
+          "m10": 0,
+          "m11": 1,
+          "m12": 191
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "امسح الكود واطلب",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 23,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2493",
+        "name": "Vector",
+        "type": "VECTOR",
+        "box": [
+          57,
+          261,
+          276,
+          276
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 57,
+          "m10": 0,
+          "m11": 1,
+          "m12": 261
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "stroke": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "weight": 3
+      },
+      {
+        "id": "4:2494",
+        "name": "مكان كود الطاولة",
+        "type": "TEXT",
+        "box": [
+          118,
+          369,
+          154,
+          22
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 118,
+          "m10": 0,
+          "m11": 1,
+          "m12": 369
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "مكان كود الطاولة",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 18,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2495",
+        "name": "معاينة غير قابلة للمسح",
+        "type": "TEXT",
+        "box": [
+          114,
+          414,
+          162,
+          17
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 114,
+          "m10": 0,
+          "m11": 1,
+          "m12": 414
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#795D51",
+            "opacity": 1
+          }
+        ],
+        "text": "معاينة غير قابلة للمسح",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 14,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2496",
+        "name": "ترابيزة ١٢",
+        "type": "TEXT",
+        "box": [
+          124.5,
+          583,
+          141,
+          43
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 124.5,
+          "m10": 0,
+          "m11": 1,
+          "m12": 583
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "ترابيزة ١٢",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 35,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2497",
+        "name": "الدقي / التراس",
+        "type": "TEXT",
+        "box": [
+          122,
+          659,
+          146,
+          26
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 122,
+          "m10": 0,
+          "m11": 1,
+          "m12": 659
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "الدقي / التراس",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 21,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      }
+    ]
+  }
+}

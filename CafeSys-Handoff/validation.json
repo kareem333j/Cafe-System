@@ -1,0 +1,32 @@
+{
+  "frames": 210,
+  "pdfPages": [
+    62,
+    30,
+    118
+  ],
+  "framesWithText": 205,
+  "screenFiles": 210,
+  "interactions": 206,
+  "unresolvedDestinations": [],
+  "framesWithoutOutgoingLinks": 97,
+  "componentCount": 6,
+  "productImages": 4,
+  "dimensionsMatchedWithinOneHundredth": 209,
+  "exceptions": [
+    {
+      "id": "1:26",
+      "pdf": "01-Ordering.pdf",
+      "page": 17,
+      "figmaSize": [
+        300,
+        300
+      ],
+      "pdfSize": [
+        231.548,
+        233.56
+      ]
+    }
+  ],
+  "scope": "Structural checks on the exported files. Index logic exercised with a simulated DOM. No live app, browser compatibility or real QR tests."
+}

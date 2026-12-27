@@ -1,0 +1,341 @@
+{
+  "id": "12:4695",
+  "name": "S11 • مفيش ترابيزات متاحة",
+  "page": 3,
+  "pdf": "03-Customer.pdf",
+  "pdfPage": 4,
+  "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-4695",
+  "width": 390,
+  "height": 844,
+  "flow": "عام • الكل مشغول",
+  "path": "screens/12-4695.json",
+  "labels": [
+    "فنجان ووشّ",
+    "الدقي   /   التراس",
+    "كل الترابيزات مشغولة",
+    "اسأل فريق المكان أو جرّب تاني",
+    "حدّث المتاح"
+  ],
+  "links": [
+    {
+      "from": "12:4695",
+      "control": "12:4702",
+      "label": "حدّث المتاح",
+      "trigger": "ON_CLICK",
+      "to": "12:375",
+      "navigation": "NAVIGATE",
+      "transition": "INSTANT_TRANSITION"
+    }
+  ],
+  "layer": {
+    "id": "12:4695",
+    "name": "S11 • مفيش ترابيزات متاحة",
+    "type": "FRAME",
+    "box": [
+      7146,
+      -2013,
+      390,
+      844
+    ],
+    "transform": {
+      "m00": 1,
+      "m01": 0,
+      "m02": 7146,
+      "m10": 0,
+      "m11": 1,
+      "m12": -2013
+    },
+    "opacity": 1,
+    "fill": [
+      {
+        "type": "SOLID",
+        "color": "#FFF8E9",
+        "opacity": 1
+      }
+    ],
+    "children": [
+      {
+        "id": "12:4697",
+        "name": "فنجان ووشّ",
+        "type": "TEXT",
+        "box": [
+          14,
+          36,
+          362,
+          48
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 14,
+          "m10": 0,
+          "m11": 1,
+          "m12": 36
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#361E1C",
+            "opacity": 1
+          }
+        ],
+        "text": "فنجان ووشّ",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 25,
+          "align": "CENTER",
+          "vertical": "CENTER",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "12:4698",
+        "name": "Frame",
+        "type": "FRAME",
+        "box": [
+          22,
+          123,
+          346,
+          145
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 22,
+          "m10": 0,
+          "m11": 1,
+          "m12": 123
+        },
+        "opacity": 1,
+        "radius": 19,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#361E1C",
+            "opacity": 1
+          }
+        ],
+        "stroke": [
+          {
+            "type": "SOLID",
+            "color": "#361E1C",
+            "opacity": 1
+          }
+        ],
+        "weight": 2,
+        "children": [
+          {
+            "id": "12:4699",
+            "name": "الدقي / التراس",
+            "type": "TEXT",
+            "box": [
+              14,
+              48,
+              318,
+              48
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 14,
+              "m10": 0,
+              "m11": 1,
+              "m12": 48
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#FFF8E9",
+                "opacity": 1
+              }
+            ],
+            "text": "الدقي   /   التراس",
+            "font": {
+              "family": "Alexandria",
+              "style": "Bold",
+              "size": 23,
+              "align": "CENTER",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "12:4700",
+        "name": "كل الترابيزات مشغولة",
+        "type": "TEXT",
+        "box": [
+          14,
+          332,
+          362,
+          48
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 14,
+          "m10": 0,
+          "m11": 1,
+          "m12": 332
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#361E1C",
+            "opacity": 1
+          }
+        ],
+        "text": "كل الترابيزات مشغولة",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 26,
+          "align": "CENTER",
+          "vertical": "CENTER",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "12:4701",
+        "name": "اسأل فريق المكان أو جرّب تاني",
+        "type": "TEXT",
+        "box": [
+          14,
+          410,
+          362,
+          48
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 14,
+          "m10": 0,
+          "m11": 1,
+          "m12": 410
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#361E1C",
+            "opacity": 1
+          }
+        ],
+        "text": "اسأل فريق المكان أو جرّب تاني",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 18,
+          "align": "CENTER",
+          "vertical": "CENTER",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "12:4702",
+        "name": "حدّث المتاح",
+        "type": "FRAME",
+        "box": [
+          22,
+          554,
+          346,
+          65
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 22,
+          "m10": 0,
+          "m11": 1,
+          "m12": 554
+        },
+        "opacity": 1,
+        "radius": 19,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#FFDB39",
+            "opacity": 1
+          }
+        ],
+        "stroke": [
+          {
+            "type": "SOLID",
+            "color": "#361E1C",
+            "opacity": 1
+          }
+        ],
+        "weight": 2,
+        "actions": [
+          {
+            "from": "12:4695",
+            "control": "12:4702",
+            "label": "حدّث المتاح",
+            "trigger": "ON_CLICK",
+            "to": "12:375",
+            "navigation": "NAVIGATE",
+            "transition": "INSTANT_TRANSITION"
+          }
+        ],
+        "children": [
+          {
+            "id": "12:4703",
+            "name": "حدّث المتاح",
+            "type": "TEXT",
+            "box": [
+              14,
+              0,
+              318,
+              65
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 14,
+              "m10": 0,
+              "m11": 1,
+              "m12": 0
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#361E1C",
+                "opacity": 1
+              }
+            ],
+            "text": "حدّث المتاح",
+            "font": {
+              "family": "Alexandria",
+              "style": "Bold",
+              "size": 18,
+              "align": "CENTER",
+              "vertical": "CENTER",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

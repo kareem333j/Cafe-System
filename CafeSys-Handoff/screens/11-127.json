@@ -1,0 +1,1211 @@
+{
+  "id": "11:127",
+  "name": "S08 • تأكيد الرقم",
+  "page": 3,
+  "pdf": "03-Customer.pdf",
+  "pdfPage": 12,
+  "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=11-127",
+  "width": 390,
+  "height": 844,
+  "path": "screens/11-127.json",
+  "labels": [
+    "‹",
+    "تأكيد الرقم",
+    "بعتنا كود على رقمك المسجّل",
+    "•",
+    "•",
+    "•",
+    "•",
+    "•",
+    "•",
+    "إعادة الإرسال بعد ٠٠:٣٠",
+    "تعديل رقم الموبايل",
+    "الكود للاستخدام مرة واحدة",
+    "ما تشاركوش مع أي حد",
+    "الدقي / التراس / ترابيزة ١٢",
+    "تأكيد وفتح المنيو"
+  ],
+  "links": [
+    {
+      "from": "11:127",
+      "control": "11:254",
+      "label": "فتح المنيو",
+      "trigger": "ON_CLICK",
+      "to": "5:4636",
+      "navigation": "NAVIGATE",
+      "transition": "INSTANT_TRANSITION"
+    },
+    {
+      "from": "11:127",
+      "control": "11:256",
+      "label": "رجوع",
+      "trigger": "ON_CLICK",
+      "to": "11:104",
+      "navigation": "NAVIGATE",
+      "transition": "INSTANT_TRANSITION"
+    },
+    {
+      "from": "11:127",
+      "control": "11:258",
+      "label": "تعديل الرقم",
+      "trigger": "ON_CLICK",
+      "to": "11:104",
+      "navigation": "NAVIGATE",
+      "transition": "INSTANT_TRANSITION"
+    }
+  ],
+  "layer": {
+    "id": "11:127",
+    "name": "S08 • تأكيد الرقم",
+    "type": "FRAME",
+    "box": [
+      7146,
+      -1023,
+      390,
+      844
+    ],
+    "transform": {
+      "m00": 1,
+      "m01": 0,
+      "m02": 7146,
+      "m10": 0,
+      "m11": 1,
+      "m12": -1023
+    },
+    "opacity": 1,
+    "children": [
+      {
+        "id": "11:128",
+        "name": "Vector",
+        "type": "VECTOR",
+        "box": [
+          0,
+          0,
+          390,
+          844
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 0,
+          "m10": 0,
+          "m11": 1,
+          "m12": 0
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#FFF7E6",
+            "opacity": 1
+          }
+        ]
+      },
+      {
+        "id": "11:129",
+        "name": "Vector",
+        "type": "VECTOR",
+        "box": [
+          21,
+          30,
+          46,
+          44
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 21,
+          "m10": 0,
+          "m11": 1,
+          "m12": 30
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ]
+      },
+      {
+        "id": "11:130",
+        "name": "Vector",
+        "type": "VECTOR",
+        "box": [
+          20,
+          26,
+          46,
+          44
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 20,
+          "m10": 0,
+          "m11": 1,
+          "m12": 26
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "stroke": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "weight": 2.5
+      },
+      {
+        "id": "11:131",
+        "name": "‹",
+        "type": "TEXT",
+        "box": [
+          39,
+          31.75,
+          8,
+          30
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 39,
+          "m10": 0,
+          "m11": 1,
+          "m12": 31.75
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "‹",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 25,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "11:132",
+        "name": "تأكيد الرقم",
+        "type": "TEXT",
+        "box": [
+          234,
+          35,
+          134,
+          32
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 234,
+          "m10": 0,
+          "m11": 1,
+          "m12": 35
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "تأكيد الرقم",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 26,
+          "align": "RIGHT",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "11:133",
+        "name": "بعتنا كود على رقمك المسجّل",
+        "type": "TEXT",
+        "box": [
+          170,
+          97,
+          198,
+          18
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 170,
+          "m10": 0,
+          "m11": 1,
+          "m12": 97
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#795D51",
+            "opacity": 1
+          }
+        ],
+        "text": "بعتنا كود على رقمك المسجّل",
+        "font": {
+          "family": "Alexandria",
+          "style": "Regular",
+          "size": 15,
+          "align": "RIGHT",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "11:134",
+        "name": "Vector",
+        "type": "VECTOR",
+        "box": [
+          22,
+          214,
+          50,
+          68
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 22,
+          "m10": 0,
+          "m11": 1,
+          "m12": 214
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "stroke": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "weight": 2
+      },
+      {
+        "id": "11:135",
+        "name": "•",
+        "type": "TEXT",
+        "box": [
+          43,
+          237,
+          8,
+          27
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 43,
+          "m10": 0,
+          "m11": 1,
+          "m12": 237
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "•",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 22,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "11:136",
+        "name": "Vector",
+        "type": "VECTOR",
+        "box": [
+          81,
+          214,
+          50,
+          68
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 81,
+          "m10": 0,
+          "m11": 1,
+          "m12": 214
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "stroke": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "weight": 2
+      },
+      {
+        "id": "11:137",
+        "name": "•",
+        "type": "TEXT",
+        "box": [
+          102,
+          237,
+          8,
+          27
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 102,
+          "m10": 0,
+          "m11": 1,
+          "m12": 237
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "•",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 22,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "11:138",
+        "name": "Vector",
+        "type": "VECTOR",
+        "box": [
+          140,
+          214,
+          50,
+          68
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 140,
+          "m10": 0,
+          "m11": 1,
+          "m12": 214
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "stroke": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "weight": 2
+      },
+      {
+        "id": "11:139",
+        "name": "•",
+        "type": "TEXT",
+        "box": [
+          161,
+          237,
+          8,
+          27
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 161,
+          "m10": 0,
+          "m11": 1,
+          "m12": 237
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "•",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 22,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "11:140",
+        "name": "Vector",
+        "type": "VECTOR",
+        "box": [
+          199,
+          214,
+          50,
+          68
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 199,
+          "m10": 0,
+          "m11": 1,
+          "m12": 214
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "stroke": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "weight": 2
+      },
+      {
+        "id": "11:141",
+        "name": "•",
+        "type": "TEXT",
+        "box": [
+          220,
+          237,
+          8,
+          27
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 220,
+          "m10": 0,
+          "m11": 1,
+          "m12": 237
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "•",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 22,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "11:142",
+        "name": "Vector",
+        "type": "VECTOR",
+        "box": [
+          258,
+          214,
+          50,
+          68
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 258,
+          "m10": 0,
+          "m11": 1,
+          "m12": 214
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "stroke": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "weight": 2
+      },
+      {
+        "id": "11:143",
+        "name": "•",
+        "type": "TEXT",
+        "box": [
+          279,
+          237,
+          8,
+          27
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 279,
+          "m10": 0,
+          "m11": 1,
+          "m12": 237
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "•",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 22,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "11:144",
+        "name": "Vector",
+        "type": "VECTOR",
+        "box": [
+          317,
+          214,
+          50,
+          68
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 317,
+          "m10": 0,
+          "m11": 1,
+          "m12": 214
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ],
+        "stroke": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "weight": 2
+      },
+      {
+        "id": "11:145",
+        "name": "•",
+        "type": "TEXT",
+        "box": [
+          338,
+          237,
+          8,
+          27
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 338,
+          "m10": 0,
+          "m11": 1,
+          "m12": 237
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "•",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 22,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "11:146",
+        "name": "إعادة الإرسال بعد ٠٠:٣٠",
+        "type": "TEXT",
+        "box": [
+          108.5,
+          324,
+          173,
+          20
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 108.5,
+          "m10": 0,
+          "m11": 1,
+          "m12": 324
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#795D51",
+            "opacity": 1
+          }
+        ],
+        "text": "إعادة الإرسال بعد ٠٠:٣٠",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 16,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "11:147",
+        "name": "تعديل رقم الموبايل",
+        "type": "TEXT",
+        "box": [
+          114.5,
+          387,
+          161,
+          21
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 114.5,
+          "m10": 0,
+          "m11": 1,
+          "m12": 387
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#126452",
+            "opacity": 1
+          }
+        ],
+        "text": "تعديل رقم الموبايل",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 17,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "11:148",
+        "name": "الكود للاستخدام مرة واحدة",
+        "type": "FRAME",
+        "box": [
+          21,
+          510,
+          347,
+          101
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 21,
+          "m10": 0,
+          "m11": 1,
+          "m12": 510
+        },
+        "opacity": 1,
+        "children": [
+          {
+            "id": "11:149",
+            "name": "Vector",
+            "type": "VECTOR",
+            "box": [
+              1,
+              3,
+              346,
+              98
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 1,
+              "m10": 0,
+              "m11": 1,
+              "m12": 3
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#371C19",
+                "opacity": 1
+              }
+            ]
+          },
+          {
+            "id": "11:150",
+            "name": "Vector",
+            "type": "VECTOR",
+            "box": [
+              0,
+              0,
+              346,
+              98
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 0,
+              "m10": 0,
+              "m11": 1,
+              "m12": 0
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#FFF0C7",
+                "opacity": 1
+              }
+            ],
+            "stroke": [
+              {
+                "type": "SOLID",
+                "color": "#371C19",
+                "opacity": 1
+              }
+            ],
+            "weight": 2
+          },
+          {
+            "id": "11:151",
+            "name": "الكود للاستخدام مرة واحدة",
+            "type": "TEXT",
+            "box": [
+              95,
+              19,
+              233,
+              22
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 95,
+              "m10": 0,
+              "m11": 1,
+              "m12": 19
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#371C19",
+                "opacity": 1
+              }
+            ],
+            "text": "الكود للاستخدام مرة واحدة",
+            "font": {
+              "family": "Alexandria",
+              "style": "Bold",
+              "size": 18,
+              "align": "RIGHT",
+              "vertical": "TOP",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          },
+          {
+            "id": "11:152",
+            "name": "ما تشاركوش مع أي حد",
+            "type": "TEXT",
+            "box": [
+              185,
+              56,
+              143,
+              17
+            ],
+            "transform": {
+              "m00": 1,
+              "m01": 0,
+              "m02": 185,
+              "m10": 0,
+              "m11": 1,
+              "m12": 56
+            },
+            "opacity": 1,
+            "fill": [
+              {
+                "type": "SOLID",
+                "color": "#795D51",
+                "opacity": 1
+              }
+            ],
+            "text": "ما تشاركوش مع أي حد",
+            "font": {
+              "family": "Alexandria",
+              "style": "Regular",
+              "size": 14,
+              "align": "RIGHT",
+              "vertical": "TOP",
+              "lineHeight": {
+                "value": 100,
+                "units": "PERCENT"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "11:153",
+        "name": "الدقي / التراس / ترابيزة ١٢",
+        "type": "TEXT",
+        "box": [
+          111.5,
+          690,
+          167,
+          17
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 111.5,
+          "m10": 0,
+          "m11": 1,
+          "m12": 690
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#795D51",
+            "opacity": 1
+          }
+        ],
+        "text": "الدقي / التراس / ترابيزة ١٢",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 14,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "11:154",
+        "name": "Vector",
+        "type": "VECTOR",
+        "box": [
+          22,
+          744,
+          347,
+          62
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 22,
+          "m10": 0,
+          "m11": 1,
+          "m12": 744
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ]
+      },
+      {
+        "id": "11:155",
+        "name": "Vector",
+        "type": "VECTOR",
+        "box": [
+          21,
+          740,
+          347,
+          62
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 21,
+          "m10": 0,
+          "m11": 1,
+          "m12": 740
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#FFDA39",
+            "opacity": 1
+          }
+        ],
+        "stroke": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "weight": 2.5
+      },
+      {
+        "id": "11:156",
+        "name": "تأكيد وفتح المنيو",
+        "type": "TEXT",
+        "box": [
+          123,
+          759.95,
+          143,
+          21
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 123,
+          "m10": 0,
+          "m11": 1,
+          "m12": 759.95
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "تأكيد وفتح المنيو",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 17,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "11:254",
+        "name": "فتح المنيو",
+        "type": "FRAME",
+        "box": [
+          20,
+          740,
+          348,
+          64
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 20,
+          "m10": 0,
+          "m11": 1,
+          "m12": 740
+        },
+        "opacity": 1,
+        "radius": 19,
+        "fill": [],
+        "stroke": [],
+        "actions": [
+          {
+            "from": "11:127",
+            "control": "11:254",
+            "label": "فتح المنيو",
+            "trigger": "ON_CLICK",
+            "to": "5:4636",
+            "navigation": "NAVIGATE",
+            "transition": "INSTANT_TRANSITION"
+          }
+        ]
+      },
+      {
+        "id": "11:256",
+        "name": "رجوع",
+        "type": "FRAME",
+        "box": [
+          18,
+          23,
+          50,
+          50
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 18,
+          "m10": 0,
+          "m11": 1,
+          "m12": 23
+        },
+        "opacity": 1,
+        "radius": 19,
+        "fill": [],
+        "stroke": [],
+        "actions": [
+          {
+            "from": "11:127",
+            "control": "11:256",
+            "label": "رجوع",
+            "trigger": "ON_CLICK",
+            "to": "11:104",
+            "navigation": "NAVIGATE",
+            "transition": "INSTANT_TRANSITION"
+          }
+        ]
+      },
+      {
+        "id": "11:258",
+        "name": "تعديل الرقم",
+        "type": "FRAME",
+        "box": [
+          90,
+          375,
+          210,
+          49
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 90,
+          "m10": 0,
+          "m11": 1,
+          "m12": 375
+        },
+        "opacity": 1,
+        "radius": 19,
+        "fill": [],
+        "stroke": [],
+        "actions": [
+          {
+            "from": "11:127",
+            "control": "11:258",
+            "label": "تعديل الرقم",
+            "trigger": "ON_CLICK",
+            "to": "11:104",
+            "navigation": "NAVIGATE",
+            "transition": "INSTANT_TRANSITION"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "key": "private",
+    "id": "11:157",
+    "expected": "رقم الترابيزة من الكود ولا يوجد تغيير. عند الحاجة للحساب افتح اختيار التسجيل أو الدخول.",
+    "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=11-157"
+  },
+  {
+    "key": "private_active",
+    "id": "11:161",
+    "expected": "الجلسة السارية تفتح المنيو مباشرة.",
+    "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=11-161"
+  },
+  {
+    "key": "general",
+    "id": "11:162",
+    "expected": "لا رقم مسبق. اعرض المتاح فقط ثم افحص الجلسة.",
+    "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=11-162"
+  },
+  {
+    "key": "general_active",
+    "id": "12:375",
+    "expected": "احتفظ بالرقم المختار حتى التتبع. الأرقام ١ و٦ و٨ و١٠ عينة وليست قائمة ثابتة.",
+    "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-375"
+  },
+  {
+    "key": "occupancy",
+    "id": "4:3759",
+    "expected": "أول طلب محفوظ يشغل الطاولة. لا تحجزها عند المسح أو اختيار الرقم.",
+    "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-3759"
+  },
+  {
+    "key": "checkout",
+    "id": "12:4492",
+    "expected": "الإلغاء أو الفشل يبقي الطاولة مشغولة. المسؤول المخول يقفل الزيارة بعد التسوية.",
+    "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-4492"
+  },
+  {
+    "key": "release",
+    "id": "12:376",
+    "expected": "تعود ١٢ بعد نجاح الإقفال فقط. لا تكشف طلبات الزائر السابق.",
+    "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-376"
+  },
+  {
+    "key": "conflict",
+    "id": "12:4696",
+    "expected": "عند تعارض أول طلبين لا تسجل الطلب الثاني. أعد تحميل المتاح.",
+    "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-4696"
+  },
+  {
+    "key": "none",
+    "id": "12:4695",
+    "expected": "عند غياب المتاح وفّر التحديث والمساعدة.",
+    "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=12-4695"
+  },
+  {
+    "key": "network",
+    "id": "11:160",
+    "expected": "تعطل الشبكة لا يعني انتهاء الجلسة. أتح إعادة المحاولة.",
+    "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=11-160"
+  },
+  {
+    "key": "product",
+    "id": "5:4679",
+    "expected": "اعرض الصنف كاملًا بخلفية ممتدة، والسعر بعيدًا عن المنتج. لكل نسخة اختيارات وملاحظات مستقلة.",
+    "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=5-4679"
+  },
+  {
+    "key": "isolation",
+    "id": "5:4997",
+    "expected": "افصل طلبات المستخدمين حتى على نفس الطاولة. اختبر فرعًا ومنشأة أخرى.",
+    "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=5-4997"
+  }
+]

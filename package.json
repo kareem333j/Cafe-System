@@ -1,0 +1,30 @@
+{
+  "name": "cafe-sys",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.15.0",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "lint": "eslint frontend backend desktop shared tools tests --max-warnings=0",
+    "typecheck": "tsc -b --pretty false",
+    "test": "node --test tests/unit/*.test.mjs",
+    "build": "tsc -b && node tools/workspace.mjs build",
+    "test:integration": "node --test tests/integration/*.test.mjs",
+    "test:e2e": "node --test tests/e2e/*.test.mjs",
+    "check:structure": "node tools/workspace.mjs check",
+    "format:check": "prettier --check \"{frontend,backend,desktop,shared}/**/*.{ts,tsx}\" \"tools/*.mjs\" \"tests/**/*.mjs\" eslint.config.mjs",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm test:integration && pnpm test:e2e && pnpm check:structure && pnpm format:check",
+    "build:frontend": "tsc -b frontend",
+    "build:backend": "tsc -b backend",
+    "build:desktop": "tsc -b desktop",
+    "build:shared": "tsc -b shared"
+  },
+  "devDependencies": {
+    "typescript": "5.9.2",
+    "eslint": "10.17.0",
+    "typescript-eslint": "8.77.0",
+    "prettier": "3.7.4"
+  }
+}

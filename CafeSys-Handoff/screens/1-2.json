@@ -1,0 +1,49 @@
+{
+  "id": "1:2",
+  "name": "Photography / 0",
+  "page": 1,
+  "pdf": "01-Ordering.pdf",
+  "pdfPage": 8,
+  "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=1-2",
+  "width": 500,
+  "height": 500,
+  "path": "screens/1-2.json",
+  "labels": [],
+  "links": [],
+  "layer": {
+    "id": "1:2",
+    "name": "Photography / 0",
+    "type": "FRAME",
+    "box": [
+      3800,
+      0,
+      500,
+      500
+    ],
+    "transform": {
+      "m00": 1,
+      "m01": 0,
+      "m02": 3800,
+      "m10": 0,
+      "m11": 1,
+      "m12": 0
+    },
+    "opacity": 1,
+    "fill": [
+      {
+        "type": "IMAGE",
+        "opacity": 1,
+        "mode": "FIT",
+        "image": "assets/latte.png",
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 0,
+          "m10": 0,
+          "m11": 1,
+          "m12": 0
+        }
+      }
+    ]
+  }
+}

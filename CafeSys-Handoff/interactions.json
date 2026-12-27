@@ -1,0 +1,1930 @@
+[
+  {
+    "from": "1:15",
+    "control": "1:23",
+    "label": "افتح المنيو",
+    "trigger": "ON_CLICK",
+    "to": "1:16",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "1:16",
+    "control": "1:72",
+    "label": "صباحك قهوة",
+    "trigger": "ON_CLICK",
+    "to": "1:17",
+    "navigation": "NAVIGATE",
+    "transition": "DISSOLVE",
+    "durationSeconds": 0.18
+  },
+  {
+    "from": "1:16",
+    "control": "1:94",
+    "label": "Product / آيس لاتيه",
+    "trigger": "ON_CLICK",
+    "to": "1:17",
+    "navigation": "NAVIGATE",
+    "transition": "DISSOLVE",
+    "durationSeconds": 0.18
+  },
+  {
+    "from": "1:16",
+    "control": "1:94",
+    "label": "Product / آيس لاتيه",
+    "trigger": "ON_CLICK",
+    "to": "1:17",
+    "navigation": "NAVIGATE",
+    "transition": "DISSOLVE",
+    "durationSeconds": 0.18
+  },
+  {
+    "from": "1:17",
+    "control": "1:144",
+    "label": "‹",
+    "trigger": "ON_CLICK",
+    "to": "1:16",
+    "navigation": "NAVIGATE",
+    "transition": "DISSOLVE",
+    "durationSeconds": 0.18
+  },
+  {
+    "from": "1:17",
+    "control": "1:173",
+    "label": "ضيف للسلة     •     ٧٠ ج.م",
+    "trigger": "ON_CLICK",
+    "to": "1:18",
+    "navigation": "NAVIGATE",
+    "transition": "DISSOLVE",
+    "durationSeconds": 0.18
+  },
+  {
+    "from": "1:18",
+    "control": "2:154",
+    "label": "‹",
+    "trigger": "ON_CLICK",
+    "to": "1:17",
+    "navigation": "NAVIGATE",
+    "transition": "DISSOLVE",
+    "durationSeconds": 0.18
+  },
+  {
+    "from": "1:18",
+    "control": "2:165",
+    "label": "إضافة كرواسون",
+    "trigger": "ON_CLICK",
+    "to": "2:152",
+    "navigation": "NAVIGATE",
+    "transition": "DISSOLVE",
+    "durationSeconds": 0.18
+  },
+  {
+    "from": "1:18",
+    "control": "2:178",
+    "label": "كمّل الطلب",
+    "trigger": "ON_CLICK",
+    "to": "2:368",
+    "navigation": "NAVIGATE",
+    "transition": "DISSOLVE",
+    "durationSeconds": 0.18
+  },
+  {
+    "from": "1:19",
+    "control": "2:244",
+    "label": "‹",
+    "trigger": "ON_CLICK",
+    "to": "2:152",
+    "navigation": "NAVIGATE",
+    "transition": "DISSOLVE",
+    "durationSeconds": 0.18
+  },
+  {
+    "from": "1:19",
+    "control": "2:297",
+    "label": "دخول ومراجعة الطلب",
+    "trigger": "ON_CLICK",
+    "to": "1:20",
+    "navigation": "NAVIGATE",
+    "transition": "DISSOLVE",
+    "durationSeconds": 0.18
+  },
+  {
+    "from": "1:20",
+    "control": "2:212",
+    "label": "‹",
+    "trigger": "ON_CLICK",
+    "to": "2:152",
+    "navigation": "NAVIGATE",
+    "transition": "DISSOLVE",
+    "durationSeconds": 0.18
+  },
+  {
+    "from": "1:20",
+    "control": "2:240",
+    "label": "أكّد الطلب   •   ١١٥ ج.م",
+    "trigger": "ON_CLICK",
+    "to": "1:21",
+    "navigation": "NAVIGATE",
+    "transition": "DISSOLVE",
+    "durationSeconds": 0.18
+  },
+  {
+    "from": "1:21",
+    "control": "2:302",
+    "label": "‹",
+    "trigger": "ON_CLICK",
+    "to": "1:16",
+    "navigation": "NAVIGATE",
+    "transition": "DISSOLVE",
+    "durationSeconds": 0.18
+  },
+  {
+    "from": "1:21",
+    "control": "2:365",
+    "label": "ارجع للمنيو",
+    "trigger": "ON_CLICK",
+    "to": "1:16",
+    "navigation": "NAVIGATE",
+    "transition": "DISSOLVE",
+    "durationSeconds": 0.18
+  },
+  {
+    "from": "1:22",
+    "control": "12:4251",
+    "label": "Table ١",
+    "trigger": "ON_CLICK",
+    "to": "12:2261",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "1:22",
+    "control": "12:4255",
+    "label": "Table ٦",
+    "trigger": "ON_CLICK",
+    "to": "12:2757",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "1:22",
+    "control": "12:4259",
+    "label": "Table ٨",
+    "trigger": "ON_CLICK",
+    "to": "12:3253",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "1:22",
+    "control": "12:4263",
+    "label": "Table ١٠",
+    "trigger": "ON_CLICK",
+    "to": "12:3749",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "2:152",
+    "control": "2:182",
+    "label": "‹",
+    "trigger": "ON_CLICK",
+    "to": "1:17",
+    "navigation": "NAVIGATE",
+    "transition": "DISSOLVE",
+    "durationSeconds": 0.18
+  },
+  {
+    "from": "2:152",
+    "control": "2:199",
+    "label": "شيل الكرواسون",
+    "trigger": "ON_CLICK",
+    "to": "1:18",
+    "navigation": "NAVIGATE",
+    "transition": "DISSOLVE",
+    "durationSeconds": 0.18
+  },
+  {
+    "from": "2:152",
+    "control": "2:208",
+    "label": "كمّل الطلب",
+    "trigger": "ON_CLICK",
+    "to": "1:19",
+    "navigation": "NAVIGATE",
+    "transition": "DISSOLVE",
+    "durationSeconds": 0.18
+  },
+  {
+    "from": "2:368",
+    "control": "2:369",
+    "label": "حسابي",
+    "trigger": "ON_CLICK",
+    "to": "1:18",
+    "navigation": "NAVIGATE",
+    "transition": "DISSOLVE",
+    "durationSeconds": 0.18
+  },
+  {
+    "from": "2:368",
+    "control": "2:422",
+    "label": "دخول ومراجعة الطلب",
+    "trigger": "ON_CLICK",
+    "to": "2:425",
+    "navigation": "NAVIGATE",
+    "transition": "DISSOLVE",
+    "durationSeconds": 0.18
+  },
+  {
+    "from": "2:425",
+    "control": "2:426",
+    "label": "راجع طلبك",
+    "trigger": "ON_CLICK",
+    "to": "1:18",
+    "navigation": "NAVIGATE",
+    "transition": "DISSOLVE",
+    "durationSeconds": 0.18
+  },
+  {
+    "from": "2:425",
+    "control": "2:454",
+    "label": "أكّد الطلب   •   ١١٥ ج.م",
+    "trigger": "ON_CLICK",
+    "to": "2:456",
+    "navigation": "NAVIGATE",
+    "transition": "DISSOLVE",
+    "durationSeconds": 0.18
+  },
+  {
+    "from": "2:456",
+    "control": "2:458",
+    "label": "‹",
+    "trigger": "ON_CLICK",
+    "to": "1:16",
+    "navigation": "NAVIGATE",
+    "transition": "DISSOLVE",
+    "durationSeconds": 0.18
+  },
+  {
+    "from": "2:456",
+    "control": "2:520",
+    "label": "ارجع للمنيو",
+    "trigger": "ON_CLICK",
+    "to": "1:16",
+    "navigation": "NAVIGATE",
+    "transition": "DISSOLVE",
+    "durationSeconds": 0.18
+  },
+  {
+    "from": "3:24",
+    "control": "3:68",
+    "label": "طلب ١٨٤",
+    "trigger": "ON_CLICK",
+    "to": "3:25",
+    "navigation": "NAVIGATE",
+    "transition": "DISSOLVE",
+    "durationSeconds": 0.18
+  },
+  {
+    "from": "3:25",
+    "control": "3:135",
+    "label": "‹   رجوع",
+    "trigger": "ON_CLICK",
+    "to": "3:24",
+    "navigation": "NAVIGATE",
+    "transition": "DISSOLVE",
+    "durationSeconds": 0.18
+  },
+  {
+    "from": "3:25",
+    "control": "3:158",
+    "label": "جاهز للتسليم",
+    "trigger": "ON_CLICK",
+    "to": "3:26",
+    "navigation": "NAVIGATE",
+    "transition": "DISSOLVE",
+    "durationSeconds": 0.18
+  },
+  {
+    "from": "3:26",
+    "control": "3:181",
+    "label": "‹   رجوع",
+    "trigger": "ON_CLICK",
+    "to": "3:25",
+    "navigation": "NAVIGATE",
+    "transition": "DISSOLVE",
+    "durationSeconds": 0.18
+  },
+  {
+    "from": "3:26",
+    "control": "3:204",
+    "label": "تم التسليم",
+    "trigger": "ON_CLICK",
+    "to": "3:27",
+    "navigation": "NAVIGATE",
+    "transition": "DISSOLVE",
+    "durationSeconds": 0.18
+  },
+  {
+    "from": "3:27",
+    "control": "3:227",
+    "label": "‹   رجوع",
+    "trigger": "ON_CLICK",
+    "to": "3:26",
+    "navigation": "NAVIGATE",
+    "transition": "DISSOLVE",
+    "durationSeconds": 0.18
+  },
+  {
+    "from": "3:27",
+    "control": "3:250",
+    "label": "تأكيد الدفع وطباعة الإيصال",
+    "trigger": "ON_CLICK",
+    "to": "3:28",
+    "navigation": "NAVIGATE",
+    "transition": "DISSOLVE",
+    "durationSeconds": 0.18
+  },
+  {
+    "from": "4:2705",
+    "control": "4:2734",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "4:2803",
+    "navigation": "NAVIGATE",
+    "nearbyText": "+ إضافة صنف"
+  },
+  {
+    "from": "4:2803",
+    "control": "4:2832",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "4:2877",
+    "navigation": "NAVIGATE",
+    "nearbyText": "حفظ المسودة"
+  },
+  {
+    "from": "4:2877",
+    "control": "4:2906",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "4:2705",
+    "navigation": "NAVIGATE",
+    "nearbyText": "نشر في فرعين"
+  },
+  {
+    "from": "4:2967",
+    "control": "12:4602",
+    "label": "استخدم كود واحد للفرع",
+    "trigger": "ON_CLICK",
+    "to": "12:4270",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "4:3079",
+    "control": "4:3108",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "4:4400",
+    "navigation": "NAVIGATE",
+    "nearbyText": "+ دعوة موظف"
+  },
+  {
+    "from": "4:3522",
+    "control": "4:3549",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "4:3759",
+    "navigation": "NAVIGATE",
+    "nearbyText": "بدء الوردية"
+  },
+  {
+    "from": "4:3588",
+    "control": "4:3615",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "4:3660",
+    "navigation": "NAVIGATE",
+    "nearbyText": "قبول وإرسال للبار"
+  },
+  {
+    "from": "4:3759",
+    "control": "4:3786",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "4:3869",
+    "navigation": "NAVIGATE",
+    "nearbyText": "+ زيارة جديدة"
+  },
+  {
+    "from": "4:3759",
+    "control": "4:3863",
+    "label": "Table 12",
+    "trigger": "ON_CLICK",
+    "to": "12:4492",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "4:3759",
+    "control": "12:4662",
+    "label": "معاينة الكود العام",
+    "trigger": "ON_CLICK",
+    "to": "12:4638",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "4:4537",
+    "control": "4:4564",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "4:4021",
+    "navigation": "NAVIGATE",
+    "nearbyText": "تسليم العهدة"
+  },
+  {
+    "from": "12:4270",
+    "control": "12:4615",
+    "label": "فعّل كود لكل ترابيزة",
+    "trigger": "ON_CLICK",
+    "to": "4:2967",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:4492",
+    "control": "12:4628",
+    "label": "تأكيد الإقفال وإتاحة الترابيزة",
+    "trigger": "ON_CLICK",
+    "to": "12:4382",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:4492",
+    "control": "12:4631",
+    "label": "رجوع من غير إقفال",
+    "trigger": "ON_CLICK",
+    "to": "4:3759",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:4382",
+    "control": "12:4692",
+    "label": "معاينة الكود العام",
+    "trigger": "ON_CLICK",
+    "to": "12:4665",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:4638",
+    "control": "12:4659",
+    "label": "رجوع لخريطة الصالة",
+    "trigger": "ON_CLICK",
+    "to": "4:3759",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:4665",
+    "control": "12:4689",
+    "label": "رجوع لخريطة الصالة",
+    "trigger": "ON_CLICK",
+    "to": "12:4382",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:4696",
+    "control": "12:4710",
+    "label": "شوف الترابيزات المتاحة",
+    "trigger": "ON_CLICK",
+    "to": "12:375",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:375",
+    "control": "12:2215",
+    "label": "Table ١",
+    "trigger": "ON_CLICK",
+    "to": "12:466",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:375",
+    "control": "12:2219",
+    "label": "Table ٦",
+    "trigger": "ON_CLICK",
+    "to": "12:918",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:375",
+    "control": "12:2223",
+    "label": "Table ٨",
+    "trigger": "ON_CLICK",
+    "to": "12:1370",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:375",
+    "control": "12:2227",
+    "label": "Table ١٠",
+    "trigger": "ON_CLICK",
+    "to": "12:1822",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:376",
+    "control": "12:2239",
+    "label": "Table ١",
+    "trigger": "ON_CLICK",
+    "to": "12:466",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:376",
+    "control": "12:2243",
+    "label": "Table ٦",
+    "trigger": "ON_CLICK",
+    "to": "12:918",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:376",
+    "control": "12:2247",
+    "label": "Table ٨",
+    "trigger": "ON_CLICK",
+    "to": "12:1370",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:376",
+    "control": "12:2251",
+    "label": "Table ١٠",
+    "trigger": "ON_CLICK",
+    "to": "12:1822",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:376",
+    "control": "12:2255",
+    "label": "Table ١٢",
+    "trigger": "ON_CLICK",
+    "to": "5:4636",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:4695",
+    "control": "12:4702",
+    "label": "حدّث المتاح",
+    "trigger": "ON_CLICK",
+    "to": "12:375",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "11:157",
+    "control": "11:157",
+    "label": "S01 • كود خاص | حساب مطلوب",
+    "trigger": "AFTER_TIMEOUT",
+    "delaySeconds": 0.65,
+    "to": "11:158",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "11:158",
+    "control": "11:216",
+    "label": "أول مرة معانا؟ اعمل حساب",
+    "trigger": "ON_CLICK",
+    "to": "11:104",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "11:158",
+    "control": "11:219",
+    "label": "عندك حساب؟ سجّل دخولك",
+    "trigger": "ON_CLICK",
+    "to": "11:159",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "11:159",
+    "control": "11:230",
+    "label": "دخول للمنيو",
+    "trigger": "ON_CLICK",
+    "to": "5:4636",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "11:159",
+    "control": "11:233",
+    "label": "رجوع",
+    "trigger": "ON_CLICK",
+    "to": "11:158",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "11:160",
+    "control": "11:238",
+    "label": "حاول تاني",
+    "trigger": "ON_CLICK",
+    "to": "5:4636",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "11:161",
+    "control": "11:161",
+    "label": "S05 • كود خاص | جلسة سارية",
+    "trigger": "AFTER_TIMEOUT",
+    "delaySeconds": 0.65,
+    "to": "5:4636",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "11:162",
+    "control": "12:2191",
+    "label": "Table ١",
+    "trigger": "ON_CLICK",
+    "to": "12:377",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "11:162",
+    "control": "12:2195",
+    "label": "Table ٦",
+    "trigger": "ON_CLICK",
+    "to": "12:829",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "11:162",
+    "control": "12:2199",
+    "label": "Table ٨",
+    "trigger": "ON_CLICK",
+    "to": "12:1281",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "11:162",
+    "control": "12:2203",
+    "label": "Table ١٠",
+    "trigger": "ON_CLICK",
+    "to": "12:1733",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "11:104",
+    "control": "11:248",
+    "label": "إرسال الكود",
+    "trigger": "ON_CLICK",
+    "to": "11:127",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "11:104",
+    "control": "11:250",
+    "label": "رجوع",
+    "trigger": "ON_CLICK",
+    "to": "11:158",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "11:104",
+    "control": "11:252",
+    "label": "دخول",
+    "trigger": "ON_CLICK",
+    "to": "11:159",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "11:127",
+    "control": "11:254",
+    "label": "فتح المنيو",
+    "trigger": "ON_CLICK",
+    "to": "5:4636",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "11:127",
+    "control": "11:256",
+    "label": "رجوع",
+    "trigger": "ON_CLICK",
+    "to": "11:104",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "11:127",
+    "control": "11:258",
+    "label": "تعديل الرقم",
+    "trigger": "ON_CLICK",
+    "to": "11:104",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "4:1875",
+    "control": "4:1893",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "4:1915",
+    "navigation": "NAVIGATE",
+    "nearbyText": "امسح الكود تاني"
+  },
+  {
+    "from": "4:1895",
+    "control": "4:1913",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "4:1915",
+    "navigation": "NAVIGATE",
+    "nearbyText": "تصفّح المنيو"
+  },
+  {
+    "from": "4:2024",
+    "control": "4:2045",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "4:2047",
+    "navigation": "NAVIGATE",
+    "nearbyText": "ابعت كود التحقق"
+  },
+  {
+    "from": "5:4636",
+    "control": "5:4644",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "5:4679",
+    "navigation": "NAVIGATE",
+    "nearbyText": "آيس لاتيه • إسبريسو وحليب بارد • اختار إضافاتك • ٦٠ ج.م"
+  },
+  {
+    "from": "5:4636",
+    "control": "5:4645",
+    "label": "ShotLatte",
+    "trigger": "ON_CLICK",
+    "to": "5:4679",
+    "navigation": "NAVIGATE"
+  },
+  {
+    "from": "5:4636",
+    "control": "5:4652",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "5:5166",
+    "navigation": "NAVIGATE",
+    "nearbyText": "كرواسون • بزبدة طبيعية • اختار التسخين • ٤٥ ج.م"
+  },
+  {
+    "from": "5:4636",
+    "control": "5:4676",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "5:4807",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "شوف السلة"
+  },
+  {
+    "from": "5:4679",
+    "control": "5:4705",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "5:4721",
+    "navigation": "NAVIGATE",
+    "nearbyText": "شوت إسبريسو • + ١٠ ج.م"
+  },
+  {
+    "from": "5:4721",
+    "control": "5:4747",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "5:4679",
+    "navigation": "NAVIGATE",
+    "nearbyText": "✓ • شوت إسبريسو • + ١٠ ج.م"
+  },
+  {
+    "from": "5:4721",
+    "control": "5:4759",
+    "label": "٠ / ٢٥٠",
+    "trigger": "ON_CLICK",
+    "to": "5:4764",
+    "navigation": "NAVIGATE"
+  },
+  {
+    "from": "5:4764",
+    "control": "5:4805",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "5:4807",
+    "navigation": "NAVIGATE",
+    "nearbyText": "ضيف للسلة • ٧٠ ج.م"
+  },
+  {
+    "from": "5:4807",
+    "control": "5:4826",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "5:5133",
+    "navigation": "NAVIGATE",
+    "nearbyText": "+ نسخة بتخصيص مختلف"
+  },
+  {
+    "from": "5:4807",
+    "control": "5:4830",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "5:5166",
+    "navigation": "NAVIGATE",
+    "nearbyText": "كرواسون • مخبوز طازة • + ضيف كرواسون • ٤٥ ج.م"
+  },
+  {
+    "from": "5:4841",
+    "control": "5:4872",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "5:4931",
+    "navigation": "NAVIGATE",
+    "nearbyText": "تأكيد الطلب • ١١٥ ج.م"
+  },
+  {
+    "from": "4:2138",
+    "control": "4:2156",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "4:1915",
+    "navigation": "NAVIGATE",
+    "nearbyText": "تعديل السلة"
+  },
+  {
+    "from": "4:2158",
+    "control": "4:2176",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "4:2229",
+    "navigation": "NAVIGATE",
+    "nearbyText": "عرض التفاصيل"
+  },
+  {
+    "from": "4:2178",
+    "control": "4:2195",
+    "label": "الحساب لو سمحت",
+    "trigger": "ON_CLICK",
+    "to": "4:2229",
+    "navigation": "NAVIGATE"
+  },
+  {
+    "from": "4:2178",
+    "control": "4:2207",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "4:2209",
+    "navigation": "NAVIGATE",
+    "nearbyText": "ابعت طلب الخدمة"
+  },
+  {
+    "from": "5:4931",
+    "control": "5:4962",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "5:4964",
+    "navigation": "NAVIGATE",
+    "nearbyText": "تحقّق من حالة الطلب"
+  },
+  {
+    "from": "5:4997",
+    "control": "5:5028",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "5:5030",
+    "navigation": "NAVIGATE",
+    "nearbyText": "عرض الحساب"
+  },
+  {
+    "from": "5:5063",
+    "control": "5:5096",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "5:4721",
+    "navigation": "NAVIGATE",
+    "nearbyText": "كرّر آخر طلب"
+  },
+  {
+    "from": "5:5098",
+    "control": "5:5131",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "5:4636",
+    "navigation": "NAVIGATE",
+    "nearbyText": "تصفّح المنيو"
+  },
+  {
+    "from": "5:5166",
+    "control": "5:5184",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "5:4841",
+    "navigation": "NAVIGATE",
+    "nearbyText": "ضيف للسلة • ٤٥ ج.م"
+  },
+  {
+    "from": "5:5166",
+    "control": "5:5184",
+    "label": "Vector",
+    "trigger": "DRAG",
+    "to": "5:4841",
+    "navigation": "NAVIGATE",
+    "transition": "SMART_ANIMATE"
+  },
+  {
+    "from": "4:2281",
+    "control": "4:2305",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "4:1915",
+    "navigation": "NAVIGATE",
+    "nearbyText": "تصفّح المنيو"
+  },
+  {
+    "from": "4:2307",
+    "control": "4:2330",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "4:2255",
+    "navigation": "NAVIGATE",
+    "nearbyText": "عرض طلباتي"
+  },
+  {
+    "from": "4:2332",
+    "control": "4:2361",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "4:1915",
+    "navigation": "NAVIGATE",
+    "nearbyText": "تسجيل الخروج"
+  },
+  {
+    "from": "4:2363",
+    "control": "4:2381",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "4:1915",
+    "navigation": "NAVIGATE",
+    "nearbyText": "افتح المنيو"
+  },
+  {
+    "from": "4:2383",
+    "control": "4:2401",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "4:2255",
+    "navigation": "NAVIGATE",
+    "nearbyText": "عرض طلباتي"
+  },
+  {
+    "from": "5:5186",
+    "control": "5:5215",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "5:5258",
+    "navigation": "NAVIGATE",
+    "nearbyText": "إضافة صنف"
+  },
+  {
+    "from": "12:377",
+    "control": "12:385",
+    "label": "أول مرة معانا؟ اعمل حساب",
+    "trigger": "ON_CLICK",
+    "to": "12:407",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:377",
+    "control": "12:387",
+    "label": "عندك حساب؟ سجّل دخولك",
+    "trigger": "ON_CLICK",
+    "to": "12:391",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:377",
+    "control": "12:389",
+    "label": "رجوع",
+    "trigger": "ON_CLICK",
+    "to": "11:162",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:391",
+    "control": "12:403",
+    "label": "دخول للمنيو",
+    "trigger": "ON_CLICK",
+    "to": "12:466",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:391",
+    "control": "12:405",
+    "label": "رجوع",
+    "trigger": "ON_CLICK",
+    "to": "12:377",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:407",
+    "control": "12:430",
+    "label": "إرسال الكود",
+    "trigger": "ON_CLICK",
+    "to": "12:433",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:407",
+    "control": "12:431",
+    "label": "رجوع",
+    "trigger": "ON_CLICK",
+    "to": "12:377",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:407",
+    "control": "12:432",
+    "label": "دخول",
+    "trigger": "ON_CLICK",
+    "to": "12:391",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:433",
+    "control": "12:463",
+    "label": "فتح المنيو",
+    "trigger": "ON_CLICK",
+    "to": "12:466",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:433",
+    "control": "12:464",
+    "label": "رجوع",
+    "trigger": "ON_CLICK",
+    "to": "12:407",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:433",
+    "control": "12:465",
+    "label": "تعديل الرقم",
+    "trigger": "ON_CLICK",
+    "to": "12:407",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:466",
+    "control": "12:474",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:509",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "آيس لاتيه • إسبريسو وحليب بارد • اختار إضافاتك • ٦٠ ج.م"
+  },
+  {
+    "from": "12:466",
+    "control": "12:475",
+    "label": "ShotLatte",
+    "trigger": "ON_CLICK",
+    "to": "12:509",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:466",
+    "control": "12:482",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:683",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "كرواسون • بزبدة طبيعية • اختار التسخين • ٤٥ ج.م"
+  },
+  {
+    "from": "12:466",
+    "control": "12:506",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:649",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "شوف السلة"
+  },
+  {
+    "from": "12:509",
+    "control": "12:539",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:555",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "شوت إسبريسو • + ١٠ ج.م"
+  },
+  {
+    "from": "12:555",
+    "control": "12:585",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:509",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "✓ • شوت إسبريسو • + ١٠ ج.م"
+  },
+  {
+    "from": "12:555",
+    "control": "12:597",
+    "label": "٠ / ٢٥٠",
+    "trigger": "ON_CLICK",
+    "to": "12:602",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:602",
+    "control": "12:647",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:649",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "ضيف للسلة • ٧٠ ج.م"
+  },
+  {
+    "from": "12:649",
+    "control": "12:668",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:4713",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "+ نسخة بتخصيص مختلف"
+  },
+  {
+    "from": "12:649",
+    "control": "12:672",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:683",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "كرواسون • مخبوز طازة • + ضيف كرواسون • ٤٥ ج.م"
+  },
+  {
+    "from": "12:683",
+    "control": "12:705",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:707",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "ضيف للسلة • ٤٥ ج.م"
+  },
+  {
+    "from": "12:707",
+    "control": "12:738",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:740",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "تأكيد الطلب • ١١٥ ج.م"
+  },
+  {
+    "from": "12:740",
+    "control": "12:771",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:773",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "تحقّق من حالة الطلب"
+  },
+  {
+    "from": "12:829",
+    "control": "12:837",
+    "label": "أول مرة معانا؟ اعمل حساب",
+    "trigger": "ON_CLICK",
+    "to": "12:859",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:829",
+    "control": "12:839",
+    "label": "عندك حساب؟ سجّل دخولك",
+    "trigger": "ON_CLICK",
+    "to": "12:843",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:829",
+    "control": "12:841",
+    "label": "رجوع",
+    "trigger": "ON_CLICK",
+    "to": "11:162",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:843",
+    "control": "12:855",
+    "label": "دخول للمنيو",
+    "trigger": "ON_CLICK",
+    "to": "12:918",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:843",
+    "control": "12:857",
+    "label": "رجوع",
+    "trigger": "ON_CLICK",
+    "to": "12:829",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:859",
+    "control": "12:882",
+    "label": "إرسال الكود",
+    "trigger": "ON_CLICK",
+    "to": "12:885",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:859",
+    "control": "12:883",
+    "label": "رجوع",
+    "trigger": "ON_CLICK",
+    "to": "12:829",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:859",
+    "control": "12:884",
+    "label": "دخول",
+    "trigger": "ON_CLICK",
+    "to": "12:843",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:885",
+    "control": "12:915",
+    "label": "فتح المنيو",
+    "trigger": "ON_CLICK",
+    "to": "12:918",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:885",
+    "control": "12:916",
+    "label": "رجوع",
+    "trigger": "ON_CLICK",
+    "to": "12:859",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:885",
+    "control": "12:917",
+    "label": "تعديل الرقم",
+    "trigger": "ON_CLICK",
+    "to": "12:859",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:918",
+    "control": "12:926",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:961",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "آيس لاتيه • إسبريسو وحليب بارد • اختار إضافاتك • ٦٠ ج.م"
+  },
+  {
+    "from": "12:918",
+    "control": "12:927",
+    "label": "ShotLatte",
+    "trigger": "ON_CLICK",
+    "to": "12:961",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:918",
+    "control": "12:934",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:1135",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "كرواسون • بزبدة طبيعية • اختار التسخين • ٤٥ ج.م"
+  },
+  {
+    "from": "12:918",
+    "control": "12:958",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:1101",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "شوف السلة"
+  },
+  {
+    "from": "12:961",
+    "control": "12:991",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:1007",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "شوت إسبريسو • + ١٠ ج.م"
+  },
+  {
+    "from": "12:1007",
+    "control": "12:1037",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:961",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "✓ • شوت إسبريسو • + ١٠ ج.م"
+  },
+  {
+    "from": "12:1007",
+    "control": "12:1049",
+    "label": "٠ / ٢٥٠",
+    "trigger": "ON_CLICK",
+    "to": "12:1054",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:1054",
+    "control": "12:1099",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:1101",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "ضيف للسلة • ٧٠ ج.م"
+  },
+  {
+    "from": "12:1101",
+    "control": "12:1120",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:4747",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "+ نسخة بتخصيص مختلف"
+  },
+  {
+    "from": "12:1101",
+    "control": "12:1124",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:1135",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "كرواسون • مخبوز طازة • + ضيف كرواسون • ٤٥ ج.م"
+  },
+  {
+    "from": "12:1135",
+    "control": "12:1157",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:1159",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "ضيف للسلة • ٤٥ ج.م"
+  },
+  {
+    "from": "12:1159",
+    "control": "12:1190",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:1192",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "تأكيد الطلب • ١١٥ ج.م"
+  },
+  {
+    "from": "12:1192",
+    "control": "12:1223",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:1225",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "تحقّق من حالة الطلب"
+  },
+  {
+    "from": "12:1281",
+    "control": "12:1289",
+    "label": "أول مرة معانا؟ اعمل حساب",
+    "trigger": "ON_CLICK",
+    "to": "12:1311",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:1281",
+    "control": "12:1291",
+    "label": "عندك حساب؟ سجّل دخولك",
+    "trigger": "ON_CLICK",
+    "to": "12:1295",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:1281",
+    "control": "12:1293",
+    "label": "رجوع",
+    "trigger": "ON_CLICK",
+    "to": "11:162",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:1295",
+    "control": "12:1307",
+    "label": "دخول للمنيو",
+    "trigger": "ON_CLICK",
+    "to": "12:1370",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:1295",
+    "control": "12:1309",
+    "label": "رجوع",
+    "trigger": "ON_CLICK",
+    "to": "12:1281",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:1311",
+    "control": "12:1334",
+    "label": "إرسال الكود",
+    "trigger": "ON_CLICK",
+    "to": "12:1337",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:1311",
+    "control": "12:1335",
+    "label": "رجوع",
+    "trigger": "ON_CLICK",
+    "to": "12:1281",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:1311",
+    "control": "12:1336",
+    "label": "دخول",
+    "trigger": "ON_CLICK",
+    "to": "12:1295",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:1337",
+    "control": "12:1367",
+    "label": "فتح المنيو",
+    "trigger": "ON_CLICK",
+    "to": "12:1370",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:1337",
+    "control": "12:1368",
+    "label": "رجوع",
+    "trigger": "ON_CLICK",
+    "to": "12:1311",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:1337",
+    "control": "12:1369",
+    "label": "تعديل الرقم",
+    "trigger": "ON_CLICK",
+    "to": "12:1311",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:1370",
+    "control": "12:1378",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:1413",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "آيس لاتيه • إسبريسو وحليب بارد • اختار إضافاتك • ٦٠ ج.م"
+  },
+  {
+    "from": "12:1370",
+    "control": "12:1379",
+    "label": "ShotLatte",
+    "trigger": "ON_CLICK",
+    "to": "12:1413",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:1370",
+    "control": "12:1386",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:1587",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "كرواسون • بزبدة طبيعية • اختار التسخين • ٤٥ ج.م"
+  },
+  {
+    "from": "12:1370",
+    "control": "12:1410",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:1553",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "شوف السلة"
+  },
+  {
+    "from": "12:1413",
+    "control": "12:1443",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:1459",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "شوت إسبريسو • + ١٠ ج.م"
+  },
+  {
+    "from": "12:1459",
+    "control": "12:1489",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:1413",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "✓ • شوت إسبريسو • + ١٠ ج.م"
+  },
+  {
+    "from": "12:1459",
+    "control": "12:1501",
+    "label": "٠ / ٢٥٠",
+    "trigger": "ON_CLICK",
+    "to": "12:1506",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:1506",
+    "control": "12:1551",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:1553",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "ضيف للسلة • ٧٠ ج.م"
+  },
+  {
+    "from": "12:1553",
+    "control": "12:1572",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:4781",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "+ نسخة بتخصيص مختلف"
+  },
+  {
+    "from": "12:1553",
+    "control": "12:1576",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:1587",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "كرواسون • مخبوز طازة • + ضيف كرواسون • ٤٥ ج.م"
+  },
+  {
+    "from": "12:1587",
+    "control": "12:1609",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:1611",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "ضيف للسلة • ٤٥ ج.م"
+  },
+  {
+    "from": "12:1611",
+    "control": "12:1642",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:1644",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "تأكيد الطلب • ١١٥ ج.م"
+  },
+  {
+    "from": "12:1644",
+    "control": "12:1675",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:1677",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "تحقّق من حالة الطلب"
+  },
+  {
+    "from": "12:1733",
+    "control": "12:1741",
+    "label": "أول مرة معانا؟ اعمل حساب",
+    "trigger": "ON_CLICK",
+    "to": "12:1763",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:1733",
+    "control": "12:1743",
+    "label": "عندك حساب؟ سجّل دخولك",
+    "trigger": "ON_CLICK",
+    "to": "12:1747",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:1733",
+    "control": "12:1745",
+    "label": "رجوع",
+    "trigger": "ON_CLICK",
+    "to": "11:162",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:1747",
+    "control": "12:1759",
+    "label": "دخول للمنيو",
+    "trigger": "ON_CLICK",
+    "to": "12:1822",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:1747",
+    "control": "12:1761",
+    "label": "رجوع",
+    "trigger": "ON_CLICK",
+    "to": "12:1733",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:1763",
+    "control": "12:1786",
+    "label": "إرسال الكود",
+    "trigger": "ON_CLICK",
+    "to": "12:1789",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:1763",
+    "control": "12:1787",
+    "label": "رجوع",
+    "trigger": "ON_CLICK",
+    "to": "12:1733",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:1763",
+    "control": "12:1788",
+    "label": "دخول",
+    "trigger": "ON_CLICK",
+    "to": "12:1747",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:1789",
+    "control": "12:1819",
+    "label": "فتح المنيو",
+    "trigger": "ON_CLICK",
+    "to": "12:1822",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:1789",
+    "control": "12:1820",
+    "label": "رجوع",
+    "trigger": "ON_CLICK",
+    "to": "12:1763",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:1789",
+    "control": "12:1821",
+    "label": "تعديل الرقم",
+    "trigger": "ON_CLICK",
+    "to": "12:1763",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:1822",
+    "control": "12:1830",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:1865",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "آيس لاتيه • إسبريسو وحليب بارد • اختار إضافاتك • ٦٠ ج.م"
+  },
+  {
+    "from": "12:1822",
+    "control": "12:1831",
+    "label": "ShotLatte",
+    "trigger": "ON_CLICK",
+    "to": "12:1865",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:1822",
+    "control": "12:1838",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:2039",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "كرواسون • بزبدة طبيعية • اختار التسخين • ٤٥ ج.م"
+  },
+  {
+    "from": "12:1822",
+    "control": "12:1862",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:2005",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "شوف السلة"
+  },
+  {
+    "from": "12:1865",
+    "control": "12:1895",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:1911",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "شوت إسبريسو • + ١٠ ج.م"
+  },
+  {
+    "from": "12:1911",
+    "control": "12:1941",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:1865",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "✓ • شوت إسبريسو • + ١٠ ج.م"
+  },
+  {
+    "from": "12:1911",
+    "control": "12:1953",
+    "label": "٠ / ٢٥٠",
+    "trigger": "ON_CLICK",
+    "to": "12:1958",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION"
+  },
+  {
+    "from": "12:1958",
+    "control": "12:2003",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:2005",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "ضيف للسلة • ٧٠ ج.م"
+  },
+  {
+    "from": "12:2005",
+    "control": "12:2024",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:4815",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "+ نسخة بتخصيص مختلف"
+  },
+  {
+    "from": "12:2005",
+    "control": "12:2028",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:2039",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "كرواسون • مخبوز طازة • + ضيف كرواسون • ٤٥ ج.م"
+  },
+  {
+    "from": "12:2039",
+    "control": "12:2061",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:2063",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "ضيف للسلة • ٤٥ ج.م"
+  },
+  {
+    "from": "12:2063",
+    "control": "12:2094",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:2096",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "تأكيد الطلب • ١١٥ ج.م"
+  },
+  {
+    "from": "12:2096",
+    "control": "12:2127",
+    "label": "Vector",
+    "trigger": "ON_CLICK",
+    "to": "12:2129",
+    "navigation": "NAVIGATE",
+    "transition": "INSTANT_TRANSITION",
+    "nearbyText": "تحقّق من حالة الطلب"
+  }
+]

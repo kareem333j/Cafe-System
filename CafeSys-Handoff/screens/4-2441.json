@@ -1,0 +1,610 @@
+{
+  "id": "4:2441",
+  "name": "T01 • إيصال ٥٨ مم",
+  "page": 3,
+  "pdf": "03-Customer.pdf",
+  "pdfPage": 53,
+  "figma": "https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2441",
+  "width": 390,
+  "height": 844,
+  "path": "screens/4-2441.json",
+  "labels": [
+    "فنجان ووشّ",
+    "إيصال ١٨٤ • مدفوع",
+    "الدقي / ٢٦ ديسمبر",
+    "١٠:٥٧ م • أحمد",
+    "ترابيزة ١٢",
+    "١ × آيس لاتيه ٦٠",
+    "١ × شوت ١٠",
+    "١ × كرواسون ٤٥",
+    "خدمة وضريبة ",
+    "الإجمالي ١١٥ ج.م",
+    "نقدًا ١١٥ • الباقي ٠",
+    "نسخة تجريبية",
+    "T01 • إيصال ٥٨ مم"
+  ],
+  "links": [],
+  "layer": {
+    "id": "4:2441",
+    "name": "T01 • إيصال ٥٨ مم",
+    "type": "FRAME",
+    "box": [
+      1386,
+      2748,
+      390,
+      844
+    ],
+    "transform": {
+      "m00": 1,
+      "m01": 0,
+      "m02": 1386,
+      "m10": 0,
+      "m11": 1,
+      "m12": 2748
+    },
+    "opacity": 1,
+    "children": [
+      {
+        "id": "4:2442",
+        "name": "Vector",
+        "type": "VECTOR",
+        "box": [
+          0,
+          0,
+          390,
+          844
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 0,
+          "m10": 0,
+          "m11": 1,
+          "m12": 0
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#EEE8DF",
+            "opacity": 1
+          }
+        ]
+      },
+      {
+        "id": "4:2443",
+        "name": "Vector",
+        "type": "VECTOR",
+        "box": [
+          85.5,
+          75,
+          219,
+          675
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 85.5,
+          "m10": 0,
+          "m11": 1,
+          "m12": 75
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#FFFFFF",
+            "opacity": 1
+          }
+        ]
+      },
+      {
+        "id": "4:2444",
+        "name": "فنجان ووشّ",
+        "type": "TEXT",
+        "box": [
+          132.5,
+          110,
+          125,
+          26
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 132.5,
+          "m10": 0,
+          "m11": 1,
+          "m12": 110
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "فنجان ووشّ",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 21,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2445",
+        "name": "إيصال ١٨٤ • مدفوع",
+        "type": "TEXT",
+        "box": [
+          139.5,
+          173,
+          111,
+          15
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 139.5,
+          "m10": 0,
+          "m11": 1,
+          "m12": 173
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "إيصال ١٨٤ • مدفوع",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 12,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2446",
+        "name": "الدقي / ٢٦ ديسمبر",
+        "type": "TEXT",
+        "box": [
+          146,
+          217,
+          98,
+          15
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 146,
+          "m10": 0,
+          "m11": 1,
+          "m12": 217
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "الدقي / ٢٦ ديسمبر",
+        "font": {
+          "family": "Alexandria",
+          "style": "Regular",
+          "size": 12,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2447",
+        "name": "١٠:٥٧ م • أحمد",
+        "type": "TEXT",
+        "box": [
+          157,
+          261,
+          76,
+          15
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 157,
+          "m10": 0,
+          "m11": 1,
+          "m12": 261
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "١٠:٥٧ م • أحمد",
+        "font": {
+          "family": "Alexandria",
+          "style": "Regular",
+          "size": 12,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2448",
+        "name": "ترابيزة ١٢",
+        "type": "TEXT",
+        "box": [
+          173.5,
+          305,
+          43,
+          15
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 173.5,
+          "m10": 0,
+          "m11": 1,
+          "m12": 305
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "ترابيزة ١٢",
+        "font": {
+          "family": "Alexandria",
+          "style": "Regular",
+          "size": 12,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2449",
+        "name": "١ × آيس لاتيه ٦٠",
+        "type": "TEXT",
+        "box": [
+          154.5,
+          349,
+          81,
+          15
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 154.5,
+          "m10": 0,
+          "m11": 1,
+          "m12": 349
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "١ × آيس لاتيه ٦٠",
+        "font": {
+          "family": "Alexandria",
+          "style": "Regular",
+          "size": 12,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2450",
+        "name": "١ × شوت ١٠",
+        "type": "TEXT",
+        "box": [
+          167,
+          393,
+          56,
+          15
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 167,
+          "m10": 0,
+          "m11": 1,
+          "m12": 393
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "١ × شوت ١٠",
+        "font": {
+          "family": "Alexandria",
+          "style": "Regular",
+          "size": 12,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2451",
+        "name": "١ × كرواسون ٤٥",
+        "type": "TEXT",
+        "box": [
+          154.5,
+          437,
+          81,
+          15
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 154.5,
+          "m10": 0,
+          "m11": 1,
+          "m12": 437
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "١ × كرواسون ٤٥",
+        "font": {
+          "family": "Alexandria",
+          "style": "Regular",
+          "size": 12,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2452",
+        "name": "خدمة وضريبة",
+        "type": "TEXT",
+        "box": [
+          158.5,
+          481,
+          73,
+          15
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 158.5,
+          "m10": 0,
+          "m11": 1,
+          "m12": 481
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "خدمة وضريبة ",
+        "font": {
+          "family": "Alexandria",
+          "style": "Regular",
+          "size": 12,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2453",
+        "name": "الإجمالي ١١٥ ج.م",
+        "type": "TEXT",
+        "box": [
+          151,
+          525,
+          88,
+          15
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 151,
+          "m10": 0,
+          "m11": 1,
+          "m12": 525
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "الإجمالي ١١٥ ج.م",
+        "font": {
+          "family": "Alexandria",
+          "style": "Regular",
+          "size": 12,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2454",
+        "name": "نقدًا ١١٥ • الباقي ٠",
+        "type": "TEXT",
+        "box": [
+          149.5,
+          569,
+          91,
+          15
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 149.5,
+          "m10": 0,
+          "m11": 1,
+          "m12": 569
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "نقدًا ١١٥ • الباقي ٠",
+        "font": {
+          "family": "Alexandria",
+          "style": "Regular",
+          "size": 12,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2455",
+        "name": "نسخة تجريبية",
+        "type": "TEXT",
+        "box": [
+          159.5,
+          613,
+          71,
+          15
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 159.5,
+          "m10": 0,
+          "m11": 1,
+          "m12": 613
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "نسخة تجريبية",
+        "font": {
+          "family": "Alexandria",
+          "style": "Regular",
+          "size": 12,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      },
+      {
+        "id": "4:2456",
+        "name": "T01 • إيصال ٥٨ مم",
+        "type": "TEXT",
+        "box": [
+          126,
+          790,
+          138,
+          18
+        ],
+        "transform": {
+          "m00": 1,
+          "m01": 0,
+          "m02": 126,
+          "m10": 0,
+          "m11": 1,
+          "m12": 790
+        },
+        "opacity": 1,
+        "fill": [
+          {
+            "type": "SOLID",
+            "color": "#371C19",
+            "opacity": 1
+          }
+        ],
+        "text": "T01 • إيصال ٥٨ مم",
+        "font": {
+          "family": "Alexandria",
+          "style": "Bold",
+          "size": 15,
+          "align": "CENTER",
+          "vertical": "TOP",
+          "lineHeight": {
+            "value": 100,
+            "units": "PERCENT"
+          }
+        }
+      }
+    ]
+  }
+}
