@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       PGHOST: 127.0.0.1
@@ -36,5 +36,9 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Create isolated test role without RLS bypass
         run: docker exec ${{ job.services.postgres.id }} psql -U postgres -d cafe_test -v ON_ERROR_STOP=1 -c "CREATE ROLE cafe_test LOGIN CREATEDB" -c "ALTER DATABASE cafe_test OWNER TO cafe_test"
-      - run: uv run --directory backend --locked playwright install --with-deps chromium
+      - name: Select Chrome for Playwright
+        run: |
+          browser="$(command -v google-chrome)"
+          "$browser" --version
+          echo "POS_BROWSER_PATH=$browser" >> "$GITHUB_ENV"
       - run: pnpm check
