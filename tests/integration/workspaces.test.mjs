@@ -1,8 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { availableModules as api } from "../../backend/api/dist/index.js";
-import { availableModules as worker } from "../../backend/worker/dist/index.js";
+import { moduleIds } from "../../shared/contracts/dist/index.js";
 import { features as menu } from "../../frontend/menu/dist/index.js";
 import { features as admin } from "../../frontend/admin/dist/index.js";
 import { features as pos } from "../../desktop/pos/dist/index.js";
@@ -12,10 +11,13 @@ test("compiled runtime packages and feature maps agree", async () => {
   const modules = await json("docs/modules.json");
   const screens = await json("docs/design/screens.json");
   assert.deepEqual(
-    api,
+    moduleIds,
     modules.map((m) => m.id),
   );
-  assert.deepEqual(api, worker);
+  for (const { id } of modules)
+    assert.ok(
+      await readFile("backend/core/src/modules/" + id + "/README.md", "utf8"),
+    );
   for (const [app, features] of Object.entries({ menu, admin, pos })) {
     assert.deepEqual(
       new Set(features),

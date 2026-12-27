@@ -23,3 +23,11 @@ Thumbs.db
 /CafeSys-*.zip
 /CafeSys-Handoff/*.fig
 /CafeSys-Handoff/*.pdf
+
+# Django and Python
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.mypy_cache/
+*.sqlite3

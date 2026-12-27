@@ -49,9 +49,19 @@ for (const s of exported.screens) {
   for (const to of s.targets)
     assert.ok(screenIds.has(to), "Unknown destination " + to);
 }
-const units = Object.keys(allowed);
+const units = Object.keys(allowed).filter(
+  (unit) => !unit.startsWith("backend/"),
+);
+for (const file of [
+  "backend/api/asgi.py",
+  "backend/worker/__init__.py",
+  "backend/core/src/modules",
+  "backend/pyproject.toml",
+  "backend/uv.lock",
+])
+  await access(file);
 const actual = [];
-for (const root of ["frontend", "backend", "desktop", "shared"]) {
+for (const root of ["frontend", "desktop", "shared"]) {
   for (const entry of await readdir(root, { withFileTypes: true })) {
     if (entry.isDirectory() && !["node_modules", "dist"].includes(entry.name))
       actual.push(root + "/" + entry.name);

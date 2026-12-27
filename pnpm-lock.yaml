@@ -21,27 +21,6 @@ importers:
         specifier: 8.77.0
         version: 8.77.0(eslint@10.17.0)(typescript@5.9.2)
 
-  backend/api:
-    dependencies:
-      '@cafe/contracts':
-        specifier: workspace:*
-        version: link:../../shared/contracts
-      '@cafe/core':
-        specifier: workspace:*
-        version: link:../core
-
-  backend/core:
-    dependencies:
-      '@cafe/contracts':
-        specifier: workspace:*
-        version: link:../../shared/contracts
-
-  backend/worker:
-    dependencies:
-      '@cafe/core':
-        specifier: workspace:*
-        version: link:../core
-
   desktop/devices: {}
 
   desktop/pos:

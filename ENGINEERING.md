@@ -9,16 +9,18 @@
 | العميل | Next.js وReact وCSS Modules وCSS variables | HTML أولي خفيف للمنيو العام، صور متجاوبة، تحميل السلة والتتبع عند الحاجة. لا تخزين مشترك لصفحات الحساب |
 | إدارة الويب | React وVite وTanStack Query وReact Hook Form وZod | إدارة الفروع والمنيو والإعدادات والتقارير |
 | الديسكتوب | تطبيق مستقل لمحطة الفرع مع طبقة أجهزة | الكاشير والتحضير والورديات والتسليم. اختيار المحرك والتغليف بعد اختبار الأجهزة |
-| الخادم | NestJS مع Fastify وREST وOpenAPI وSocket.IO | تطبيق وحداتي واحد يبدأ بسيطًا، بوابة لحظية وعامل خلفي قابلان للنشر مستقلين. لا تقسيم لخدمات مصغرة قبل قياس عنق الزجاجة |
-| البيانات | PostgreSQL مُدار وDrizzle وترحيلات SQL وPgBouncer عند الحاجة | معاملات وقيود وفهارس وسياسات صفوف. اختبر سياق المعاملة مع التجميع |
-| التوزيع | Redis وSocket.IO Redis Streams adapter وBullMQ | بث بين النسخ وحدود طلبات ومهام. الأحداث والمستحقات في PostgreSQL لإعادة البناء |
-| الصور | تخزين S3-compatible وCDN وSharp | توليد أحجام WebP وAVIF وبديل JPEG مع إزالة البيانات المضمنة |
+| الخادم | Python 3.12 وDjango 5.2 LTS وASGI وREST مع توثيق OpenAPI | تطبيق وحداتي واحد يبدأ بسيطًا، بوابة لحظية وعامل خلفي قابلان للنشر مستقلين. لا تقسيم لخدمات مصغرة قبل قياس عنق الزجاجة |
+| البيانات | PostgreSQL مُدار وDjango ORM وترحيلات Django وPgBouncer عند الحاجة | معاملات وقيود وفهارس وسياسات صفوف. اختبر سياق المعاملة مع التجميع |
+| التوزيع | تقييم Redis وChannels وCelery عند الحاجة | بث بين النسخ وحدود طلبات ومهام. الأحداث والمستحقات في PostgreSQL لإعادة البناء |
+| الصور | تخزين S3-compatible وCDN ومعالجة Python في عامل مستقل | توليد أحجام WebP وAVIF وبديل JPEG مع إزالة البيانات المضمنة |
 | الأجهزة | طباعة المتصفح أولًا ثم وكيل Windows بلغة C# و.NET عند احتياج طباعة صامتة | تعريف النظام أو ESC/POS بعد اختبار الطراز. ربط جهاز بمفتاح قابل للإبطال واتصال صادر مشفر فقط، قوالب مسموحة دون أوامر خام من الويب |
-| الجودة | Vitest وTestcontainers وPlaywright وaxe وLighthouse CI وk6 وعميل socket.io-client للحمل | قاعدة وRedis حقيقيان في التكامل. لا تحاكِ Socket.IO باختبار WebSocket خام |
+| الجودة | Django TestCase وTransactionTestCase وRuff وmypy وNode test وPlaywright وaxe وk6 | PostgreSQL حقيقي للعزل والتزامن. اختبر البث والوسيط عند اعتمادهما |
 | النشر | Docker وGitHub Actions عند استخدام GitHub وTerraform وبيئات منفصلة | موازن TLS، نسختان على الأقل للإنتاج عالي التوفر، قاعدة متعددة مناطق التوافر حسب الميزانية، شبكة داخلية ومخزن أسرار |
 | الرصد | OpenTelemetry وPrometheus وGrafana وSentry بعد تنقية البيانات | تعقب معرف الطلب، زمن المعاملة والبث، تنبيه ومتابعة أخطاء العميل |
 
 يتكوّن المستودع من frontend/menu وfrontend/admin وdesktop/pos وdesktop/devices وbackend/api وbackend/worker وbackend/core وshared/contracts وshared/ui-tokens وshared/config. راجع [قرار الفصل](docs/adr/0002-runtime-boundaries.md). افصل الهوية والمنشآت والكتالوج والصالة والتسعير والطلبات والتحضير والتحصيل والورديات والولاء والإشعارات والتقارير. لكل وحدة domain وapplication وinfrastructure وواجهات نقل عند الحاجة. لا تُرسل نماذج قاعدة البيانات مباشرة للعميل.
+
+قرار الخادم المعتمد في [0003](docs/adr/0003-django.md). يخص pnpm حزم TypeScript وتنسيق الفحوص. يدير uv تبعيات Python بقفل مستقل.
 
 ## البيانات والعزل
 
@@ -93,7 +95,7 @@ TLS وHSTS وCSP وسياسة CORS محددة وCSRF للعمليات المعت
 
 ## مراجع للقرارات
 
-- [Socket.IO delivery guarantees](https://socket.io/docs/v4/delivery-guarantees/)
+- [Django transactions](https://docs.djangoproject.com/en/5.2/topics/db/transactions/)
 - [PostgreSQL row security](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)
 - [OWASP Authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
 - [OWASP Password Storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
