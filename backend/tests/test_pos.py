@@ -1,4 +1,5 @@
 import os
+import re
 import secrets
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -70,6 +71,75 @@ class PosTests(LiveServerTestCase):
                 page.get_by_role("button", name="الدقي", exact=False).click()
                 expect(page.locator("#confirmed")).to_contain_text("الدقي")
                 capture("confirmed")
+                page.locator("#sound-test").click()
+                expect(page.locator("#heard")).to_be_visible()
+                page.locator("#heard").click()
+                expect(page.locator("#sound-state")).to_contain_text("الموظف")
+                page.evaluate(
+                    "() => { window.AudioContext = class {constructor(){throw new Error('blocked')}} }"
+                )
+                page.locator("#sound-test").click()
+                expect(page.locator("#sound-state")).to_contain_text("السماعة")
+                expect(page.locator("#heard")).to_be_hidden()
+                page.locator("#preview").click()
+                page.evaluate(
+                    "() => {window.printCalls=0; window.print = () => {window.printCalls++};}"
+                )
+                self.assertEqual(page.evaluate("window.printCalls"), 0)
+                for width in [58, 80]:
+                    page.locator("#paper").select_option(str(width))
+                    page.emulate_media(media="print")
+                    self.assertTrue(
+                        page.evaluate(
+                            "Array.from(document.querySelectorAll('#ticket, #ticket *')).every(n=>n.scrollWidth <= n.clientWidth+1 || n.clientWidth === 0)"
+                        )
+                    )
+                    pdf = page.pdf(prefer_css_page_size=True, print_background=True)
+                    self.assertTrue(pdf.startswith(b"%PDF"))
+                    boxes = re.findall(rb"/MediaBox\s*\[0 0 ([0-9.]+) ([0-9.]+)\]", pdf)
+                    self.assertEqual(len(boxes), 1)
+                    self.assertAlmostEqual(
+                        float(boxes[0][0]) * 25.4 / 72, width, delta=0.5
+                    )
+                    self.assertAlmostEqual(
+                        float(boxes[0][1]) * 25.4 / 72, 110, delta=0.5
+                    )
+                    if os.getenv("POS_CAPTURE") == "1":
+                        (
+                            Path(__file__).resolve().parents[2]
+                            / "docs/design/pos"
+                            / f"sample-{width}.pdf"
+                        ).write_bytes(pdf)
+                    page.emulate_media(media="screen")
+                    page.locator("#print-test").click()
+                    expect(page.locator("#print-state")).to_contain_text("تأكد")
+                self.assertEqual(page.evaluate("window.printCalls"), 2)
+                page.locator("#clear").click()
+                expect(page.locator("#paper-state")).to_contain_text("٨٠")
+                page.locator("#preview").click()
+                page.evaluate(
+                    "() => {window.print = () => {throw new Error('unavailable')}}"
+                )
+                page.locator("#print-test").click()
+                expect(page.locator("#print-state")).to_contain_text("راجع")
+                expect(page.locator("#clear")).to_be_hidden()
+                page.locator("#close-preview").click()
+                page.context.set_offline(True)
+                expect(page.locator("#devices")).to_be_hidden()
+                expect(page.locator("#server")).to_contain_text("غير متاح")
+                page.route(
+                    "**/api/v1/staff/session/",
+                    lambda route: route.fulfill(status=503),
+                    times=1,
+                )
+                with page.expect_response(lambda response: response.status == 503):
+                    page.context.set_offline(False)
+                expect(page.locator("#devices")).to_be_hidden()
+                expect(page.locator("#devices")).to_be_visible()
+                expect(page.locator("#sound-state")).to_contain_text("لم")
+                expect(page.locator("#paper-state")).to_contain_text("لم")
+                self.assertEqual(page.evaluate("window.printCalls"), 2)
+                expect(page.locator("#confirmed")).to_contain_text("الدقي")
                 page.reload()
                 expect(page.locator("#confirmed")).to_contain_text("الدقي")
                 page.locator("#switch").click()

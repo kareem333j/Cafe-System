@@ -3,3 +3,4 @@ export interface DeviceCapabilities {
   readonly printing: "unavailable" | "system-dialog" | "managed";
   readonly audio: "unavailable" | "requires-interaction" | "ready";
 }
+export { playAlert, requestPrint } from "./browser.js";

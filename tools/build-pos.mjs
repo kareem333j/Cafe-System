@@ -7,11 +7,25 @@ const base = "desktop/pos/";
 const output = base + "dist/site/";
 const font = base + "node_modules/@fontsource-variable/alexandria/";
 const files = ["index.html", "pos.css"];
-const modules = ["shell/main.js", "shell/ar.js", "connectivity/staff.js"];
+const modules = [
+  "shell/devices.js",
+  "shell/main.js",
+  "shell/ar.js",
+  "connectivity/staff.js",
+];
 for (const path of modules) {
   await mkdir(output + path.split("/")[0], { recursive: true });
-  await copyFile(base + "dist/" + path, output + path);
+  const source = await readFile(base + "dist/" + path, "utf8");
+  await writeFile(
+    output + path,
+    source.replaceAll('"@cafe/devices"', '"../devices/index.js"'),
+  );
   files.push(path);
+}
+await mkdir(output + "devices", { recursive: true });
+for (const file of ["index.js", "browser.js"]) {
+  await copyFile("desktop/devices/dist/" + file, output + "devices/" + file);
+  files.push("devices/" + file);
 }
 for (const subset of ["arabic", "latin"]) {
   await copyFile(

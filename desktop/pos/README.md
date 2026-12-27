@@ -6,7 +6,7 @@ Handle branch orders, preparation, delivery, shifts, and receipts. The shell con
 
 ## Staff entry
 
-The RTL screen follows [O01](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-3522) through branch confirmation. Compare the Edge captures of [sign-in](../../docs/design/pos/login.png), [branch selection](../../docs/design/pos/branches.png) and [confirmation](../../docs/design/pos/confirmed.png). Opening a cash drawer and starting a shift are pending.
+The RTL screen follows [O01](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-3522) through branch confirmation. Compare the Edge captures of [sign-in](../../docs/design/pos/login.png), [branch selection](../../docs/design/pos/branches.png) and [confirmation](../../docs/design/pos/confirmed.png). The [pre-shift device checks](src/features/printing/README.md) cover sound, sample printing and reconnect recovery. Opening a cash drawer and starting a shift are pending.
 
 From the repository root, install the locked dependencies and configure a [development database](../../backend/README.md). Use an active non-admin employee with a readable branch grant. Run migrations on that development database before starting the preview.
 
@@ -29,7 +29,7 @@ uv run --directory backend --locked playwright install chromium
 uv run --directory backend --locked python manage.py test tests.test_pos
 ~~~
 
-Set POS_CAPTURE=1 for that test to refresh the three synthetic screenshots. Keep the deployment cookie settings enabled. The client reads CSRF from the current cookie before each POST and verifies the [branch selection](../../shared/contracts/src/identity/README.md) before showing confirmation.
+Set POS_CAPTURE=1 for that test to refresh the synthetic screenshots and both PDF samples. Keep the deployment cookie settings enabled. The client reads CSRF from the current cookie before each POST and verifies the [branch selection](../../shared/contracts/src/identity/README.md) before showing confirmation.
 
 ## Features
 

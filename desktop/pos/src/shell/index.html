@@ -144,6 +144,26 @@
               <dd id="branch">{{waiting}}</dd>
             </div>
           </dl>
+          <div id="devices" hidden>
+            <div class="diagnostic">
+              <div>
+                <b>{{sound}}</b>
+                <p id="sound-state" role="status">{{notTested}}</p>
+              </div>
+              <button id="sound-test">{{soundTest}}</button>
+            </div>
+            <div class="answers" id="sound-answer" hidden>
+              <button id="heard">{{heard}}</button
+              ><button id="silent">{{notHeard}}</button>
+            </div>
+            <div class="diagnostic">
+              <div>
+                <b>{{printer}}</b>
+                <p role="status" id="paper-state">{{notTested}}</p>
+              </div>
+              <button id="preview">{{preview}}</button>
+            </div>
+          </div>
           <button id="check">
             <svg viewBox="0 0 24 24">
               <path
@@ -154,5 +174,37 @@
         </section>
       </div>
     </main>
+    <dialog id="preview-pane" aria-labelledby="sample-title">
+      <div class="screen-only dialog-bar">
+        <h2 id="sample-title">{{testReceipt}}</h2>
+        <button id="close-preview">{{close}}</button>
+      </div>
+      <label class="screen-only"
+        >{{paper}}
+        <select id="paper">
+          <option value="58">{{small}}</option>
+          <option value="80">{{wide}}</option>
+        </select></label
+      >
+      <article id="ticket" data-width="58">
+        <strong>{{brand}}</strong><b>{{sample}}</b>
+        <p>{{sampleBranch}}</p>
+        <p>{{sampleOrder}}</p>
+        <div><span>{{latte}}</span><span>{{priceA}}</span></div>
+        <div><span>{{shot}}</span><span>{{priceB}}</span></div>
+        <div><span>{{pastry}}</span><span>{{priceC}}</span></div>
+        <div><span>{{tax}}</span><span>{{zero}}</span></div>
+        <div><b>{{total}}</b><b>{{priceTotal}}</b></div>
+        <footer>{{noSale}}</footer>
+      </article>
+      <div class="screen-only">
+        <p role="status" id="print-state">{{printHint}}</p>
+        <div class="answers" id="print-answer" hidden>
+          <button id="clear">{{clear}}</button
+          ><button id="unclear">{{unclear}}</button>
+        </div>
+        <button class="primary" id="print-test">{{printTest}}</button>
+      </div>
+    </dialog>
   </body>
 </html>

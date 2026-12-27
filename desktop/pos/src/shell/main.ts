@@ -1,3 +1,4 @@
+import { mountDevices } from "./devices.js";
 import type { StaffSession } from "@cafe/contracts";
 import { staffClient, StaffFailure } from "../connectivity/staff.js";
 import { ar } from "./ar.js";
@@ -17,6 +18,30 @@ const username = el<HTMLInputElement>("username"),
   logout = el("logout"),
   retry = el("retry"),
   branches = el("branches");
+const devices = mountDevices(el);
+let reconnectTimer: number | undefined;
+let failures = 0;
+function scheduleReconnect(delay: number) {
+  window.clearTimeout(reconnectTimer);
+  if (logoutPending || !navigator.onLine) return;
+  reconnectTimer = window.setTimeout(() => {
+    if (logoutPending || !navigator.onLine) return;
+    if (busy) {
+      scheduleReconnect(500);
+      return;
+    }
+    status("server", ar.reconnecting, false);
+    void run(async () => {
+      const state = await api.session();
+      if (!form.hidden && !state.authenticated) {
+        failures = 0;
+        status("server", ar.connected, true);
+        return;
+      }
+      await render(state);
+    });
+  }, delay);
+}
 let busy = false,
   logoutPending = false,
   signedIn = false,
@@ -27,6 +52,11 @@ function status(id: string, text: string, ok: boolean) {
   item.classList.toggle("ok", ok);
 }
 function panel(id: string) {
+  devices(id === "ready");
+  if (id !== "recover") {
+    failures = 0;
+    window.clearTimeout(reconnectTimer);
+  }
   for (const section of ["login", "choose", "ready", "recover"])
     el(section).hidden = section !== id;
   logout.hidden = !signedIn || logoutPending;
@@ -106,6 +136,7 @@ function recover() {
   error.textContent = logoutPending ? ar.failedLogout : ar.network;
   retry.textContent = logoutPending ? ar.retryLogout : ar.retry;
   panel("recover");
+  scheduleReconnect(Math.min(30000, 1000 * 2 ** Math.min(failures++, 5)));
 }
 function cooldown() {
   const remaining = Math.ceil((retryAt - Date.now()) / 1000);
@@ -119,6 +150,7 @@ function cooldown() {
 async function run(action: () => Promise<void>) {
   if (busy) return;
   busy = true;
+  el("devices").inert = true;
   error.classList.remove("success");
   error.textContent = "";
   el("loading").hidden = false;
@@ -160,6 +192,8 @@ async function run(action: () => Promise<void>) {
     } else recover();
   } finally {
     busy = false;
+    el("devices").inert = false;
+    if (!navigator.onLine && !logoutPending && !el("ready").hidden) recover();
     el("work").inert = false;
     el("work").setAttribute("aria-busy", "false");
     el("loading").hidden = true;
@@ -212,6 +246,14 @@ retry.onclick = () =>
 el("switch").onclick = el("refresh").onclick = () =>
   void run(async () => render(await api.session(), true));
 el("check").onclick = () => void run(async () => render(await api.session()));
+window.addEventListener("offline", () => {
+  if (!busy && !logoutPending && signedIn) recover();
+  else status("server", ar.offline, false);
+});
+window.addEventListener("online", () => {
+  if (logoutPending) return;
+  scheduleReconnect(150);
+});
 window.addEventListener("pageshow", (e) => {
   if (e.persisted) location.reload();
 });
