@@ -1,3 +1,4 @@
+import { Releases } from "./Releases.js";
 import type {
   BranchMenu,
   MenuCommand,
@@ -36,6 +37,7 @@ function Workspace({
   logout,
 }: Props & { id: string; open: (id: string) => void }) {
   const branch = place.branches.find((b) => b.id === id)!;
+  const [releases, setReleases] = useState(false);
   const [code, enter] = useState(""),
     [menu, setMenu] = useState<BranchMenu>(),
     [preview, view] = useState(false),
@@ -112,6 +114,19 @@ function Workspace({
   }
   const blocked = busy || !!pending;
   const leave = () => !(editing || name) || window.confirm(m.leave);
+  if (releases)
+    return (
+      <Releases
+        branch={branch.name}
+        id={id}
+        path={path()}
+        denied={denied}
+        back={() => {
+          setReleases(false);
+          void run(false);
+        }}
+      />
+    );
   const destinations = place.owner
     ? place.branches.flatMap((b) =>
         b.id && b.id !== id
@@ -194,9 +209,18 @@ function Workspace({
               {preview ? m.preview : m.menu} · {branch.name}
             </h1>
             <p>{m.local}</p>
+            {!preview && <p>{m.draftLabel}</p>}
           </div>
           {!editing && (
             <div className="actions">
+              {!preview && (
+                <button
+                  disabled={blocked || !!name || !menu}
+                  onClick={() => setReleases(true)}
+                >
+                  {m.releases}
+                </button>
+              )}
               <button
                 disabled={blocked}
                 onClick={() => {

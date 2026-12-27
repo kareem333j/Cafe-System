@@ -13,3 +13,7 @@ Use synthetic data scoped to the authorized tenant and branch. Test that callers
 [Layer boundaries](../../../../../docs/architecture.md) · [Implementation roadmap](../../../../../docs/roadmap.md)
 
 [Design index](../../../../../docs/design/screens.json) — 46 frames.
+
+## Editions
+
+MenuRelease stores immutable branch snapshots. A write locks the branch, validates the reviewed revision and current version, checks image references and inserts the receipt and snapshot in one transaction. Restoration appends a new edition. Current stock visibility is applied on read and at quote time. Historical prices do not modify existing sales. See the [decision record](../../../../../docs/adr/0010-menu-releases.md).

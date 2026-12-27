@@ -198,3 +198,78 @@
   height: 100%;
   object-fit: contain;
 }
+
+.compare-release {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 18px 0;
+}
+.compare-release > div {
+  padding: 20px;
+  border: 1px solid #e4ddd3;
+  border-radius: 18px;
+  background: white;
+  overflow-wrap: anywhere;
+}
+.compare-release > div:last-child {
+  background: var(--paper);
+  border-color: #d3bb83;
+}
+.edition-item,
+.counts {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.edition-item > div:last-child {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+.counts {
+  margin-bottom: 12px;
+}
+.counts span {
+  background: #f7f5f0;
+  border-radius: 12px;
+  padding: 8px 14px;
+}
+.counts strong {
+  margin-inline-start: 8px;
+}
+.releases .approval label {
+  margin: 0;
+}
+.approval .tick input {
+  flex: none;
+}
+.approval button {
+  min-width: 170px;
+}
+.report,
+.approval {
+  margin: 16px 0;
+}
+.absent {
+  padding: 24px 0;
+}
+.releases aside button small {
+  font-size: 12px;
+}
+@media (max-width: 760px) {
+  .compare-release {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .releases .approval button {
+    width: 100%;
+  }
+}
+
+.changed-fields {
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 8px;
+}

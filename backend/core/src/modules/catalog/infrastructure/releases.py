@@ -1,0 +1,111 @@
+import json
+from typing import cast
+from uuid import UUID
+
+from django.core.serializers.json import DjangoJSONEncoder
+
+from ..domain.edition import Edition, content, effective, fingerprint, quote
+from ..domain.menu import Conflict, Missing, product, version
+from ..models import CatalogEvent, MenuRelease, Product
+from .menu import Menu
+from .photos import check_release
+
+
+def states(menu: Menu) -> dict[str, str]:
+    return {
+        str(key): state
+        for key, state in Product.objects.filter(
+            tenant_id=menu.tenant, branch_id=menu.branch
+        ).values_list("id", "details__state")
+    }
+
+
+def active(menu: Menu, data: dict[str, object] | None) -> dict[str, object]:
+    latest = (
+        MenuRelease.objects.filter(tenant_id=menu.tenant, branch_id=menu.branch)
+        .order_by("-version")
+        .first()
+    )
+    if not latest:
+        raise Missing
+    snapshot = effective(latest.snapshot, states(menu), True)
+    if data is not None:
+        return quote(snapshot, latest.version, data)
+    return dict(menu=snapshot, version=latest.version, id=latest.pk)
+
+
+def review(
+    menu: Menu,
+    source: UUID | None,
+    uid: int = 0,
+    key: UUID | None = None,
+    data: dict[str, object] | None = None,
+) -> dict[str, object]:
+    scope = dict(tenant_id=menu.tenant, branch_id=menu.branch)
+    history = MenuRelease.objects.filter(**scope).order_by("-version")
+    if data is not None:
+        if (
+            not key
+            or not uid
+            or set(data) != {"kind", "source", "version", "revision"}
+            or data["kind"] != ("restore" if source else "publish")
+        ):
+            raise ValueError
+        digest = fingerprint(data)
+        prior = CatalogEvent.objects.filter(
+            **scope, actor_id=uid, request_id=key
+        ).first()
+        if prior:
+            if prior.digest != digest or prior.action != data["kind"]:
+                raise Conflict
+            return dict(id=prior.target, version=prior.version)
+    latest = history.first()
+    number = latest.version if latest else 0
+    availability = states(menu)
+    current = effective(latest.snapshot, availability) if latest else None
+    previous = None
+    if source:
+        previous = history.filter(pk=source).first()
+        if not previous:
+            raise Missing
+        candidate = effective(previous.snapshot, availability)
+    else:
+        candidate = cast(
+            Edition, json.loads(json.dumps(menu.snapshot(False), cls=DjangoJSONEncoder))
+        )
+    revision = fingerprint(candidate)
+    changed = current is None or content(current) != content(candidate)
+    if data is None:
+        return dict(
+            current=current,
+            candidate=candidate,
+            revision=revision,
+            version=number,
+            changed=changed,
+            history=list(
+                history.values("id", "version", "created_at", "restored_from")
+            ),
+        )
+    if not key:
+        raise ValueError
+    version(data["version"], number)
+    if not changed or not candidate["items"] or data["revision"] != revision:
+        raise Conflict
+    images = {str(product(item["details"])["image"]) for item in candidate["items"]}
+    check_release(menu.tenant, menu.branch, images)
+    release = MenuRelease.objects.create(
+        **scope,
+        version=number + 1,
+        snapshot=candidate,
+        restored_from=previous.version if previous else None,
+    )
+    CatalogEvent.objects.create(
+        **scope,
+        actor_id=uid,
+        request_id=key,
+        digest=digest,
+        target=release.pk,
+        version=release.version,
+        action="restore" if source else "publish",
+    )
+    return dict(id=release.pk, version=release.version)

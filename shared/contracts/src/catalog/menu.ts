@@ -55,3 +55,35 @@ export type PhotoReview = { id: string } & (
       >;
     }
 );
+
+export type ReleaseInfo = {
+  id: string;
+  version: number;
+  created_at: string;
+  restored_from: number | null;
+};
+export type ReleaseReview = {
+  history: ReleaseInfo[];
+  version: number;
+  revision: string;
+  candidate: BranchMenu;
+  current: BranchMenu | null;
+  changed: boolean;
+};
+export type ReleaseCommand = { version: number; revision: string } & (
+  | { kind: "publish"; source: null }
+  | { kind: "restore"; source: string }
+);
+export type ReleaseReceipt = { version: number; id: string };
+export type PublishedMenu = ReleaseReceipt & { menu: BranchMenu };
+export type PublishedQuote = {
+  id: string;
+  version: number;
+  size: string;
+  extras: Record<string, number>;
+};
+export type PublishedPrice = {
+  price: number;
+  currency: "EGP";
+  version: number;
+};

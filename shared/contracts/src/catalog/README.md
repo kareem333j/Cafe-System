@@ -16,3 +16,14 @@ Errors use 400 for invalid data, 403 for denied access, 404 for a missing resour
 Append photos/ to the authenticated branch endpoint. POST a multipart photo with CSRF and an Idempotency-Key UUID. Retry a lost response with the original key. A new key allows retry after processing failure. GET photos/{id}/ returns PhotoReview with queued, working, failed or ready status. Ready responses contain pixel dimensions and a map of generated file names to sizes in bytes, dimensions and budget flags. GET photos/{id}/{file}/ serves only listed variants under the same grant. These responses are private and not cacheable.
 
 Store a ready reference in the product image field as a canonical UUID followed by a colon and full or cut. The cut choice exists only for eligible images. Copying an item replaces the reference with a destination-local UUID. Original uploads are excluded from the copy.
+
+## Branch editions
+
+Append the following paths to the management endpoint. All operations require a live management grant and session. There is no public menu route here.
+
+- GET releases/ returns ReleaseReview with the current menu, draft candidate, history, current version and a server-generated revision. A version of zero means nothing has been activated.
+- GET releases/{id}/ compares a previous edition from this branch with the current edition.
+- POST releases/ accepts ReleaseCommand with the reviewed revision, expected current version, kind and source. Use publish with a null source for the draft or restore with an earlier edition UUID. Send CSRF and a fresh UUID Idempotency-Key. Reuse the exact key and body after a lost response. The result is a ReleaseReceipt. A stale review or identical candidate returns 409. Review again before another attempt.
+- GET published/ returns PublishedMenu or 404 before first publication. POST published/ accepts PublishedQuote and returns PublishedPrice. The version here identifies the active menu, not the product. Prices use integer EGP piastres. No order is placed.
+
+Draft previews and draft quotes stay separate. Live product availability overrides edition history. Hidden products and empty categories are omitted from published reads. Unavailable and sold-out products cannot be priced for ordering.

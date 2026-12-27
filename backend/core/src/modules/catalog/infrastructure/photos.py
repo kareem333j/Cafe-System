@@ -94,3 +94,21 @@ def duplicate(photo: Photo, tenant: UUID, branch: UUID, mode: str) -> str:
         ),
     )
     return f"{target.pk}:{mode}"
+
+
+def check_release(tenant: UUID, branch: UUID, images: set[str]) -> None:
+    references = [image.split(":", 1) for image in images if ":" in image]
+    if not references:
+        return
+    manifests = {
+        str(key): manifest
+        for key, manifest in Photo.objects.filter(
+            tenant_id=tenant,
+            branch_id=branch,
+            status="ready",
+            pk__in=[identifier(key) for key, _ in references],
+        ).values_list("id", "manifest")
+    }
+    for key, mode in references:
+        if key not in manifests or mode + "-96.webp" not in manifests[key]["files"]:
+            raise Missing

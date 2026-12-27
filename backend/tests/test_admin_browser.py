@@ -264,6 +264,54 @@ class ManagementBrowser(LiveServerTestCase):
                 if os.getenv("PHOTO_CAPTURE") == "1":
                     print("Transferred WebP bytes", measured)
                 session.detach()
+                click("إدارة المنيو")
+                click("مراجعة ونشر")
+                expect(page.locator(".approval button")).to_be_disabled()
+                page.locator(".approval input").check()
+                page.route("**/releases/", drop_response, times=1)
+                click("نشر المسودة")
+                click("إعادة المحاولة")
+                expect(page.locator("header")).to_contain_text("الإصدار النشط 1")
+                click("العودة للمسودة")
+                click("تعديل")
+                page.locator("[name=sizePrice]").fill("99")
+                click("حفظ")
+                click("مراجعة ونشر")
+                expect(page.locator(".changed-fields")).to_contain_text(
+                    "الأحجام وأسعارها"
+                )
+                expect(page.locator(".compare-release>div").first).to_contain_text(
+                    "88.00"
+                )
+                expect(page.locator(".compare-release>div").last).to_contain_text(
+                    "99.00"
+                )
+                self.assertTrue(
+                    page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+                )
+                page.set_viewport_size({"width": 1440, "height": 900})
+                for img in page.locator(".compare-release img").all():
+                    img.scroll_into_view_if_needed()
+                    img.evaluate("i=>i.decode()")
+                if os.getenv("RELEASE_CAPTURE") == "1":
+                    page.evaluate("document.fonts.ready")
+                    page.screenshot(
+                        path=Path(__file__).resolve().parents[2]
+                        / "docs/design/admin/releases.png",
+                        full_page=True,
+                    )
+                page.locator(".approval input").check()
+                click("نشر المسودة")
+                expect(page.locator("header")).to_contain_text("الإصدار النشط 2")
+                page.locator("aside button").filter(has_text="إصدار 1").click()
+                expect(page.locator(".compare-release>div").last).to_contain_text(
+                    "88.00"
+                )
+                page.locator(".approval input").check()
+                click("استعادة الإصدار")
+                expect(page.locator("header")).to_contain_text("الإصدار النشط 3")
+                click("العودة للمسودة")
+                expect(page.locator("article")).to_contain_text("99.00")
                 page.locator(".exit").click()
                 expect(page.locator("[name=username]")).to_be_visible()
             finally:

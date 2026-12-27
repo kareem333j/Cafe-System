@@ -6,7 +6,11 @@ from .photos import photos
 from .views import branch_detail
 
 media = "api/v1/management/<uuid:grant_id>/catalog/<uuid:branch_id>/photos/"
+branch_menu = "api/v1/management/<uuid:grant_id>/catalog/<uuid:branch_id>/"
 urlpatterns = [
+    path(branch_menu + "releases/", catalog, {"section": "releases"}),
+    path(branch_menu + "releases/<uuid:edition>/", catalog, {"section": "releases"}),
+    path(branch_menu + "published/", catalog, {"section": "published"}),
     path(media, photos),
     path(media + "<uuid:photo_id>/", photos),
     path(media + "<uuid:photo_id>/<str:file>/", photos),

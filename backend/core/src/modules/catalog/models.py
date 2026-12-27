@@ -67,3 +67,16 @@ class Photo(LocalRow):
                 fields=["tenant", "branch", "digest"], name="branch_photo_digest"
             )
         ]
+
+
+class MenuRelease(LocalRow):
+    snapshot = models.JSONField()
+    restored_from = models.PositiveIntegerField(null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["tenant", "branch", "version"], name="branch_menu_edition"
+            )
+        ]

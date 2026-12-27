@@ -17,3 +17,9 @@ The preview reflects visibility and availability. The build converts four design
 - [M03 — Review publication](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2877) · [Frame data 4:2877](../../../../../CafeSys-Handoff/screens/4-2877.json)
 - [V17 — Branch menu](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=5-5186) · [Frame data 5:5186](../../../../../CafeSys-Handoff/screens/5-5186.json)
 - [V18 — Configure iced latte](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=5-5258) · [Frame data 5:5258](../../../../../CafeSys-Handoff/screens/5-5258.json)
+
+## Review and publish
+
+Save edits in the branch draft. Open the release review to compare both versions. Inspect categories, prices, options, photos and changed products, then confirm the review to activate the draft. Select an earlier version in the history to review a restoration. Restoring creates a new edition and keeps the working draft intact. Availability is operational and applies immediately across editions.
+
+[Release comparison](../../../../../docs/design/admin/releases.png) · [Design reference](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2877)
