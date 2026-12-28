@@ -2,7 +2,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from uuid import UUID
 
-from django.db.models import Exists, OuterRef, Subquery
+from django.db.models import Exists, OuterRef, Q, Subquery
 
 from ..models import Order, OrderEvent
 
@@ -76,6 +76,50 @@ class Records:
             **self.scope, order=row, version=1, action="submitted", request_id=key
         )
         return row
+
+    def history(self, customer: UUID, before: UUID | None) -> dict[str, object]:
+        own = Order.objects.filter(**self.scope, customer_id=customer)
+        if before:
+            cursor = own.filter(pk=before).only("created_at").first()
+            if not cursor:
+                raise ValueError
+            own = own.filter(
+                Q(created_at__lt=cursor.created_at)
+                | Q(created_at=cursor.created_at, pk__lt=cursor.pk)
+            )
+        latest = OrderEvent.objects.filter(
+            **self.scope, order_id=OuterRef("pk")
+        ).order_by("-version")
+        rows = list(
+            own.annotate(
+                action=Subquery(latest.values("action")[:1]),
+                progress=Subquery(latest.values("progress")[:1]),
+            ).order_by("-created_at", "-id")[:11]
+        )
+        return dict(
+            orders=[
+                dict(
+                    id=row.pk,
+                    created=row.created_at,
+                    total=row.total,
+                    currency=row.currency,
+                    state=row.progress.get("state", row.action),
+                    lines=[
+                        dict(
+                            id=line["id"],
+                            name=line["details"]["name"],
+                            quantity=line["quantity"],
+                            unit=line["unit"],
+                            size=line["size"],
+                            extras=line["extras"],
+                        )
+                        for line in row.lines
+                    ],
+                )
+                for row in rows[:10]
+            ],
+            before=rows[9].pk if len(rows) > 10 else None,
+        )
 
     def pending(self) -> list[dict[str, object]]:
         accepted = OrderEvent.objects.filter(

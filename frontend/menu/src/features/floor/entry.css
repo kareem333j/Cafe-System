@@ -1157,3 +1157,169 @@ main:not(.menu) .account[data-form="register"] > button:first-of-type {
 .detail > footer strong[role="status"] {
   overflow-wrap: anywhere;
 }
+
+.cart.history[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cart.history > * {
+  flex: none;
+}
+.cart.history > h2 {
+  margin: 0;
+  padding-inline-end: 72px;
+  max-width: none;
+}
+.cart.history > button:first-of-type {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+}
+.cart.history > p {
+  margin: 10px 0 0;
+}
+.cart.history .history-end {
+  margin-top: auto;
+  z-index: 1;
+}
+.cart.history .history-end button {
+  background: #ffda39;
+}
+.history-actions {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+.history .history-actions button {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 14px;
+}
+.history .history-actions button:first-child {
+  background: white;
+}
+.history button[hidden],
+.history [role="status"]:empty {
+  display: none;
+}
+.cart.history {
+  width: min(100%, 480px);
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: auto;
+  padding: 20px 18px 0;
+  border: 0;
+  border-radius: 0;
+  background: #fff7e6;
+}
+.history-actions {
+  clear: both;
+}
+.past-order {
+  margin-block: 18px;
+  overflow-wrap: anywhere;
+}
+.past-order h3 {
+  margin: 2px 0;
+  font-size: 17px;
+}
+.past-order > strong {
+  color: #176842;
+  font-size: 16px;
+}
+.past-line {
+  border: 2px solid #371c19;
+  border-radius: 18px;
+  box-shadow: 1px 3px #371c19;
+  padding: 9px;
+  background: white;
+  margin-block: 12px;
+  display: grid;
+  grid-template-columns: min(30%, 101px) 1fr auto;
+  align-items: center;
+  gap: 6px 10px;
+}
+.history .past-line picture {
+  grid-row: 1/4;
+  grid-column: 1;
+  width: 100%;
+  margin: 0;
+}
+.history .past-line picture img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.past-line b,
+.past-line p {
+  grid-column: 2/-1;
+}
+.history .past-line p {
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 0;
+}
+.history .past-line > span {
+  grid-row: 3;
+  grid-column: 3;
+  background: #ffda39;
+  border-radius: 10px;
+  padding: 5px;
+  font-weight: 700;
+  font-size: 13px;
+}
+.history .past-line button,
+.history .past-line small {
+  grid-row: 3;
+  grid-column: 2;
+  font-size: 13px;
+}
+.history .past-line button {
+  padding: 0;
+  min-height: 44px;
+  background: none;
+  border: none;
+  box-shadow: none;
+  text-decoration: underline;
+  margin: 0;
+}
+.past-line:not(:has(picture)) b,
+.past-line:not(:has(picture)) p,
+.past-line:not(:has(picture)) small {
+  grid-column: 1/-1;
+}
+.past-line:not(:has(picture)) small {
+  grid-column: 1/3;
+}
+.history-end:not(:empty) {
+  position: sticky;
+  bottom: 0;
+  padding: 10px 0 max(20px, env(safe-area-inset-bottom));
+  text-align: center;
+  background: #fff7e6;
+}
+.history-end button {
+  width: 100%;
+  margin-top: 8px;
+  min-height: 60px;
+}
+@media (max-width: 365px) {
+  .past-line b,
+  .past-line p {
+    grid-column: 2/-1;
+  }
+  .history .past-line button,
+  .history .past-line small {
+    grid-column: 1/3;
+    grid-row: 4;
+  }
+  .history .past-line > span {
+    grid-row: 4;
+  }
+}
+.storefront .tabs button {
+  font-size: 14px;
+  min-width: 0;
+}

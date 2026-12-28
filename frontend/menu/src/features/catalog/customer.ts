@@ -1,4 +1,5 @@
 import { el, amount, image } from "./display.js";
+import { showHistory } from "../orders/history.js";
 import { basket, type Line } from "../pricing/cart.js";
 import type { Selection, PublishedMenu } from "@cafe/contracts";
 import { a } from "../identity/ar.js";
@@ -48,12 +49,23 @@ export function showMenu(
   account.onclick = seat.onclick = () => profile.showModal();
   top.append(title, seat);
   const tabs = el("nav"),
-    home = el("button", c.menu),
+    home = el("button", c.home),
+    menu = el("button", c.menu),
     orders = el("button", c.orders);
   tabs.className = "tabs";
   home.setAttribute("aria-current", "page");
-  home.onclick = () => window.scrollTo(0, 0);
-  tabs.append(home, orders, account);
+  home.onclick = () => {
+    menu.removeAttribute("aria-current");
+    home.setAttribute("aria-current", "page");
+    window.scrollTo(0, 0);
+  };
+  menu.onclick = () => {
+    home.removeAttribute("aria-current");
+    menu.setAttribute("aria-current", "page");
+    choices.scrollIntoView({ block: "start" });
+    choices.querySelector("button")?.focus({ preventScroll: true });
+  };
+  tabs.append(home, menu, orders, account);
   const tools = el("section"),
     toggle = el("button", c.options),
     heading = el("header"),
@@ -90,7 +102,37 @@ export function showMenu(
     !!net?.saveData ||
     ["slow-2g", "2g", "3g"].includes(net?.effectiveType ?? "");
   const bag = basket(panel, data, selection, lines, refresh, () => low.checked);
-  orders.onclick = () => bag.open.click();
+  const history = () =>
+    showHistory(
+      panel,
+      data,
+      selection,
+      low.checked,
+      (line) => {
+        const item = data.menu.items.find((v) => v.id === line.id);
+        if (item?.orderable)
+          bag.configure(
+            item,
+            {
+              name: line.name,
+              unit: line.unit,
+              note: "",
+              edition: "",
+              row: {
+                id: line.id,
+                size: line.size,
+                quantity: 1,
+                extras: line.extras,
+              },
+            },
+            "repeat",
+            history,
+          );
+      },
+      () => bag.open.click(),
+      (lines) => bag.repeatOrder(lines, history),
+    );
+  orders.onclick = history;
   panel.classList.add("storefront");
   panel.append(top, profile);
   const featured = data.menu.items.find((item) => item.orderable);

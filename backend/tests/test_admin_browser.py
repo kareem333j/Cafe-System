@@ -279,6 +279,10 @@ class ManagementBrowser(LiveServerTestCase):
                     2,
                 )
                 customer.get_by_role("button", name="طلباتي", exact=True).click()
+                expect(customer.get_by_role("dialog")).to_contain_text(
+                    "لسه ما طلبتش من الفرع ده"
+                )
+                customer.get_by_role("button", name="فتح السلة").click()
                 expect(customer.get_by_role("dialog")).to_contain_text("السلة فاضية")
                 customer.keyboard.press("Escape")
                 customer.get_by_role("button", name="اطلبه دلوقتي").click()
@@ -517,6 +521,35 @@ class ManagementBrowser(LiveServerTestCase):
                 tap("ترابيزة 11 · التراس")
                 tap("تأكيد الترابيزة")
                 expect(customer.get_by_role("searchbox")).to_be_visible()
+                tap("المنيو")
+                tap("الرئيسية")
+                customer.route(
+                    "**/customer/history/", lambda route: route.abort(), times=1
+                )
+                tap("طلباتي")
+                expect(dialog).to_contain_text("تعذّر تحميل الطلبات")
+                tap("تحديث الطلبات")
+                expect(dialog).to_contain_text("تم تسليم طلبك")
+                expect(dialog).to_contain_text("109.15")
+                expect(dialog).not_to_contain_text("تلج خفيف")
+                tap("كرّر آخر طلب")
+                expect(dialog).to_contain_text("السعر الجديد 105.00")
+                tap("أضف الطلب للسلة")
+                expect(dialog.locator(".bill")).to_contain_text("109.15")
+                expect(dialog).not_to_contain_text("تلج خفيف")
+                tap("حذف")
+                tap("كمّل اختيارك")
+                tap("طلباتي")
+                tap("راجع وكرّر الصنف")
+                expect(dialog.get_by_role("textbox")).to_have_value("")
+                expect(dialog.locator("strong")).to_contain_text("105.00")
+                tap("رجوع")
+                expect(dialog).to_contain_text("تم تسليم طلبك")
+                tap("راجع وكرّر الصنف")
+                tap("أضف للسلة")
+                expect(dialog.locator(".bill")).to_contain_text("109.15")
+                tap("حذف")
+                tap("كمّل اختيارك")
                 for value, label in [
                     ("unavailable", "غير متاح"),
                     ("sold_out", "نفد حاليًا"),

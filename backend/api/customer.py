@@ -29,6 +29,7 @@ from core.src.modules.identity.infrastructure.customers import (
     secret,
 )
 from core.src.modules.identity.infrastructure.sessions import lock_live_session
+from core.src.modules.orders.infrastructure.records import Records
 from core.src.modules.pricing.domain.cart import calculate
 from core.src.modules.pricing.domain.charges import charges
 from core.src.modules.tenancy.infrastructure.branches import enabled_policy
@@ -46,6 +47,7 @@ def handle(
     width: int,
     fmt: str,
     cart: bool,
+    history: bool,
 ) -> HttpResponse:
     session = request.session
     key = session.session_key
@@ -61,6 +63,14 @@ def handle(
     menu = Menu(tenant, identifier(ctx["branch"]))
     device = secret("device", key)
     valid = current(tenant, session.get("customer"))
+    if history:
+        if not valid or request.method != "GET":
+            raise PermissionDenied
+        if set(request.GET) - {"before"} or len(request.GET.getlist("before")) > 1:
+            raise ValueError
+        before = identifier(request.GET["before"]) if "before" in request.GET else None
+        book = Records(tenant, menu.branch)
+        return JsonResponse(book.history(identifier(session["customer"]["id"]), before))
     if cart:
         if not valid or request.method != "POST":
             raise PermissionDenied
@@ -131,9 +141,10 @@ def customer(
     width: int = 0,
     fmt: str = "",
     cart: bool = False,
+    history: bool = False,
 ) -> HttpResponse:
     try:
-        return handle(request, edition, item, width, fmt, cart)
+        return handle(request, edition, item, width, fmt, cart, history)
     except PermissionDenied:
         return JsonResponse({"state": "rescan"}, status=403)
     except Missing:

@@ -216,6 +216,12 @@ class CustomerTests(CatalogFixture):
         )
         self.assertEqual(self.get().json()["state"], "welcome")
         self.assertEqual(
+            self.guest.get(
+                self.account + "history/", HTTP_X_SELECTION=self.nonce
+            ).status_code,
+            403,
+        )
+        self.assertEqual(
             self.command(dict(action="login", phone=PHONE, password=self.raw)).json()[
                 "state"
             ],
@@ -437,3 +443,54 @@ class CustomerTests(CatalogFixture):
         access.active = False
         access.save()
         self.assertEqual(staff.get(queue).status_code, 403)
+
+        history = self.account + "history/"
+        area = self.client.get(self.floor).json()["areas"][0]["id"]
+        self.send(
+            self.floor, dict(kind="batch", area=area, start=2, count=1, version=2)
+        )
+        token = next(
+            c["token"]
+            for c in self.client.get(self.floor).json()["codes"]
+            if c["token"] != self.code
+        )
+        for i, client in enumerate(clients):
+            self.guest = client
+            live = self.enter(token)
+            self.assertEqual(
+                client.get(history, HTTP_X_SELECTION=nonces[i]).status_code, 403
+            )
+            response = client.get(history, HTTP_X_SELECTION=live)
+            self.assertEqual(response.status_code, 200)
+            rows = response.json()["orders"]
+            if i != index:
+                self.assertEqual(rows, [])
+                self.assertEqual(
+                    client.get(
+                        history, {"before": saved["id"]}, HTTP_X_SELECTION=live
+                    ).status_code,
+                    400,
+                )
+                continue
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(
+                client.get(
+                    history, {"before": saved["id"]}, HTTP_X_SELECTION=live
+                ).json()["orders"],
+                [],
+            )
+            self.assertEqual(rows[0]["state"], "accepted")
+            self.assertEqual(rows[0]["total"], saved["total"])
+            self.assertEqual(rows[0]["lines"][0]["extras"], {"Shot": 1})
+            self.assertNotIn("note", rows[0]["lines"][0])
+            self.assertNotIn("details", rows[0]["lines"][0])
+            self.assertNotIn(key, str(rows))
+            self.assertEqual(
+                client.post(history, HTTP_X_SELECTION=live).status_code, 403
+            )
+            branch_nonce = self.enter(
+                self.create_code(self.floor.replace(str(self.a), str(self.b)))
+            )
+            self.assertEqual(
+                client.get(history, HTTP_X_SELECTION=branch_nonce).json()["orders"], []
+            )

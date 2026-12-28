@@ -15,3 +15,9 @@ A changed quote, closed branch, disabled policy, occupied table or conflicting r
 GET /api/v1/staff/{branch}/orders/ returns up to 50 pending tickets, oldest first. Select the branch first. The operator must have active read and receive permissions for the selected tenant and branch. POST the ticket id and version 1 with a UUID Idempotency-Key to accept it. Retrying the same acceptance is safe. Conflicting transitions return 409. Polling reads committed events. Acceptance leaves the visit open and does not collect payment.
 
 The server records the selected substitution name in optional line field `milk` and freezes the effective full statement in `details.allergens`. Clients submit only the extra name and count for this choice.
+
+## Branch history
+
+GET /api/v1/customer/history/ requires the live customer cookie, an available selected table and its X-Selection nonce. The server derives the account, tenant and branch. Each page returns OrderHistory with up to ten summaries, newest first. Pass the returned before UUID as the only query parameter to continue. Null ends pagination. A cursor outside the filtered account and branch is invalid. Summaries exclude notes, contact details, request keys and full menu snapshots.
+
+Repeat one reviewed unit or review a completed order at its original quantities against the current menu. Never copy notes or submit automatically. If any line is no longer valid, reject the whole batch and offer individual review. The server still prices and validates the resulting basket.

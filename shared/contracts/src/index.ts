@@ -72,7 +72,14 @@ export type {
 
 export type { CustomerCommand, CustomerResult } from "./identity/customer.js";
 export type { CartRequest, CartResult, CartRow } from "./pricing/cart.js";
-export type { Bill, Submission, Ticket, OrderResult } from "./orders/entry.js";
+export type {
+  Bill,
+  Submission,
+  Ticket,
+  OrderResult,
+  HistoryLine,
+  OrderHistory,
+} from "./orders/entry.js";
 export type {
   Station,
   Stage,

@@ -5,6 +5,7 @@ export const c = {
   try: "جرّب",
   now: "اطلبه دلوقتي",
   account: "حسابي",
+  home: "الرئيسية",
   orders: "طلباتي",
   options: "تصفية",
   close: "رجوع",

@@ -44,3 +44,11 @@ export type OrderResult =
         | "disabled"
         | "invalid";
     };
+
+export type HistoryLine = CartRow & { name: string; unit: number };
+export type OrderHistory = {
+  orders: (Pick<Ticket, "id" | "state" | "created" | "total" | "currency"> & {
+    lines: HistoryLine[];
+  })[];
+  before: string | null;
+};

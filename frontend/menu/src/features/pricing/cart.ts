@@ -8,6 +8,7 @@ import {
   selectSugar,
 } from "@cafe/contracts";
 import type {
+  HistoryLine,
   CartRequest,
   CartResult,
   CartRow,
@@ -115,18 +116,26 @@ export function basket(
   function configure(
     item: MenuItem,
     prior?: Line,
-    mode: "all" | "single" | "duplicate" | "suggestion" = "all",
+    mode: "all" | "single" | "duplicate" | "suggestion" | "repeat" = "all",
+    returnToHistory?: () => void,
   ) {
     const single = mode === "single",
       duplicate = mode === "duplicate",
       fromCart = mode === "suggestion";
-    const previous = duplicate ? undefined : prior;
+    const previous = duplicate || mode === "repeat" ? undefined : prior;
     const replacing = previous && previous.row.id !== item.id;
     const d = item.details;
     screen(d.name);
     dialog.classList.add("detail");
-    const back = () => (prior || fromCart ? review() : dialog.close());
+    const back = () => {
+      if (returnToHistory) {
+        dialog.close();
+        returnToHistory();
+      } else if (prior || fromCart) review();
+      else dialog.close();
+    };
     dialog.append(button(t.back, back));
+    if (returnToHistory) dialog.append(el("p", o.repeatHint));
     if (d.description) dialog.append(el("p", d.description));
     const declaration = el("p");
     declaration.setAttribute("aria-live", "polite");
@@ -244,7 +253,11 @@ export function basket(
       save.disabled =
         price === undefined || note.getAttribute("aria-invalid") === "true";
       if (replacing) save.textContent = t.swap;
-      else if (prior && prior.edition !== data.id && prior.unit !== price)
+      else if (
+        previous &&
+        previous.edition !== data.id &&
+        previous.unit !== price
+      )
         save.textContent = t.accept;
       else
         save.textContent = previous
@@ -259,7 +272,10 @@ export function basket(
       );
       const reason = changes(item, prior);
       if (reason) {
-        const info = el("p", reason + " · " + t.keep);
+        const info = el(
+          "p",
+          returnToHistory ? reason : reason + " · " + t.keep,
+        );
         info.className = "change-info";
         dialog.append(info);
       }
@@ -803,10 +819,72 @@ export function basket(
     }
     void calculate();
   }
+  function repeatOrder(saved: HistoryLine[], back: () => void) {
+    screen(o.reviewOrder);
+    dialog.append(
+      button(t.back, () => {
+        dialog.close();
+        back();
+      }),
+      el("p", o.historicHint),
+    );
+    const proposal = structuredClone(lines);
+    let unavailable = false,
+      overflow = false;
+    for (const { id, quantity, size, extras, unit: old, name } of saved) {
+      const item = data.menu.items.find((v) => v.id === id);
+      const row = { id, quantity, size, extras };
+      const price = item && unit(item, row);
+      const card = el("section");
+      card.className = "line";
+      if (item?.details.image) card.append(image(item, data.id, low()));
+      card.append(
+        el("h3", quantity + " × " + (item?.details.name ?? name)),
+        el(
+          "p",
+          [size, ...Object.entries(extras).map(([k, v]) => v + " × " + k)]
+            .filter(Boolean)
+            .join(" · "),
+        ),
+        el("p", t.previous + " " + amount(old * quantity)),
+      );
+      if (!item || price === undefined) {
+        unavailable = true;
+        card.append(el("p", t.unavailable));
+      } else {
+        card.append(el("b", t.current + " " + amount(price * quantity)));
+        const statement = choiceAllergens(item.details, extras);
+        if (statement) card.append(el("p", c.allergens + " · " + statement));
+        if (
+          !commit(proposal, {
+            name: item.details.name,
+            edition: data.id,
+            note: "",
+            unit: price,
+            row,
+          })
+        )
+          overflow = true;
+      }
+      dialog.append(card);
+    }
+    if (unavailable || overflow) {
+      dialog.append(el("p", unavailable ? o.reviewSeparate : t.limit));
+      return;
+    }
+    dialog.append(
+      button(o.addOrder, () => {
+        lines.splice(0, lines.length, ...proposal);
+        badge();
+        review();
+      }),
+    );
+  }
   badge();
   if (lines.length) review();
   return {
     open,
+    repeatOrder,
     configure,
     choose: (item: MenuItem) => button(t.choose, () => configure(item)),
   };
