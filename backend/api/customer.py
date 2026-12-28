@@ -1,6 +1,7 @@
 from datetime import timedelta
 from uuid import UUID
 
+from django.core import signing
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
 from django.http import HttpRequest, HttpResponse, JsonResponse
@@ -29,8 +30,11 @@ from core.src.modules.identity.infrastructure.customers import (
 )
 from core.src.modules.identity.infrastructure.sessions import lock_live_session
 from core.src.modules.pricing.domain.cart import calculate
+from core.src.modules.pricing.domain.charges import charges
+from core.src.modules.tenancy.infrastructure.branches import enabled_policy
 
 from .floor import body, context
+from .order_service import proof
 
 
 @sensitive_variables()
@@ -64,7 +68,15 @@ def handle(
             release, snapshot = published_snapshot(menu)
             payload = body(request, limit=524288)
             lookup = unit_prices(snapshot, release.version, payload["version"])
-            return JsonResponse(calculate(lookup, release.version, payload))
+            priced = calculate(lookup, release.version, payload)
+            policy = enabled_policy(tenant, menu.branch)
+            if policy:
+                priced["bill"] = charges(priced["total"], policy)
+                priced["quote"] = signing.dumps(
+                    proof(session["customer"]["id"], ctx["nonce"], payload, policy),
+                    salt="customer.cart",
+                )
+            return JsonResponse(priced)
         except (Missing, MenuConflict):
             return JsonResponse({"state": "changed"}, status=409)
         except (ValueError, KeyError, RecursionError):

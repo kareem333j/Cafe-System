@@ -62,3 +62,7 @@ The dependency audit flags CVE-2026-137940 in Pillow 13.0.0. The worker does not
 ## Local customer preview
 
 Use an isolated development database and synthetic data. Set CAFE_CUSTOMER_INDEX_KEY to an independent random secret of at least 32 characters and CAFE_CUSTOMER_PHONE_KEY to a separately generated Fernet key. Keep both stable and separate from DJANGO_SECRET_KEY. Set CAFE_PREVIEW_PHONE to a synthetic international mobile number and CAFE_PREVIEW_CODE to six test digits only for the loopback preview. Do not commit any values. Run pnpm dev:admin after migrations, publish a branch menu and open its table link. The preview does not contact a messaging provider. Normal server settings disable new registration without a delivery implementation.
+
+## Order intake
+
+Migrate the tenancy, identity and orders apps before enabling intake. With an owner grant, open the branch settings and configure its three percentage fields, whether service is taxable and the intake checkbox. Zero is explicit. Existing branches start disabled. Provision a dedicated non-admin cashier with an active BranchAccess grant and both can_read and can_receive_orders for the relevant branch. Read access alone cannot receive orders. Open the POS and select that branch. Use synthetic data for local trials. The current flow stops at acceptance and does not perform checkout or close visits.

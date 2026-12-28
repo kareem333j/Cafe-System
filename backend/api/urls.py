@@ -3,6 +3,7 @@ from django.urls import path
 from . import floor, management, staff
 from .catalog import catalog
 from .customer import customer
+from .orders import orders
 from .photos import photos
 from .views import branch_detail
 
@@ -10,6 +11,8 @@ media = "api/v1/management/<uuid:grant_id>/catalog/<uuid:branch_id>/photos/"
 branch_menu = "api/v1/management/<uuid:grant_id>/catalog/<uuid:branch_id>/"
 layout = "api/v1/management/<uuid:grant_id>/floor/<uuid:branch_id>/"
 urlpatterns = [
+    path("api/v1/customer/orders/", orders),
+    path("api/v1/staff/<uuid:branch>/orders/", orders),
     path("api/v1/customer/", customer),
     path("api/v1/customer/quote/", customer, {"cart": True}),
     path("api/v1/customer/<uuid:edition>/<uuid:item>/<int:width>.<str:fmt>/", customer),

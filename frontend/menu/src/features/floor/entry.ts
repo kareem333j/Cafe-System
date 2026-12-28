@@ -1,3 +1,4 @@
+import { resume } from "../orders/track.js";
 import { account } from "../identity/entry.js";
 import type { ScanCommand, Selection, Seat } from "@cafe/contracts";
 import { t } from "./ar.js";
@@ -98,7 +99,7 @@ async function load(command?: ScanCommand) {
     action(t.retry, () => void load(command));
   }
 }
-void load(code ? { token: code } : undefined);
+if (!resume(root, !!code)) void load(code ? { token: code } : undefined);
 
 window.addEventListener("hashchange", () => {
   if (location.hash) location.reload();

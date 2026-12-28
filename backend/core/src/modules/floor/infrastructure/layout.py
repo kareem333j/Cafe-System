@@ -190,3 +190,9 @@ class Floor:
             table=options[0] if target else None,
             available=[] if target else options,
         )
+
+    def open_visit(self, table: UUID) -> Visit:
+        seat = DiningTable.objects.select_for_update().get(**self.scope, pk=table)
+        if Visit.objects.filter(**self.scope, table=seat, closed_at=None).exists():
+            raise Conflict
+        return Visit.objects.create(**self.scope, table=seat)

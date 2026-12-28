@@ -89,6 +89,22 @@ class SetupTests(TransactionTestCase):
         )
         url = ROOT + str(grant.pk) + "/"
         self.assertEqual(self.client.get(url).json()["branches"], [first])
+        self.assertEqual(
+            self.save(
+                dict(
+                    first,
+                    order_policy=dict(
+                        enabled=True,
+                        discount="0",
+                        service="0",
+                        tax="0",
+                        tax_service=False,
+                    ),
+                ),
+                url=url,
+            ),
+            403,
+        )
         self.assertEqual(self.save(first, url=url), 200)
         self.assertEqual(self.save(second, url=url), 403)
         self.assertEqual(self.save(branch(), url=url), 403)
@@ -99,6 +115,16 @@ class SetupTests(TransactionTestCase):
 
     def test_validation_and_revocation(self) -> None:
         patches: list[dict[str, object]] = [
+            {"order_policy": {"enabled": True}},
+            {
+                "order_policy": dict(
+                    enabled=True,
+                    discount="0",
+                    tax="101",
+                    service="0",
+                    tax_service=False,
+                )
+            },
             {"timezone": "bad"},
             {"closes": "08:00"},
             {"day_start": "25:00"},

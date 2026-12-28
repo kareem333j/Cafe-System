@@ -10,6 +10,7 @@ class Tenant(models.Model):
 
 
 class Branch(models.Model):
+    order_policy = models.JSONField(default=dict)
     version = models.PositiveIntegerField(default=1)
     address = models.CharField(max_length=300, default="")
     timezone = models.CharField(max_length=64, default="")

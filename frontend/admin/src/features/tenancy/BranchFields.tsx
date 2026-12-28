@@ -2,6 +2,7 @@ import type { OperatingSettings } from "@cafe/contracts";
 import { ar as t } from "../../app/ar.js";
 const zones = Intl.supportedValuesOf("timeZone");
 type Props = {
+  owner: boolean;
   form: OperatingSettings;
   change: (patch: Partial<OperatingSettings>) => void;
   date: string;
@@ -10,6 +11,7 @@ type Props = {
   disabled: boolean;
 };
 export function BranchFields({
+  owner,
   form,
   change,
   date,
@@ -17,9 +19,76 @@ export function BranchFields({
   same,
   disabled,
 }: Props) {
+  const policy = form.order_policy;
   return (
     <fieldset disabled={disabled}>
       {!form.id && <p>{t.empty}</p>}
+      <fieldset disabled={!owner}>
+        <legend>{t.pricing}</legend>
+        {policy && typeof policy.enabled === "boolean" ? (
+          <>
+            <p>{t.explain}</p>
+            {(["discount", "service", "tax"] as const).map((k) => (
+              <label key={k}>
+                {k === "discount"
+                  ? t.discount
+                  : k === "service"
+                    ? t.serviceRate
+                    : t.taxRate}
+                <input
+                  name={k}
+                  required
+                  inputMode="decimal"
+                  dir="ltr"
+                  pattern="(100([.]0{1,2})?|[0-9]{1,2}([.][0-9]{1,2})?)"
+                  value={policy[k]}
+                  onChange={(e) =>
+                    change({ order_policy: { ...policy, [k]: e.target.value } })
+                  }
+                />
+              </label>
+            ))}
+            {(["tax_service", "enabled"] as const).map((k) => (
+              <label key={k}>
+                <input
+                  style={{ width: "auto" }}
+                  type="checkbox"
+                  name={k}
+                  checked={policy[k]}
+                  onChange={(e) =>
+                    change({
+                      order_policy: { ...policy, [k]: e.target.checked },
+                    })
+                  }
+                />
+                {k === "enabled" ? t.enable : t.taxService}
+              </label>
+            ))}
+          </>
+        ) : (
+          <>
+            <p>{t.paused}</p>
+            {owner && (
+              <button
+                type="button"
+                onClick={() =>
+                  change({
+                    order_policy: {
+                      enabled: false,
+                      discount: "",
+                      service: "",
+                      tax: "",
+                      tax_service: false,
+                    },
+                  })
+                }
+              >
+                {t.choosePolicy}
+              </button>
+            )}
+          </>
+        )}
+      </fieldset>
       <label>
         {t.name}
         <input

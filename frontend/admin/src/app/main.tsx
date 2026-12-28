@@ -336,6 +336,7 @@ function App() {
           >
             <h2>{t.details}</h2>
             <BranchFields
+              owner={place.owner}
               form={form}
               change={change}
               date={date}
@@ -400,12 +401,12 @@ function App() {
               </bdi>
             </div>
             <div className="line">
-              {t.service}
-              <span>{t.pending}</span>
+              {t.serviceRate}
+              <span>{form.order_policy?.service || t.pending}</span>
             </div>
             <div className="line">
-              {t.tax}
-              <span>{t.pending}</span>
+              {t.taxRate}
+              <span>{form.order_policy?.tax || t.pending}</span>
             </div>
             <div className="line">
               {t.devices}

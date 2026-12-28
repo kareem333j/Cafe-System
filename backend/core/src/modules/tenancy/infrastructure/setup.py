@@ -54,6 +54,7 @@ def snapshot(tenant: UUID, only: UUID | None) -> dict[str, object]:
                 closes=hm(b.closes),
                 day_start=hm(b.day_start),
                 closed_dates=b.closed_dates,
+                **({"order_policy": b.order_policy} if b.order_policy else {}),
             )
             for b in rows.order_by("name", "pk")
         ],
@@ -106,6 +107,11 @@ def save(
             if branch.version != data["version"]:
                 raise Conflict
             branch.version += 1
+        if (
+            only
+            and values.get("order_policy", branch.order_policy) != branch.order_policy
+        ):
+            raise PermissionDenied
         for field, value in values.items():
             setattr(branch, field, value)
         branch.save(force_insert=new, force_update=not new)

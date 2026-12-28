@@ -12,6 +12,7 @@ class BranchAccess(models.Model):
     branch = models.ForeignKey("tenancy.Branch", on_delete=models.PROTECT)
     active = models.BooleanField(default=True)
     can_read = models.BooleanField(default=False)
+    can_receive_orders = models.BooleanField(default=False)
 
     class Meta:
         constraints = [

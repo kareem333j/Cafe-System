@@ -504,3 +504,17 @@ dialog .primary {
     max-width: none;
   }
 }
+
+#orders article {
+  border-block-start: 1px solid;
+  padding-block: 12px;
+  overflow-wrap: anywhere;
+}
+#orders article small,
+#orders article b {
+  display: block;
+  margin-block: 6px;
+}
+#orders button {
+  min-height: 48px;
+}

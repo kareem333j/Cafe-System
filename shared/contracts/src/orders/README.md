@@ -1,3 +1,15 @@
-# Cart and orders contracts
+# Order entry and cashier queue
 
-Define the public request, response and event schemas for `orders` here when implementing the first use case. Keep domain entities and database records on the server.
+The [contracts](entry.ts) cover the first order at a table and the transition from submitted to accepted. Use cookie sessions, CSRF on POST, and no-store responses. Never log request bodies, notes or signing tokens.
+
+## Customer
+
+Review the [cart](../pricing/README.md) first. When the branch has an enabled policy the server also returns a bill and a signed quote valid for five minutes. A quote is tied to the authenticated customer, table selection, branch revision, menu version and line choices. A review never opens a visit.
+
+POST /api/v1/customer/orders/ with X-Selection, a new UUID Idempotency-Key, and a Submission. Pass the reviewed cart, quote and one note per line, using an empty string for no note. Never send computed amounts. The server rechecks the session, active code, table, hours, policy, prices and availability. A successful response contains a saved Ticket. Use the same key and body after an uncertain response. GET on the same path with the same key retrieves the current state in the same account and selection context, including after the table becomes occupied.
+
+A changed quote, closed branch, disabled policy, occupied table or conflicting retry returns 409. Invalid input returns 422. Refresh the review when terms change. A 403 requires valid authorization. A 404 on lookup means the attempt was not found in the current scope.
+
+## Cashier
+
+GET /api/v1/staff/{branch}/orders/ returns up to 50 pending tickets, oldest first. Select the branch first. The operator must have active read and receive permissions for the selected tenant and branch. POST the ticket id and version 1 with a UUID Idempotency-Key to accept it. Retrying the same acceptance is safe. Conflicting transitions return 409. Polling reads committed events. Acceptance leaves the visit open and does not collect payment.

@@ -1,4 +1,13 @@
 export const ar = {
+  incoming: "طلبات في انتظار القبول",
+  acceptOrder: "قبول الطلب",
+  pendingOrders: "جاري تحديث الطلبات…",
+  noOrders: "مفيش طلبات جديدة",
+  orderOffline: "تعذّر تحديث الطلبات. راجع الاتصال وحاول تاني.",
+  tableOrder: "ترابيزة",
+  moneyOrder: "ج.م",
+  ordersDenied: "استقبال الطلبات يحتاج صلاحية الكاشير.",
+  updateOrders: "تحديث الطلبات",
   brand: "فنجان ووشّ",
   station: "محطة الفرع",
   shift: "فتح الوردية",

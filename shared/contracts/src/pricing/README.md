@@ -4,7 +4,7 @@ POST /api/v1/customer/quote/ with a [cart request](cart.ts), the current CSRF co
 
 Send the published version and 1–50 lines. Each line holds a product UUID, the exact size name (empty for a product without sizes), a map of extra names to positive counts within their published limits, and a quantity from 1 to 99. The combined quantity must not exceed 1,000. Keep notes in page memory. Do not send prices, branch IDs or notes.
 
-A priced response includes the current version, EGP currency, line totals in request order and their sum in integer piastres. This is a read-only merchandise subtotal. It creates no visit or order, locks no price and excludes discounts, service and tax. Recalculate before placing a future order.
+A priced response includes the current version, EGP currency, line totals in request order and their sum in integer piastres. This is a read-only merchandise subtotal. It creates no visit or order, locks no price and excludes discounts, service and tax. When the owner has enabled branch intake, the response also includes a separate bill and a signed quote for [order confirmation](../orders/README.md). The server recalculates amounts at submission.
 
 - 403 requires a valid session and selection.
 - 409 changed requires a menu refresh and review of affected lines. Occupied requires a fresh table selection.

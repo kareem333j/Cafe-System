@@ -1,3 +1,4 @@
+import { watchOrders } from "./orders.js";
 import { mountDevices } from "./devices.js";
 import type { StaffSession } from "@cafe/contracts";
 import { staffClient, StaffFailure } from "../connectivity/staff.js";
@@ -51,7 +52,10 @@ function status(id: string, text: string, ok: boolean) {
   item.textContent = text;
   item.classList.toggle("ok", ok);
 }
+let stopOrders: (() => void) | undefined;
 function panel(id: string) {
+  stopOrders?.();
+  stopOrders = undefined;
   devices(id === "ready");
   if (id !== "recover") {
     failures = 0;
@@ -101,6 +105,7 @@ async function render(session: StaffSession, choose = false) {
     el("confirmed").textContent = current.tenant + " · " + verified.name;
     el("switch").hidden = session.branches.length < 2;
     panel("ready");
+    stopOrders = watchOrders(el("orders"), current.branch_id);
     return;
   }
   el("confirmed").textContent = "";

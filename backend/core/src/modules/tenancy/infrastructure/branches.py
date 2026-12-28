@@ -1,4 +1,6 @@
+from datetime import datetime, timedelta
 from uuid import UUID
+from zoneinfo import ZoneInfo
 
 from ..models import Branch
 from .scope import bind_branch
@@ -33,3 +35,28 @@ def lock_catalog_branches(tenant: UUID, ids: set[UUID]) -> None:
             .exists()
         ):
             raise PermissionDenied
+
+
+def serving(tenant: UUID, branch: UUID, now: datetime) -> bool:
+    place = Branch.objects.get(tenant_id=tenant, pk=branch)
+    if not place.opens or not place.closes or not place.timezone:
+        return False
+    local = now.astimezone(ZoneInfo(place.timezone))
+    day = local.date()
+    clock = local.time()
+    if place.opens > place.closes:
+        if clock < place.closes:
+            day -= timedelta(days=1)
+        elif clock < place.opens:
+            return False
+    elif not place.opens <= clock < place.closes:
+        return False
+    return day.isoformat() not in place.closed_dates
+
+
+def enabled_policy(tenant: UUID, branch: UUID) -> dict[str, object] | None:
+    place = Branch.objects.get(tenant_id=tenant, pk=branch)
+    policy = place.order_policy
+    if not isinstance(policy, dict) or policy.get("enabled") is not True:
+        return None
+    return dict(policy, revision=place.version)

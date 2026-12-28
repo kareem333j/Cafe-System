@@ -280,3 +280,20 @@ picture button {
   height: 96px;
   width: 96px;
 }
+
+.bill {
+  border-block: 1px solid #d7c4ae;
+  margin-block: 14px;
+}
+.bill p {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 6px 0;
+}
+.bill p:last-child {
+  color: #176842;
+  font-size: 20px;
+  font-weight: 750;
+}

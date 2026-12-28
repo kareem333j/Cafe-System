@@ -37,3 +37,12 @@ def staff_choices(
         (g.tenant_id, g.branch_id)
         for g in grants.select_related("user").order_by("branch_id")
     ]
+
+
+def may_receive(user: int, tenant: UUID, branch: UUID) -> bool:
+    return (
+        may_read(user, tenant, branch)
+        and BranchAccess.objects.filter(
+            user_id=user, tenant_id=tenant, branch_id=branch, can_receive_orders=True
+        ).exists()
+    )

@@ -39,6 +39,23 @@ def normalized(data: dict[str, object]) -> dict[str, object]:
         "timezone",
         "closed_dates",
     }
+    if "order_policy" in data:
+        required.add("order_policy")
+        policy = data["order_policy"]
+        if not isinstance(policy, dict):
+            raise ValueError
+        if policy:
+            if (
+                set(policy) != {"discount", "service", "tax", "tax_service", "enabled"}
+                or type(policy["enabled"]) is not bool
+                or type(policy["tax_service"]) is not bool
+            ):
+                raise ValueError
+            for field in ("discount", "service", "tax"):
+                if not isinstance(policy[field], str) or not re.fullmatch(
+                    r"(?:100(?:[.]0{1,2})?|[0-9]{1,2}(?:[.][0-9]{1,2})?)", policy[field]
+                ):
+                    raise ValueError
     if set(data) not in (required, required | {"id"}):
         raise ValueError("fields")
     if ("id" in data) != (version > 0):
@@ -66,6 +83,7 @@ def normalized(data: dict[str, object]) -> dict[str, object]:
     ):
         raise ValueError("closed_dates")
     return dict(
+        **({"order_policy": data["order_policy"]} if "order_policy" in data else {}),
         name=text(data, "name"),
         address=text(data, "address", 300),
         opens=opens,

@@ -4,6 +4,8 @@ export type CartRequest = { version: number; lines: CartRow[] };
 export type CartResult =
   | {
       state: "priced";
+      bill?: import("../orders/entry.js").Bill;
+      quote?: string;
       version: number;
       currency: "EGP";
       lines: number[];

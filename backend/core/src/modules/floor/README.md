@@ -14,6 +14,6 @@ Use synthetic data scoped to the authorized tenant and branch. Test that callers
 
 ## Implementation status
 
-The floor module manages areas, numbered batches, QR issuance, revocation and temporary selection. A branch has one mode, initially fixed. An active Visit removes its table from availability. Tests create and close fixture visits directly. Real first-order creation and authorized checkout are pending in the order and payment flows. Neither scanning nor selecting opens a visit.
+The floor module manages areas, numbered batches, QR issuance, revocation and temporary selection. A branch has one mode, initially fixed. An active Visit removes its table from availability. Tests create and close fixture visits directly. Saving the first order opens a visit in the same transaction. Authorized checkout remains pending. Neither scanning nor selecting opens a visit.
 
 Always configure a persistent private DJANGO_SECRET_KEY and a trusted HTTPS host before printing real labels. The loopback preview uses an ephemeral signing key by default. A key change invalidates existing codes. Replace invalid labels before use. See the [decision record](../../../../../docs/adr/0011-floor.md).

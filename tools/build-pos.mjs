@@ -10,6 +10,7 @@ const files = ["index.html", "pos.css"];
 const modules = [
   "shell/devices.js",
   "shell/main.js",
+  "shell/orders.js",
   "shell/ar.js",
   "connectivity/staff.js",
 ];

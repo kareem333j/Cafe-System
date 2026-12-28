@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import secrets
 from concurrent.futures import ThreadPoolExecutor
+from datetime import time
 from typing import TYPE_CHECKING
+from unittest.mock import patch
 from uuid import uuid4
 
 from cryptography.fernet import Fernet
@@ -10,8 +12,12 @@ from django.db import connection, transaction
 from django.test import Client, override_settings
 from django.utils import timezone
 
-from core.src.modules.identity.models import Challenge, Customer
+from core.src.modules.floor.models import Visit
+from core.src.modules.identity.models import BranchAccess, Challenge, Customer
+from core.src.modules.orders.models import Order, OrderEvent
+from core.src.modules.pricing.domain.charges import charges
 from core.src.modules.tenancy.infrastructure.scope import bind_branch
+from core.src.modules.tenancy.models import Branch
 
 from .test_catalog import CatalogFixture
 
@@ -288,3 +294,145 @@ class CustomerTests(CatalogFixture):
             self.create_code(self.floor.replace(str(self.a), str(self.b)))
         )
         self.assertEqual(price(line).status_code, 409)
+
+    def test_submit_recover_and_receive(self) -> None:
+        url = self.account + "orders/"
+        key = str(uuid4())
+        self.register()
+        review = self.client.get(self.first + "releases/").json()
+        self.send(
+            self.first + "releases/",
+            dict(kind="publish", source=None, version=0, revision=review["revision"]),
+        )
+        basket = dict(
+            version=1,
+            lines=[dict(id=self.product, size="Large", extras={"Shot": 1}, quantity=2)],
+        )
+        policy = dict(
+            discount="10", service="10", tax="5", tax_service=True, enabled=True
+        )
+        self.assertEqual(charges(14000, policy)["total"], 14553)
+        self.assertEqual(charges(5, policy)["discount"], 1)
+
+        def quote() -> Response:
+            return self.guest.post(
+                self.account + "quote/",
+                basket,
+                content_type="application/json",
+                HTTP_X_SELECTION=self.nonce,
+            )
+
+        self.assertNotIn("quote", quote().json())
+        with transaction.atomic():
+            bind_branch(self.tenant.pk, self.a)
+            Branch.objects.filter(pk=self.a).update(
+                order_policy=policy, timezone="UTC", opens=time.min, closes=time.max
+            )
+        priced = quote().json()
+        payload = dict(cart=basket, quote=priced["quote"], notes=["Warm"])
+
+        def submit(data: dict[str, object]) -> Response:
+            return self.guest.post(
+                url,
+                data,
+                content_type="application/json",
+                HTTP_X_SELECTION=self.nonce,
+                HTTP_IDEMPOTENCY_KEY=key,
+            )
+
+        with patch("api.order_service.serving", return_value=False):
+            self.assertEqual(submit(payload).json()["state"], "closed")
+        self.assertEqual(
+            submit(dict(payload, cart=dict(basket, version=2))).status_code, 409
+        )
+        with patch("api.order_service.Records.submit", side_effect=ValueError):
+            self.assertEqual(submit(payload).status_code, 422)
+        with transaction.atomic():
+            bind_branch(self.tenant.pk, self.a)
+            self.assertFalse(Visit.objects.exists())
+            Branch.objects.filter(pk=self.a).update(version=2)
+        self.assertEqual(submit(payload).json()["state"], "changed")
+        payload["quote"] = quote().json()["quote"]
+
+        first_client, first_nonce = self.guest, self.nonce
+        self.guest = Client()
+        self.nonce = self.enter(self.code)
+        self.registration["phone"] = "01000000001"
+        with override_settings(CUSTOMER_PREVIEW_PHONE="+201000000001"):
+            self.register()
+        other_payload = dict(payload, quote=quote().json()["quote"])
+        clients = [first_client, self.guest]
+        nonces = [first_nonce, self.nonce]
+        attempts = [payload, other_payload]
+        keys = [key, str(uuid4())]
+
+        def race(i: int) -> Response:
+            client = clients[i]
+            try:
+                return client.post(
+                    url,
+                    attempts[i],
+                    content_type="application/json",
+                    HTTP_X_SELECTION=nonces[i],
+                    HTTP_IDEMPOTENCY_KEY=keys[i],
+                )
+            finally:
+                connection.close()
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            results = list(pool.map(race, range(2)))
+        self.assertCountEqual([r.status_code for r in results], [200, 409])
+        index = next(i for i, r in enumerate(results) if r.status_code == 200)
+        key = keys[index]
+        self.guest, self.nonce = clients[index], nonces[index]
+        payload = attempts[index]
+        self.assertEqual(
+            clients[1 - index].get(url, HTTP_IDEMPOTENCY_KEY=key).status_code, 404
+        )
+        self.assertEqual(results[1 - index].json(), {"state": "occupied"})
+        saved = results[index].json()
+        self.assertEqual(saved["total"], priced["bill"]["total"])
+        self.assertEqual(submit(payload).json(), saved)
+        self.assertEqual(submit(dict(payload, notes=["Other"])).status_code, 409)
+        self.assertEqual(Client().get(url, HTTP_IDEMPOTENCY_KEY=key).status_code, 403)
+        with transaction.atomic():
+            bind_branch(self.tenant.pk, self.a)
+            self.assertEqual(Visit.objects.count(), 1)
+            self.assertEqual(Order.objects.count(), 1)
+            self.assertEqual(OrderEvent.objects.count(), 1)
+            bind_branch(self.tenant.pk, self.b)
+            self.assertFalse(Order.objects.exists())
+            bind_branch(self.other.pk, self.c)
+            self.assertFalse(OrderEvent.objects.exists())
+        staff = Client()
+        staff.force_login(self.user)
+        session = staff.session
+        session.update(dict(tenant_id=str(self.tenant.pk), branch_id=str(self.a)))
+        session.save()
+        queue = f"/api/v1/staff/{self.a}/orders/"
+        access = BranchAccess.objects.create(
+            user=self.user, tenant=self.tenant, branch_id=self.a, can_read=True
+        )
+        self.assertEqual(staff.get(queue).status_code, 403)
+        access.can_receive_orders = True
+        access.save()
+        self.assertEqual(staff.get(queue).json()["orders"], [saved])
+        self.assertEqual(
+            staff.get(queue.replace(str(self.a), str(self.b))).status_code, 403
+        )
+        accept_key = str(uuid4())
+        for _ in range(2):
+            accepted = staff.post(
+                queue,
+                dict(id=saved["id"], version=1),
+                content_type="application/json",
+                HTTP_IDEMPOTENCY_KEY=accept_key,
+            )
+            self.assertEqual(accepted.json()["state"], "accepted")
+        self.assertEqual(staff.get(queue).json()["orders"], [])
+        self.assertEqual(
+            self.guest.get(url, HTTP_IDEMPOTENCY_KEY=key).json()["state"], "accepted"
+        )
+        access.active = False
+        access.save()
+        self.assertEqual(staff.get(queue).status_code, 403)

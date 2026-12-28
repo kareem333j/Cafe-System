@@ -3,6 +3,8 @@ import secrets
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from unittest.mock import patch
+from uuid import UUID
 
 from django.contrib.auth.models import User
 from django.core.management import call_command
@@ -12,7 +14,7 @@ from django_otp.oath import totp
 from django_otp.plugins.otp_totp.models import TOTPDevice
 from playwright.sync_api import Route, expect, sync_playwright
 
-from core.src.modules.identity.models import ManagementGrant
+from core.src.modules.identity.models import BranchAccess, ManagementGrant
 from core.src.modules.tenancy.models import Tenant
 
 from .test_customer import PHONE, PIN
@@ -59,6 +61,15 @@ class ManagementBrowser(LiveServerTestCase):
                 ]:
                     page.locator(f"[name={field}]").fill(value)
                 page.locator(".dates button").click()
+                page.get_by_text("تحديد سياسة الأسعار").click()
+                for field, value in [
+                    ("discount", "10"),
+                    ("service", "10"),
+                    ("tax", "5"),
+                ]:
+                    page.locator(f"[name={field}]").fill(value)
+                page.locator("[name=tax_service]").check()
+                page.locator("[name=enabled]").check()
 
                 def drop_response(route: Route) -> None:
                     response = route.fetch()
@@ -83,7 +94,27 @@ class ManagementBrowser(LiveServerTestCase):
                     output = Path(__file__).resolve().parents[2] / "docs/design/admin"
                     output.mkdir(exist_ok=True)
                     page.screenshot(path=output / "setup.png", full_page=True)
-                page.get_by_role("button", name="الصالات والطاولات").click()
+                with page.expect_response(
+                    lambda r: "/floor/" in r.url and r.request.method == "GET"
+                ) as floor_response:
+                    page.get_by_role("button", name="الصالات والطاولات").click()
+                branch_id = UUID(floor_response.value.url.split("/")[-2])
+
+                def provision_cashier() -> None:
+                    try:
+                        cashier = User.objects.create_user("cashier", password=password)
+                        BranchAccess.objects.create(
+                            user=cashier,
+                            tenant=tenant,
+                            branch_id=branch_id,
+                            can_read=True,
+                            can_receive_orders=True,
+                        )
+                    finally:
+                        connections.close_all()
+
+                with ThreadPoolExecutor(max_workers=1) as workers:
+                    workers.submit(provision_cashier).result()
                 page.locator("[name=areaName]").fill("التراس")
                 page.get_by_role("button", name="إضافة صالة").click()
                 expect(page.locator("[name=area] option")).to_have_count(1)
@@ -258,7 +289,34 @@ class ManagementBrowser(LiveServerTestCase):
                 tap("تعديل")
                 tap("وافق على السعر الجديد")
                 expect(dialog).to_contain_text("مجموع الأصناف · 90.00")
-                tap("كمّل اختيارك")
+                expect(dialog.locator(".bill")).to_contain_text("93.56")
+                customer.route("**/customer/orders/", drop_response, times=1)
+                with patch("api.order_service.serving", return_value=True):
+                    tap("تأكيد وإرسال الطلب")
+                    tap("إعادة المحاولة بنفس الطلب")
+                    expect(customer.locator("h1")).to_contain_text("مستني قبول")
+                customer.reload()
+                expect(customer.locator("h1")).to_contain_text("مستني قبول")
+                terminal = browser.new_page()
+                terminal.goto(self.live_server_url + "/pos/")
+                terminal.locator("#username").fill("cashier")
+                terminal.locator("#password").fill(password)
+                terminal.keyboard.press("Enter")
+                terminal.locator("#branches button").first.click()
+                expect(terminal.locator("#orders article")).to_have_count(1)
+                expect(terminal.locator("#orders article")).to_contain_text("93.56")
+                terminal.get_by_text("قبول الطلب", exact=True).click()
+                expect(terminal.locator("#orders article")).to_have_count(0)
+                tap("تحديث حالة الطلب")
+                expect(customer.locator("h1")).to_contain_text("قِبل طلبك")
+                terminal.close()
+                customer.goto(shared)
+                expect(
+                    customer.get_by_role("button", name="ترابيزة 12 · التراس")
+                ).to_have_count(0)
+                tap("ترابيزة 11 · التراس")
+                tap("تأكيد الترابيزة")
+                expect(customer.get_by_role("searchbox")).to_be_visible()
                 for value, label in [
                     ("unavailable", "غير متاح"),
                     ("sold_out", "نفد حاليًا"),

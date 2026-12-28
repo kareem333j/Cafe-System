@@ -9,6 +9,13 @@ export type OperatingSettings = {
   closes: string;
   day_start: string;
   closed_dates: string[];
+  order_policy?: {
+    enabled: boolean;
+    discount: string;
+    service: string;
+    tax: string;
+    tax_service: boolean;
+  };
 };
 export type PlaceSetup = {
   name: string;

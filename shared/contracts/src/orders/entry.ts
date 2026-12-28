@@ -1,0 +1,34 @@
+import type { ItemDetails } from "../catalog/menu.js";
+import type { CartRequest, CartRow } from "../pricing/cart.js";
+export type Bill = {
+  subtotal: number;
+  discount: number;
+  service: number;
+  tax: number;
+  total: number;
+};
+export type Submission = { cart: CartRequest; notes: string[]; quote: string };
+export type Ticket = {
+  id: string;
+  table: number;
+  state: "submitted" | "accepted";
+  version: number;
+  lines: (CartRow & { note: string; unit: number; details: ItemDetails })[];
+  total: number;
+  currency: "EGP";
+  bill: Bill;
+  created: string;
+};
+export type OrderResult =
+  | Ticket
+  | {
+      state:
+        | "occupied"
+        | "denied"
+        | "missing"
+        | "stale"
+        | "changed"
+        | "closed"
+        | "disabled"
+        | "invalid";
+    };

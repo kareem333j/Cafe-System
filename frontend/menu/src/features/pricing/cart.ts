@@ -7,6 +7,8 @@ import type {
   Selection,
 } from "@cafe/contracts";
 import { el, image, amount } from "../catalog/display.js";
+import { billView, submit } from "../orders/track.js";
+import { o } from "../orders/ar.js";
 import { t } from "./ar.js";
 
 export type Line = {
@@ -307,9 +309,11 @@ export function basket(
     dialog.append(el("small", t.local), status);
     if (blocked) return;
     const check = button(t.check, () => void calculate());
-    dialog.append(check, el("small", t.hint));
+    const checkout = el("section");
+    dialog.append(check, checkout);
     async function calculate() {
       check.disabled = true;
+      checkout.replaceChildren();
       status.textContent = t.waiting;
       const body: CartRequest = {
         version: data.version,
@@ -345,6 +349,21 @@ export function basket(
             node.textContent = amount(value);
           });
           status.textContent = t.sum + " · " + amount(result.total);
+          const quote = result.quote;
+          if (result.bill && quote) {
+            checkout.append(
+              billView(result.bill),
+              button(o.confirm, () =>
+                submit(
+                  dialog,
+                  selection.nonce,
+                  { cart: body, notes: lines.map((l) => l.note), quote },
+                  () => review(),
+                  () => location.reload(),
+                ),
+              ),
+            );
+          } else checkout.append(el("small", o.disabled));
         } else if (result.state === "invalid") status.textContent = t.invalid;
         else {
           status.textContent =
