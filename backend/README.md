@@ -66,3 +66,7 @@ Use an isolated development database and synthetic data. Set CAFE_CUSTOMER_INDEX
 ## Order intake
 
 Migrate the tenancy, identity and orders apps before enabling intake. With an owner grant, open the branch settings and configure its three percentage fields, whether service is taxable and the intake checkbox. Zero is explicit. Existing branches start disabled. Provision a dedicated non-admin cashier with an active BranchAccess grant and both can_read and can_receive_orders for the relevant branch. Read access alone cannot receive orders. Open the POS and select that branch. Use synthetic data for local trials. The current flow stops at acceptance and does not perform checkout or close visits.
+
+## Preparation and handoff
+
+Apply the identity and orders migrations. Provision active, branch-specific BranchAccess memberships with can_read and only the necessary additional flags. Use can_prepare_bar for drinks, can_prepare_kitchen for food and can_handoff for assembly and delivery. All three are off by default and independent of cashier acceptance. After signing in and selecting the branch in the POS, the operator sees the granted stations. See [station transitions](../shared/contracts/src/preparation/README.md). The preparation board reads accepted orders every five seconds. Delivery does not close the table or record a payment.

@@ -1,4 +1,14 @@
 export const o = {
+  preparing: "طلبك بيتحضّر",
+  partially_served: "استلمت جزء من طلبك والباقي بيتحضّر",
+  ready: "طلبك جاهز للتسليم",
+  served: "تم تسليم طلبك",
+  stage: {
+    waiting: "في الانتظار",
+    preparing: "قيد التحضير",
+    ready: "جاهز",
+    served: "تم التسليم",
+  },
   submitted: "طلبك اتسجّل ومستني قبول الكاشير",
   accepted: "الكاشير قِبل طلبك",
   confirm: "تأكيد وإرسال الطلب",

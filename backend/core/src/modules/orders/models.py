@@ -39,6 +39,7 @@ class Order(Scoped):
 
 
 class OrderEvent(Scoped):
+    progress = models.JSONField(default=dict)
     order = models.ForeignKey(Order, on_delete=models.PROTECT)
     version = models.PositiveIntegerField()
     action = models.CharField(max_length=24)

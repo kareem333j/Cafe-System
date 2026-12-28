@@ -11,6 +11,7 @@ const modules = [
   "shell/devices.js",
   "shell/main.js",
   "shell/orders.js",
+  "shell/preparation.js",
   "shell/ar.js",
   "connectivity/staff.js",
 ];

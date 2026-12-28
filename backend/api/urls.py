@@ -5,12 +5,17 @@ from .catalog import catalog
 from .customer import customer
 from .orders import orders
 from .photos import photos
+from .preparation import preparation
 from .views import branch_detail
 
 media = "api/v1/management/<uuid:grant_id>/catalog/<uuid:branch_id>/photos/"
 branch_menu = "api/v1/management/<uuid:grant_id>/catalog/<uuid:branch_id>/"
 layout = "api/v1/management/<uuid:grant_id>/floor/<uuid:branch_id>/"
+work = "api/v1/staff/<uuid:branch>/preparation/"
 urlpatterns = [
+    path(work, preparation),
+    path(work + "<str:station>/", preparation),
+    path(work + "<str:station>/<uuid:target>/<int:index>/image/", preparation),
     path("api/v1/customer/orders/", orders),
     path("api/v1/staff/<uuid:branch>/orders/", orders),
     path("api/v1/customer/", customer),

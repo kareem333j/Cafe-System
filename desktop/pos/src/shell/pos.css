@@ -518,3 +518,74 @@ dialog .primary {
 #orders button {
   min-height: 48px;
 }
+
+#preparation {
+  margin-block-end: 24px;
+  overflow-wrap: anywhere;
+}
+#preparation > section:first-child,
+#preparation nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+#preparation nav {
+  justify-content: flex-start;
+  margin-block: 16px;
+}
+#preparation [aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--sun);
+}
+.tickets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 325px), 1fr));
+  align-items: start;
+  gap: 16px;
+}
+.tickets article {
+  background: var(--paper);
+  border-radius: 18px;
+  padding: 16px;
+  border: 1px solid var(--line);
+}
+.tickets time,
+.tickets strong {
+  display: block;
+  margin-block: 6px;
+  font-size: 14px;
+}
+.tickets article > strong {
+  color: var(--success);
+}
+.workline {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding-block: 14px 4px;
+  margin-top: 12px;
+}
+.workline section {
+  flex: 1 1 145px;
+  min-width: 0;
+}
+.workline picture {
+  display: block;
+  max-width: 100%;
+}
+.workline img {
+  object-fit: contain;
+  display: block;
+  max-width: 100%;
+}
+.workline > button {
+  width: 100%;
+}
+.workline strong {
+  border-inline-start: 4px solid var(--sun);
+  padding-inline-start: 8px;
+}

@@ -1,7 +1,8 @@
+from collections.abc import Iterator
 from dataclasses import dataclass
 from uuid import UUID
 
-from django.db.models import Exists, OuterRef
+from django.db.models import Exists, OuterRef, Subquery
 
 from ..models import Order, OrderEvent
 
@@ -32,7 +33,12 @@ class Records:
             total=row.total,
             bill=row.breakdown["bill"],
             currency=row.currency,
-            state=event.action,
+            state=event.progress.get("state", event.action),
+            **(
+                {"stages": event.progress.get("stages", ["waiting"] * len(row.lines))}
+                if event.version >= 2
+                else {}
+            ),
             version=event.version,
             lines=row.lines,
             created=row.created_at,
@@ -104,7 +110,9 @@ class Records:
             **self.scope, staff_id=actor, request_id=key
         ).first()
         row = Order.objects.filter(**self.scope, pk=order).first()
-        if not row or (prior and prior.order_id != order):
+        if not row or (
+            prior and (prior.order_id != order or prior.action != "accepted")
+        ):
             raise Stale
         if not prior:
             if OrderEvent.objects.filter(**self.scope, order=row, version=2).exists():
@@ -118,3 +126,60 @@ class Records:
                 request_id=key,
             )
         return self.receipt(row)
+
+    def work(
+        self, station: str, target: UUID | None = None
+    ) -> Iterator[tuple[Order, int, list[str]]]:
+        events = OrderEvent.objects.filter(**self.scope, order_id=OuterRef("pk"))
+        latest = events.order_by("-version")
+        rows = Order.objects.filter(**self.scope).filter(
+            Exists(events.filter(version=2)), ~Exists(events.filter(action="served"))
+        )
+        if target:
+            rows = rows.filter(pk=target)
+        if station != "handoff":
+            rows = rows.filter(lines__contains=[{"details": {"station": station}}])
+        for row in (
+            rows.annotate(
+                sequence=Subquery(latest.values("version")[:1]),
+                snapshot=Subquery(latest.values("progress")[:1]),
+            )
+            .order_by("created_at", "id")
+            .iterator(chunk_size=50)
+        ):
+            yield (
+                row,
+                row.sequence,
+                row.snapshot.get("stages", ["waiting"] * len(row.lines)),
+            )
+
+    def repeated(self, actor: int, key: UUID, command: dict[str, object]) -> bool:
+        prior = OrderEvent.objects.filter(
+            **self.scope, staff_id=actor, request_id=key
+        ).first()
+        if not prior:
+            return False
+        if prior.progress.get("command") != command:
+            raise Stale
+        return True
+
+    def advance(
+        self,
+        row: Order,
+        version: int,
+        actor: int,
+        key: UUID,
+        command: dict[str, object],
+        action: str,
+        state: str,
+        stages: list[str],
+    ) -> None:
+        OrderEvent.objects.create(
+            **self.scope,
+            order=row,
+            version=version + 1,
+            action=action,
+            staff_id=actor,
+            request_id=key,
+            progress=dict(command=command, state=state, stages=stages),
+        )

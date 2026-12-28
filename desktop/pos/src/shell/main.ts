@@ -1,3 +1,4 @@
+import { watchPreparation } from "./preparation.js";
 import { watchOrders } from "./orders.js";
 import { mountDevices } from "./devices.js";
 import type { StaffSession } from "@cafe/contracts";
@@ -105,7 +106,12 @@ async function render(session: StaffSession, choose = false) {
     el("confirmed").textContent = current.tenant + " · " + verified.name;
     el("switch").hidden = session.branches.length < 2;
     panel("ready");
-    stopOrders = watchOrders(el("orders"), current.branch_id);
+    const stopQueue = watchOrders(el("orders"), current.branch_id);
+    const stopPrep = watchPreparation(el("preparation"), current.branch_id);
+    stopOrders = () => {
+      stopQueue();
+      stopPrep();
+    };
     return;
   }
   el("confirmed").textContent = "";

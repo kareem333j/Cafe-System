@@ -1,6 +1,6 @@
 # Order entry and cashier queue
 
-The [contracts](entry.ts) cover the first order at a table and the transition from submitted to accepted. Use cookie sessions, CSRF on POST, and no-store responses. Never log request bodies, notes or signing tokens.
+The [contracts](entry.ts) cover the first order at a table, cashier acceptance and [preparation through delivery](../preparation/README.md). Use cookie sessions, CSRF on POST, and no-store responses. Never log request bodies, notes or signing tokens.
 
 ## Customer
 

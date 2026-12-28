@@ -109,6 +109,8 @@ class ManagementBrowser(LiveServerTestCase):
                             branch_id=branch_id,
                             can_read=True,
                             can_receive_orders=True,
+                            can_prepare_bar=True,
+                            can_handoff=True,
                         )
                     finally:
                         connections.close_all()
@@ -309,6 +311,41 @@ class ManagementBrowser(LiveServerTestCase):
                 expect(terminal.locator("#orders article")).to_have_count(0)
                 tap("تحديث حالة الطلب")
                 expect(customer.locator("h1")).to_contain_text("قِبل طلبك")
+                prep = terminal.locator("#preparation")
+                prep.get_by_text("تحديث التذاكر").click()
+                expect(prep.locator("article")).to_have_count(1)
+                expect(prep).not_to_contain_text("93.56")
+                expect(prep).to_contain_text("شوت")
+                picture = prep.locator("img")
+                picture.scroll_into_view_if_needed()
+                picture.evaluate("i=>i.decode()")
+                self.assertEqual(
+                    picture.evaluate("i=>getComputedStyle(i).objectFit"), "contain"
+                )
+
+                def lose_start(route: Route) -> None:
+                    if route.request.method == "POST":
+                        drop_response(route)
+                    else:
+                        route.continue_()
+
+                terminal.route("**/preparation/bar/", lose_start)
+                prep.get_by_text("بدء التحضير", exact=True).click()
+                expect(prep).to_contain_text("تعذّر تحديث المحطة")
+                terminal.unroute("**/preparation/bar/", lose_start)
+                prep.get_by_text("تحديث التذاكر").click()
+                expect(prep).to_contain_text("إنهاء التحضير")
+                tap("تحديث حالة الطلب")
+                expect(customer.locator("h1")).to_contain_text("بيتحضّر")
+                prep.get_by_text("إنهاء التحضير", exact=True).click()
+                expect(prep.locator("article")).to_have_count(0)
+                tap("تحديث حالة الطلب")
+                expect(customer.locator("h1")).to_contain_text("جاهز للتسليم")
+                prep.get_by_text("التجميع والتسليم", exact=True).click()
+                prep.get_by_text("تأكيد التسليم", exact=True).click()
+                expect(prep.locator("article")).to_have_count(0)
+                tap("تحديث حالة الطلب")
+                expect(customer.locator("h1")).to_contain_text("تم تسليم")
                 terminal.close()
                 customer.goto(shared)
                 expect(

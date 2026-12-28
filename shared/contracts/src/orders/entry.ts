@@ -11,7 +11,14 @@ export type Submission = { cart: CartRequest; notes: string[]; quote: string };
 export type Ticket = {
   id: string;
   table: number;
-  state: "submitted" | "accepted";
+  state:
+    | "submitted"
+    | "accepted"
+    | "preparing"
+    | "partially_served"
+    | "ready"
+    | "served";
+  stages?: import("../preparation/work.js").Stage[];
   version: number;
   lines: (CartRow & { note: string; unit: number; details: ItemDetails })[];
   total: number;

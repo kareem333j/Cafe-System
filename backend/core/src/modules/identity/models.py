@@ -13,6 +13,9 @@ class BranchAccess(models.Model):
     active = models.BooleanField(default=True)
     can_read = models.BooleanField(default=False)
     can_receive_orders = models.BooleanField(default=False)
+    can_prepare_bar = models.BooleanField(default=False)
+    can_prepare_kitchen = models.BooleanField(default=False)
+    can_handoff = models.BooleanField(default=False)
 
     class Meta:
         constraints = [

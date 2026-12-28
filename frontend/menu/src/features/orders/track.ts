@@ -67,13 +67,14 @@ function track(root: HTMLElement, key: string, initial?: Ticket) {
       el("h2", o.table + " " + order.table),
       el("small", o.receipt + " · " + order.id),
     );
-    for (const l of order.lines)
+    for (const [i, l] of order.lines.entries())
       content.append(
         el(
           "p",
           [
             l.quantity + " × " + l.details.name,
             l.size,
+            order.stages?.[i] ? o.stage[order.stages[i]] : "",
             ...Object.entries(l.extras).map(([name, n]) => n + " × " + name),
           ]
             .filter(Boolean)
@@ -82,7 +83,7 @@ function track(root: HTMLElement, key: string, initial?: Ticket) {
       );
     content.append(billView(order.bill));
     status.textContent = "";
-    if (order.state === "submitted")
+    if (order.state !== "served")
       timer = window.setTimeout(() => void update(), 5000);
   }
   async function update() {

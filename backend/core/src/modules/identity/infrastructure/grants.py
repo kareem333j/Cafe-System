@@ -46,3 +46,15 @@ def may_receive(user: int, tenant: UUID, branch: UUID) -> bool:
             user_id=user, tenant_id=tenant, branch_id=branch, can_receive_orders=True
         ).exists()
     )
+
+
+def workstations(user: int, tenant: UUID, branch: UUID) -> list[str]:
+    if not may_read(user, tenant, branch):
+        return []
+    grant = BranchAccess.objects.get(user_id=user, tenant_id=tenant, branch_id=branch)
+    flags = {
+        "bar": grant.can_prepare_bar,
+        "kitchen": grant.can_prepare_kitchen,
+        "handoff": grant.can_handoff,
+    }
+    return [name for name, enabled in flags.items() if enabled]
