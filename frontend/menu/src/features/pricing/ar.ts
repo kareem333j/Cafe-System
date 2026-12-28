@@ -1,4 +1,10 @@
 export const t = {
+  duplicate: "نسخة بتخصيص مختلف",
+  free: "مجاني",
+  options: "إضافات اختيارية",
+  maximum: "الحد",
+  placeholder: "اكتب طلبك هنا",
+  invalidNote: "اكتب ملاحظة قابلة للطباعة في حدود ٢٥٠ حرف.",
   suggest: "تحب تضيف",
   choose: "اختار التفاصيل",
   size: "الحجم",

@@ -1,3 +1,4 @@
+import { estimateUnit as unit } from "@cafe/contracts";
 import type {
   CartRequest,
   CartResult,
@@ -19,21 +20,6 @@ export type Line = {
   name: string;
   edition: string;
 };
-function unit(item: MenuItem, row: CartRow) {
-  const d = item.details;
-  let value = d.sizes.length
-    ? d.sizes.find((s) => s.name === row.size)?.price
-    : row.size
-      ? undefined
-      : d.price;
-  if (value === undefined || !item.orderable) return;
-  for (const [name, n] of Object.entries(row.extras)) {
-    const o = d.extras.find((o) => o.name === name);
-    if (!o?.available || n > o.limit) return;
-    value += o.price * n;
-  }
-  return value;
-}
 function button(label: string, run: () => void) {
   const b = el("button", label);
   b.type = "button";
@@ -101,30 +87,33 @@ export function basket(
   function configure(
     item: MenuItem,
     prior?: Line,
-    single = false,
-    fromCart = false,
+    mode: "all" | "single" | "duplicate" | "suggestion" = "all",
   ) {
+    const single = mode === "single",
+      duplicate = mode === "duplicate",
+      fromCart = mode === "suggestion";
+    const previous = duplicate ? undefined : prior;
     const d = item.details;
     screen(d.name);
     dialog.classList.add("detail");
     const back = () => (prior || fromCart ? review() : dialog.close());
     dialog.append(button(t.back, back));
-    if (d.image) dialog.append(image(item, data.id, low()));
     if (d.description) dialog.append(el("p", d.description));
     if (d.allergens) dialog.append(el("p", c.allergens + " · " + d.allergens));
+    if (d.image) dialog.append(image(item, data.id, low(), true));
     const row: CartRow = prior
       ? structuredClone(prior.row)
       : { id: item.id, size: d.sizes[0]?.name ?? "", extras: {}, quantity: 1 };
-    if (single) row.quantity = 1;
+    if (single || duplicate) row.quantity = 1;
     const status = el("p");
     status.role = "alert";
     const sum = el("strong");
     sum.role = "status";
     const note = el("input");
     note.type = "text";
-    note.maxLength = 200;
-    if (d.notes) note.value = prior?.note ?? "";
-    const save = button(prior ? t.save : t.add, () => {
+    note.placeholder = t.placeholder;
+    if (d.notes) note.value = previous?.note ?? "";
+    const save = button(previous ? t.save : t.add, () => {
       const price = unit(item, row);
       if (price === undefined) return;
       if (
@@ -137,7 +126,7 @@ export function basket(
             note: note.value.trim(),
             edition: data.id,
           },
-          prior,
+          previous,
           single,
         )
       ) {
@@ -152,10 +141,11 @@ export function basket(
       const price = unit(item, row);
       sum.textContent =
         price === undefined ? t.invalid : amount(price * row.quantity);
-      save.disabled = price === undefined;
+      save.disabled =
+        price === undefined || note.getAttribute("aria-invalid") === "true";
       if (prior && prior.edition !== data.id && prior.unit !== price)
         save.textContent = t.accept;
-      else save.textContent = prior ? t.save : t.add;
+      else save.textContent = previous ? t.save : t.add;
     }
     if (prior && prior.edition !== data.id) {
       dialog.append(
@@ -212,13 +202,36 @@ export function basket(
       controls.append(el("span", label), minus, output, plus);
       dialog.append(controls);
     }
+    if (d.extras.length) dialog.append(el("h3", t.options));
     for (const o of d.extras) {
       if (!o.available) {
         dialog.append(el("p", o.name + " · " + t.unavailable));
         continue;
       }
+      const charge = o.price ? amount(o.price) : t.free;
+      if (o.limit === 1) {
+        const toggle = button(o.name, () => {
+          if (Object.hasOwn(row.extras, o.name)) delete row.extras[o.name];
+          else row.extras = { ...row.extras, [o.name]: 1 };
+          reflect();
+          update();
+        });
+        toggle.className = "choice";
+        toggle.append(el("span", charge));
+        function reflect() {
+          const active = Object.hasOwn(row.extras, o.name);
+          toggle.setAttribute("aria-pressed", String(active));
+          toggle.setAttribute(
+            "aria-label",
+            (active ? "− " : "+ ") + o.name + " · " + charge,
+          );
+        }
+        reflect();
+        dialog.append(toggle);
+        continue;
+      }
       step(
-        o.name + " · " + amount(o.price),
+        o.name + " · " + charge + " · " + t.maximum + " " + o.limit,
         0,
         o.limit,
         Object.hasOwn(row.extras, o.name) ? (row.extras[o.name] ?? 0) : 0,
@@ -232,11 +245,29 @@ export function basket(
     }
     if (d.notes) {
       const label = el("label", t.note);
-      label.append(note);
+      const counter = el("small");
+      label.className = "note-field";
+      const validate = () => {
+        const length = Array.from(note.value).length;
+        counter.textContent = length + " / 250";
+        const invalid =
+          length > 250 || /[\p{C}\p{Z}]/u.test(note.value.replace(/ /g, ""));
+        note.setAttribute("aria-invalid", String(invalid));
+        status.textContent = invalid ? t.invalidNote : "";
+        update();
+      };
+      note.oninput = validate;
+      validate();
+      label.append(counter, note);
       dialog.append(label);
     }
     if (!single) step(t.count, 1, 99, row.quantity, (n) => (row.quantity = n));
-    dialog.append(sum, status, save);
+    const footer = el("footer");
+    footer.append(save, sum);
+    const scroll = el("section");
+    scroll.className = "choice-body";
+    scroll.append(...dialog.children, status);
+    dialog.append(scroll, footer);
     update();
   }
   function review(undo?: () => void) {
@@ -277,13 +308,17 @@ export function basket(
           [
             r.size,
             ...Object.entries(r.extras).map(([name, n]) => n + " × " + name),
-            l.note,
           ]
             .filter(Boolean)
             .join(" · "),
         ),
         price,
       );
+      if (l.note) {
+        const note = el("p", t.note + " · " + l.note);
+        note.className = "line-note";
+        block.append(note);
+      }
       const current = item && unit(item, r);
       if (!item || current === undefined || (!item.details.notes && l.note)) {
         blocked = true;
@@ -309,8 +344,12 @@ export function basket(
           );
         }
         block.append(button(t.edit, () => configure(item, l)));
+        if (l.edition === data.id)
+          block.append(
+            button(t.duplicate, () => configure(item, l, "duplicate")),
+          );
         if (r.quantity > 1)
-          block.append(button(t.one, () => configure(item, l, true)));
+          block.append(button(t.one, () => configure(item, l, "single")));
       }
       block.append(
         button(t.remove, () => {
@@ -338,7 +377,7 @@ export function basket(
         offer.append(image(suggestion, data.id, low()));
       offer.append(
         button(t.suggest + " " + suggestion.details.name + "؟", () =>
-          configure(suggestion, undefined, false, true),
+          configure(suggestion, undefined, "suggestion"),
         ),
       );
       status.before(offer);

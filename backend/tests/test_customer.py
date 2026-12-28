@@ -329,7 +329,7 @@ class CustomerTests(CatalogFixture):
                 order_policy=policy, timezone="UTC", opens=time.min, closes=time.max
             )
         priced = quote().json()
-        payload = dict(cart=basket, quote=priced["quote"], notes=["Warm"])
+        payload = dict(cart=basket, quote=priced["quote"], notes=["س" * 250])
 
         def submit(data: dict[str, object]) -> Response:
             return self.guest.post(
@@ -340,6 +340,7 @@ class CustomerTests(CatalogFixture):
                 HTTP_IDEMPOTENCY_KEY=key,
             )
 
+        self.assertEqual(submit(dict(payload, notes=["س" * 251])).status_code, 422)
         with patch("api.order_service.serving", return_value=False):
             self.assertEqual(submit(payload).json()["state"], "closed")
         self.assertEqual(

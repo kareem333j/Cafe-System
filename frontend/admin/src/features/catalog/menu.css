@@ -361,3 +361,116 @@
 .catalog aside details {
   overflow-wrap: anywhere;
 }
+
+.product .inspect {
+  grid-area: 1/7;
+  background: var(--sun);
+  border-color: var(--ink);
+  font-size: 14px;
+}
+.choice-preview {
+  width: min(420px, 96vw);
+  max-height: 94dvh;
+  padding: 0 0 14px;
+  background: #fff7e6;
+  color: var(--ink);
+  border: 2px solid;
+  border-radius: 22px;
+  overflow-wrap: anywhere;
+}
+.choice-preview::backdrop {
+  background: #371c1980;
+}
+.choice-preview header {
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+.choice-preview .picture {
+  margin: 12px auto;
+  max-width: min(100%, 175px);
+  aspect-ratio: 1;
+  background: #ffefc9;
+  border-radius: 15px;
+}
+.choice-preview fieldset {
+  margin-block: 14px;
+}
+.choice-preview legend {
+  font-size: 18px;
+  font-weight: 750;
+}
+.choice-preview label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  margin-top: 7px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: white;
+  border: 1px solid #dccaba;
+  color: var(--ink);
+}
+.choice-preview label:has(:checked:not(option)) {
+  background: #d8f1e9;
+  border-color: #176842;
+}
+.choice-preview input {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  accent-color: #176842;
+  margin: 0;
+}
+.choice-preview select {
+  width: 76px;
+  margin: 0;
+}
+.choice-preview output {
+  margin-inline: 18px;
+  flex: none;
+  display: block;
+  background: var(--sun);
+  padding: 14px;
+  border-radius: 14px;
+  border: 2px solid;
+  margin-top: 10px;
+  text-align: center;
+  font-weight: 750;
+}
+
+.choice-preview[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.choice-scroll {
+  min-height: 0;
+  padding: 18px 18px 6px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.preview-sizes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+  gap: 8px;
+}
+.preview-sizes label {
+  justify-content: center;
+  font-size: 14px;
+  text-align: center;
+}
+.preview-sizes label:has(input:checked) {
+  background: var(--sun);
+  border-color: var(--ink);
+}
+.preview-sizes input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.preview-sizes label:focus-within {
+  outline: 3px solid var(--success);
+}

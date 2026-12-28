@@ -13,6 +13,25 @@ for (const name of ["latte", "cappuccino", "croissant", "cheesecake"]) {
     const image = sharp(fileURLToPath(file));
     if (target === "../menu") {
       // Extend only the studio backdrop of the four square handoff photographs.
+      const margin = Math.round(width * 0.69);
+      const banner = await image
+        .clone()
+        .resize({
+          width,
+          height: width,
+          fit: "inside",
+          withoutEnlargement: true,
+        })
+        .extend({
+          left: margin,
+          right: margin,
+          top: 0,
+          bottom: 0,
+          extendWith: "copy",
+        })
+        .webp({ quality: 80 })
+        .toBuffer();
+      await writeFile(new URL(name + "-wide-" + width + ".webp", dir), banner);
       const edge = Math.round(width * 0.235);
       image.extend({
         left: edge,

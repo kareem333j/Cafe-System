@@ -1,3 +1,4 @@
+import { ChoicePreview } from "./ChoicePreview.js";
 import { ar as labels } from "../../app/ar.js";
 import { f } from "../floor/ar.js";
 import { Releases } from "./Releases.js";
@@ -384,7 +385,7 @@ function Workspace({
                   <span>{m.prices}</span>
                   <span>{m.station}</span>
                   <span>{m.availability}</span>
-                  <span>{m.edit}</span>
+                  <span>{preview ? m.previewChoices : m.edit}</span>
                 </div>
               )}
               {items.map((item) => {
@@ -425,7 +426,10 @@ function Workspace({
                       ))}
                     </div>
                     {preview ? (
-                      <b className={"state " + d.state}>{m[d.state]}</b>
+                      <>
+                        <b className={"state " + d.state}>{m[d.state]}</b>
+                        <ChoicePreview item={item} path={path() + "/photos"} />
+                      </>
                     ) : (
                       <div className="actions">
                         <State

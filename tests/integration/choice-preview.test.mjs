@@ -1,0 +1,50 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { estimateUnit } from "../../shared/contracts/dist/index.js";
+const item = {
+  id: "branch-item",
+  orderable: true,
+  details: {
+    sizes: [
+      { name: "medium", price: 6000 },
+      { name: "large", price: 7500 },
+    ],
+    extras: [
+      ["cinnamon", 0],
+      ["shot", 1000],
+      ["oat", 1500],
+      ["caramel", 500],
+    ].map(([name, price]) => ({
+      name,
+      price,
+      available: name !== "caramel",
+      limit: name === "shot" ? 2 : 1,
+    })),
+  },
+};
+const row = { id: item.id, quantity: 1, size: "medium", extras: {} };
+test("menu and management: one cup, optional extras, independent copies", () => {
+  const estimate = (extras) => estimateUnit(item, { ...row, extras });
+  assert.equal(estimate({ cinnamon: 1 }), 6000);
+  assert.equal(estimate({ shot: 1 }), 7000);
+  assert.equal(estimate({ shot: 1, oat: 1 }), 8500);
+  assert.equal(estimate({ oat: 1 }), 7500);
+  assert.equal(estimate({}) + estimate({ shot: 1 }), 13000);
+  assert.equal(estimate({ shot: 2 }), 8000);
+  assert.equal(estimateUnit(item, { ...row, size: "large" }), 7500);
+});
+test("unavailable items, other item ids, missing sizes and invalid counts have no estimate", () => {
+  for (const extras of [
+    { shot: 3 },
+    { shot: 0 },
+    { shot: -1 },
+    { shot: 0.5 },
+    { caramel: 1 },
+    { missing: 1 },
+  ]) {
+    assert.equal(estimateUnit(item, { ...row, extras }), undefined);
+  }
+  assert.equal(estimateUnit({ ...item, orderable: false }, row), undefined);
+  assert.equal(estimateUnit(item, { ...row, id: "elsewhere" }), undefined);
+  assert.equal(estimateUnit(item, { ...row, size: "removed" }), undefined);
+});

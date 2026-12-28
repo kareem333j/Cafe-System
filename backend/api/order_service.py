@@ -70,7 +70,7 @@ def confirm(
         details = products[str(identifier(row["id"]))]
         if (
             not isinstance(note, str)
-            or len(note) > 200
+            or len(note) > 250
             or not note.isprintable()
             or (note and not details["notes"])
         ):

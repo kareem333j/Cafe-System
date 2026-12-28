@@ -11,11 +11,17 @@ export function el<K extends keyof HTMLElementTagNameMap>(tag: K, label = "") {
   element.textContent = label;
   return element;
 }
-export function image(item: MenuItem, edition: string, low: boolean) {
+export function image(
+  item: MenuItem,
+  edition: string,
+  low: boolean,
+  detail = false,
+) {
   const frame = el("picture"),
     img = el("img"),
     ref = item.details.image,
-    local = ref.includes(":");
+    local = ref.includes(":"),
+    wide = detail && !local;
   const url = (w: number, format: string) =>
     local
       ? "/api/v1/customer/" +
@@ -27,16 +33,19 @@ export function image(item: MenuItem, edition: string, low: boolean) {
         "." +
         format +
         "/"
-      : "/menu/media/" + ref + "-" + w + ".webp";
+      : "/menu/media/" + ref + (wide ? "-wide-" : "-") + w + ".webp";
   const variants = (format: string) =>
     [96, 160, 320].map((w) => url(w, format) + " " + w + "w").join(",");
-  frame.className = ref.endsWith(":cut") ? "cut" : "";
+  frame.className = wide ? "wide" : ref.endsWith(":cut") ? "cut" : "";
   img.alt = item.details.name;
   img.width = 96;
   img.height = 96;
   img.loading = "lazy";
   img.decoding = "async";
-  img.sizes = "(max-width: 420px) 44vw, 320px";
+  img.sizes =
+    detail && local
+      ? "(max-width: 420px) 92vw, 320px"
+      : "(max-width: 420px) 44vw, 320px";
   const source = el("source");
   source.type = "image/webp";
   source.sizes = img.sizes;
@@ -50,7 +59,7 @@ export function image(item: MenuItem, edition: string, low: boolean) {
       return;
     }
     const retry = el("button", c.retry);
-    retry.onclick = () => frame.replaceWith(image(item, edition, low));
+    retry.onclick = () => frame.replaceWith(image(item, edition, low, detail));
     frame.replaceChildren(retry);
   };
   frame.append(source, img);

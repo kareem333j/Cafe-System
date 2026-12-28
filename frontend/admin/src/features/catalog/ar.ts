@@ -1,4 +1,10 @@
 export const m = {
+  previewChoices: "معاينة الاختيارات",
+  estimate: "السعر قبل الرسوم",
+  free: "مجاني",
+  previewOnly: "معاينة فقط، مش هيتسجّل طلب.",
+  notesOn: "الملاحظات متاحة حتى ٢٥٠ حرف لكل نسخة",
+  notesOff: "الملاحظات غير متاحة",
   modified: "اتغيّر",
   releases: "مراجعة ونشر",
   history: "سجل الإصدارات",
