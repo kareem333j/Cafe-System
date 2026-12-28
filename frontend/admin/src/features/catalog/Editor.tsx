@@ -72,6 +72,11 @@ export function Editor({
       ),
     })),
   );
+  const [pairs, setPairs] = useState<number[][]>(() =>
+    (start.conflicts ?? []).map((pair) =>
+      pair.map((name) => start.extras.findIndex((o) => o.name === name)),
+    ),
+  );
   const ordinary = extras.filter((o) => !o.group);
   const sugar = extras.filter((o) => o.group === "sugar");
   function sugarChoice(name: string) {
@@ -87,6 +92,21 @@ export function Editor({
   const patch = (p: Partial<ItemDetails>) => set({ ...details, ...p });
   function submit() {
     if (reviewing) return;
+    const conflicts: [string, string][] = [];
+    for (const pair of pairs) {
+      const left = extras.find((o) => o.slot === pair[0])?.name.trim();
+      const right = extras.find((o) => o.slot === pair[1])?.name.trim();
+      if (
+        !left ||
+        !right ||
+        left === right ||
+        conflicts.some((p) => p.includes(left) && p.includes(right))
+      ) {
+        fail(m.conflictError);
+        return;
+      }
+      conflicts.push([left, right]);
+    }
     if (
       extras.some((o) => o.group === "milk") &&
       (!details.allergens.trim() ||
@@ -128,6 +148,7 @@ export function Editor({
     try {
       const data = {
         ...details,
+        ...(conflicts.length || start.conflicts ? { conflicts } : {}),
         price: amount(price),
         sizes: sizes.map((s) => ({ ...s, price: amount(s.price) })),
         extras: extras.map((o) => ({
@@ -730,6 +751,60 @@ export function Editor({
               }
             >
               {m.addGroup}
+            </button>
+            <h3>{m.conflicts}</h3>
+            <p>{m.conflictHelp}</p>
+            {pairs.map((pair, i) => (
+              <div className="choices conflict-editor" key={i}>
+                {pair.map((id, k) => (
+                  <label key={k}>
+                    {k ? m.conflictSecond : m.conflictFirst}
+                    <select
+                      required
+                      name={k ? "conflictRight" : "conflictLeft"}
+                      value={extras.some((o) => o.slot === id) ? id : ""}
+                      onChange={(e) =>
+                        setPairs(
+                          pairs.map((p, j) =>
+                            i !== j
+                              ? p
+                              : p.map((n, index) =>
+                                  index === k ? Number(e.target.value) : n,
+                                ),
+                          ),
+                        )
+                      }
+                    >
+                      <option value="" disabled>
+                        —
+                      </option>
+                      {extras.map((o) => (
+                        <option
+                          key={o.slot}
+                          value={o.slot}
+                          disabled={!o.name.trim() || pair[1 - k] === o.slot}
+                        >
+                          {o.name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => setPairs(pairs.filter((_, j) => j !== i))}
+                >
+                  {m.remove}
+                </button>
+              </div>
+            ))}
+            <button
+              type="button"
+              className="plus"
+              disabled={extras.length < 2}
+              onClick={() => setPairs([...pairs, [-1, -1]])}
+            >
+              {m.addConflict}
             </button>
           </section>
         </div>

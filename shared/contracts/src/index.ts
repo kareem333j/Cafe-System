@@ -87,4 +87,6 @@ export {
   choiceAllergens,
   selectMilk,
   groupUsage,
+  choiceConflict,
+  reviewChoices,
 } from "./pricing/cart.js";

@@ -90,7 +90,7 @@ def options(value: object, extra: bool) -> list[dict[str, object]]:
 
 
 def product(data: object) -> dict[str, object]:
-    if not isinstance(data, dict) or set(data) not in (FIELDS, FIELDS | {"groups"}):
+    if not isinstance(data, dict) or set(data) - {"groups", "conflicts"} != FIELDS:
         raise ValueError
     if (
         data["state"] not in STATES
@@ -103,8 +103,11 @@ def product(data: object) -> dict[str, object]:
         if str(identifier(key)) != key or mode not in ("full", "cut"):
             raise ValueError
     extras = options(data["extras"], True)
+    groups = extra_groups(data.get("groups", []), extras)
     if "groups" in data:
-        data = {**data, "groups": extra_groups(data["groups"], extras)}
+        data = {**data, "groups": groups}
+    if "conflicts" in data:
+        check_conflicts(data["conflicts"], extras, groups)
     milk = any(o.get("group") == "milk" for o in extras)
     return {
         **data,
@@ -138,6 +141,11 @@ def estimate(details: dict[str, object], size: object, extras: object) -> int:
     if sugar and len(sugar.intersection(extras)) != 1:
         raise ValueError
     selected_milk(list(variants.values()), extras)
+    pairs = details.get("conflicts", [])
+    if not isinstance(pairs, list) or any(
+        a in extras and b in extras for a, b in pairs
+    ):
+        raise ValueError
     for name, count in extras.items():
         option = variants.get(name)
         if (
@@ -217,3 +225,50 @@ def extra_groups(value: object, choices: list[dict[str, object]]) -> list[ExtraG
             ExtraGroup(name=name, minimum=low, maximum=high, free=free, members=members)
         )
     return result
+
+
+def check_conflicts(
+    value: object, choices: list[dict[str, object]], groups: list[ExtraGroup]
+) -> None:
+    if not isinstance(value, list):
+        raise ValueError
+    limits = {str(o["name"]): money(o["limit"]) for o in choices if o["available"]}
+    names = {o["name"] for o in choices}
+    pairs: set[tuple[str, str]] = set()
+    for pair in value:
+        if (
+            not isinstance(pair, list)
+            or len(pair) != 2
+            or not all(isinstance(n, str) and n in names for n in pair)
+        ):
+            raise ValueError
+        a, b = sorted(pair)
+        if a == b or (a, b) in pairs:
+            raise ValueError
+        pairs.add((a, b))
+    if not pairs:
+        return
+    required = [(g["members"], g["minimum"]) for g in groups if g["minimum"]]
+    sugar = [str(o["name"]) for o in choices if o.get("group") == "sugar"]
+    if sugar:
+        required.append((sugar, 1))
+    relevant = {n for members, _ in required for n in members if n in limits}
+    # Only choices needed for minima can make a recipe impossible.
+    edges = sorted((a, b) for a, b in pairs if a in relevant and b in relevant)
+    budget = 4096
+
+    def feasible(active: set[str]) -> bool:
+        nonlocal budget
+        budget -= 1
+        if budget < 0:
+            raise ValueError
+        for members, minimum in required:
+            if sum(limits[n] for n in members if n in active) < minimum:
+                return False
+        for a, b in edges:
+            if a in active and b in active:
+                return feasible(active - {a}) or feasible(active - {b})
+        return True
+
+    if not feasible(relevant):
+        raise ValueError

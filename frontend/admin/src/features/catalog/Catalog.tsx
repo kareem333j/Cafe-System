@@ -91,7 +91,7 @@ function Workspace({
       }
       if (status === 409 || status === 404 || status === 400) {
         retry(undefined);
-        tell(status === 400 ? m.invalid : m.conflict);
+        tell(status === 400 ? m.invalid : m.incompatible);
       } else {
         if (!saved) retry(attempt);
         tell(saved ? m.saved + " · " + m.reload : m.offline);
@@ -277,7 +277,7 @@ function Workspace({
           {!busy && pending && (
             <button onClick={() => void run(false, pending)}>{m.retry}</button>
           )}
-          {!blocked && (!menu || message === m.conflict) && (
+          {!blocked && (!menu || message === m.incompatible) && (
             <button
               onClick={() => {
                 if (leave()) {
@@ -416,6 +416,11 @@ function Workspace({
                           : decimal(d.price)}{" "}
                         {m.money}
                       </strong>
+                      {d.conflicts?.map(([a, b], i) => (
+                        <p key={i}>
+                          {m.incompatible} · {a} + {b}
+                        </p>
+                      ))}
                       {d.groups?.map((g) => (
                         <p key={g.name}>
                           {g.name} · {m.groupRange} {g.minimum} {m.upTo}{" "}

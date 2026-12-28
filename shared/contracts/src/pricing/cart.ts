@@ -22,6 +22,7 @@ export function estimateUnit(item: MenuItem, row: CartRow) {
       ? undefined
       : d.price;
   if (row.id !== item.id || value === undefined || !item.orderable) return;
+  if (choiceConflict(d, row.extras)) return;
   const sugar = d.extras.filter((o) => o.group === "sugar");
   if (
     sugar.length &&
@@ -100,4 +101,48 @@ export function groupUsage(
     return { choice, quantity, free, charge: (quantity - free) * choice.price };
   });
   return { count, remaining, discount, rows };
+}
+
+export function choiceConflict(
+  d: MenuItem["details"],
+  extras: CartRow["extras"],
+) {
+  return d.conflicts?.find(
+    ([left, right]) =>
+      Object.hasOwn(extras, left) && Object.hasOwn(extras, right),
+  );
+}
+
+// Build an editable proposal. The caller keeps the original until confirmation.
+export function reviewChoices(item: MenuItem, previous: CartRow) {
+  if (previous.id !== item.id || !item.orderable) return;
+  const d = item.details;
+  const row = { ...previous, extras: { ...previous.extras } };
+  const dropped: string[] = [];
+  const reduced: string[] = [];
+  if (!d.sizes.some((s) => s.name === row.size)) {
+    if (row.size) dropped.push(row.size);
+    row.size = "";
+  }
+  for (const [name, n] of Object.entries(row.extras)) {
+    const option = d.extras.find((o) => o.name === name);
+    if (!option?.available) {
+      dropped.push(name);
+      delete row.extras[name];
+    } else if (n > option.limit) {
+      reduced.push(name);
+      row.extras[name] = option.limit;
+    }
+  }
+  for (const group of ["sugar", "milk"]) {
+    const chosen = d.extras.filter(
+      (o) => o.group === group && Object.hasOwn(row.extras, o.name),
+    );
+    if (chosen.length > 1)
+      for (const o of chosen) {
+        dropped.push(o.name);
+        delete row.extras[o.name];
+      }
+  }
+  return { row, dropped, reduced };
 }

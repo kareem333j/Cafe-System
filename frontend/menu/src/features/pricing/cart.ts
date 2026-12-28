@@ -1,5 +1,7 @@
 import {
   estimateUnit as unit,
+  choiceConflict,
+  reviewChoices,
   groupUsage,
   selectMilk,
   choiceAllergens,
@@ -82,13 +84,33 @@ export function basket(
     open.hidden = !lines.length;
     open.textContent = t.cart + " · " + count(lines);
   }
+  let recovery: AbortController | undefined;
+  dialog.addEventListener("close", () => recovery?.abort());
   function screen(title: string) {
+    recovery?.abort();
     dialog.className = "cart";
     dialog.replaceChildren(el("h2", title));
     dialog.setAttribute("aria-label", title);
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
     dialog.focus();
+  }
+  function changes(item: MenuItem, line: Line) {
+    const proposed = reviewChoices(item, line.row);
+    if (!proposed) return t.blocked;
+    const clash = choiceConflict(item.details, proposed.row.extras);
+    return [
+      proposed.dropped.length
+        ? t.dropped + " · " + proposed.dropped.join("، ")
+        : "",
+      proposed.reduced.length
+        ? t.reduced + " · " + proposed.reduced.join("، ")
+        : "",
+      !item.details.notes && line.note ? t.noNote : "",
+      clash ? t.conflict + " · " + clash.join(" + ") : "",
+    ]
+      .filter(Boolean)
+      .join(" — ");
   }
   function configure(
     item: MenuItem,
@@ -99,6 +121,7 @@ export function basket(
       duplicate = mode === "duplicate",
       fromCart = mode === "suggestion";
     const previous = duplicate ? undefined : prior;
+    const replacing = previous && previous.row.id !== item.id;
     const d = item.details;
     screen(d.name);
     dialog.classList.add("detail");
@@ -108,9 +131,27 @@ export function basket(
     const declaration = el("p");
     declaration.setAttribute("aria-live", "polite");
     if (d.image) dialog.append(image(item, data.id, low(), true));
-    const row: CartRow = prior
-      ? structuredClone(prior.row)
+    const proposal = prior ? reviewChoices(item, prior.row) : undefined;
+    const row: CartRow = proposal
+      ? proposal.row
       : { id: item.id, size: d.sizes[0]?.name ?? "", extras: {}, quantity: 1 };
+    if (replacing) {
+      row.quantity = previous.row.quantity;
+      const info = el(
+        "p",
+        t.instead +
+          " " +
+          previous.name +
+          " · " +
+          t.previous +
+          " " +
+          amount(previous.unit) +
+          " · " +
+          t.freshRecipe,
+      );
+      info.className = "change-info";
+      dialog.append(info);
+    }
     if (single || duplicate) row.quantity = 1;
     const sugar = d.extras.filter((o) => o.group === "sugar"),
       milk = d.extras.filter((o) => o.group === "milk"),
@@ -124,7 +165,7 @@ export function basket(
     const note = el("input");
     note.type = "text";
     note.placeholder = t.placeholder;
-    if (d.notes) note.value = previous?.note ?? "";
+    if (d.notes && !replacing) note.value = previous?.note ?? "";
     const save = button(previous ? t.save : t.add, () => {
       const price = unit(item, row);
       if (price === undefined) return;
@@ -149,32 +190,78 @@ export function basket(
       if (prior || fromCart) review();
       else dialog.close();
     });
+    const warning = el("p");
+    warning.className = "choice-warning";
+    warning.role = "alert";
+    const jump = button(t.fix, () => {
+      const target = dialog.querySelector<HTMLElement>("[data-problem]");
+      if (target) {
+        if (target.tabIndex < 0) target.tabIndex = -1;
+        target.focus();
+        target.scrollIntoView({ block: "center" });
+      }
+    });
+    jump.className = "fix-choice";
+    const locations = new Map<string, HTMLElement>();
+    const panels = new Map<string, HTMLElement>();
     const refreshGroups: Array<() => string> = [];
     function update() {
       const missing = refreshGroups.map((refresh) => refresh()).find(Boolean);
       declaration.textContent =
         c.allergens + " · " + choiceAllergens(d, row.extras);
       const price = unit(item, row);
+      const clash = choiceConflict(d, row.extras);
+      const problem = d.groups?.find((g) => {
+        const { count } = groupUsage(g, d.extras, row.extras);
+        return count < g.minimum || count > g.maximum;
+      });
+      const sugarMissing =
+        sugar.length && !sugar.some((o) => Object.hasOwn(row.extras, o.name));
+      const needsSize = d.sizes.length && !row.size;
+      const target = clash
+        ? locations.get(clash[0])
+        : needsSize
+          ? dialog.querySelector("fieldset")
+          : sugarMissing
+            ? dialog.querySelector(".sugar")
+            : problem
+              ? panels.get(problem.name)
+              : null;
+      dialog.querySelector("[data-problem]")?.removeAttribute("data-problem");
+      target?.setAttribute("data-problem", "");
+      jump.hidden = !target;
+      warning.textContent = clash ? t.conflict + " · " + clash.join(" + ") : "";
       sum.textContent =
         price === undefined
-          ? sugar.length &&
-            !sugar.some((o) => Object.hasOwn(row.extras, o.name))
-            ? t.sugarPrompt
-            : missing || t.invalid
+          ? clash
+            ? t.resolve
+            : needsSize
+              ? t.needSize
+              : sugarMissing
+                ? t.sugarPrompt
+                : missing || t.invalid
           : amount(price * row.quantity);
       save.disabled =
         price === undefined || note.getAttribute("aria-invalid") === "true";
-      if (prior && prior.edition !== data.id && prior.unit !== price)
+      if (replacing) save.textContent = t.swap;
+      else if (prior && prior.edition !== data.id && prior.unit !== price)
         save.textContent = t.accept;
-      else save.textContent = previous ? t.save : t.add;
+      else
+        save.textContent = previous
+          ? previous.edition !== data.id
+            ? t.confirmChanges
+            : t.save
+          : t.add;
     }
-    if (prior && prior.edition !== data.id) {
+    if (!replacing && prior && prior.edition !== data.id) {
       dialog.append(
         el("p", t.review + " · " + t.previous + " " + amount(prior.unit)),
       );
-      if (unit(item, row) === undefined || (!d.notes && prior.note)) {
-        dialog.append(el("p", t.blocked));
-        return;
+      const reason = changes(item, prior);
+      if (reason) {
+        const info = el("p", reason + " · " + t.keep);
+        info.className = "change-info";
+        dialog.append(info);
       }
     }
     if (d.sizes.length) {
@@ -244,6 +331,7 @@ export function basket(
           row.extras = selectSugar(row.extras, sugar, o.name);
           update();
         };
+        locations.set(o.name, label);
         label.prepend(radio);
         group.append(label);
       }
@@ -274,6 +362,7 @@ export function basket(
           row.extras = selectMilk(row.extras, milk, o.name);
           update();
         };
+        locations.set(o.name, label);
         label.prepend(radio);
         group.append(label);
       }
@@ -283,6 +372,7 @@ export function basket(
     for (const group of d.groups ?? []) {
       const panel = el("section");
       panel.className = "extra-pool";
+      panels.set(group.name, panel);
       const summary = el("p");
       summary.setAttribute("aria-live", "polite");
       panel.append(
@@ -306,6 +396,7 @@ export function basket(
       panel.append(summary);
       const controls = groupUsage(group, d.extras, row.extras).rows.map(
         ({ choice, quantity }) => {
+          locations.set(choice.name, panel);
           if (!choice.available) {
             panel.append(el("p", choice.name + " · " + t.unavailable));
             return;
@@ -361,7 +452,11 @@ export function basket(
                   amount(charge)
               : "");
         });
-        return count < group.minimum ? t.missingGroup + " " + group.name : "";
+        return count > group.maximum
+          ? t.over + " " + group.name
+          : count < group.minimum
+            ? t.missingGroup + " " + group.name
+            : "";
       });
       dialog.append(panel);
     }
@@ -380,6 +475,7 @@ export function basket(
           update();
         });
         toggle.className = "choice";
+        locations.set(o.name, toggle);
         toggle.append(el("span", charge));
         function reflect() {
           const active = Object.hasOwn(row.extras, o.name);
@@ -393,7 +489,7 @@ export function basket(
         dialog.append(toggle);
         continue;
       }
-      step(
+      const controls = step(
         o.name + " · " + charge + " · " + t.maximum + " " + o.limit,
         0,
         o.limit,
@@ -405,6 +501,7 @@ export function basket(
           ]);
         },
       );
+      locations.set(o.name, controls.plus);
     }
     if (d.notes) {
       const label = el("label", t.note);
@@ -430,7 +527,7 @@ export function basket(
     const scroll = el("section");
     scroll.className = "choice-body";
     scroll.append(...dialog.children, status);
-    dialog.append(scroll, footer);
+    dialog.append(scroll, warning, jump, footer);
     update();
   }
   function review(undo?: () => void) {
@@ -495,36 +592,75 @@ export function basket(
         block.append(note);
       }
       const current = item && unit(item, r);
-      if (!item || current === undefined || (!item.details.notes && l.note)) {
+      if (!item?.orderable) {
         blocked = true;
         block.append(el("p", t.blocked));
+        const alternatives = data.menu.items.filter(
+          (v) => v.orderable && v.id !== r.id,
+        );
+        if (!alternatives.length) block.append(el("small", t.noAlternative));
+        else
+          block.append(
+            button(t.replacement, () => {
+              screen(t.replacement);
+              dialog.append(
+                button(t.back, () => review()),
+                el("p", t.instead + " " + l.name + " · " + t.keep),
+              );
+              for (const choice of alternatives) {
+                const card = el("section");
+                card.className = "line";
+                if (choice.details.image)
+                  card.append(image(choice, data.id, low()));
+                const prices =
+                  choice.details.sizes
+                    .map((s) => s.name + " " + amount(s.price))
+                    .join(" / ") || amount(choice.details.price);
+                card.append(
+                  button(choice.details.name, () => configure(choice, l)),
+                  el("p", prices),
+                );
+                dialog.append(card);
+              }
+            }),
+          );
       } else {
-        if (l.edition !== data.id) {
+        if (current === undefined || (!item.details.notes && l.note)) {
           blocked = true;
+          const info = el("p", changes(item, l) || t.review);
+          info.className = "change-info";
           block.append(
-            el(
-              "p",
-              t.review +
-                " · " +
-                item.details.name +
-                " · " +
-                t.previous +
-                " " +
-                amount(l.unit) +
-                " · " +
-                t.current +
-                " " +
-                amount(current),
-            ),
+            info,
+            button(t.repair, () => configure(item, l)),
           );
+        } else {
+          if (l.edition !== data.id) {
+            blocked = true;
+            block.append(
+              el(
+                "p",
+                t.review +
+                  " · " +
+                  item.details.name +
+                  " · " +
+                  t.previous +
+                  " " +
+                  amount(l.unit) +
+                  " · " +
+                  t.current +
+                  " " +
+                  amount(current),
+              ),
+            );
+          }
+          block.append(button(t.edit, () => configure(item, l)));
+          if (l.edition === data.id)
+            block.append(
+              button(t.duplicate, () => configure(item, l, "duplicate")),
+            );
+          if (r.quantity > 1)
+            block.append(button(t.one, () => configure(item, l, "single")));
         }
-        block.append(button(t.edit, () => configure(item, l)));
-        if (l.edition === data.id)
-          block.append(
-            button(t.duplicate, () => configure(item, l, "duplicate")),
-          );
-        if (r.quantity > 1)
-          block.append(button(t.one, () => configure(item, l, "single")));
       }
       block.append(
         button(t.remove, () => {
@@ -541,7 +677,14 @@ export function basket(
     const status = el("p");
     status.role = "status";
     dialog.append(el("small", t.local), status);
-    if (blocked) return;
+    const reload = () => {
+      dialog.close();
+      refresh();
+    };
+    if (blocked) {
+      dialog.append(button(t.refresh, reload));
+      return;
+    }
     const suggestion = data.menu.items.find(
       (item) => item.orderable && !lines.some((l) => l.row.id === item.id),
     );
@@ -560,6 +703,27 @@ export function basket(
     const check = button(t.check, () => void calculate());
     const checkout = el("section");
     dialog.append(check, checkout);
+    recovery = new AbortController();
+    const signal = recovery.signal;
+    function offline() {
+      if (!dialog.open || !status.isConnected || signal.aborted) return;
+      checkout.replaceChildren();
+      status.textContent = t.reconnect;
+    }
+    window.addEventListener("offline", offline, { signal });
+    window.addEventListener(
+      "online",
+      () => {
+        if (
+          dialog.open &&
+          status.isConnected &&
+          !check.disabled &&
+          check.isConnected
+        )
+          void calculate();
+      },
+      { signal },
+    );
     async function calculate() {
       check.disabled = true;
       checkout.replaceChildren();
@@ -585,6 +749,10 @@ export function basket(
         });
         const result: CartResult = await response.json();
         if (!status.isConnected || !dialog.open) return;
+        if (!navigator.onLine) {
+          offline();
+          return;
+        }
         if (result.state === "priced") {
           if (
             !response.ok ||
@@ -613,10 +781,13 @@ export function basket(
               ),
             );
           } else checkout.append(el("small", o.disabled));
-        } else if (result.state === "invalid") status.textContent = t.invalid;
-        else {
+        } else {
           status.textContent =
-            result.state === "changed" ? t.changed : t.expired;
+            result.state === "changed"
+              ? t.changed
+              : result.state === "invalid"
+                ? t.invalid
+                : t.expired;
           check.replaceWith(
             button(t.refresh, () => {
               dialog.close();
@@ -625,7 +796,7 @@ export function basket(
           );
         }
       } catch {
-        status.textContent = t.error;
+        status.textContent = navigator.onLine ? t.error : t.reconnect;
       } finally {
         check.disabled = false;
       }

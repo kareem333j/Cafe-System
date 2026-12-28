@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   estimateUnit,
+  reviewChoices,
+  choiceConflict,
   choiceAllergens,
   selectMilk,
 } from "../../shared/contracts/dist/index.js";
@@ -126,4 +128,41 @@ test("per-cup allowance follows branch priority independent of tap order", () =>
   assert.equal(price({ shot: 1, oat: 1 }), 7000);
   assert.equal(price({ oat: 1, shot: 1 }), 7000);
   assert.equal(price({ oat: 1, shot: 2 }), undefined);
+});
+
+test("stale rows keep quantity and unaffected choices until approval", () => {
+  const before = {
+    ...row,
+    size: "retired",
+    quantity: 3,
+    extras: { caramel: 1, shot: 3, cinnamon: 1, old: 1 },
+  };
+  const proposed = reviewChoices(item, before);
+  assert.deepEqual(proposed.dropped, ["retired", "caramel", "old"]);
+  assert.deepEqual(proposed.reduced, ["shot"]);
+  assert.deepEqual(proposed.row, {
+    ...row,
+    size: "",
+    quantity: 3,
+    extras: { shot: 2, cinnamon: 1 },
+  });
+  assert.equal(estimateUnit(item, proposed.row), undefined);
+  assert.equal(before.extras.shot, 3);
+  assert.equal(before.size, "retired");
+  assert.equal(reviewChoices({ ...item, orderable: false }, before), undefined);
+  assert.equal(reviewChoices({ ...item, id: "another" }, before), undefined);
+});
+test("a newly conflicting pair remains editable without choosing a winner", () => {
+  const details = { ...item.details, conflicts: [["shot", "oat"]] };
+  const revised = { ...item, details };
+  const before = { ...row, extras: { oat: 1, shot: 1 } };
+  const proposed = reviewChoices(revised, before);
+  assert.deepEqual(choiceConflict(details, proposed.row.extras), [
+    "shot",
+    "oat",
+  ]);
+  assert.equal(estimateUnit(revised, proposed.row), undefined);
+  delete proposed.row.extras.shot;
+  assert.equal(estimateUnit(revised, proposed.row), 7500);
+  assert.equal(before.extras.shot, 1);
 });

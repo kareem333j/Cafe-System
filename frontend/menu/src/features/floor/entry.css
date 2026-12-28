@@ -544,7 +544,7 @@ main.menu:has(.storefront) {
   background: #ffda39;
   box-shadow: 0 3px;
 }
-.cart > button:first-of-type:not(:last-child) {
+.cart:not(.detail) > button:first-of-type:not(:last-child) {
   width: auto;
   float: left;
   padding: 0 14px;
@@ -766,7 +766,7 @@ main:not(.menu) .account[data-form="register"] > button:first-of-type {
 .cart .line picture img {
   height: 70px;
 }
-.cart > button:first-of-type:not(:last-child) {
+.cart:not(.detail) > button:first-of-type:not(:last-child) {
   max-width: 45%;
   font-size: 14px;
 }
@@ -1121,4 +1121,39 @@ main:not(.menu) .account[data-form="register"] > button:first-of-type {
 .extra-pool small {
   display: block;
   line-height: 1.6;
+}
+
+.cart .change-info,
+.detail .choice-warning {
+  background: #fff0c7;
+  color: #713514;
+  border-inline-start: 4px solid #a95017;
+  padding: 10px 12px;
+  border-radius: 10px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.detail .choice-warning {
+  margin: 6px 18px 0;
+  max-height: 18vh;
+  overflow: auto;
+  flex: none;
+}
+.detail .choice-warning:empty,
+.detail .fix-choice[hidden] {
+  display: none;
+}
+.cart.detail .fix-choice {
+  width: auto;
+  margin: 5px 18px 0;
+  flex: none;
+  min-height: 40px;
+  background: white;
+}
+.choice-body [data-problem]:focus {
+  outline: 3px solid #a95017;
+  outline-offset: -3px;
+}
+.detail > footer strong[role="status"] {
+  overflow-wrap: anywhere;
 }

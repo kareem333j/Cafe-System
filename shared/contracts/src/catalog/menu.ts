@@ -15,6 +15,7 @@ export type ExtraGroup = {
 };
 export type ItemDetails = {
   groups?: ExtraGroup[];
+  conflicts?: [string, string][];
   name: string;
   description: string;
   allergens: string;

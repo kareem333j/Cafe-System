@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   estimateUnit,
+  choiceConflict,
   groupUsage,
   selectMilk,
   choiceAllergens,
@@ -72,6 +73,7 @@ function Choices({
     group,
     ...groupUsage(group, d.extras, extras),
   }));
+  const clash = choiceConflict(d, extras);
   const missing = groups.find((s) => s.count < s.group.minimum);
   const price = estimateUnit(item, { id: item.id, size, extras, quantity: 1 });
   function change(name: string, n: number) {
@@ -279,13 +281,15 @@ function Choices({
       </div>
       <output>
         {m.estimate} ·{" "}
-        {price === undefined
-          ? sugar.length && !sugar.some((o) => Object.hasOwn(extras, o.name))
-            ? m.sugarPrompt
-            : missing
-              ? m.missingGroup + " " + missing.group.name
-              : m.unavailable
-          : decimal(price) + " " + m.money}
+        {clash
+          ? m.incompatible + " · " + clash.join(" + ") + " · " + m.resolve
+          : price === undefined
+            ? sugar.length && !sugar.some((o) => Object.hasOwn(extras, o.name))
+              ? m.sugarPrompt
+              : missing
+                ? m.missingGroup + " " + missing.group.name
+                : m.unavailable
+            : decimal(price) + " " + m.money}
       </output>
     </>
   );
