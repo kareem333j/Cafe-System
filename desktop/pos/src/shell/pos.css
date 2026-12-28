@@ -589,3 +589,127 @@ dialog .primary {
   border-inline-start: 4px solid var(--sun);
   padding-inline-start: 8px;
 }
+
+body:has(#ready:not([hidden])) .current,
+body:has(#preparation[hidden]) #show-prep,
+body:not([data-view="prep"]) #preparation,
+body[data-view="prep"] #orders,
+body[data-view="devices"] #orders,
+body[data-view="orders"] .checks,
+body[data-view="prep"] .checks,
+body:has(#ready:not([hidden])) :is(#heading, .seal, #ready > p) {
+  display: none;
+}
+#workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+#workspace button {
+  background: none;
+  color: var(--paper);
+  border: 0;
+  justify-content: start;
+}
+#workspace button[aria-pressed="true"] {
+  border-inline-start: 6px solid var(--sun);
+  border-radius: 4px;
+  color: var(--sun);
+}
+body:has(#ready:not([hidden])) .grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+body:has(#ready:not([hidden])) .grid > .card:first-child {
+  background: transparent;
+  padding: 0;
+  border: 0;
+}
+#ready {
+  text-align: start;
+}
+#orders {
+  background: #ffefc9;
+  padding: 20px;
+  border-radius: 20px;
+  margin-block: 18px;
+}
+#orders > section {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 295px), 1fr));
+  gap: 16px;
+}
+#orders article {
+  background: white;
+  border: 1px solid var(--ink);
+  box-shadow: 0 3px var(--ink);
+  padding: 18px;
+  border-radius: 18px;
+  margin-block: 12px;
+}
+#orders article button {
+  background: var(--sun);
+  color: var(--ink);
+}
+#preparation {
+  background: #e9e6fa;
+}
+.tickets article {
+  background: white;
+}
+@media (max-width: 1050px) {
+  aside {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  #workspace {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  #workspace button {
+    font-size: 14px;
+    padding: 6px;
+  }
+}
+
+body:not([data-view="orders"]) .live-board {
+  display: none;
+}
+.live-board {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  margin-block: 18px;
+  align-items: stretch;
+}
+.live-board #orders {
+  margin: 0;
+}
+.live-board:has(#serving:not([hidden])) #orders > section {
+  grid-template-columns: minmax(0, 1fr);
+}
+#working,
+#serving {
+  border-radius: 20px;
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+#working {
+  background: #e9e6fa;
+}
+#serving {
+  background: #dbefe6;
+}
+.live-board article {
+  padding: 18px;
+  background: white;
+  border-radius: 18px;
+  margin-block: 14px;
+  overflow-wrap: anywhere;
+}
+.live-board h3 {
+  margin: 6px 0 22px;
+}
+.live-board p {
+  font-size: 15px;
+}

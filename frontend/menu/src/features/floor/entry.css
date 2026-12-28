@@ -4,8 +4,8 @@
 }
 body {
   margin: 0;
-  background: #fff8ea;
-  color: #351f1d;
+  background: #fff7e6;
+  color: #371c19;
   font:
     500 16px/1.7 "Alexandria Variable",
     Tahoma,
@@ -296,4 +296,486 @@ picture button {
   color: #176842;
   font-size: 20px;
   font-weight: 750;
+}
+
+main:not(.menu) > div {
+  font-size: 22px;
+  color: #fff7e6;
+  padding: 20px;
+  margin: 26px 0 12px;
+}
+main > div strong {
+  display: block;
+  font-size: 55px;
+  color: #ffda39;
+  line-height: 1.45;
+}
+main:not(.menu) > div + p {
+  font-size: 18px;
+  color: inherit;
+  font-weight: 700;
+}
+main:not(.menu) .account h1 {
+  margin: 28px auto 40px;
+  font-size: 31px;
+}
+main:not(.menu) .account button {
+  font-size: 18px;
+  min-height: 64px;
+  margin: 20px auto;
+  border-radius: 20px;
+}
+.menu:has(.storefront) > :not(.account) {
+  display: none;
+}
+main.menu:has(.storefront) {
+  max-width: 540px;
+  padding: 14px 16px 90px;
+}
+.storefront header,
+.storefront aside,
+.products article section,
+.tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.storefront header h1 {
+  margin: 0;
+  font-size: clamp(20px, 6vw, 28px);
+  font-weight: 900;
+}
+.storefront header button,
+.tools button {
+  margin: 0;
+  background: white;
+  min-height: 40px;
+  width: auto;
+  padding: 0 14px;
+  flex-shrink: 0;
+  max-width: 47%;
+}
+.storefront aside {
+  margin: 22px 0;
+  min-height: 150px;
+  border: 3px solid;
+  border-radius: 23px;
+  background: #ff9732;
+  box-shadow: 1px 4px;
+  padding: 6px 12px 6px 5px;
+}
+.storefront aside img {
+  width: 38%;
+  object-fit: contain;
+}
+.storefront aside strong,
+.storefront aside span {
+  display: block;
+}
+.storefront aside strong {
+  font-size: clamp(20px, 6.6vw, 30px);
+  font-weight: 900;
+}
+.storefront aside span {
+  font-size: 14px;
+}
+.storefront aside button {
+  margin: 4px 0;
+  min-height: 38px;
+  border-radius: 20px;
+}
+.storefront .categories {
+  flex-wrap: nowrap;
+  overflow: auto;
+  gap: 7px;
+  padding: 4px 2px 8px;
+}
+.storefront .categories button {
+  white-space: nowrap;
+  flex: auto;
+  box-shadow: 1px 2px;
+}
+.storefront .categories button[aria-pressed="true"] {
+  background: #ffda39;
+  color: inherit;
+}
+.storefront .tools input[type="search"] {
+  padding: 5px 7px;
+  min-width: 0;
+  font-size: 12px;
+}
+.storefront .tools button {
+  font-size: 14px;
+  box-shadow: none;
+}
+.options[hidden] {
+  display: none;
+}
+.storefront header h2 {
+  font-size: 21px;
+  font-weight: 900;
+}
+.storefront header small {
+  color: #74544c;
+}
+.storefront header {
+  margin: 10px 0;
+}
+.storefront header:first-of-type {
+  margin: 0;
+}
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.products article {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 2px solid;
+  box-shadow: 1px 4px;
+  border-radius: 18px;
+  background: white;
+  padding: 5px;
+}
+.products article:has(section button) {
+  cursor: pointer;
+}
+.products picture {
+  width: 100%;
+  flex: auto;
+  flex-grow: 0;
+}
+.products picture img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.47;
+  border-radius: 13px;
+}
+.products h3 {
+  padding-inline: 5px;
+  font-size: 17px;
+}
+.products article section {
+  width: 100%;
+  margin-top: auto;
+  padding-inline: 4px;
+  flex-wrap: wrap;
+}
+.products section button {
+  width: 42px;
+  min-height: 38px;
+  border-radius: 18px;
+  margin: 0 0 4px;
+  font-size: 20px;
+  line-height: 1;
+}
+.products small {
+  color: #af2717;
+  order: 2;
+}
+.products strong {
+  font-size: 14px;
+}
+.products > p {
+  grid-column: 1/-1;
+}
+.storefront .tabs {
+  position: fixed;
+  inset: auto 0 0;
+  background: #371c19;
+  padding-bottom: env(safe-area-inset-bottom);
+  gap: 0;
+}
+.storefront .tabs button {
+  background: none;
+  color: #fff7e6;
+  flex: 1;
+  min-height: 60px;
+  padding: 0;
+  border: none;
+}
+.storefront .tabs button[aria-current] {
+  color: #ffda39;
+}
+.storefront .tabs button:focus-visible {
+  outline-offset: -4px;
+  outline-color: white;
+}
+.storefront .basket {
+  bottom: calc(72px + env(safe-area-inset-bottom));
+}
+.cart fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+}
+.cart legend {
+  font-size: 20px;
+  font-weight: 800;
+}
+.cart fieldset label {
+  flex: 1;
+  text-align: center;
+  border: 2px solid;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 2px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.cart fieldset label:has(:checked) {
+  background: #ffda39;
+}
+.cart fieldset label:focus-within {
+  outline: 3px solid #176842;
+}
+.cart fieldset input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.cart > button:last-child {
+  background: #ffda39;
+  box-shadow: 0 3px;
+}
+.cart > button:first-of-type:not(:last-child) {
+  width: auto;
+  float: left;
+  padding: 0 14px;
+  background: white;
+  margin: 0;
+}
+.cart > h2 {
+  display: inline-block;
+  margin-bottom: 18px;
+  max-width: 68%;
+}
+.cart picture img {
+  border-radius: 16px;
+}
+.detail > picture {
+  display: block;
+  clear: both;
+}
+.detail > picture img {
+  height: auto;
+  aspect-ratio: 1.47;
+}
+.cart > button + p:first-of-type {
+  clear: both;
+  background: #ffe6bb;
+  padding: 12px;
+  border-radius: 14px;
+  text-align: center;
+}
+.line {
+  display: flow-root;
+}
+.line picture {
+  float: right;
+  margin-left: 12px;
+}
+.line button {
+  margin-block: 6px;
+}
+main:has(> .bill),
+main > section:has(> .bill) {
+  border-radius: 24px;
+  padding: 20px;
+  background: white;
+  border: 2px solid;
+  box-shadow: 0 4px;
+}
+main > section:has(> .bill) h1 {
+  background: #ffda39;
+  padding: 14px;
+  border-radius: 16px;
+}
+main > section:has(> .bill) small {
+  overflow-wrap: anywhere;
+}
+
+.storefront header:has(h2) {
+  margin-block: 6px 10px;
+}
+.storefront .categories {
+  margin-top: 0;
+}
+.storefront aside {
+  margin-bottom: 16px;
+}
+.products article {
+  gap: 0;
+}
+.products h3 {
+  line-height: 1.5;
+}
+.products article strong {
+  margin-block: 0;
+}
+.products small {
+  font-size: 12px;
+}
+.products article section {
+  gap: 3px;
+}
+.products picture.cut img,
+.detail picture.cut img {
+  background: #ffebc9;
+}
+.products article:focus-within {
+  outline: 3px solid #176842;
+}
+html {
+  scroll-padding-bottom: 140px;
+}
+
+.storefront .tools {
+  margin: 0;
+  min-width: 0;
+  flex: 1;
+}
+
+.tools button {
+  padding: 0 6px;
+  font-size: 12px;
+  min-height: 34px;
+}
+.storefront header h2 {
+  font-size: clamp(14px, 4.3vw, 20px);
+}
+.storefront header:has(.tools input:focus) h2,
+.storefront header:has(.tools input:focus) small {
+  display: none;
+}
+.storefront header:has(h2) {
+  min-height: 40px;
+}
+@media (max-width: 380px) {
+  .storefront header small {
+    display: none;
+  }
+}
+.products small {
+  font-size: 11px;
+}
+.products strong {
+  font-size: 13px;
+}
+
+.seats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.seats button {
+  margin: 0;
+  min-height: 90px;
+  border-radius: 20px;
+  background: white;
+  box-shadow: none;
+  font-size: 26px;
+}
+.seats small {
+  display: block;
+  color: #176842;
+  font-size: 15px;
+}
+main:has(.seats) > p:first-of-type {
+  background: #371c19;
+  color: #fff7e6;
+  border-radius: 20px;
+  font-size: 25px;
+  font-weight: 800;
+  padding: 24px;
+}
+main:not(.menu) .account[data-form] h1 {
+  margin: 16px auto 22px;
+  font-size: 27px;
+}
+.account[data-form="login"] form label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 2px solid;
+  border-radius: 18px;
+  padding-inline: 14px;
+  background: white;
+  white-space: nowrap;
+}
+.account[data-form="login"] form input:not([type="checkbox"]) {
+  border: 0;
+  min-width: 0;
+  height: 60px;
+}
+main:not(.menu) .account[data-form] > button {
+  background: transparent;
+  box-shadow: none;
+}
+main:has(.account[data-form="register"]) > div,
+main:has(.account[data-form="verify"]) > div {
+  padding: 8px;
+  font-size: 16px;
+  margin-block: 8px;
+}
+main:has(.account[data-form="register"]) > div strong,
+main:has(.account[data-form="verify"]) > div strong {
+  display: inline;
+  font-size: 20px;
+}
+main:not(.menu) .account[data-form="register"] > button:first-of-type {
+  border: 0;
+  font-size: 15px;
+  min-height: 44px;
+}
+.account[data-form="verify"] input[name="code"] {
+  letter-spacing: 0.6em;
+  text-align: center;
+  font-size: 24px;
+}
+
+.cart .suggestion {
+  background: #ffdce4;
+  border: 2px solid;
+  border-radius: 18px;
+  box-shadow: 0 3px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  margin-block: 15px;
+}
+.suggestion picture {
+  flex: 0 1 38%;
+  min-width: 0;
+}
+.suggestion picture img {
+  height: auto;
+  aspect-ratio: 1.47;
+}
+.suggestion button {
+  flex: 1;
+  min-width: 0;
+}
+.cart .line picture img {
+  height: 70px;
+}
+.cart > button:first-of-type:not(:last-child) {
+  max-width: 45%;
+  font-size: 14px;
+}
+.cart > h2 {
+  max-width: 53%;
+}
+.cart > button + p:first-of-type {
+  clear: both;
+}
+.cart.detail > h2 {
+  max-width: 70%;
 }

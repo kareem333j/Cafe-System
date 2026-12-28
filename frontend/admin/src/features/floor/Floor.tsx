@@ -1,3 +1,5 @@
+import { ar as labels } from "../../app/ar.js";
+import { m } from "../catalog/ar.js";
 import { useEffect, useRef, useState } from "react";
 import type { FloorPlan, FloorChange, FloorCommand } from "@cafe/contracts";
 import { request, Failure } from "../tenancy/api.js";
@@ -7,7 +9,7 @@ type Props = {
   branch: string;
   title: string;
   tenant: string;
-  back: () => void;
+  back: (next?: "overview" | "catalog") => void;
   logout: () => void;
   denied: () => void;
 };
@@ -155,9 +157,16 @@ export function Floor({
       <aside>
         <div className="mark">{tenant}</div>
         <p>{title}</p>
-        <button disabled={frozen} onClick={back}>
+        <button disabled={frozen} onClick={() => back("overview")}>
+          {labels.overview}
+        </button>
+        <button disabled={frozen} onClick={() => back()}>
           {f.settings}
         </button>
+        <button disabled={frozen} onClick={() => back("catalog")}>
+          {m.menu}
+        </button>
+        <strong aria-current="page">{f.title}</strong>
         <h3>{f.modes}</h3>
         {(["fixed", "shared"] as const).map((mode) => (
           <button
@@ -294,16 +303,25 @@ export function Floor({
               <b>
                 {f.total} · {tables.length}
               </b>
-              <select
-                aria-label={f.area}
-                value={filter}
-                onChange={(e) => pick(e.target.value)}
-              >
-                <option value="">{f.all}</option>
+              <nav aria-label={f.area}>
+                <button
+                  type="button"
+                  aria-pressed={!filter}
+                  onClick={() => pick("")}
+                >
+                  {f.all}
+                </button>
                 {plan.areas.map((a) => (
-                  <option key={a.id}>{a.name}</option>
+                  <button
+                    type="button"
+                    key={a.id}
+                    aria-pressed={filter === a.name}
+                    onClick={() => pick(a.name)}
+                  >
+                    {a.name}
+                  </button>
                 ))}
-              </select>
+              </nav>
             </div>
             {!tables.length && <p className="empty">{f.none}</p>}
             <div className="stickers" key={epoch}>

@@ -114,3 +114,32 @@
     background: white;
   }
 }
+
+@media screen {
+  .floor-filter nav {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .floor-filter button[aria-pressed="true"] {
+    background: var(--ink);
+    color: white;
+  }
+  .stickers > article:has(.free) {
+    background: #d8f1e9;
+  }
+  .stickers > article:has(.occupied) {
+    background: #ffded6;
+  }
+  .stickers .paper img {
+    margin-block: 12px;
+  }
+  .stickers .paper a {
+    display: block;
+    background: var(--ink);
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    padding: 10px;
+  }
+}

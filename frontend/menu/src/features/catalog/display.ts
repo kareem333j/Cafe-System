@@ -36,10 +36,10 @@ export function image(item: MenuItem, edition: string, low: boolean) {
   img.height = 96;
   img.loading = "lazy";
   img.decoding = "async";
-  img.sizes = "96px";
+  img.sizes = "(max-width: 420px) 44vw, 320px";
   const source = el("source");
   source.type = "image/webp";
-  source.sizes = "96px";
+  source.sizes = img.sizes;
   source.srcset = low ? url(96, "webp") : variants("webp");
   let failed = false;
   img.onerror = () => {

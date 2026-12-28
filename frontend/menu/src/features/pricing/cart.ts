@@ -6,6 +6,7 @@ import type {
   PublishedMenu,
   Selection,
 } from "@cafe/contracts";
+import { c } from "../catalog/ar.js";
 import { el, image, amount } from "../catalog/display.js";
 import { billView, submit } from "../orders/track.js";
 import { o } from "../orders/ar.js";
@@ -90,20 +91,27 @@ export function basket(
     open.textContent = t.cart + " · " + count(lines);
   }
   function screen(title: string) {
+    dialog.className = "cart";
     dialog.replaceChildren(el("h2", title));
     dialog.setAttribute("aria-label", title);
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
     dialog.focus();
   }
-  function configure(item: MenuItem, prior?: Line, single = false) {
+  function configure(
+    item: MenuItem,
+    prior?: Line,
+    single = false,
+    fromCart = false,
+  ) {
     const d = item.details;
     screen(d.name);
-    const back = () => (prior ? review() : dialog.close());
+    dialog.classList.add("detail");
+    const back = () => (prior || fromCart ? review() : dialog.close());
     dialog.append(button(t.back, back));
     if (d.image) dialog.append(image(item, data.id, low()));
     if (d.description) dialog.append(el("p", d.description));
-    if (d.allergens) dialog.append(el("p", d.allergens));
+    if (d.allergens) dialog.append(el("p", c.allergens + " · " + d.allergens));
     const row: CartRow = prior
       ? structuredClone(prior.row)
       : { id: item.id, size: d.sizes[0]?.name ?? "", extras: {}, quantity: 1 };
@@ -137,7 +145,7 @@ export function basket(
         return;
       }
       badge();
-      if (prior) review();
+      if (prior || fromCart) review();
       else dialog.close();
     });
     function update() {
@@ -234,7 +242,19 @@ export function basket(
   function review(undo?: () => void) {
     badge();
     screen(t.cart + " · " + t.table + " " + selection.table?.number);
-    dialog.append(button(t.continue, () => dialog.close()));
+    dialog.append(
+      button(t.continue, () => dialog.close()),
+      el(
+        "p",
+        selection.branch +
+          " / " +
+          selection.table?.area +
+          " / " +
+          t.table +
+          " " +
+          selection.table?.number,
+      ),
+    );
     if (undo) dialog.append(button(t.undo, undo));
     if (!lines.length) {
       dialog.append(el("p", t.empty));
@@ -308,6 +328,21 @@ export function basket(
     status.role = "status";
     dialog.append(el("small", t.local), status);
     if (blocked) return;
+    const suggestion = data.menu.items.find(
+      (item) => item.orderable && !lines.some((l) => l.row.id === item.id),
+    );
+    if (suggestion) {
+      const offer = el("section");
+      offer.className = "suggestion";
+      if (suggestion.details.image)
+        offer.append(image(suggestion, data.id, low()));
+      offer.append(
+        button(t.suggest + " " + suggestion.details.name + "؟", () =>
+          configure(suggestion, undefined, false, true),
+        ),
+      );
+      status.before(offer);
+    }
     const check = button(t.check, () => void calculate());
     const checkout = el("section");
     dialog.append(check, checkout);
@@ -387,6 +422,7 @@ export function basket(
   if (lines.length) review();
   return {
     open,
+    configure,
     choose: (item: MenuItem) => button(t.choose, () => configure(item)),
   };
 }

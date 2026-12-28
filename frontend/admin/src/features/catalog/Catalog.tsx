@@ -1,3 +1,5 @@
+import { ar as labels } from "../../app/ar.js";
+import { f } from "../floor/ar.js";
 import { Releases } from "./Releases.js";
 import type {
   BranchMenu,
@@ -14,7 +16,7 @@ type Props = {
   place: PlaceSetup;
   initial: string;
   scope: string;
-  back: (id: string) => void;
+  back: (id: string, next?: "overview" | "floor") => void;
   denied: () => void;
   logout: () => void;
 };
@@ -149,10 +151,27 @@ function Workspace({
         <button
           disabled={blocked}
           onClick={() => {
+            if (leave()) back(id, "overview");
+          }}
+        >
+          {labels.overview}
+        </button>
+        <button
+          disabled={blocked}
+          onClick={() => {
             if (leave()) back(id);
           }}
         >
           {m.settings}
+        </button>
+        <strong aria-current="page">{m.menu}</strong>
+        <button
+          disabled={blocked}
+          onClick={() => {
+            if (leave()) back(id, "floor");
+          }}
+        >
+          {f.title}
         </button>
         <label>
           {m.current}
@@ -170,28 +189,31 @@ function Workspace({
             ))}
           </select>
         </label>
-        <small dir="ltr">{id}</small>
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            const b = place.branches.find(
-              (b) => b.id === code.trim().toLowerCase(),
-            );
-            if (!b?.id) tell(m.idError);
-            else if (leave()) open(b.id);
-          }}
-        >
-          <label>
-            {m.addId}
-            <input
-              dir="ltr"
-              required
-              value={code}
-              onChange={(e) => enter(e.target.value)}
-            />
-          </label>
-          <button disabled={blocked}>{m.open}</button>
-        </form>
+        <details>
+          <summary>{m.addId}</summary>
+          <small dir="ltr">{id}</small>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              const b = place.branches.find(
+                (b) => b.id === code.trim().toLowerCase(),
+              );
+              if (!b?.id) tell(m.idError);
+              else if (leave()) open(b.id);
+            }}
+          >
+            <label>
+              {m.addId}
+              <input
+                dir="ltr"
+                required
+                value={code}
+                onChange={(e) => enter(e.target.value)}
+              />
+            </label>
+            <button disabled={blocked}>{m.open}</button>
+          </form>
+        </details>
         <button
           className="exit"
           disabled={busy}
@@ -355,6 +377,16 @@ function Workspace({
                   {!preview && !menu.categories.length ? m.first : m.noProducts}
                 </p>
               )}
+              {!!items.length && (
+                <div className="columns">
+                  <span>{m.name}</span>
+                  <span>{m.category}</span>
+                  <span>{m.prices}</span>
+                  <span>{m.station}</span>
+                  <span>{m.availability}</span>
+                  <span>{m.edit}</span>
+                </div>
+              )}
               {items.map((item) => {
                 const d = item.details;
                 return (
@@ -368,6 +400,7 @@ function Workspace({
                         }
                       </p>
                       <h2>{d.name}</h2>
+                      <span>{m[d.station]}</span>
                       {d.description && <p>{d.description}</p>}
                       {d.allergens && (
                         <p>

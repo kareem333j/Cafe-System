@@ -1,4 +1,6 @@
 export const ar = {
+  live: "الطلبات الحية",
+  equipment: "فحص الأجهزة",
   preparation: "التحضير والتسليم",
   prepLoading: "جاري تحميل تذاكر المحطة…",
   prepEmpty: "مفيش تذاكر مفتوحة للمحطة دي.",

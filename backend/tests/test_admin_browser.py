@@ -82,6 +82,8 @@ class ManagementBrowser(LiveServerTestCase):
                 page.locator(".notice button").click()
                 expect(page.locator(".good")).to_be_visible()
                 page.reload()
+                expect(page.locator("main h1")).to_contain_text("نظرة عامة")
+                page.get_by_role("button", name="الفروع", exact=True).click()
                 expect(page.locator("aside .selected")).to_have_count(1)
                 expect(
                     page.locator("aside button").filter(has_text="الدقي")
@@ -89,6 +91,10 @@ class ManagementBrowser(LiveServerTestCase):
                 expect(page.locator("[name=name]")).to_have_value("الدقي")
                 expect(page.locator("[name=closes]")).to_have_value("02:00")
                 expect(page.locator(".chip")).to_contain_text("2027-01-01")
+                page.get_by_role("button", name="نظرة عامة").click()
+                expect(page.locator("main")).to_contain_text("الدقي")
+                page.get_by_role("button", name="الفروع", exact=True).click()
+                expect(page.locator("[name=name]")).to_have_value("الدقي")
                 page.evaluate("document.fonts.ready")
                 if os.getenv("ADMIN_CAPTURE") == "1":
                     output = Path(__file__).resolve().parents[2] / "docs/design/admin"
@@ -223,6 +229,21 @@ class ManagementBrowser(LiveServerTestCase):
                 customer.reload()
                 expect(customer.locator("main")).to_contain_text("75.00")
                 expect(customer.locator("article")).to_contain_text("75.00")
+                self.assertEqual(
+                    customer.locator(".products").evaluate(
+                        "el=>getComputedStyle(el).gridTemplateColumns.split(' ').length"
+                    ),
+                    2,
+                )
+                customer.get_by_role("button", name="طلباتي", exact=True).click()
+                expect(customer.get_by_role("dialog")).to_contain_text("السلة فاضية")
+                customer.keyboard.press("Escape")
+                customer.get_by_role("button", name="اطلبه دلوقتي").click()
+                expect(customer.get_by_role("dialog")).to_contain_text("75.00")
+                customer.keyboard.press("Escape")
+                customer.get_by_role("button", name="حسابي", exact=True).click()
+                expect(customer.get_by_role("dialog")).to_contain_text("12")
+                customer.keyboard.press("Escape")
                 customer.locator("article img").first.evaluate("i=>i.decode()")
                 self.assertEqual(
                     customer.locator("article img").first.evaluate(
@@ -311,6 +332,12 @@ class ManagementBrowser(LiveServerTestCase):
                 expect(terminal.locator("#orders article")).to_have_count(0)
                 tap("تحديث حالة الطلب")
                 expect(customer.locator("h1")).to_contain_text("قِبل طلبك")
+                terminal.get_by_text("تحديث التذاكر", exact=True).filter(
+                    visible=True
+                ).click()
+                expect(terminal.locator("#working article")).to_have_count(1)
+                expect(terminal.locator("#serving article")).to_have_count(0)
+                terminal.locator("#show-prep").click()
                 prep = terminal.locator("#preparation")
                 prep.get_by_text("تحديث التذاكر").click()
                 expect(prep.locator("article")).to_have_count(1)
@@ -341,6 +368,10 @@ class ManagementBrowser(LiveServerTestCase):
                 expect(prep.locator("article")).to_have_count(0)
                 tap("تحديث حالة الطلب")
                 expect(customer.locator("h1")).to_contain_text("جاهز للتسليم")
+                terminal.locator("#show-orders").click()
+                expect(terminal.locator("#serving article")).to_have_count(1)
+                expect(terminal.locator("#working article")).to_have_count(0)
+                terminal.locator("#show-prep").click()
                 prep.get_by_text("التجميع والتسليم", exact=True).click()
                 prep.get_by_text("تأكيد التسليم", exact=True).click()
                 expect(prep.locator("article")).to_have_count(0)
@@ -368,6 +399,7 @@ class ManagementBrowser(LiveServerTestCase):
                         expect(page.locator("article")).to_have_count(0)
                     click("إدارة المنيو")
                     expect(page.locator("article select")).to_have_value(value)
+                page.locator("aside summary").click()
                 page.locator("aside input").fill(str(other))
                 click("فتح")
                 expect(page.locator("article")).to_have_count(1)

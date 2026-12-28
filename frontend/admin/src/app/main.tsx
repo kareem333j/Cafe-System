@@ -31,6 +31,7 @@ const blank = (): OperatingSettings => ({
 });
 type Pending = { scope: string; data: SetupChange; key: string };
 function App() {
+  const [overview, showOverview] = useState(true);
   const [floor, setFloor] = useState(false);
   const [catalog, setCatalog] = useState(false);
   const [grants, setGrants] = useState<ManagementGrant[]>([]),
@@ -62,6 +63,7 @@ function App() {
     pending.current = null;
   }
   function clear() {
+    showOverview(true);
     setFloor(false);
     setCatalog(false);
     setPlace(undefined);
@@ -76,6 +78,7 @@ function App() {
     );
     setScope(id);
     setPlace(data);
+    if (!data.branches.length) showOverview(false);
     setName(data.name);
     choose(data.branches.find((b) => b.id === selected) ?? data.branches[0]);
   }
@@ -211,7 +214,11 @@ function App() {
         branch={form.id}
         title={form.name}
         tenant={place.name}
-        back={() => setFloor(false)}
+        back={(next) => {
+          setFloor(false);
+          showOverview(next === "overview");
+          setCatalog(next === "catalog");
+        }}
         logout={signOut}
         denied={() => {
           clear();
@@ -225,7 +232,9 @@ function App() {
         place={place}
         initial={form.id}
         scope={scope}
-        back={(id) => {
+        back={(id, next) => {
+          showOverview(next === "overview");
+          setFloor(next === "floor");
           choose(place.branches.find((b) => b.id === id));
           setCatalog(false);
         }}
@@ -236,12 +245,40 @@ function App() {
         }}
       />
     );
+  const enabled = place.branches.filter((b) => b.order_policy?.enabled).length;
+  const configured = place.branches.filter((b) => b.order_policy).length;
   const title = form.name || t.new;
   return (
     <div className="layout">
       <aside>
         <div className="mark">{t.brand}</div>
         <p>{t.title}</p>
+        <button
+          aria-current={overview ? "page" : undefined}
+          disabled={frozen || changed || !place.branches.length}
+          onClick={() => showOverview(true)}
+        >
+          {t.overview}
+        </button>
+        <button
+          aria-current={!overview ? "page" : undefined}
+          disabled={frozen}
+          onClick={() => showOverview(false)}
+        >
+          {t.branches}
+        </button>
+        <button
+          disabled={!form.id || frozen || changed}
+          onClick={() => setCatalog(true)}
+        >
+          {m.menu}
+        </button>
+        <button
+          disabled={!form.id || frozen || changed}
+          onClick={() => setFloor(true)}
+        >
+          {f.title}
+        </button>
         <label>
           {t.scope}
           <select
@@ -260,18 +297,6 @@ function App() {
             ))}
           </select>
         </label>
-        <button
-          disabled={!form.id || frozen || changed}
-          onClick={() => setCatalog(true)}
-        >
-          {m.menu}
-        </button>
-        <button
-          disabled={!form.id || frozen || changed}
-          onClick={() => setFloor(true)}
-        >
-          {f.title}
-        </button>
         <h3>{t.branches}</h3>
         {place.branches.map((b) => (
           <button
@@ -279,7 +304,10 @@ function App() {
             disabled={frozen}
             key={b.id}
             onClick={() => {
-              if (leave()) choose(b);
+              if (leave()) {
+                choose(b);
+                showOverview(false);
+              }
             }}
           >
             {b.name}
@@ -293,7 +321,10 @@ function App() {
             className={!form.id ? "selected" : ""}
             disabled={frozen}
             onClick={() => {
-              if (leave()) choose();
+              if (leave()) {
+                choose();
+                showOverview(false);
+              }
             }}
           >
             ＋ {t.create}
@@ -309,116 +340,177 @@ function App() {
           {t.logout}
         </button>
       </aside>
-      <main>
-        <header>
-          <div>
-            <h1>{t.edit}</h1>
-            <p>
-              {place.name} / {title}
-            </p>
+      {overview ? (
+        <main className="overview">
+          <header>
+            <div>
+              <h1>{t.overview}</h1>
+              <p>
+                {place.name} / {t.allBranches}
+              </p>
+            </div>
+            <button
+              className="primary"
+              disabled={frozen}
+              onClick={() => showOverview(false)}
+            >
+              {t.openBranch} · {title}
+            </button>
+          </header>
+          {msg}
+          <div className="stats">
+            {[
+              [t.allBranches, place.branches.length],
+              [t.active, enabled],
+              [t.configured, configured],
+              [t.review, place.branches.length - configured],
+            ].map(([label, value]) => (
+              <section key={label}>
+                <p>{label}</p>
+                <strong>{value}</strong>
+              </section>
+            ))}
           </div>
-          <button
-            className="primary"
-            form="branch"
-            disabled={frozen || !dirty || same || editing || !!date}
-          >
-            {busy ? t.saving : t.save}
-          </button>
-        </header>
-        {msg}
-        <div className="grid">
-          <form
-            id="branch"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (dirty && !same && !date && !editing) commit(form);
-            }}
-          >
-            <h2>{t.details}</h2>
-            <BranchFields
-              owner={place.owner}
-              form={form}
-              change={change}
-              date={date}
-              setDate={setDate}
-              same={same}
-              disabled={frozen || editing}
-            />
-          </form>
           <section>
-            <h2>{t.ready}</h2>
-            <div className="line">
-              <span>{t.tenant}</span>
-              <strong>{place.name}</strong>
-              {place.owner && !editing && (
+            <h2>{t.branchSummary}</h2>
+            {place.branches.map((b) => (
+              <div className="line" key={b.id}>
+                <strong>{b.name}</strong>
+                <bdi>
+                  {b.opens || "—"} – {b.closes || "—"}
+                </bdi>
+                <span>
+                  {b.order_policy
+                    ? b.order_policy.enabled
+                      ? t.active
+                      : t.inactive
+                    : t.pending}
+                </span>
                 <button
-                  disabled={dirty || frozen}
+                  disabled={frozen}
                   onClick={() => {
-                    setEditing(true);
-                    setName(place.name);
-                    setMessage("");
+                    choose(b);
+                    showOverview(false);
                   }}
                 >
-                  {t.rename}
+                  {t.openBranch}
                 </button>
-              )}
-            </div>
-            {editing && (
-              <form
-                className="rename"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  commit({ tenant_name: name, version: place.version });
-                }}
-              >
-                <fieldset disabled={frozen}>
-                  <label>
-                    {t.renameHint}
-                    <input
-                      value={name}
-                      name="tenant"
-                      required
-                      maxLength={160}
-                      onChange={(e) => setName(e.target.value)}
-                    />
-                  </label>
-                  <p>{t.placeImpact}</p>
-                  <button className="primary">{t.saveName}</button>
-                  <button type="button" onClick={() => setEditing(false)}>
-                    {t.cancel}
-                  </button>
-                </fieldset>
-              </form>
-            )}
-            <div className="line">
-              {t.selected}
-              <strong>{title}</strong>
-            </div>
-            <div className="line">
-              {t.hours}
-              <bdi>
-                {form.opens || "—"} – {form.closes || "—"}
-              </bdi>
-            </div>
-            <div className="line">
-              {t.serviceRate}
-              <span>{form.order_policy?.service || t.pending}</span>
-            </div>
-            <div className="line">
-              {t.taxRate}
-              <span>{form.order_policy?.tax || t.pending}</span>
-            </div>
-            <div className="line">
-              {t.devices}
-              <span>{t.test}</span>
-            </div>
-            <div className="note">
-              {dirty && <b>{t.draft}</b>}
-              <p>{t.impact}</p>
-            </div>
+              </div>
+            ))}
           </section>
-        </div>
-      </main>
+        </main>
+      ) : (
+        <main>
+          <header>
+            <div>
+              <h1>{t.edit}</h1>
+              <p>
+                {place.name} / {title}
+              </p>
+            </div>
+            <button
+              className="primary"
+              form="branch"
+              disabled={frozen || !dirty || same || editing || !!date}
+            >
+              {busy ? t.saving : t.save}
+            </button>
+          </header>
+          {msg}
+          <div className="grid">
+            <form
+              id="branch"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (dirty && !same && !date && !editing) commit(form);
+              }}
+            >
+              <h2>{t.details}</h2>
+              <BranchFields
+                owner={place.owner}
+                form={form}
+                change={change}
+                date={date}
+                setDate={setDate}
+                same={same}
+                disabled={frozen || editing}
+              />
+            </form>
+            <section>
+              <h2>{t.ready}</h2>
+              <div className="line">
+                <span>{t.tenant}</span>
+                <strong>{place.name}</strong>
+                {place.owner && !editing && (
+                  <button
+                    disabled={dirty || frozen}
+                    onClick={() => {
+                      setEditing(true);
+                      setName(place.name);
+                      setMessage("");
+                    }}
+                  >
+                    {t.rename}
+                  </button>
+                )}
+              </div>
+              {editing && (
+                <form
+                  className="rename"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    commit({ tenant_name: name, version: place.version });
+                  }}
+                >
+                  <fieldset disabled={frozen}>
+                    <label>
+                      {t.renameHint}
+                      <input
+                        value={name}
+                        name="tenant"
+                        required
+                        maxLength={160}
+                        onChange={(e) => setName(e.target.value)}
+                      />
+                    </label>
+                    <p>{t.placeImpact}</p>
+                    <button className="primary">{t.saveName}</button>
+                    <button type="button" onClick={() => setEditing(false)}>
+                      {t.cancel}
+                    </button>
+                  </fieldset>
+                </form>
+              )}
+              <div className="line">
+                {t.selected}
+                <strong>{title}</strong>
+              </div>
+              <div className="line">
+                {t.hours}
+                <bdi>
+                  {form.opens || "—"} – {form.closes || "—"}
+                </bdi>
+              </div>
+              <div className="line">
+                {t.serviceRate}
+                <span>{form.order_policy?.service || t.pending}</span>
+              </div>
+              <div className="line">
+                {t.taxRate}
+                <span>{form.order_policy?.tax || t.pending}</span>
+              </div>
+              <div className="line">
+                {t.devices}
+                <span>{t.test}</span>
+              </div>
+              <div className="note">
+                {dirty && <b>{t.draft}</b>}
+                <p>{t.impact}</p>
+              </div>
+            </section>
+          </div>
+        </main>
+      )}
     </div>
   );
 }

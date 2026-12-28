@@ -51,7 +51,67 @@ function picture(line: WorkLine, url: string) {
   load();
   return frame;
 }
-export function watchPreparation(root: HTMLElement, branch: string) {
+export function watchPreparation(
+  root: HTMLElement,
+  branch: string,
+  workspace: HTMLElement,
+  working: HTMLElement,
+  serving: HTMLElement,
+) {
+  let canHandoff = false,
+    changedView = false;
+  function overview() {
+    return canHandoff && document.body.dataset.view === "orders";
+  }
+  function resetColumns() {
+    for (const column of [working, serving]) {
+      column.hidden = true;
+      column.replaceChildren();
+    }
+  }
+  function columns(tickets: WorkTicket[]) {
+    const pending: WorkTicket[] = [],
+      ready: WorkTicket[] = [];
+    for (const t of tickets) {
+      const open = t.lines.filter((l) => l.state !== "served");
+      if (!open.length) continue;
+      if (open.every((l) => l.state === "ready")) ready.push(t);
+      else pending.push(t);
+    }
+    function lane(column: HTMLElement, label: string, rows: WorkTicket[]) {
+      column.hidden = false;
+      column.replaceChildren(node("h3", label + " (" + rows.length + ")"));
+      for (const t of rows) {
+        const card = node("article");
+        card.append(
+          node(
+            "strong",
+            a.tableOrder + " " + t.table + " · " + t.id.slice(0, 8),
+          ),
+        );
+        for (const line of t.lines)
+          if (line.state !== "served")
+            card.append(
+              node(
+                "p",
+                line.quantity + " × " + line.name + " · " + stages[line.state],
+              ),
+            );
+        column.append(card);
+      }
+    }
+    lane(working, a.prepStarted, pending);
+    lane(serving, a.prepReady, ready);
+    working.append(button(a.prepRefresh, () => void sync()));
+  }
+  function onView() {
+    resetColumns();
+    clear();
+    message.textContent = a.prepLoading;
+    if (busy) changedView = true;
+    else void sync();
+  }
+  workspace.addEventListener("viewchange", onView);
   const base = "/api/v1/staff/" + branch + "/preparation/";
   const nav = node("nav"),
     message = node("p", a.prepLoading),
@@ -177,7 +237,11 @@ export function watchPreparation(root: HTMLElement, branch: string) {
         ...init,
         signal: AbortSignal.timeout(10000),
       });
-    if (command) root.inert = true;
+    // All reads can race a click, including manual refresh and polling.
+    const controls = Array.from(root.querySelectorAll("button")).filter(
+      (b) => !b.disabled,
+    );
+    for (const control of controls) control.disabled = true;
     try {
       let changed = false;
       if (!station) {
@@ -186,18 +250,22 @@ export function watchPreparation(root: HTMLElement, branch: string) {
         if (!response.ok) throw Error("stations");
         const { stations }: { stations: Station[] } = await response.json();
         if (stopped) return;
+        canHandoff = stations.includes("handoff");
         station = stations[0];
         root.hidden = !station;
         if (!station) return;
         nav.replaceChildren(
           ...stations.map((s) => {
             const b = button(titles[s], () => select(s));
+            b.disabled = true;
+            controls.push(b);
             b.setAttribute("aria-pressed", String(s === station));
             return b;
           }),
         );
       }
-      const path = station + "/";
+      const summary = !command && overview();
+      const path = (summary ? "handoff" : station) + "/";
       if (command) {
         const result = await request(path, {
           method: "POST",
@@ -219,6 +287,8 @@ export function watchPreparation(root: HTMLElement, branch: string) {
       if (stopped) return;
       if (response.status === 403) {
         clear();
+        resetColumns();
+        canHandoff = false;
         station = undefined;
         nav.replaceChildren();
         message.textContent = a.prepDenied;
@@ -227,6 +297,11 @@ export function watchPreparation(root: HTMLElement, branch: string) {
       if (!response.ok) throw Error("station");
       const { tickets }: { tickets: WorkTicket[] } = await response.json();
       if (stopped) return;
+      if (changedView) return;
+      if (summary) {
+        columns(tickets);
+        return;
+      }
       const next = JSON.stringify(tickets);
       if (rendered !== next) {
         const view = station;
@@ -242,21 +317,34 @@ export function watchPreparation(root: HTMLElement, branch: string) {
       if (!stopped) {
         root.hidden = false;
         clear();
+        resetColumns();
+        if (overview()) {
+          working.hidden = false;
+          working.append(
+            node("p", a.prepOffline),
+            button(a.prepRefresh, () => void sync()),
+          );
+        }
         message.textContent = a.prepOffline;
       }
     } finally {
       busy = false;
       if (!stopped) {
-        root.inert = false;
-        if (!root.hidden) timer = window.setTimeout(() => void sync(), 5000);
+        for (const control of controls) control.disabled = false;
+        if (changedView) {
+          changedView = false;
+          void sync();
+        } else if (!root.hidden)
+          timer = window.setTimeout(() => void sync(), 5000);
       }
     }
   }
   void sync();
   return () => {
+    workspace.removeEventListener("viewchange", onView);
+    resetColumns();
     stopped = true;
     clearTimeout(timer);
-    root.inert = false;
     root.hidden = true;
     root.replaceChildren();
   };

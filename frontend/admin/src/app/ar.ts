@@ -1,4 +1,12 @@
 export const ar = {
+  overview: "نظرة عامة",
+  active: "استقبال الطلبات مفعّل",
+  inactive: "الطلبات متوقفة",
+  review: "محتاج متابعة",
+  allBranches: "الفروع المتاحة",
+  configured: "سياسة الأسعار محددة",
+  branchSummary: "إعدادات الفروع",
+  openBranch: "إعداد الفرع",
   pricing: "أسعار الطلبات في الفرع",
   choosePolicy: "تحديد سياسة الأسعار",
   enable: "تفعيل استقبال الطلبات بعد الحفظ",

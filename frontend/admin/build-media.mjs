@@ -10,7 +10,19 @@ for (const name of ["latte", "cappuccino", "croissant", "cheesecake"]) {
     import.meta.url,
   );
   for (const width of [96, 160, 320, 480]) {
-    const buffer = await sharp(fileURLToPath(file))
+    const image = sharp(fileURLToPath(file));
+    if (target === "../menu") {
+      // Extend only the studio backdrop of the four square handoff photographs.
+      const edge = Math.round(width * 0.235);
+      image.extend({
+        left: edge,
+        right: edge,
+        top: 0,
+        bottom: 0,
+        extendWith: "copy",
+      });
+    }
+    const buffer = await image
       .resize({ width, height: width, fit: "inside", withoutEnlargement: true })
       .webp({ quality: 80 })
       .toBuffer();

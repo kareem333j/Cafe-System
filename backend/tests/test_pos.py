@@ -71,6 +71,7 @@ class PosTests(LiveServerTestCase):
                 page.get_by_role("button", name="الدقي", exact=False).click()
                 expect(page.locator("#confirmed")).to_contain_text("الدقي")
                 capture("confirmed")
+                page.locator("#show-devices").click()
                 page.locator("#sound-test").click()
                 expect(page.locator("#heard")).to_be_visible()
                 page.locator("#heard").click()
@@ -135,6 +136,7 @@ class PosTests(LiveServerTestCase):
                 with page.expect_response(lambda response: response.status == 503):
                     page.context.set_offline(False)
                 expect(page.locator("#devices")).to_be_hidden()
+                page.locator("#show-devices").click()
                 expect(page.locator("#devices")).to_be_visible()
                 expect(page.locator("#sound-state")).to_contain_text("لم")
                 expect(page.locator("#paper-state")).to_contain_text("لم")

@@ -1,4 +1,5 @@
 export const t = {
+  suggest: "تحب تضيف",
   choose: "اختار التفاصيل",
   size: "الحجم",
   count: "الكمية",

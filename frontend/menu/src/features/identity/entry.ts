@@ -20,6 +20,8 @@ export function account(
   root.append(panel);
   function reset() {
     root.classList.remove("menu");
+    panel.classList.remove("storefront");
+    delete panel.dataset.form;
     panel.replaceChildren();
   }
   function text(tag: string, label: string) {
@@ -48,6 +50,7 @@ export function account(
       "h1",
       mode === "login" ? a.signIn : mode === "register" ? a.create : a.verify,
     );
+    panel.dataset.form = mode;
     const f = document.createElement("form");
     panel.append(f);
     function input(
@@ -108,6 +111,7 @@ export function account(
       void request(command);
     };
     if (mode === "verify") action(a.again, () => form("register"));
+    if (mode === "register") action(a.login, () => form("login"));
     action(a.back, welcome);
   }
   async function request(command?: CustomerCommand, key = crypto.randomUUID()) {
@@ -154,11 +158,15 @@ export function account(
         case "empty": {
           root.classList.add("menu");
           root.dataset.mode = heading;
+          const reload = () => void request(),
+            logout = () => void request({ action: "logout" });
           if (data.state === "menu")
-            showMenu(panel, data, selection, lines, () => void request());
-          else text("h1", a.empty);
-          action(a.refresh, () => void request());
-          action(a.logout, () => void request({ action: "logout" }));
+            showMenu(panel, data, selection, lines, reload, logout);
+          else {
+            text("h1", a.empty);
+            action(a.refresh, reload);
+            action(a.logout, logout);
+          }
           return;
         }
         case "rescan":

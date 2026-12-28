@@ -54,8 +54,34 @@ function status(id: string, text: string, ok: boolean) {
   item.classList.toggle("ok", ok);
 }
 let stopOrders: (() => void) | undefined;
+const workspace = el("workspace");
+function switchView(id: string) {
+  document.body.dataset.view = id;
+  workspace.dispatchEvent(new Event("viewchange"));
+  for (const button of workspace.children)
+    button.setAttribute("aria-pressed", String(button.id === "show-" + id));
+  document.querySelector("h1")!.textContent =
+    id === "orders"
+      ? ar.live
+      : id === "prep"
+        ? ar.preparation
+        : id === "devices"
+          ? ar.equipment
+          : ar.shift;
+}
+for (const id of ["orders", "prep", "devices"])
+  el("show-" + id).onclick = () => switchView(id);
+new MutationObserver(() => {
+  if (el("preparation").hidden && document.body.dataset.view === "prep")
+    switchView("orders");
+}).observe(el("preparation"), {
+  attributes: true,
+  attributeFilter: ["hidden"],
+});
 function panel(id: string) {
   stopOrders?.();
+  workspace.hidden = id !== "ready";
+  switchView(id === "ready" ? "orders" : "");
   stopOrders = undefined;
   devices(id === "ready");
   if (id !== "recover") {
@@ -107,7 +133,13 @@ async function render(session: StaffSession, choose = false) {
     el("switch").hidden = session.branches.length < 2;
     panel("ready");
     const stopQueue = watchOrders(el("orders"), current.branch_id);
-    const stopPrep = watchPreparation(el("preparation"), current.branch_id);
+    const stopPrep = watchPreparation(
+      el("preparation"),
+      current.branch_id,
+      workspace,
+      el("working"),
+      el("serving"),
+    );
     stopOrders = () => {
       stopQueue();
       stopPrep();

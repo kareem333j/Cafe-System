@@ -1,6 +1,7 @@
 import { el, amount, image } from "./display.js";
 import { basket, type Line } from "../pricing/cart.js";
 import type { Selection, PublishedMenu } from "@cafe/contracts";
+import { a } from "../identity/ar.js";
 import { c } from "./ar.js";
 function normalize(s: string) {
   return s
@@ -15,6 +16,7 @@ export function showMenu(
   selection: Selection,
   lines: Line[],
   refresh: () => void,
+  logout: () => void,
 ) {
   const search = el("input");
   search.type = "search";
@@ -23,6 +25,50 @@ export function showMenu(
   const choices = el("nav"),
     list = el("section"),
     filters = el("section");
+  const top = el("header"),
+    title = el("h1", selection.tenant),
+    seat = el("button", selection.branch + " · " + selection.table?.number);
+  const profile = el("dialog"),
+    account = el("button", c.account),
+    close = el("button", c.close),
+    reload = el("button", a.refresh),
+    exit = el("button", a.logout);
+  profile.className = "cart";
+  profile.setAttribute("aria-label", c.account);
+  profile.append(
+    el("h2", selection.tenant),
+    el("p", seat.textContent + " · " + selection.table?.area),
+    close,
+    reload,
+    exit,
+  );
+  close.onclick = () => profile.close();
+  reload.onclick = refresh;
+  exit.onclick = logout;
+  account.onclick = seat.onclick = () => profile.showModal();
+  top.append(title, seat);
+  const tabs = el("nav"),
+    home = el("button", c.menu),
+    orders = el("button", c.orders);
+  tabs.className = "tabs";
+  home.setAttribute("aria-current", "page");
+  home.onclick = () => window.scrollTo(0, 0);
+  tabs.append(home, orders, account);
+  const tools = el("section"),
+    toggle = el("button", c.options),
+    heading = el("header"),
+    count = el("small");
+  tools.className = "tools";
+  filters.hidden = true;
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.onclick = () => {
+    filters.hidden = !filters.hidden;
+    toggle.setAttribute("aria-expanded", String(!filters.hidden));
+  };
+  tools.append(search, toggle);
+  heading.append(el("h2", c.picks), tools, count);
+  list.className = "products";
+  choices.className = "categories";
   filters.className = "options";
   function option(label: string) {
     const input = el("input");
@@ -44,6 +90,26 @@ export function showMenu(
     !!net?.saveData ||
     ["slow-2g", "2g", "3g"].includes(net?.effectiveType ?? "");
   const bag = basket(panel, data, selection, lines, refresh, () => low.checked);
+  orders.onclick = () => bag.open.click();
+  panel.classList.add("storefront");
+  panel.append(top, profile);
+  const featured = data.menu.items.find((item) => item.orderable);
+  if (featured) {
+    const hero = el("aside"),
+      cup = el("img"),
+      offer = el("section"),
+      cta = el("button", c.now);
+    cup.src = new URL("./cup.png", import.meta.url).href;
+    cup.alt = "";
+    cta.onclick = () => bag.configure(featured);
+    offer.append(
+      el("strong", c.greeting),
+      el("span", c.try + " " + featured.details.name),
+      cta,
+    );
+    hero.append(offer, cup);
+    panel.append(hero);
+  }
   let category = "";
   for (const group of [{ id: "", name: c.all }, ...data.menu.categories]) {
     const button = el("button", group.name);
@@ -69,9 +135,10 @@ export function showMenu(
       const row = el("article"),
         info = el("section");
       if (d.image) row.append(image(item, data.id, low.checked));
-      info.append(el("h3", d.name), el("small", c[d.state]));
-      if (d.description) info.append(el("p", d.description));
-      if (d.allergens) info.append(el("p", c.allergens + " · " + d.allergens));
+      const name = el("h3", d.name);
+      name.id = "product-" + item.id;
+      row.append(name);
+      if (!item.orderable) info.append(el("small", c[d.state]));
       info.append(
         el(
           "strong",
@@ -80,26 +147,43 @@ export function showMenu(
             : amount(d.price),
         ),
       );
-      if (d.extras.length) {
-        const extras = el("details");
-        extras.append(el("summary", c.extras));
+      if (item.orderable) {
+        const add = bag.choose(item);
+        add.setAttribute("aria-label", add.textContent!);
+        add.setAttribute("aria-describedby", name.id);
+        add.textContent = "+";
+        info.append(add);
+        row.onclick = (e) => {
+          if (e.target instanceof Element && !e.target.closest("button"))
+            bag.configure(item);
+        };
+      }
+      row.append(info);
+      if (
+        !item.orderable &&
+        (d.description || d.allergens || d.extras.length)
+      ) {
+        const more = el("details");
+        more.append(el("summary", c.details));
+        if (d.description) more.append(el("p", d.description));
+        if (d.allergens)
+          more.append(el("p", c.allergens + " · " + d.allergens));
         for (const o of d.extras)
-          extras.append(
+          more.append(
             el(
               "p",
               o.name + " · " + (o.available ? amount(o.price) : c.unavailable),
             ),
           );
-        info.append(extras);
+        row.append(more);
       }
-      if (item.orderable) info.append(bag.choose(item));
-      row.append(info);
       list.append(row);
     }
+    count.textContent = String(list.children.length) + " " + c.items;
     if (!list.children.length)
       list.append(el("p", data.menu.items.length ? c.noMatch : c.empty));
   }
   search.oninput = draw;
-  panel.append(el("h1", c.menu), search, choices, filters, list, bag.open);
+  panel.append(choices, heading, filters, list, bag.open, tabs);
   draw();
 }

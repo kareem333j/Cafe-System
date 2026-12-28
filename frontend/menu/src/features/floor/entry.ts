@@ -20,10 +20,13 @@ function header(data: Selection) {
   root.classList.remove("menu");
   root.replaceChildren();
   add("h2", data.tenant);
-  add("p", data.branch);
+  if (!data.table) add("p", data.branch);
 }
 function number(seat: Seat) {
-  add("div", t.table + " " + seat.number);
+  const tile = add("div", t.table + " ");
+  const value = document.createElement("strong");
+  value.textContent = String(seat.number);
+  tile.append(value);
   add("p", seat.area);
 }
 function select(data: Selection, seat: Seat) {
@@ -35,16 +38,27 @@ function select(data: Selection, seat: Seat) {
 function draw(data: Selection) {
   header(data);
   if (data.table) {
-    number(data.table);
+    number({ ...data.table, area: data.branch + " / " + data.table.area });
     account(root, data, () => void load());
     return;
   }
   add("h1", t.choose);
   add("p", data.available.length ? t.help : t.none);
-  for (const seat of data.available)
-    action(t.table + " " + seat.number + " · " + seat.area, () =>
-      select(data, seat),
+  const seats = add("section", "");
+  seats.className = "seats";
+  for (const seat of data.available) {
+    const button = document.createElement("button"),
+      area = document.createElement("small");
+    button.setAttribute(
+      "aria-label",
+      t.table + " " + seat.number + " · " + seat.area,
     );
+    button.textContent = String(seat.number);
+    area.textContent = seat.area + " · " + t.available;
+    button.append(area);
+    button.onclick = () => select(data, seat);
+    seats.append(button);
+  }
   action(t.refresh, () => void load());
 }
 async function load(command?: ScanCommand) {
