@@ -1,7 +1,8 @@
 export type Availability = "available" | "unavailable" | "sold_out" | "hidden";
 export type SizeChoice = { name: string; price: number };
 export type ExtraChoice = SizeChoice & {
-  group?: "sugar";
+  group?: "sugar" | "milk";
+  allergens?: string;
   limit: number;
   available: boolean;
 };

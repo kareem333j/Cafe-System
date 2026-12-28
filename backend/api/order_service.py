@@ -7,6 +7,7 @@ from django.utils import timezone
 
 from core.src.modules.catalog.domain.edition import fingerprint, unit_prices
 from core.src.modules.catalog.domain.menu import Conflict as MenuConflict
+from core.src.modules.catalog.domain.menu import options, selected_milk
 from core.src.modules.catalog.infrastructure.menu import Menu
 from core.src.modules.catalog.infrastructure.releases import published_snapshot
 from core.src.modules.floor.domain.plan import identifier
@@ -75,11 +76,15 @@ def confirm(
             or (note and not details["notes"])
         ):
             raise ValueError
+        milk = selected_milk(options(details["extras"], True), row["extras"])
         lines.append(
             dict(
                 **row,
                 note=note,
-                details=details,
+                details={**details, "allergens": milk["allergens"]}
+                if milk
+                else details,
+                **({"milk": milk["name"]} if milk else {}),
                 unit=price(row["id"], row["size"], row["extras"]),
             )
         )

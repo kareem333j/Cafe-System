@@ -30,6 +30,7 @@ function fields(item: MenuItem, category: string | undefined) {
       o.limit,
       o.available,
       o.group,
+      o.allergens,
     ]),
     description: d.description,
     allergens: d.allergens,
@@ -103,9 +104,10 @@ function Product({
         ))}
         {d.extras.map((o) => (
           <p key={o.name}>
-            {o.group === "sugar" ? m.sugar : m.extra} · {o.name} ·{" "}
-            {decimal(o.price)} {m.money} · {m.limit} {o.limit} ·{" "}
+            {o.group ? m[o.group] : m.extra} · {o.name} · {decimal(o.price)}{" "}
+            {m.money} · {m.limit} {o.limit} ·{" "}
             {o.available ? m.available : m.unavailable}
+            {o.allergens && " · " + m.milkStatement + " · " + o.allergens}
           </p>
         ))}
         {d.allergens && (

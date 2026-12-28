@@ -80,4 +80,9 @@ export type {
   WorkCommand,
 } from "./preparation/work.js";
 
-export { estimateUnit, selectSugar } from "./pricing/cart.js";
+export {
+  estimateUnit,
+  selectSugar,
+  choiceAllergens,
+  selectMilk,
+} from "./pricing/cart.js";

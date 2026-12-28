@@ -418,11 +418,13 @@ function Workspace({
                       </strong>
                       {d.extras.map((o) => (
                         <p key={o.name}>
-                          {o.group === "sugar" ? m.sugar + " · " : ""}
+                          {o.group ? m[o.group] + " · " : ""}
                           {o.name} ·{" "}
                           {o.available
                             ? decimal(o.price) + " " + m.money
                             : m.unavailable}
+                          {o.allergens &&
+                            " · " + m.milkStatement + " · " + o.allergens}
                         </p>
                       ))}
                     </div>

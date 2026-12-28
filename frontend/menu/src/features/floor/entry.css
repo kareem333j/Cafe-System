@@ -1089,3 +1089,10 @@ main:not(.menu) .account[data-form="register"] > button:first-of-type {
   white-space: normal;
   flex-shrink: 0;
 }
+
+.detail .milk label {
+  flex-direction: column;
+  overflow-wrap: anywhere;
+  text-align: center;
+  gap: 0;
+}

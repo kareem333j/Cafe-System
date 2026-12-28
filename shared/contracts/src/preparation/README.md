@@ -15,3 +15,5 @@ POST to the station URL with a WorkCommand, CSRF header and UUID Idempotency-Key
 The handoff action delivers all units of one line. Serving a ready line while other lines are unfinished yields partially_served. Once every line is ready or served the order is ready, then served when all lines are delivered. Neither transition charges a customer or closes a visit.
 
 For private images, append {order}/{index}/image/ to the authorized station URL. Only the 160-pixel WebP derivative is available.
+
+When `milk` is present, the matching extra replaces the original milk. Display the frozen `allergens` statement on the line even if the live menu changes.

@@ -212,6 +212,14 @@ class ManagementBrowser(LiveServerTestCase):
                 )
                 click("＋ إضافة حجم")
                 click("تفعيل اختيارات السكر")
+                click("إضافة بديل حليب")
+                for key, value in [
+                    ("baseAllergens", "الحليب واللوز"),
+                    ("milkName", "حليب شوفان"),
+                    ("milkPrice", "15"),
+                    ("milkAllergens", "الشوفان واللوز"),
+                ]:
+                    page.locator(f"[name={key}]").fill(value)
                 click("＋ إضافة اختيار")
                 for field, value in [
                     ("size", "كبير"),
@@ -230,6 +238,10 @@ class ManagementBrowser(LiveServerTestCase):
                 page.get_by_role("dialog").get_by_text("سكر واحدة", exact=True).click()
                 page.get_by_role("dialog").get_by_role("checkbox").check()
                 expect(page.get_by_role("dialog")).to_contain_text("85.00")
+                preview = page.get_by_role("dialog")
+                preview.get_by_text("حليب شوفان").click()
+                expect(preview).to_contain_text("100.00")
+                expect(preview).to_contain_text("الشوفان واللوز")
                 page.keyboard.press("Escape")
                 click("إدارة المنيو")
                 click("مراجعة ونشر")
@@ -278,6 +290,12 @@ class ManagementBrowser(LiveServerTestCase):
                         1
                     )
                     dialog.get_by_role("button", name="+ شوت").click()
+                    expect(dialog.locator("strong")).to_contain_text("85.00")
+                    dialog.get_by_text("حليب شوفان").click()
+                    expect(dialog.locator("strong")).to_contain_text("100.00")
+                    expect(dialog).to_contain_text("الشوفان واللوز")
+                    dialog.get_by_text("الحليب الأصلي").click()
+                    expect(dialog).to_contain_text("الحليب واللوز")
                     expect(dialog.locator("strong")).to_contain_text("85.00")
                     tap("أضف للسلة")
                 customer.route(
@@ -352,6 +370,12 @@ class ManagementBrowser(LiveServerTestCase):
                 tap("وافق على السعر الجديد")
                 expect(dialog).to_contain_text("مجموع الأصناف · 90.00")
                 expect(dialog.locator(".bill")).to_contain_text("93.56")
+                tap("تعديل")
+                dialog.get_by_text("حليب شوفان").click()
+                tap("حفظ التعديل")
+                expect(dialog).to_contain_text("مجموع الأصناف · 105.00")
+                expect(dialog).to_contain_text("الشوفان واللوز")
+                expect(dialog.locator(".bill")).to_contain_text("109.15")
                 customer.route("**/customer/orders/", drop_response, times=1)
                 with patch("api.order_service.serving", return_value=True):
                     tap("تأكيد وإرسال الطلب")
@@ -366,7 +390,7 @@ class ManagementBrowser(LiveServerTestCase):
                 terminal.keyboard.press("Enter")
                 terminal.locator("#branches button").first.click()
                 expect(terminal.locator("#orders article")).to_have_count(1)
-                expect(terminal.locator("#orders article")).to_contain_text("93.56")
+                expect(terminal.locator("#orders article")).to_contain_text("109.15")
                 terminal.get_by_text("قبول الطلب", exact=True).click()
                 expect(terminal.locator("#orders article")).to_have_count(0)
                 tap("تحديث حالة الطلب")
@@ -380,8 +404,11 @@ class ManagementBrowser(LiveServerTestCase):
                 prep = terminal.locator("#preparation")
                 prep.get_by_text("تحديث التذاكر").click()
                 expect(prep.locator("article")).to_have_count(1)
-                expect(prep).not_to_contain_text("93.56")
+                expect(prep).not_to_contain_text("109.15")
                 expect(prep).to_contain_text("شوت")
+                expect(prep).to_contain_text("بديل الحليب · حليب شوفان")
+                expect(prep).to_contain_text("الشوفان واللوز")
+                expect(prep).not_to_contain_text("الحليب واللوز")
                 expect(prep).to_contain_text("سكر واحدة")
                 expect(prep).not_to_contain_text("من غير سكر")
                 expect(prep).to_contain_text("تلج خفيف")

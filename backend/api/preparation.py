@@ -40,6 +40,7 @@ def board(book: Records, station: str) -> JsonResponse:
                     size=line["size"],
                     quantity=line["quantity"],
                     extras=line["extras"],
+                    **({"milk": line["milk"]} if "milk" in line else {}),
                     note=line["note"],
                     image="private" if ":" in ref else ref,
                 )

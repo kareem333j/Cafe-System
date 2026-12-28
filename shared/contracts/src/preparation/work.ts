@@ -8,6 +8,7 @@ export type WorkLine = {
   name: string;
   size: string;
   quantity: number;
+  milk?: string;
   extras: Record<string, number>;
   note: string;
   allergens: string;

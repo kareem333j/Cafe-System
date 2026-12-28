@@ -1,4 +1,6 @@
 export const t = {
+  milk: "بديل الحليب",
+  originalMilk: "الحليب الأصلي",
   sugar: "السكر · اختار واحدة مجانًا",
   sugarPrompt: "اختار السكر",
   duplicate: "نسخة بتخصيص مختلف",

@@ -1,6 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { estimateUnit } from "../../shared/contracts/dist/index.js";
+import {
+  estimateUnit,
+  choiceAllergens,
+  selectMilk,
+} from "../../shared/contracts/dist/index.js";
 const item = {
   id: "branch-item",
   orderable: true,
@@ -73,4 +77,35 @@ test("required sugar is exclusive and free for a configured item", () => {
     estimateUnit(configured, { ...row, extras: { one: 1, shot: 1 } }),
     7000,
   );
+});
+
+test("milk swaps replace one choice and preserve other customizations", () => {
+  const oat = {
+    name: "oat",
+    group: "milk",
+    limit: 1,
+    available: true,
+    price: 1500,
+    allergens: "Oat and almonds",
+  };
+  const extras = [
+    ...item.details.extras.slice(0, 2),
+    oat,
+    { ...oat, name: "soy", allergens: "Soy and almonds", price: 0 },
+  ];
+  const details = { ...item.details, extras, allergens: "Milk and almonds" };
+  const quote = (options) =>
+    estimateUnit({ ...item, details }, { ...row, extras: options });
+  const first = selectMilk({ shot: 1, cinnamon: 1 }, extras, "oat");
+  assert.equal(quote(first), 8500);
+  assert.equal(choiceAllergens(details, first), "Oat and almonds");
+  assert.equal(quote({ ...first, soy: 1 }), undefined);
+  assert.equal(quote({ ...first, oat: 2 }), undefined);
+  const next = selectMilk(first, extras, "soy");
+  assert.deepEqual(next, { shot: 1, cinnamon: 1, soy: 1 });
+  assert.equal(quote(next), 7000);
+  assert.equal(choiceAllergens(details, next), "Soy and almonds");
+  const base = selectMilk(next, extras, "");
+  assert.equal(choiceAllergens(details, base), details.allergens);
+  assert.equal(quote(base), 7000);
 });

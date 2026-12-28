@@ -62,11 +62,12 @@ def options(value: object, extra: bool) -> list[dict[str, object]]:
         )
         if extra and isinstance(row, dict) and "group" in row:
             required.add("group")
-            if (
-                row["group"] != "sugar"
-                or row.get("price") != 0
-                or row.get("limit") != 1
-            ):
+            if row.get("limit") != 1:
+                raise ValueError
+            if row["group"] == "milk":
+                required.add("allergens")
+                row = {**row, "allergens": text(row.get("allergens"), 250)}
+            elif row["group"] != "sugar" or row.get("price") != 0:
                 raise ValueError
         if not isinstance(row, dict) or set(row) != required:
             raise ValueError
@@ -100,14 +101,16 @@ def product(data: object) -> dict[str, object]:
         key, mode = text(data["image"]).split(":")
         if str(identifier(key)) != key or mode not in ("full", "cut"):
             raise ValueError
+    extras = options(data["extras"], True)
+    milk = any(o.get("group") == "milk" for o in extras)
     return {
         **data,
         "name": text(data["name"]),
         "description": text(data["description"], 500, True),
-        "allergens": text(data["allergens"], 250, True),
+        "allergens": text(data["allergens"], 250, not milk),
         "price": money(data["price"]),
         "sizes": options(data["sizes"], False),
-        "extras": options(data["extras"], True),
+        "extras": extras,
     }
 
 
@@ -131,6 +134,7 @@ def estimate(details: dict[str, object], size: object, extras: object) -> int:
     }
     if sugar and len(sugar.intersection(extras)) != 1:
         raise ValueError
+    selected_milk(list(variants.values()), extras)
     for name, count in extras.items():
         option = variants.get(name)
         if (
@@ -142,3 +146,12 @@ def estimate(details: dict[str, object], size: object, extras: object) -> int:
             raise ValueError
         price += count * money(option["price"])
     return price
+
+
+def selected_milk(
+    choices: list[dict[str, object]], extras: dict[str, int]
+) -> dict[str, object] | None:
+    selected = [o for o in choices if o.get("group") == "milk" and o["name"] in extras]
+    if len(selected) > 1:
+        raise ValueError
+    return selected[0] if selected else None

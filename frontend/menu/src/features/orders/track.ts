@@ -1,5 +1,7 @@
 import type { Bill, OrderResult, Ticket, Submission } from "@cafe/contracts";
 import { amount, el } from "../catalog/display.js";
+import { c } from "../catalog/ar.js";
+import { t } from "../pricing/ar.js";
 import { o } from "./ar.js";
 const storage = "cafe.order.attempt";
 function action(label: string, click: () => void) {
@@ -75,7 +77,10 @@ function track(root: HTMLElement, key: string, initial?: Ticket) {
             l.quantity + " × " + l.details.name,
             l.size,
             order.stages?.[i] ? o.stage[order.stages[i]] : "",
-            ...Object.entries(l.extras).map(([name, n]) => n + " × " + name),
+            ...Object.entries(l.extras).map(([name, n]) =>
+              name === l.milk ? t.milk + " · " + name : n + " × " + name,
+            ),
+            l.details.allergens && c.allergens + " · " + l.details.allergens,
           ]
             .filter(Boolean)
             .join(" · "),

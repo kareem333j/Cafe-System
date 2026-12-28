@@ -1,4 +1,9 @@
-import { estimateUnit as unit, selectSugar } from "@cafe/contracts";
+import {
+  estimateUnit as unit,
+  selectMilk,
+  choiceAllergens,
+  selectSugar,
+} from "@cafe/contracts";
 import type {
   CartRequest,
   CartResult,
@@ -8,7 +13,7 @@ import type {
   Selection,
 } from "@cafe/contracts";
 import { c } from "../catalog/ar.js";
-import { el, image, amount } from "../catalog/display.js";
+import { el, image, decimal, amount } from "../catalog/display.js";
 import { billView, submit } from "../orders/track.js";
 import { o } from "../orders/ar.js";
 import { t } from "./ar.js";
@@ -99,13 +104,15 @@ export function basket(
     const back = () => (prior || fromCart ? review() : dialog.close());
     dialog.append(button(t.back, back));
     if (d.description) dialog.append(el("p", d.description));
-    if (d.allergens) dialog.append(el("p", c.allergens + " · " + d.allergens));
+    const declaration = el("p");
+    declaration.setAttribute("aria-live", "polite");
     if (d.image) dialog.append(image(item, data.id, low(), true));
     const row: CartRow = prior
       ? structuredClone(prior.row)
       : { id: item.id, size: d.sizes[0]?.name ?? "", extras: {}, quantity: 1 };
     if (single || duplicate) row.quantity = 1;
     const sugar = d.extras.filter((o) => o.group === "sugar"),
+      milk = d.extras.filter((o) => o.group === "milk"),
       optional = d.extras.filter((o) => !o.group);
     const status = el("p");
     status.role = "alert";
@@ -140,6 +147,8 @@ export function basket(
       else dialog.close();
     });
     function update() {
+      declaration.textContent =
+        c.allergens + " · " + choiceAllergens(d, row.extras);
       const price = unit(item, row);
       sum.textContent =
         price === undefined
@@ -233,6 +242,37 @@ export function basket(
       }
       dialog.append(group);
     }
+    if (milk.length) {
+      const group = el("fieldset");
+      group.className = "sugar milk";
+      group.append(el("legend", t.milk));
+      for (const o of [{ name: "", price: 0, available: true }, ...milk]) {
+        const label = el("label", o.name || t.originalMilk);
+        if (!o.available) label.append(el("span", t.unavailable));
+        else if (o.price) {
+          const surcharge = el("span");
+          const number = el("bdi", "+" + decimal(o.price));
+          number.dir = "ltr";
+          surcharge.append(number, " " + c.money);
+          label.append(surcharge);
+        }
+        const radio = el("input");
+        radio.type = "radio";
+        radio.name = "milk";
+        radio.disabled = !o.available;
+        radio.checked = o.name
+          ? Object.hasOwn(row.extras, o.name)
+          : !milk.some((v) => Object.hasOwn(row.extras, v.name));
+        radio.onchange = () => {
+          row.extras = selectMilk(row.extras, milk, o.name);
+          update();
+        };
+        label.prepend(radio);
+        group.append(label);
+      }
+      dialog.append(group);
+    }
+    if (d.allergens) dialog.append(declaration);
     if (optional.length) dialog.append(el("h3", t.options));
     for (const o of optional) {
       if (!o.available) {
@@ -345,6 +385,18 @@ export function basket(
         ),
         price,
       );
+      if (
+        item &&
+        l.edition === data.id &&
+        item.details.allergens &&
+        unit(item, r) !== undefined
+      )
+        block.append(
+          el(
+            "p",
+            c.allergens + " · " + choiceAllergens(item.details, r.extras),
+          ),
+        );
       if (l.note) {
         const note = el("p", t.note + " · " + l.note);
         note.className = "line-note";

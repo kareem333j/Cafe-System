@@ -13,6 +13,7 @@ export const ar = {
   prepWait: "بانتظار",
   prepComplete: "كل الأصناف جاهزة",
   prepNote: "ملاحظة التحضير",
+  milk: "بديل الحليب",
   prepAllergens: "مسببات الحساسية",
   prepStart: "بدء التحضير",
   prepFinish: "إنهاء التحضير",

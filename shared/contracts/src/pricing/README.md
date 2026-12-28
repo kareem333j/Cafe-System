@@ -10,3 +10,5 @@ A priced response includes the current version, EGP currency, line totals in req
 - 409 changed requires a menu refresh and review of affected lines. Occupied requires a fresh table selection.
 - 422 rejects malformed choices or quantities without a partial total.
 - Retry a failed review using the same selection and lines. Do not cache responses.
+
+Omit milk options to retain the original recipe. At most one available milk option may appear in the extras map with count one. Its delta applies per unit. Sugar and ordinary extras are independent.

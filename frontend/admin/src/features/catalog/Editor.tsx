@@ -77,6 +77,16 @@ export function Editor({
   function submit() {
     if (reviewing) return;
     if (
+      extras.some((o) => o.group === "milk") &&
+      (!details.allergens.trim() ||
+        extras.some((o) => o.group === "milk" && !o.allergens?.trim()) ||
+        new Set(extras.map((o) => o.name.trim().toLowerCase())).size !==
+          extras.length)
+    ) {
+      fail(m.milkError);
+      return;
+    }
+    if (
       sugar.length &&
       (!sugar.some((o) => o.available) ||
         new Set(extras.map((o) => o.name.trim().toLowerCase())).size !==
@@ -217,6 +227,8 @@ export function Editor({
               {m.allergens}
               <input
                 maxLength={250}
+                name="baseAllergens"
+                required={extras.some((o) => o.group === "milk")}
                 value={details.allergens}
                 onChange={(e) => patch({ allergens: e.target.value })}
               />
@@ -406,12 +418,93 @@ export function Editor({
                   </button>
                   <button
                     type="button"
-                    onClick={() => modify(extras.filter((o) => !o.group))}
+                    onClick={() =>
+                      modify(extras.filter((o) => o.group !== "sugar"))
+                    }
                   >
                     {m.disableSugar}
                   </button>
                 </>
               )}
+            </div>
+            <div className="sugar-editor">
+              <h3>{m.milk}</h3>
+              <p>{m.milkHelp}</p>
+
+              {extras.map((o, i) => {
+                if (o.group !== "milk") return null;
+                const update = (p: Partial<typeof o>) =>
+                  modify(extras.map((v, j) => (i === j ? { ...v, ...p } : v)));
+                return (
+                  <div className="choices" key={i}>
+                    <label>
+                      {m.milk}
+                      <input
+                        name="milkName"
+                        required
+                        maxLength={70}
+                        value={o.name}
+                        onChange={(e) => update({ name: e.target.value })}
+                      />
+                    </label>
+                    <label>
+                      {m.milkPrice}
+                      <input
+                        name="milkPrice"
+                        inputMode="decimal"
+                        required
+                        value={o.price}
+                        onChange={(e) => update({ price: e.target.value })}
+                      />
+                    </label>
+                    <label>
+                      {m.milkStatement}
+                      <input
+                        name="milkAllergens"
+                        required
+                        maxLength={250}
+                        value={o.allergens ?? ""}
+                        onChange={(e) => update({ allergens: e.target.value })}
+                      />
+                    </label>
+                    <label className="tick">
+                      <input
+                        type="checkbox"
+                        checked={o.available}
+                        onChange={(e) =>
+                          update({ available: e.target.checked })
+                        }
+                      />
+                      {m.available}
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => modify(extras.filter((_, j) => i !== j))}
+                    >
+                      {m.remove}
+                    </button>
+                  </div>
+                );
+              })}
+              <button
+                type="button"
+                disabled={extras.length >= 60}
+                onClick={() =>
+                  modify([
+                    ...extras,
+                    {
+                      name: "",
+                      group: "milk",
+                      price: "",
+                      limit: 1,
+                      available: true,
+                      allergens: "",
+                    },
+                  ])
+                }
+              >
+                {m.addMilk}
+              </button>
             </div>
             <h3>{m.extras}</h3>
             {extras.map((o, i) => {

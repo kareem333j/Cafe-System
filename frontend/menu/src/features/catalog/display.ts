@@ -1,11 +1,8 @@
 import type { MenuItem } from "@cafe/contracts";
 import { c } from "./ar.js";
-export const amount = (v: number) =>
-  String(BigInt(v) / 100n) +
-  "." +
-  String(BigInt(v) % 100n).padStart(2, "0") +
-  " " +
-  c.money;
+export const decimal = (v: number) =>
+  String(BigInt(v) / 100n) + "." + String(BigInt(v) % 100n).padStart(2, "0");
+export const amount = (v: number) => decimal(v) + " " + c.money;
 export function el<K extends keyof HTMLElementTagNameMap>(tag: K, label = "") {
   const element = document.createElement(tag);
   element.textContent = label;

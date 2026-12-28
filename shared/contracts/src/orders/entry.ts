@@ -20,7 +20,12 @@ export type Ticket = {
     | "served";
   stages?: import("../preparation/work.js").Stage[];
   version: number;
-  lines: (CartRow & { note: string; unit: number; details: ItemDetails })[];
+  lines: (CartRow & {
+    milk?: string;
+    note: string;
+    unit: number;
+    details: ItemDetails;
+  })[];
   total: number;
   currency: "EGP";
   bill: Bill;

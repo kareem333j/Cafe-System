@@ -8,6 +8,7 @@ POST accepts one JSON command with CSRF and a UUID Idempotency-Key header. Repea
 - state changes visibility and availability by product id and version.
 - copy targets the receiving branch and requires source branch, source product id, source version and changes. Use an empty object for an exact copy. Arrays replace entire option lists.
 - quote returns price and currency for one item. Prices are integer EGP piastres. A selected size replaces the base price. Use an empty size string only for products without sizes. Extras map option names to positive counts within local limits. A quote creates no order.
+- A milk substitution uses `group: "milk"`, limit one, and a nonnegative per-unit surcharge in piastres. The product and every substitution require their own complete `allergens` statement (1 to 250 printable characters). Include unchanged allergens. Existing ungrouped extras are never inferred to be substitutions.
 - A product may opt into a required sugar choice by setting `group: "sugar"` on its sugar extras. Each must have zero price and limit one. At least one must be available. Submit exactly one available name at count one in the extras map. Ungrouped extras remain optional. Names must be unique across the entire item. Existing products without the group are unchanged.
 
 Errors use 400 for invalid data, 403 for denied access, 404 for a missing resource and 409 for conflicting versions, retries or availability.

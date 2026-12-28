@@ -183,7 +183,12 @@ export function watchPreparation(
         node("p", titles[l.station] + " · " + stages[l.state]),
       );
       for (const [name, n] of Object.entries(l.extras))
-        info.append(node("p", "+ " + n + " × " + name));
+        info.append(
+          node(
+            "p",
+            name === l.milk ? a.milk + " · " + name : "+ " + n + " × " + name,
+          ),
+        );
       if (l.note) info.append(node("strong", a.prepNote + " · " + l.note));
       if (l.allergens)
         info.append(node("strong", a.prepAllergens + " · " + l.allergens));

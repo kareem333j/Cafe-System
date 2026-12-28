@@ -1,5 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { estimateUnit, selectSugar, type MenuItem } from "@cafe/contracts";
+import {
+  estimateUnit,
+  selectMilk,
+  choiceAllergens,
+  selectSugar,
+  type MenuItem,
+} from "@cafe/contracts";
 import { Picture, decimal } from "./fields.js";
 import { m } from "./ar.js";
 
@@ -57,6 +63,7 @@ function Choices({
   const [size, select] = useState(d.sizes[0]?.name ?? "");
   const [extras, setExtras] = useState<Record<string, number>>({});
   const sugar = d.extras.filter((o) => o.group === "sugar"),
+    milk = d.extras.filter((o) => o.group === "milk"),
     optional = d.extras.filter((o) => !o.group);
   const price = estimateUnit(item, { id: item.id, size, extras, quantity: 1 });
   function change(name: string, n: number) {
@@ -74,7 +81,7 @@ function Choices({
           </button>
         </header>
         {d.description && <p>{d.description}</p>}
-        {d.allergens && (
+        {!milk.length && d.allergens && (
           <p>
             {m.allergens} · {d.allergens}
           </p>
@@ -114,6 +121,37 @@ function Choices({
                 {!o.available && " · " + m.unavailable}
               </label>
             ))}
+          </fieldset>
+        )}
+        {!!milk.length && (
+          <fieldset className="preview-sizes">
+            <legend>{m.milk}</legend>
+            {[{ name: "", price: 0, available: true }, ...milk].map((o) => (
+              <label key={o.name}>
+                <input
+                  type="radio"
+                  name="previewMilk"
+                  disabled={!o.available}
+                  checked={
+                    o.name
+                      ? Object.hasOwn(extras, o.name)
+                      : !milk.some((v) => Object.hasOwn(extras, v.name))
+                  }
+                  onChange={() => setExtras(selectMilk(extras, milk, o.name))}
+                />
+                {o.name || m.originalMilk}
+                {!o.available ? (
+                  <span>{m.unavailable}</span>
+                ) : o.price ? (
+                  <span>
+                    <bdi dir="ltr">+{decimal(o.price)}</bdi> {m.money}
+                  </span>
+                ) : null}
+              </label>
+            ))}
+            <p aria-live="polite">
+              {m.allergens} · {choiceAllergens(d, extras)}
+            </p>
           </fieldset>
         )}
         {!!optional.length && (
