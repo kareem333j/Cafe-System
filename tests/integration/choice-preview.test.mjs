@@ -109,3 +109,21 @@ test("milk swaps replace one choice and preserve other customizations", () => {
   assert.equal(choiceAllergens(details, base), details.allergens);
   assert.equal(quote(base), 7000);
 });
+
+test("per-cup allowance follows branch priority independent of tap order", () => {
+  const group = {
+    name: "Flavours",
+    minimum: 1,
+    maximum: 2,
+    free: 1,
+    members: ["oat", "shot"],
+  };
+  const grouped = { ...item, details: { ...item.details, groups: [group] } };
+  const price = (extras) => estimateUnit(grouped, { ...row, extras });
+  assert.equal(price({}), undefined);
+  assert.equal(price({ shot: 1 }), 6000);
+  assert.equal(price({ shot: 2 }), 7000);
+  assert.equal(price({ shot: 1, oat: 1 }), 7000);
+  assert.equal(price({ oat: 1, shot: 1 }), 7000);
+  assert.equal(price({ oat: 1, shot: 2 }), undefined);
+});

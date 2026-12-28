@@ -12,3 +12,5 @@ A priced response includes the current version, EGP currency, line totals in req
 - Retry a failed review using the same selection and lines. Do not cache responses.
 
 Omit milk options to retain the original recipe. At most one available milk option may appear in the extras map with count one. Its delta applies per unit. Sugar and ordinary extras are independent.
+
+Each group counts selected units per cup, including repeats. Both bounds are inclusive. Walk members in the published priority order, waiving up to the group's free count across selected units, including zero-price units. Charge the member price for each remaining unit. Tap order and JSON key order have no effect. Multiply the resulting unit price by cup quantity. Clients submit only the existing extras map. Unassigned extras keep their ordinary prices.

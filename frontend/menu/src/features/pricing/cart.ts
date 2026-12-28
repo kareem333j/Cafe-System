@@ -1,5 +1,6 @@
 import {
   estimateUnit as unit,
+  groupUsage,
   selectMilk,
   choiceAllergens,
   selectSugar,
@@ -113,7 +114,9 @@ export function basket(
     if (single || duplicate) row.quantity = 1;
     const sugar = d.extras.filter((o) => o.group === "sugar"),
       milk = d.extras.filter((o) => o.group === "milk"),
-      optional = d.extras.filter((o) => !o.group);
+      optional = d.extras.filter(
+        (o) => !o.group && !d.groups?.some((g) => g.members.includes(o.name)),
+      );
     const status = el("p");
     status.role = "alert";
     const sum = el("strong");
@@ -146,7 +149,9 @@ export function basket(
       if (prior || fromCart) review();
       else dialog.close();
     });
+    const refreshGroups: Array<() => string> = [];
     function update() {
+      const missing = refreshGroups.map((refresh) => refresh()).find(Boolean);
       declaration.textContent =
         c.allergens + " · " + choiceAllergens(d, row.extras);
       const price = unit(item, row);
@@ -155,7 +160,7 @@ export function basket(
           ? sugar.length &&
             !sugar.some((o) => Object.hasOwn(row.extras, o.name))
             ? t.sugarPrompt
-            : t.invalid
+            : missing || t.invalid
           : amount(price * row.quantity);
       save.disabled =
         price === undefined || note.getAttribute("aria-invalid") === "true";
@@ -196,6 +201,7 @@ export function basket(
       max: number,
       value: number,
       set: (n: number) => void,
+      parent: HTMLElement = dialog,
     ) {
       const controls = el("section");
       controls.className = "step";
@@ -216,7 +222,8 @@ export function basket(
       }
       change(0);
       controls.append(el("span", label), minus, output, plus);
-      dialog.append(controls);
+      parent.append(controls);
+      return { plus, minus };
     }
     if (sugar.length) {
       const group = el("fieldset");
@@ -273,6 +280,91 @@ export function basket(
       dialog.append(group);
     }
     if (d.allergens) dialog.append(declaration);
+    for (const group of d.groups ?? []) {
+      const panel = el("section");
+      panel.className = "extra-pool";
+      const summary = el("p");
+      summary.setAttribute("aria-live", "polite");
+      panel.append(
+        el("h3", group.name),
+        el(
+          "p",
+          t.groupRange +
+            " " +
+            group.minimum +
+            " " +
+            t.upTo +
+            " " +
+            group.maximum +
+            " · " +
+            t.freeCount +
+            " " +
+            group.free,
+        ),
+      );
+      if (group.free) panel.append(el("small", t.priority));
+      panel.append(summary);
+      const controls = groupUsage(group, d.extras, row.extras).rows.map(
+        ({ choice, quantity }) => {
+          if (!choice.available) {
+            panel.append(el("p", choice.name + " · " + t.unavailable));
+            return;
+          }
+          const rate = choice.price ? amount(choice.price) : t.free;
+          const { plus } = step(
+            choice.name,
+            0,
+            choice.limit,
+            quantity,
+            (n) => {
+              if (n) row.extras = { ...row.extras, [choice.name]: n };
+              else delete row.extras[choice.name];
+            },
+            panel,
+          );
+          const cost = el("small");
+          panel.append(cost);
+          return { plus, cost, rate };
+        },
+      );
+      refreshGroups.push(() => {
+        const { rows, count, remaining } = groupUsage(
+          group,
+          d.extras,
+          row.extras,
+        );
+        summary.textContent =
+          t.selectedUnits +
+          " " +
+          count +
+          " / " +
+          group.maximum +
+          " · " +
+          t.remainingFree +
+          " " +
+          remaining;
+        rows.forEach(({ quantity, free, choice, charge }, i) => {
+          const control = controls[i];
+          if (!control) return;
+          control.plus.disabled =
+            count >= group.maximum || quantity >= choice.limit;
+          control.cost.textContent =
+            (group.free ? t.afterFree + " · " : "") +
+            control.rate +
+            (quantity
+              ? free === quantity
+                ? " · " + t.free
+                : (free ? " · " + free + " " + t.free : "") +
+                  " · " +
+                  t.extraTotal +
+                  " " +
+                  amount(charge)
+              : "");
+        });
+        return count < group.minimum ? t.missingGroup + " " + group.name : "";
+      });
+      dialog.append(panel);
+    }
     if (optional.length) dialog.append(el("h3", t.options));
     for (const o of optional) {
       if (!o.available) {

@@ -416,6 +416,13 @@ function Workspace({
                           : decimal(d.price)}{" "}
                         {m.money}
                       </strong>
+                      {d.groups?.map((g) => (
+                        <p key={g.name}>
+                          {g.name} · {m.groupRange} {g.minimum} {m.upTo}{" "}
+                          {g.maximum} · {m.freeCount} {g.free} · {m.priority} ·{" "}
+                          {g.members.join("، ")}
+                        </p>
+                      ))}
                       {d.extras.map((o) => (
                         <p key={o.name}>
                           {o.group ? m[o.group] + " · " : ""}

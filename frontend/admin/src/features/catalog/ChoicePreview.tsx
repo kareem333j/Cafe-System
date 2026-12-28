@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   estimateUnit,
+  groupUsage,
   selectMilk,
   choiceAllergens,
   selectSugar,
@@ -64,7 +65,14 @@ function Choices({
   const [extras, setExtras] = useState<Record<string, number>>({});
   const sugar = d.extras.filter((o) => o.group === "sugar"),
     milk = d.extras.filter((o) => o.group === "milk"),
-    optional = d.extras.filter((o) => !o.group);
+    optional = d.extras.filter(
+      (o) => !o.group && !d.groups?.some((g) => g.members.includes(o.name)),
+    );
+  const groups = (d.groups ?? []).map((group) => ({
+    group,
+    ...groupUsage(group, d.extras, extras),
+  }));
+  const missing = groups.find((s) => s.count < s.group.minimum);
   const price = estimateUnit(item, { id: item.id, size, extras, quantity: 1 });
   function change(name: string, n: number) {
     const next = { ...extras, [name]: n };
@@ -154,6 +162,75 @@ function Choices({
             </p>
           </fieldset>
         )}
+        {groups.map(({ group, count, remaining, rows }) => (
+          <fieldset key={group.name}>
+            <legend>
+              {group.name} · {m.groupRange} {group.minimum} {m.upTo}{" "}
+              {group.maximum}
+            </legend>
+            {group.free > 0 && (
+              <small>
+                {m.priority} · {m.freeCount} {group.free}
+              </small>
+            )}
+            <p aria-live="polite">
+              {m.selectedUnits} {count} / {group.maximum} · {m.remainingFree}{" "}
+              {remaining}
+            </p>
+            {rows.map(({ choice, quantity, free, charge }) => (
+              <label key={choice.name}>
+                <span>
+                  {choice.name}
+                  <br />
+                  <small>
+                    {!choice.available ? (
+                      m.unavailable
+                    ) : (
+                      <>
+                        {group.free > 0 && m.afterFree + " · "}
+                        {decimal(choice.price)} {m.money}
+                        {quantity > 0 &&
+                          (quantity === free ? (
+                            " · " + m.free
+                          ) : (
+                            <>
+                              <br />
+                              {free > 0 && free + " " + m.free + " · "}
+                              {m.extraTotal} {decimal(charge)} {m.money}
+                            </>
+                          ))}
+                      </>
+                    )}
+                  </small>
+                </span>
+                {choice.available && (
+                  <select
+                    aria-label={choice.name}
+                    value={quantity}
+                    onChange={(e) =>
+                      change(choice.name, Number(e.target.value))
+                    }
+                  >
+                    {Array.from(
+                      {
+                        length:
+                          Math.min(
+                            choice.limit,
+                            group.maximum - count + quantity,
+                          ) + 1,
+                      },
+                      (_, n) => (
+                        <option key={n} value={n}>
+                          {n}
+                        </option>
+                      ),
+                    )}
+                  </select>
+                )}
+              </label>
+            ))}
+          </fieldset>
+        ))}
         {!!optional.length && (
           <fieldset>
             <legend>{m.extras}</legend>
@@ -203,9 +280,11 @@ function Choices({
       <output>
         {m.estimate} ·{" "}
         {price === undefined
-          ? sugar.length
+          ? sugar.length && !sugar.some((o) => Object.hasOwn(extras, o.name))
             ? m.sugarPrompt
-            : m.unavailable
+            : missing
+              ? m.missingGroup + " " + missing.group.name
+              : m.unavailable
           : decimal(price) + " " + m.money}
       </output>
     </>

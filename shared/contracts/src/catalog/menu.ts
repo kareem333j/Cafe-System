@@ -6,7 +6,15 @@ export type ExtraChoice = SizeChoice & {
   limit: number;
   available: boolean;
 };
+export type ExtraGroup = {
+  name: string;
+  minimum: number;
+  maximum: number;
+  free: number;
+  members: string[];
+};
 export type ItemDetails = {
+  groups?: ExtraGroup[];
   name: string;
   description: string;
   allergens: string;

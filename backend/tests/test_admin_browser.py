@@ -228,6 +228,16 @@ class ManagementBrowser(LiveServerTestCase):
                     ("extraPrice", "10"),
                 ]:
                     page.locator(f"[name={field}]").fill(value)
+                for flavour, delta in [("فانيليا", "5"), ("بندق", "8")]:
+                    click("＋ إضافة اختيار")
+                    page.locator("[name=extra]").last.fill(flavour)
+                    page.locator("[name=extraPrice]").last.fill(delta)
+                click("إضافة مجموعة")
+                page.locator("[name=groupName]").fill("النكهات")
+                for key, value in [("minimum", "1"), ("maximum", "2"), ("free", "1")]:
+                    page.locator(f"[name={key}]").fill(value)
+                page.locator("[name=groupMember]").nth(2).check()
+                page.locator("[name=groupMember]").nth(1).check()
                 click("حفظ")
                 expect(page.locator("article")).to_contain_text("75.00")
                 click("معاينة العميل")
@@ -236,6 +246,10 @@ class ManagementBrowser(LiveServerTestCase):
                 expect(page.get_by_role("dialog")).to_contain_text("شوت")
                 expect(page.get_by_role("dialog")).to_contain_text("اختار السكر")
                 page.get_by_role("dialog").get_by_text("سكر واحدة", exact=True).click()
+                expect(page.get_by_role("dialog")).to_contain_text(
+                    "كمّل اختيارات النكهات"
+                )
+                page.get_by_role("dialog").get_by_label("فانيليا").select_option("1")
                 page.get_by_role("dialog").get_by_role("checkbox").check()
                 expect(page.get_by_role("dialog")).to_contain_text("85.00")
                 preview = page.get_by_role("dialog")
@@ -289,6 +303,13 @@ class ManagementBrowser(LiveServerTestCase):
                     expect(dialog.locator('input[name="sugar"]:checked')).to_have_count(
                         1
                     )
+                    expect(dialog).to_contain_text("كمّل اختيارات النكهات")
+                    tap("+ فانيليا")
+                    expect(dialog).to_contain_text("متبقي مجانًا 0")
+                    tap("+ بندق")
+                    expect(dialog.locator("strong")).to_contain_text("80.00")
+                    expect(dialog.get_by_role("button", name="+ بندق")).to_be_disabled()
+                    tap("− بندق")
                     dialog.get_by_role("button", name="+ شوت").click()
                     expect(dialog.locator("strong")).to_contain_text("85.00")
                     dialog.get_by_text("حليب شوفان").click()
@@ -406,6 +427,7 @@ class ManagementBrowser(LiveServerTestCase):
                 expect(prep.locator("article")).to_have_count(1)
                 expect(prep).not_to_contain_text("109.15")
                 expect(prep).to_contain_text("شوت")
+                expect(prep).to_contain_text("فانيليا")
                 expect(prep).to_contain_text("بديل الحليب · حليب شوفان")
                 expect(prep).to_contain_text("الشوفان واللوز")
                 expect(prep).not_to_contain_text("الحليب واللوز")

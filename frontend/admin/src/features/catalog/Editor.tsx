@@ -6,7 +6,7 @@ import type {
   MenuCategory,
   MenuCommand,
 } from "@cafe/contracts";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { amount, decimal, Picture, State } from "./fields.js";
 import { m } from "./ar.js";
 export type Editing = { item?: MenuItem; copy: boolean };
@@ -61,13 +61,24 @@ export function Editor({
       start.sizes.map((s) => ({ ...s, price: decimal(s.price) })),
     ),
     [extras, modify] = useState(
-      start.extras.map((o) => ({ ...o, price: decimal(o.price) })),
+      start.extras.map((o, slot) => ({ ...o, slot, price: decimal(o.price) })),
     );
+  const nextSlot = useRef(start.extras.length);
+  const [groups, setGroups] = useState(() =>
+    (start.groups ?? []).map((g) => ({
+      ...g,
+      members: g.members.map((n) =>
+        start.extras.findIndex((o) => o.name === n),
+      ),
+    })),
+  );
+  const ordinary = extras.filter((o) => !o.group);
   const sugar = extras.filter((o) => o.group === "sugar");
   function sugarChoice(name: string) {
     return {
       name,
       price: "0",
+      slot: nextSlot.current++,
       group: "sugar" as const,
       limit: 1,
       available: true,
@@ -95,12 +106,49 @@ export function Editor({
       fail(m.sugarError);
       return;
     }
+    if (
+      groups.some(
+        (g) =>
+          !g.name.trim() ||
+          !g.members.length ||
+          g.minimum > g.maximum ||
+          g.free > g.maximum ||
+          ordinary.reduce(
+            (sum, o) =>
+              sum + (o.available && g.members.includes(o.slot) ? o.limit : 0),
+            0,
+          ) < g.minimum,
+      ) ||
+      new Set(groups.map((g) => g.name.trim().toLowerCase())).size !==
+        groups.length
+    ) {
+      fail(m.groupError);
+      return;
+    }
     try {
       const data = {
         ...details,
         price: amount(price),
         sizes: sizes.map((s) => ({ ...s, price: amount(s.price) })),
-        extras: extras.map((o) => ({ ...o, price: amount(o.price) })),
+        extras: extras.map((o) => ({
+          name: o.name,
+          limit: o.limit,
+          available: o.available,
+          ...(o.group ? { group: o.group } : {}),
+          ...(o.allergens !== undefined ? { allergens: o.allergens } : {}),
+          price: amount(o.price),
+        })),
+        ...(groups.length || start.groups
+          ? {
+              groups: groups.map((g) => ({
+                ...g,
+                members: g.members.map(
+                  (id) =>
+                    ordinary.find((o) => o.slot === id)?.name.trim() ?? "",
+                ),
+              })),
+            }
+          : {}),
       };
       if (copy && item) {
         const target = destinations.find((d) => d.branch_id === destination);
@@ -494,6 +542,7 @@ export function Editor({
                     ...extras,
                     {
                       name: "",
+                      slot: nextSlot.current++,
                       group: "milk",
                       price: "",
                       limit: 1,
@@ -506,6 +555,8 @@ export function Editor({
                 {m.addMilk}
               </button>
             </div>
+          </section>
+          <section>
             <h3>{m.extras}</h3>
             {extras.map((o, i) => {
               if (o.group) return null;
@@ -556,7 +607,15 @@ export function Editor({
                   </label>
                   <button
                     type="button"
-                    onClick={() => modify(extras.filter((_, j) => i !== j))}
+                    onClick={() => {
+                      modify(extras.filter((_, j) => i !== j));
+                      setGroups(
+                        groups.map((g) => ({
+                          ...g,
+                          members: g.members.filter((id) => id !== o.slot),
+                        })),
+                      );
+                    }}
                   >
                     {m.remove}
                   </button>
@@ -570,22 +629,118 @@ export function Editor({
               onClick={() =>
                 modify([
                   ...extras,
-                  { name: "", price: "0", limit: 1, available: true },
+                  {
+                    slot: nextSlot.current++,
+                    name: "",
+                    price: "0",
+                    limit: 1,
+                    available: true,
+                  },
                 ])
               }
             >
               ＋ {m.addExtra}
             </button>
-            {error && (
-              <p role="alert" className="bad">
-                {error}
-              </p>
-            )}
-            <button disabled={reviewing} className="primary store">
-              {copy ? m.confirmCopy : m.save}
+          </section>
+          <section>
+            <h3>{m.groups}</h3>
+            {groups.map((g, i) => {
+              const patchGroup = (part: Partial<typeof g>) =>
+                setGroups(
+                  groups.map((v, j) => (i === j ? { ...v, ...part } : v)),
+                );
+              return (
+                <section className="sugar-editor" key={i}>
+                  <label>
+                    {m.groupName}
+                    <input
+                      name="groupName"
+                      required
+                      maxLength={70}
+                      value={g.name}
+                      onChange={(e) => patchGroup({ name: e.target.value })}
+                    />
+                  </label>
+                  <div className="choices">
+                    {(["minimum", "maximum", "free"] as const).map((k) => (
+                      <label key={k}>
+                        {k === "free" ? m.freeCount : m[k]}
+                        <input
+                          type="number"
+                          name={k}
+                          required
+                          min={k === "maximum" ? 1 : 0}
+                          max={99}
+                          value={Number.isNaN(g[k]) ? "" : g[k]}
+                          onChange={(e) =>
+                            patchGroup({ [k]: e.target.valueAsNumber })
+                          }
+                        />
+                      </label>
+                    ))}
+                  </div>
+                  <p>{m.groupHelp}</p>
+                  {ordinary.map((o) => (
+                    <label className="tick" key={o.slot}>
+                      <input
+                        type="checkbox"
+                        name="groupMember"
+                        checked={g.members.includes(o.slot)}
+                        disabled={
+                          !o.name.trim() ||
+                          groups.some(
+                            (v) => v !== g && v.members.includes(o.slot),
+                          )
+                        }
+                        onChange={(e) =>
+                          patchGroup({
+                            members: e.target.checked
+                              ? [...g.members, o.slot]
+                              : g.members.filter((id) => id !== o.slot),
+                          })
+                        }
+                      />
+                      {o.name || m.extra}
+                    </label>
+                  ))}
+                  <p>
+                    {m.priority} ·{" "}
+                    {g.members
+                      .map((id) => ordinary.find((o) => o.slot === id)?.name)
+                      .join("، ")}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setGroups(groups.filter((_, j) => j !== i))}
+                  >
+                    {m.removeGroup}
+                  </button>
+                </section>
+              );
+            })}
+            <button
+              type="button"
+              className="plus"
+              disabled={ordinary.length <= groups.length}
+              onClick={() =>
+                setGroups([
+                  ...groups,
+                  { name: "", minimum: 0, maximum: 1, free: 0, members: [] },
+                ])
+              }
+            >
+              {m.addGroup}
             </button>
           </section>
         </div>
+        {error && (
+          <p role="alert" className="bad">
+            {error}
+          </p>
+        )}
+        <button disabled={reviewing} className="primary store">
+          {copy ? m.confirmCopy : m.save}
+        </button>
       </fieldset>
     </form>
   );

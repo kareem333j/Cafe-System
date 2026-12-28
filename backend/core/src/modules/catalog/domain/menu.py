@@ -1,3 +1,4 @@
+from typing import TypedDict
 from uuid import UUID
 
 STATES = ("available", "hidden", "unavailable", "sold_out")
@@ -89,7 +90,7 @@ def options(value: object, extra: bool) -> list[dict[str, object]]:
 
 
 def product(data: object) -> dict[str, object]:
-    if not isinstance(data, dict) or set(data) != FIELDS:
+    if not isinstance(data, dict) or set(data) not in (FIELDS, FIELDS | {"groups"}):
         raise ValueError
     if (
         data["state"] not in STATES
@@ -102,6 +103,8 @@ def product(data: object) -> dict[str, object]:
         if str(identifier(key)) != key or mode not in ("full", "cut"):
             raise ValueError
     extras = options(data["extras"], True)
+    if "groups" in data:
+        data = {**data, "groups": extra_groups(data["groups"], extras)}
     milk = any(o.get("group") == "milk" for o in extras)
     return {
         **data,
@@ -145,6 +148,17 @@ def estimate(details: dict[str, object], size: object, extras: object) -> int:
         ):
             raise ValueError
         price += count * money(option["price"])
+    for group in extra_groups(details.get("groups", []), list(variants.values())):
+        total = 0
+        remaining = group["free"]
+        for member in group["members"]:
+            n = extras.get(member, 0)
+            total += n
+            waived = min(n, remaining)
+            remaining -= waived
+            price -= waived * money(variants[member]["price"])
+        if not group["minimum"] <= total <= group["maximum"]:
+            raise ValueError
     return price
 
 
@@ -155,3 +169,51 @@ def selected_milk(
     if len(selected) > 1:
         raise ValueError
     return selected[0] if selected else None
+
+
+class ExtraGroup(TypedDict):
+    name: str
+    minimum: int
+    maximum: int
+    free: int
+    members: list[str]
+
+
+def extra_groups(value: object, choices: list[dict[str, object]]) -> list[ExtraGroup]:
+    if not isinstance(value, list) or len(value) > len(choices):
+        raise ValueError
+    available = {o["name"]: o for o in choices if "group" not in o}
+    names: set[str] = set()
+    result: list[ExtraGroup] = []
+    for row in value:
+        if not isinstance(row, dict) or set(row) != {
+            "name",
+            "minimum",
+            "maximum",
+            "free",
+            "members",
+        }:
+            raise ValueError
+        name = text(row["name"], 70)
+        members = row["members"]
+        if name.casefold() in names or not isinstance(members, list) or not members:
+            raise ValueError
+        names.add(name.casefold())
+        low, high, free = row["minimum"], row["maximum"], row["free"]
+        if any(type(n) is not int for n in (low, high, free)) or not (
+            0 <= low <= high and 1 <= high <= 99 and 0 <= free <= high
+        ):
+            raise ValueError
+        capacity = 0
+        for member in members:
+            if not isinstance(member, str) or member not in available:
+                raise ValueError
+            option = available.pop(member)
+            if option["available"]:
+                capacity += money(option["limit"])
+        if capacity < low:
+            raise ValueError
+        result.append(
+            ExtraGroup(name=name, minimum=low, maximum=high, free=free, members=members)
+        )
+    return result

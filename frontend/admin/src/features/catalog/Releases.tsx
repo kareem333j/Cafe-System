@@ -24,6 +24,7 @@ function fields(item: MenuItem, category: string | undefined) {
     name: d.name,
     price: d.price,
     sizes: d.sizes.map((s) => [s.name, s.price]),
+    groups: d.groups ?? [],
     extras: d.extras.map((o) => [
       o.name,
       o.price,
@@ -100,6 +101,12 @@ function Product({
         {d.sizes.map((s) => (
           <p key={s.name}>
             {m.size} · {s.name} · {decimal(s.price)} {m.money}
+          </p>
+        ))}
+        {d.groups?.map((g) => (
+          <p key={g.name}>
+            {g.name} · {m.groupRange} {g.minimum} {m.upTo} {g.maximum} ·{" "}
+            {m.freeCount} {g.free} · {m.priority} · {g.members.join("، ")}
           </p>
         ))}
         {d.extras.map((o) => (

@@ -1096,3 +1096,29 @@ main:not(.menu) .account[data-form="register"] > button:first-of-type {
   text-align: center;
   gap: 0;
 }
+
+.choice-body .extra-pool {
+  margin-block: 16px;
+  background: white;
+  border: 1px solid #dfd0ae;
+  border-radius: 16px;
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+.extra-pool h3,
+.extra-pool p {
+  margin: 0 0 5px;
+}
+.extra-pool [aria-live] {
+  color: #176842;
+  font-weight: 700;
+}
+.choice-body .extra-pool .step {
+  margin: 8px 0 0;
+  padding: 6px 0;
+  border-bottom: none;
+}
+.extra-pool small {
+  display: block;
+  line-height: 1.6;
+}

@@ -38,6 +38,7 @@ export type {
   Availability,
   SizeChoice,
   ExtraChoice,
+  ExtraGroup,
   ItemDetails,
   MenuCategory,
   MenuItem,
@@ -85,4 +86,5 @@ export {
   selectSugar,
   choiceAllergens,
   selectMilk,
+  groupUsage,
 } from "./pricing/cart.js";

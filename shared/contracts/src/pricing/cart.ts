@@ -1,4 +1,4 @@
-import type { MenuItem, PublishedQuote } from "../catalog/menu.js";
+import type { ExtraGroup, MenuItem, PublishedQuote } from "../catalog/menu.js";
 export type CartRow = Omit<PublishedQuote, "version"> & { quantity: number };
 export type CartRequest = { version: number; lines: CartRow[] };
 export type CartResult =
@@ -41,6 +41,11 @@ export function estimateUnit(item: MenuItem, row: CartRow) {
     if (o.group === "milk" && o.limit !== 1) return;
     value += o.price * n;
   }
+  for (const group of d.groups ?? []) {
+    const summary = groupUsage(group, d.extras, row.extras);
+    if (summary.count < group.minimum || summary.count > group.maximum) return;
+    value -= summary.discount;
+  }
   return value;
 }
 
@@ -74,4 +79,25 @@ export function selectMilk(
   const next = { ...extras };
   for (const o of options) if (o.group === "milk") delete next[o.name];
   return name ? { ...next, [name]: 1 } : next;
+}
+
+export function groupUsage(
+  group: ExtraGroup,
+  choices: MenuItem["details"]["extras"],
+  extras: CartRow["extras"],
+) {
+  let remaining = group.free,
+    count = 0,
+    discount = 0;
+  const rows = group.members.map((name) => {
+    const choice = choices.find((o) => o.name === name);
+    if (!choice) throw new Error("Unknown group member");
+    const quantity = Object.hasOwn(extras, name) ? (extras[name] ?? 0) : 0;
+    const free = Math.min(quantity, remaining);
+    remaining -= free;
+    count += quantity;
+    discount += choice.price * free;
+    return { choice, quantity, free, charge: (quantity - free) * choice.price };
+  });
+  return { count, remaining, discount, rows };
 }

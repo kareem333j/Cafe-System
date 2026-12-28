@@ -1,4 +1,13 @@
 export const t = {
+  groupRange: "اختار من",
+  upTo: "إلى",
+  extraTotal: "تكلفة الاختيار",
+  selectedUnits: "المختار",
+  freeCount: "عدد المجاني",
+  remainingFree: "متبقي مجانًا",
+  priority: "المجاني حسب الترتيب المعروض",
+  afterFree: "بعد المجاني",
+  missingGroup: "كمّل اختيارات",
   milk: "بديل الحليب",
   originalMilk: "الحليب الأصلي",
   sugar: "السكر · اختار واحدة مجانًا",
