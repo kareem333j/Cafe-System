@@ -99,6 +99,7 @@ def context(request: HttpRequest, data: dict[str, object]) -> dict[str, object]:
         ):
             raise PermissionDenied
         ctx["selected"] = str(identifier(data["table"]))
+        ctx["nonce"] = str(uuid4())
     selected = identifier(ctx["selected"]) if "selected" in ctx else None
     try:
         result = floor.selection(code, selected)

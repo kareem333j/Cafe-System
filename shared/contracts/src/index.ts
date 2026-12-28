@@ -68,3 +68,5 @@ export type {
   Selection,
   ScanCommand,
 } from "./floor/plan.js";
+
+export type { CustomerCommand, CustomerResult } from "./identity/customer.js";

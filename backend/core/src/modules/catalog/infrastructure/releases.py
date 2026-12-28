@@ -109,3 +109,39 @@ def review(
         action="restore" if source else "publish",
     )
     return dict(id=release.pk, version=release.version)
+
+
+def public_photo(
+    menu: Menu, edition_id: UUID, item_id: UUID, width: int, fmt: str
+) -> bytes:
+    from .photos import checked, rendition
+
+    latest = (
+        MenuRelease.objects.filter(tenant_id=menu.tenant, branch_id=menu.branch)
+        .order_by("-version")
+        .first()
+    )
+    if (
+        not latest
+        or latest.pk != edition_id
+        or fmt not in ("webp", "jpeg")
+        or width not in (96, 160, 320, 480, 720)
+    ):
+        raise Missing
+    if (
+        not Product.objects.filter(
+            tenant_id=menu.tenant, branch_id=menu.branch, pk=item_id
+        )
+        .exclude(details__state="hidden")
+        .exists()
+    ):
+        raise Missing
+    for item in latest.snapshot["items"]:
+        if item["id"] != str(item_id):
+            continue
+        ref = item["details"]["image"]
+        photo = checked(menu.tenant, menu.branch, ref, True)
+        if not photo:
+            raise Missing
+        return rendition(photo, ref.split(":")[1] + f"-{width}.{fmt}")
+    raise Missing

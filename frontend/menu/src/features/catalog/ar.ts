@@ -1,0 +1,17 @@
+export const c = {
+  all: "كل الأقسام",
+  search: "دوّر على صنف",
+  menu: "المنيو",
+  empty: "مفيش أصناف متاحة للعرض حاليًا.",
+  noMatch: "مفيش نتائج للبحث ده.",
+  available: "متاح",
+  sold_out: "نفد حاليًا",
+  hidden: "مخفي",
+  unavailable: "غير متاح",
+  allergens: "مسببات الحساسية",
+  extras: "الإضافات",
+  money: "ج.م",
+  retry: "إعادة تحميل الصورة",
+  saving: "توفير البيانات",
+  only: "المتاح فقط",
+} as const;

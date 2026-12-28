@@ -11,6 +11,8 @@ from django.core.management import execute_from_command_line
 if __name__ == "__main__":
     os.environ.setdefault("DJANGO_SETTINGS_MODULE", "api.settings")
     settings.ROOT_URLCONF = "api.pos_urls"
+    settings.CUSTOMER_PREVIEW_PHONE = os.environ.get("CAFE_PREVIEW_PHONE", "")
+    settings.CUSTOMER_PREVIEW_CODE = os.environ.get("CAFE_PREVIEW_CODE", "")
     server = ["preview.py", "runserver", "localhost:8000", "--noreload"]
     if "--photos" in sys.argv:
         with subprocess.Popen(

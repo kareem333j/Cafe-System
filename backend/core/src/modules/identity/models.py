@@ -48,3 +48,55 @@ class ManagementGrant(models.Model):
                 name="management_grant_scope",
             ),
         ]
+
+
+class Customer(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tenant = models.ForeignKey("tenancy.Tenant", on_delete=models.PROTECT)
+    lookup = models.CharField(max_length=64)
+    encrypted_phone = models.BinaryField()
+    password = models.CharField(max_length=255)
+    active = models.BooleanField(default=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["tenant", "lookup"], name="customer_per_place"
+            )
+        ]
+
+
+class Challenge(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tenant = models.ForeignKey("tenancy.Tenant", on_delete=models.PROTECT)
+    device = models.CharField(max_length=64)
+    lookup = models.CharField(max_length=64)
+    encrypted_phone = models.BinaryField()
+    password = models.CharField(max_length=255)
+    proof = models.CharField(max_length=64)
+    expires = models.DateTimeField()
+    attempts = models.PositiveSmallIntegerField(default=0)
+    consumed = models.BooleanField(default=False)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["tenant", "device"], name="one_customer_challenge"
+            )
+        ]
+
+
+class CustomerAction(models.Model):
+    tenant = models.ForeignKey("tenancy.Tenant", on_delete=models.PROTECT)
+    request_id = models.UUIDField()
+    device = models.CharField(max_length=64)
+    action = models.CharField(max_length=10)
+    result = models.CharField(max_length=24)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["tenant", "request_id"], name="customer_request_once"
+            )
+        ]

@@ -15,10 +15,14 @@ from playwright.sync_api import Route, expect, sync_playwright
 from core.src.modules.identity.models import ManagementGrant
 from core.src.modules.tenancy.models import Tenant
 
+from .test_customer import PHONE, PIN
+from .test_customer import preview as customer_preview
 from .test_photos import sample
 
 
-@override_settings(ROOT_URLCONF="api.pos_urls", STATIC_URL="/static/")
+@override_settings(
+    ROOT_URLCONF="api.pos_urls", STATIC_URL="/static/", **customer_preview()
+)
 class ManagementBrowser(LiveServerTestCase):
     def test_setup(self) -> None:
         password = secrets.token_urlsafe()
@@ -95,7 +99,15 @@ class ManagementBrowser(LiveServerTestCase):
                 assert fixed
                 customer.goto(fixed)
                 expect(customer.locator("main div")).to_contain_text("11")
-                expect(customer.locator("button")).to_have_count(0)
+                expect(customer.locator(".account button")).to_have_count(2)
+                expect(customer.locator("main > button")).to_have_count(0)
+                customer.get_by_text("أول مرة", exact=False).click()
+                customer.locator("[name=phone]").fill(PHONE)
+                customer.locator("[name=password]").fill(password)
+                customer.get_by_text("طلب رمز التحقق").click()
+                customer.locator("[name=code]").fill(PIN)
+                customer.get_by_text("تأكيد ودخول المنيو").click()
+                expect(customer.locator(".account h1")).to_contain_text("لسه مش متاح")
                 self.assertNotIn("#", customer.url)
                 if os.getenv("FLOOR_CAPTURE") == "1":
                     folder = Path(__file__).resolve().parents[2] / "docs/design/admin"
@@ -115,7 +127,13 @@ class ManagementBrowser(LiveServerTestCase):
                     customer.screenshot(path=folder / "shared.png")
                 customer.get_by_role("button", name="ترابيزة 12 · التراس").click()
                 customer.get_by_role("button", name="تأكيد الترابيزة").click()
-                expect(customer.locator("h1")).to_contain_text("تم اختيار")
+                expect(customer.locator(".account h1")).to_contain_text("لسه مش متاح")
+                customer.get_by_text("تسجيل الخروج").click()
+                customer.get_by_text("عندك حساب", exact=False).click()
+                customer.locator("[name=phone]").fill(PHONE)
+                customer.locator("[name=password]").fill(password)
+                customer.get_by_text("دخول المنيو").click()
+                expect(customer.locator(".account h1")).to_contain_text("لسه مش متاح")
                 customer.reload()
                 expect(customer.locator("main div")).to_contain_text("12")
                 self.assertTrue(
@@ -123,7 +141,6 @@ class ManagementBrowser(LiveServerTestCase):
                         "document.documentElement.scrollWidth<=innerWidth"
                     )
                 )
-                customer.close()
                 page.get_by_role("button", name="إعداد الفرع").click()
                 page.locator("aside button").filter(has_text="إضافة فرع").click()
                 for field, value in [
@@ -165,6 +182,23 @@ class ManagementBrowser(LiveServerTestCase):
                     page.locator(f"[name={field}]").fill(value)
                 click("حفظ")
                 expect(page.locator("article")).to_contain_text("75.00")
+                click("مراجعة ونشر")
+                page.locator(".approval input").check()
+                click("نشر المسودة")
+                expect(page.locator("header")).to_contain_text("الإصدار النشط 1")
+                click("العودة للمسودة")
+                customer.reload()
+                expect(customer.locator("main")).to_contain_text("75.00")
+                expect(customer.locator("article")).to_contain_text("75.00")
+                customer.locator("article img").first.evaluate("i=>i.decode()")
+                self.assertEqual(
+                    customer.locator("article img").first.evaluate(
+                        "i=>getComputedStyle(i).objectFit"
+                    ),
+                    "contain",
+                )
+                customer.get_by_role("searchbox").fill("غير موجود")
+                expect(customer.locator("article")).to_have_count(0)
                 click("نسخ لفرع آخر")
                 other = page.locator("[name=destination] option").last.get_attribute(
                     "value"
@@ -358,6 +392,10 @@ class ManagementBrowser(LiveServerTestCase):
                 expect(page.locator("header")).to_contain_text("الإصدار النشط 3")
                 click("العودة للمسودة")
                 expect(page.locator("article")).to_contain_text("99.00")
+                customer.reload()
+                expect(customer.get_by_role("searchbox")).to_be_visible()
+                expect(customer.locator("article")).to_have_count(0)
+                customer.close()
                 page.locator(".exit").click()
                 expect(page.locator("[name=username]")).to_be_visible()
             finally:

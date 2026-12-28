@@ -1,7 +1,8 @@
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { mkdir, writeFile } from "node:fs/promises";
-const dir = new URL("./dist/site/media/", import.meta.url);
+const target = process.argv[2] === "menu" ? "../menu" : ".";
+const dir = new URL(`${target}/dist/site/media/`, import.meta.url);
 await mkdir(dir, { recursive: true });
 for (const name of ["latte", "cappuccino", "croissant", "cheesecake"]) {
   const file = new URL(

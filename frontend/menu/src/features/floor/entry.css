@@ -57,3 +57,116 @@ button:focus-visible {
   outline: 3px solid #176842;
   outline-offset: 4px;
 }
+
+.account {
+  text-align: start;
+}
+.account h1 {
+  text-align: center;
+}
+.account label {
+  display: block;
+  margin-block: 14px;
+  font-weight: 650;
+}
+.account input:not([type="checkbox"]) {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 2px solid;
+  border-radius: 12px;
+  color: inherit;
+  font: inherit;
+  background: white;
+}
+.account :focus-visible {
+  outline: 3px solid #176842;
+  outline-offset: 3px;
+}
+.account [role="alert"] {
+  color: #932417;
+}
+.menu {
+  max-width: 740px;
+  padding: 16px;
+}
+.menu > div {
+  font-size: 19px;
+  padding: 8px;
+  margin: 8px 0;
+}
+.menu > p {
+  margin: 4px;
+}
+.menu nav,
+.options {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.menu nav {
+  margin-top: 18px;
+}
+.menu nav button {
+  width: auto;
+  margin: 0;
+  padding: 6px 14px;
+  min-height: 44px;
+  background: white;
+  box-shadow: none;
+}
+.menu nav button[aria-pressed="true"] {
+  background: #351f1d;
+  color: #ffdc39;
+}
+.options label {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin: 6px 0;
+}
+.options input {
+  width: 20px;
+  height: 20px;
+  accent-color: #176842;
+}
+article {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px 10px;
+  border-top: 1px solid #d7c4ae;
+}
+article section {
+  min-width: 0;
+}
+article h3,
+article p {
+  margin: 0;
+}
+article p,
+article summary {
+  font-size: 14px;
+}
+article strong {
+  display: block;
+  margin-block: 6px;
+}
+article summary {
+  cursor: pointer;
+  padding: 10px 0;
+}
+picture {
+  flex: 0 0 96px;
+}
+picture img {
+  display: block;
+  object-fit: contain;
+  width: 96px;
+  height: 96px;
+}
+picture button {
+  font-size: 13px;
+}

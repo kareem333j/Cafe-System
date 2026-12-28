@@ -39,3 +39,17 @@ def allow_attempt(
     return _consume(_slot("ip", address), 30, clock) and _consume(
         SLOTS + _slot("account", username.casefold()), 5, clock
     )
+
+
+def customer_attempt(
+    tenant: str,
+    device: str,
+    address: str,
+    account: str,
+    clock: Callable[[], datetime] = timezone.now,
+) -> bool:
+    limits = [(tenant, 120), (address, 40), (device, 20), (account, 10)]
+    return all(
+        _consume(i * SLOTS + _slot("customer", value), limit, clock)
+        for i, (value, limit) in enumerate(limits, 2)
+    )

@@ -21,7 +21,7 @@
     "build:desktop": "tsc -b desktop && node tools/build-pos.mjs",
     "build:shared": "tsc -b shared",
     "dev:desktop": "pnpm build:desktop && uv run --directory backend --locked python preview.py",
-    "build:menu": "pnpm --filter @cafe/menu exec vite build --base=/menu/ --outDir=dist/site",
+    "build:menu": "pnpm --filter @cafe/menu exec vite build --base=/menu/ --outDir=dist/site && node frontend/admin/build-media.mjs menu",
     "build:admin": "pnpm --filter @cafe/admin exec vite build --base=/manage/ --outDir=dist/site && node frontend/admin/build-media.mjs",
     "dev:admin": "pnpm build:frontend && uv run --directory backend --locked python preview.py --photos"
   },

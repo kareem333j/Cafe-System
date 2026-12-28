@@ -1,3 +1,4 @@
+import { account } from "../identity/entry.js";
 import type { ScanCommand, Selection, Seat } from "@cafe/contracts";
 import { t } from "./ar.js";
 const root = document.querySelector("main")!;
@@ -15,6 +16,7 @@ function action(text: string, click: () => void) {
   button.onclick = click;
 }
 function header(data: Selection) {
+  root.classList.remove("menu");
   root.replaceChildren();
   add("h2", data.tenant);
   add("p", data.branch);
@@ -33,8 +35,7 @@ function draw(data: Selection) {
   header(data);
   if (data.table) {
     number(data.table);
-    add("h1", data.mode === "fixed" ? t.fixed : t.selected);
-    add("p", t.note);
+    account(root, data, () => void load());
     return;
   }
   add("h1", t.choose);
