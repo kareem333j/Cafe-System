@@ -18,3 +18,9 @@ Managers select a QR mode. Customers scan a table code or choose an available ta
 - [C03 — Invalid QR code](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-1875) · [Frame data 4:1875](../../../../../CafeSys-Handoff/screens/4-1875.json)
 - [C03b — Branch closed](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-1895) · [Frame data 4:1895](../../../../../CafeSys-Handoff/screens/4-1895.json)
 - [C20 — Visit unavailable](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2383) · [Frame data 4:2383](../../../../../CafeSys-Handoff/screens/4-2383.json)
+
+## Entry preview
+
+The lightweight /menu/ bundle reads the URL fragment, removes it from history and exchanges it for a short-lived server selection. It stops at table confirmation. Account handling and ordering are separate upcoming steps.
+
+[Fixed scan](../../../../../docs/design/admin/fixed.png) · [Available tables](../../../../../docs/design/admin/shared.png)

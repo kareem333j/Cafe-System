@@ -1,13 +1,17 @@
 from django.urls import path
 
-from . import management, staff
+from . import floor, management, staff
 from .catalog import catalog
 from .photos import photos
 from .views import branch_detail
 
 media = "api/v1/management/<uuid:grant_id>/catalog/<uuid:branch_id>/photos/"
 branch_menu = "api/v1/management/<uuid:grant_id>/catalog/<uuid:branch_id>/"
+layout = "api/v1/management/<uuid:grant_id>/floor/<uuid:branch_id>/"
 urlpatterns = [
+    path(layout, floor.management),
+    path(layout + "<uuid:code_id>/", floor.management),
+    path("api/v1/scan/", floor.scan),
     path(branch_menu + "releases/", catalog, {"section": "releases"}),
     path(branch_menu + "releases/<uuid:edition>/", catalog, {"section": "releases"}),
     path(branch_menu + "published/", catalog, {"section": "published"}),

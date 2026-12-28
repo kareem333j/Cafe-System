@@ -57,3 +57,14 @@ export type {
   PublishedQuote,
   PublishedPrice,
 } from "./catalog/menu.js";
+
+export type {
+  TableMode,
+  Seat,
+  FloorCode,
+  FloorPlan,
+  FloorCommand,
+  FloorChange,
+  Selection,
+  ScanCommand,
+} from "./floor/plan.js";

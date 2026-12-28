@@ -77,6 +77,13 @@ importers:
       '@cafe/ui-tokens':
         specifier: workspace:*
         version: link:../../shared/ui-tokens
+      '@fontsource-variable/alexandria':
+        specifier: 6.0.1
+        version: 6.0.1
+    devDependencies:
+      vite:
+        specifier: 8.4.6
+        version: 8.4.6
 
   shared/config: {}
 

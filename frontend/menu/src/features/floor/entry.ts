@@ -1,0 +1,104 @@
+import type { ScanCommand, Selection, Seat } from "@cafe/contracts";
+import { t } from "./ar.js";
+const root = document.querySelector("main")!;
+document.title = t.title;
+const code = location.hash.slice(1);
+history.replaceState(null, "", location.pathname);
+function add<K extends keyof HTMLElementTagNameMap>(tag: K, text: string) {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  root.append(el);
+  return el;
+}
+function action(text: string, click: () => void) {
+  const button = add("button", text);
+  button.onclick = click;
+}
+function header(data: Selection) {
+  root.replaceChildren();
+  add("h2", data.tenant);
+  add("p", data.branch);
+}
+function number(seat: Seat) {
+  add("div", t.table + " " + seat.number);
+  add("p", seat.area);
+}
+function select(data: Selection, seat: Seat) {
+  header(data);
+  number(seat);
+  action(t.confirm, () => void load({ nonce: data.nonce, table: seat.id }));
+  action(t.back, () => draw(data));
+}
+function draw(data: Selection) {
+  header(data);
+  if (data.table) {
+    number(data.table);
+    add("h1", data.mode === "fixed" ? t.fixed : t.selected);
+    add("p", t.note);
+    return;
+  }
+  add("h1", t.choose);
+  add("p", data.available.length ? t.help : t.none);
+  for (const seat of data.available)
+    action(t.table + " " + seat.number + " · " + seat.area, () =>
+      select(data, seat),
+    );
+  action(t.refresh, () => void load());
+}
+async function load(command?: ScanCommand) {
+  root.replaceChildren();
+  add("p", t.loading);
+  try {
+    const path = "/api/v1/scan/";
+    if (command && "token" in command) {
+      const init = await fetch(path + "?init=1", {
+        cache: "no-store",
+        signal: AbortSignal.timeout(10000),
+      });
+      if (!init.ok) throw new Error("init");
+    }
+    const response = await fetch(path, {
+      cache: "no-store",
+      mode: "same-origin",
+      redirect: "error",
+      signal: AbortSignal.timeout(10000),
+      ...(command
+        ? {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-CSRFToken":
+                document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/)?.[1] ?? "",
+            },
+            body: JSON.stringify(command),
+          }
+        : {}),
+    });
+    root.replaceChildren();
+    if (response.status === 409) {
+      add("h1", t.busy);
+      action(t.refresh, () => void load());
+      return;
+    }
+    if (response.status === 403 || response.status === 400) {
+      add("h1", t.invalid);
+      return;
+    }
+    if (!response.ok) throw new Error("scan");
+    const data: Selection | { mode: null } = await response.json();
+    if (!data.mode) {
+      add("h1", t.scan);
+      return;
+    }
+    draw(data);
+  } catch {
+    root.replaceChildren();
+    add("h1", t.offline);
+    action(t.retry, () => void load(command));
+  }
+}
+void load(code ? { token: code } : undefined);
+
+window.addEventListener("hashchange", () => {
+  if (location.hash) location.reload();
+});

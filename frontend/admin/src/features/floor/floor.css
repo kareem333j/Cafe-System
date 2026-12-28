@@ -1,0 +1,116 @@
+.floor-tools button,
+.floor [role="status"]:not(:empty) {
+  margin: 16px 0;
+}
+.floor-tools label {
+  margin: 4px 0;
+}
+.floor-tools .pair label {
+  flex: 1;
+  min-width: 100px;
+}
+.floor .warning {
+  background: var(--paper);
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+.floor-filter {
+  margin: 22px 0;
+}
+.floor-filter select {
+  max-width: 250px;
+}
+.stickers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  align-items: start;
+  gap: 16px;
+}
+.stickers > article,
+.stickers > .sticker {
+  background: white;
+  border-radius: 18px;
+  padding: 16px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.paper img {
+  display: block;
+  margin: auto;
+  max-width: 100%;
+  height: auto;
+}
+.paper a {
+  color: var(--ink);
+}
+.paper small {
+  display: none;
+}
+.sticker .actions {
+  justify-content: center;
+  margin-top: 14px;
+}
+.floor .free {
+  color: #176842;
+}
+.floor .occupied {
+  color: #932818;
+}
+.floor h2 {
+  font-size: 19px;
+}
+.floor .paper b {
+  display: block;
+  margin-top: 10px;
+}
+.floor aside {
+  overflow-wrap: anywhere;
+}
+@media print {
+  .floor,
+  .floor main {
+    display: block;
+    padding: 0;
+    margin: 0;
+    max-width: none;
+  }
+  .floor aside,
+  .floor header,
+  .floor .warning,
+  .floor [role="status"],
+  .floor-tools,
+  .floor-filter,
+  .floor .actions,
+  .floor .empty,
+  .floor .paper a,
+  .floor .stickers article > strong,
+  .floor .stickers article:not(:has(.valid)),
+  .floor .sticker:not(.valid) {
+    display: none;
+  }
+  .floor .stickers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .floor .stickers > * {
+    break-inside: avoid;
+    border: 1px dashed #777;
+    border-radius: 0;
+  }
+  .floor .paper small {
+    display: block;
+    overflow-wrap: anywhere;
+    font-size: 9pt;
+  }
+  .floor .paper img {
+    width: 45mm;
+    height: 45mm;
+  }
+  .floor .paper {
+    break-inside: avoid;
+  }
+  body {
+    background: white;
+  }
+}

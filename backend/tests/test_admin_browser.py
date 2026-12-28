@@ -79,6 +79,52 @@ class ManagementBrowser(LiveServerTestCase):
                     output = Path(__file__).resolve().parents[2] / "docs/design/admin"
                     output.mkdir(exist_ok=True)
                     page.screenshot(path=output / "setup.png", full_page=True)
+                page.get_by_role("button", name="الصالات والطاولات").click()
+                page.locator("[name=areaName]").fill("التراس")
+                page.get_by_role("button", name="إضافة صالة").click()
+                expect(page.locator("[name=area] option")).to_have_count(1)
+                page.locator("[name=start]").fill("11")
+                page.locator("[name=count]").fill("2")
+                page.get_by_role("button", name="إضافة طاولات").click()
+                expect(page.locator(".paper img")).to_have_count(2)
+                for img in page.locator(".paper img").all():
+                    img.evaluate("i=>i.decode()")
+                customer = browser.new_page(viewport={"width": 390, "height": 844})
+                customer.set_default_timeout(6000)
+                fixed = page.locator(".paper a").first.get_attribute("href")
+                assert fixed
+                customer.goto(fixed)
+                expect(customer.locator("main div")).to_contain_text("11")
+                expect(customer.locator("button")).to_have_count(0)
+                self.assertNotIn("#", customer.url)
+                if os.getenv("FLOOR_CAPTURE") == "1":
+                    folder = Path(__file__).resolve().parents[2] / "docs/design/admin"
+                    page.screenshot(path=folder / "floor.png", full_page=True)
+                    customer.screenshot(path=folder / "fixed.png")
+
+                page.once("dialog", lambda dialog: dialog.accept())
+                page.get_by_role("button", name="كود واحد للفرع").click()
+                expect(page.locator(".paper a")).to_have_count(1)
+                customer.reload()
+                expect(customer.locator("h1")).to_contain_text("مش ساري")
+                shared = page.locator(".paper a").get_attribute("href")
+                assert shared
+                customer.goto(shared)
+                expect(customer.locator("h1")).to_contain_text("اختار ترابيزتك")
+                if os.getenv("FLOOR_CAPTURE") == "1":
+                    customer.screenshot(path=folder / "shared.png")
+                customer.get_by_role("button", name="ترابيزة 12 · التراس").click()
+                customer.get_by_role("button", name="تأكيد الترابيزة").click()
+                expect(customer.locator("h1")).to_contain_text("تم اختيار")
+                customer.reload()
+                expect(customer.locator("main div")).to_contain_text("12")
+                self.assertTrue(
+                    customer.evaluate(
+                        "document.documentElement.scrollWidth<=innerWidth"
+                    )
+                )
+                customer.close()
+                page.get_by_role("button", name="إعداد الفرع").click()
                 page.locator("aside button").filter(has_text="إضافة فرع").click()
                 for field, value in [
                     ("name", "المعادي"),

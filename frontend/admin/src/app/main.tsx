@@ -1,3 +1,5 @@
+import { Floor } from "../features/floor/Floor.js";
+import { f } from "../features/floor/ar.js";
 import { Catalog } from "../features/catalog/Catalog.js";
 import { m } from "../features/catalog/ar.js";
 import { SignIn } from "../features/identity/SignIn.js";
@@ -29,6 +31,7 @@ const blank = (): OperatingSettings => ({
 });
 type Pending = { scope: string; data: SetupChange; key: string };
 function App() {
+  const [floor, setFloor] = useState(false);
   const [catalog, setCatalog] = useState(false);
   const [grants, setGrants] = useState<ManagementGrant[]>([]),
     [scope, setScope] = useState(""),
@@ -59,6 +62,7 @@ function App() {
     pending.current = null;
   }
   function clear() {
+    setFloor(false);
     setCatalog(false);
     setPlace(undefined);
     setScope("");
@@ -200,6 +204,21 @@ function App() {
   );
   if (!place)
     return <SignIn signIn={signIn} msg={msg} frozen={frozen} busy={busy} />;
+  if (floor && form.id)
+    return (
+      <Floor
+        scope={scope}
+        branch={form.id}
+        title={form.name}
+        tenant={place.name}
+        back={() => setFloor(false)}
+        logout={signOut}
+        denied={() => {
+          clear();
+          setMessage(t.denied);
+        }}
+      />
+    );
   if (catalog && form.id)
     return (
       <Catalog
@@ -246,6 +265,12 @@ function App() {
           onClick={() => setCatalog(true)}
         >
           {m.menu}
+        </button>
+        <button
+          disabled={!form.id || frozen || changed}
+          onClick={() => setFloor(true)}
+        >
+          {f.title}
         </button>
         <h3>{t.branches}</h3>
         {place.branches.map((b) => (

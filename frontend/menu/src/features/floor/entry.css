@@ -1,0 +1,59 @@
+@import "@fontsource-variable/alexandria/index.css";
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #fff8ea;
+  color: #351f1d;
+  font:
+    500 16px/1.7 "Alexandria Variable",
+    Tahoma,
+    sans-serif;
+}
+main {
+  margin: auto;
+  max-width: 440px;
+  text-align: center;
+  padding: 38px 24px;
+  overflow-wrap: anywhere;
+}
+h2 {
+  margin: 0;
+}
+h1 {
+  font-size: 25px;
+}
+p {
+  color: #735d50;
+}
+main div {
+  margin: 30px 0 12px;
+  padding: 26px;
+  background: #351f1d;
+  color: #ffdc39;
+  font-size: 32px;
+  font-weight: 750;
+  border-radius: 20px;
+}
+button {
+  display: block;
+  width: 100%;
+  min-height: 60px;
+  margin: 15px 0;
+  border: 2px solid #351f1d;
+  border-radius: 15px;
+  background: white;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:first-of-type {
+  background: #ffdc39;
+  box-shadow: 0 3px #351f1d;
+}
+button:focus-visible {
+  outline: 3px solid #176842;
+  outline-offset: 4px;
+}

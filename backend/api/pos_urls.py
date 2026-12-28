@@ -20,3 +20,9 @@ urlpatterns += [
     path("manage/", serve, {"document_root": ADMIN, "path": "index.html"}),
     path("manage/<path:path>", serve, {"document_root": ADMIN}),
 ]
+
+MENU = ROOT / "frontend" / "menu" / "dist" / "site"
+urlpatterns += [
+    path("menu/", serve, {"document_root": MENU, "path": "index.html"}),
+    path("menu/<path:path>", serve, {"document_root": MENU}),
+]
