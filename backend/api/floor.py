@@ -21,8 +21,8 @@ from core.src.modules.tenancy.infrastructure.branches import (
 from .catalog import authorize
 
 
-def body(request: HttpRequest) -> dict[str, object]:
-    if request.content_type != "application/json" or len(request.body) > 4096:
+def body(request: HttpRequest, *, limit: int = 4096) -> dict[str, object]:
+    if request.content_type != "application/json" or len(request.body) > limit:
         raise ValueError
     data = json.loads(request.body)
     if not isinstance(data, dict):

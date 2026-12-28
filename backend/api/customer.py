@@ -10,9 +10,15 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.debug import sensitive_variables
 from django.views.decorators.http import require_http_methods
 
+from core.src.modules.catalog.domain.edition import unit_prices
+from core.src.modules.catalog.domain.menu import Conflict as MenuConflict
 from core.src.modules.catalog.domain.menu import Missing
 from core.src.modules.catalog.infrastructure.menu import Menu
-from core.src.modules.catalog.infrastructure.releases import active, public_photo
+from core.src.modules.catalog.infrastructure.releases import (
+    active,
+    public_photo,
+    published_snapshot,
+)
 from core.src.modules.floor.domain.plan import Conflict, identifier
 from core.src.modules.identity.infrastructure.customers import (
     Unconfigured,
@@ -22,6 +28,7 @@ from core.src.modules.identity.infrastructure.customers import (
     secret,
 )
 from core.src.modules.identity.infrastructure.sessions import lock_live_session
+from core.src.modules.pricing.domain.cart import calculate
 
 from .floor import body, context
 
@@ -29,7 +36,12 @@ from .floor import body, context
 @sensitive_variables()
 @transaction.atomic
 def handle(
-    request: HttpRequest, edition: UUID | None, item: UUID | None, width: int, fmt: str
+    request: HttpRequest,
+    edition: UUID | None,
+    item: UUID | None,
+    width: int,
+    fmt: str,
+    cart: bool,
 ) -> HttpResponse:
     session = request.session
     key = session.session_key
@@ -45,6 +57,18 @@ def handle(
     menu = Menu(tenant, identifier(ctx["branch"]))
     device = secret("device", key)
     valid = current(tenant, session.get("customer"))
+    if cart:
+        if not valid or request.method != "POST":
+            raise PermissionDenied
+        try:
+            release, snapshot = published_snapshot(menu)
+            payload = body(request, limit=524288)
+            lookup = unit_prices(snapshot, release.version, payload["version"])
+            return JsonResponse(calculate(lookup, release.version, payload))
+        except (Missing, MenuConflict):
+            return JsonResponse({"state": "changed"}, status=409)
+        except (ValueError, KeyError, RecursionError):
+            return JsonResponse({"state": "invalid"}, status=422)
     if item and edition:
         if not valid or request.method != "GET":
             raise PermissionDenied
@@ -94,9 +118,10 @@ def customer(
     item: UUID | None = None,
     width: int = 0,
     fmt: str = "",
+    cart: bool = False,
 ) -> HttpResponse:
     try:
-        return handle(request, edition, item, width, fmt)
+        return handle(request, edition, item, width, fmt, cart)
     except PermissionDenied:
         return JsonResponse({"state": "rescan"}, status=403)
     except Missing:

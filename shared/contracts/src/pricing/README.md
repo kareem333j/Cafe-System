@@ -1,3 +1,12 @@
-# Pricing contracts
+# Customer cart preview
 
-Define the public request, response and event schemas for `pricing` here when implementing the first use case. Keep domain entities and database records on the server.
+POST /api/v1/customer/quote/ with a [cart request](cart.ts), the current CSRF cookie and header, and the table selection nonce in X-Selection. Only a signed-in customer with a live table context can review the published branch menu.
+
+Send the published version and 1–50 lines. Each line holds a product UUID, the exact size name (empty for a product without sizes), a map of extra names to positive counts within their published limits, and a quantity from 1 to 99. The combined quantity must not exceed 1,000. Keep notes in page memory. Do not send prices, branch IDs or notes.
+
+A priced response includes the current version, EGP currency, line totals in request order and their sum in integer piastres. This is a read-only merchandise subtotal. It creates no visit or order, locks no price and excludes discounts, service and tax. Recalculate before placing a future order.
+
+- 403 requires a valid session and selection.
+- 409 changed requires a menu refresh and review of affected lines. Occupied requires a fresh table selection.
+- 422 rejects malformed choices or quantities without a partial total.
+- Retry a failed review using the same selection and lines. Do not cache responses.

@@ -197,6 +197,39 @@ class ManagementBrowser(LiveServerTestCase):
                     ),
                     "contain",
                 )
+
+                def tap(label: str) -> None:
+                    customer.get_by_role("button", name=label, exact=True).click()
+
+                dialog = customer.get_by_role("dialog")
+                for _ in range(2):
+                    tap("اختار التفاصيل")
+                    dialog.get_by_role("button", name="+ شوت").click()
+                    expect(dialog.locator("strong")).to_contain_text("85.00")
+                    tap("أضف للسلة")
+                customer.route(
+                    "**/customer/quote/", lambda route: route.abort(), times=1
+                )
+                tap("السلة · 2")
+                expect(dialog).to_contain_text("الاتصال اتقطع")
+                tap("مراجعة الأسعار")
+                expect(dialog).to_contain_text("مجموع الأصناف · 170.00")
+                expect(dialog.locator(".line")).to_have_count(1)
+                expect(dialog).to_contain_text("170.00")
+                tap("تعديل نسخة واحدة")
+                dialog.get_by_role("button", name="− شوت").click()
+                tap("حفظ التعديل")
+                expect(dialog.locator(".line")).to_have_count(2)
+                expect(dialog).to_contain_text("160.00")
+                dialog.get_by_text("حذف", exact=True).first.click()
+                expect(dialog.locator(".line")).to_have_count(1)
+                tap("تراجع عن الحذف")
+                expect(dialog).to_contain_text("160.00")
+                for width in [320, 360, 430, 768]:
+                    customer.set_viewport_size({"width": width, "height": 800})
+                    self.assertTrue(dialog.evaluate("d=>d.scrollWidth<=d.clientWidth"))
+                dialog.get_by_text("حذف", exact=True).last.click()
+                tap("كمّل اختيارك")
                 customer.get_by_role("searchbox").fill("غير موجود")
                 expect(customer.locator("article")).to_have_count(0)
                 click("نسخ لفرع آخر")
@@ -211,6 +244,21 @@ class ManagementBrowser(LiveServerTestCase):
                 click("إعادة المحاولة")
                 expect(page.locator("[role=status]")).to_contain_text("المعادي")
                 expect(page.locator("article")).to_contain_text("75.00")
+                click("تعديل")
+                page.locator("[name=sizePrice]").fill("80")
+                click("حفظ")
+                click("مراجعة ونشر")
+                page.locator(".approval input").check()
+                click("نشر المسودة")
+                expect(page.locator("header")).to_contain_text("الإصدار النشط 2")
+                click("العودة للمسودة")
+                tap("السلة · 1")
+                tap("تحديث السلة")
+                expect(dialog).to_contain_text("السعر الجديد 90.00")
+                tap("تعديل")
+                tap("وافق على السعر الجديد")
+                expect(dialog).to_contain_text("مجموع الأصناف · 90.00")
+                tap("كمّل اختيارك")
                 for value, label in [
                     ("unavailable", "غير متاح"),
                     ("sold_out", "نفد حاليًا"),

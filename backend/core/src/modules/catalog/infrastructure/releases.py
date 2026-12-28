@@ -20,7 +20,7 @@ def states(menu: Menu) -> dict[str, str]:
     }
 
 
-def active(menu: Menu, data: dict[str, object] | None) -> dict[str, object]:
+def published_snapshot(menu: Menu) -> tuple[MenuRelease, Edition]:
     latest = (
         MenuRelease.objects.filter(tenant_id=menu.tenant, branch_id=menu.branch)
         .order_by("-version")
@@ -28,7 +28,11 @@ def active(menu: Menu, data: dict[str, object] | None) -> dict[str, object]:
     )
     if not latest:
         raise Missing
-    snapshot = effective(latest.snapshot, states(menu), True)
+    return latest, effective(latest.snapshot, states(menu), True)
+
+
+def active(menu: Menu, data: dict[str, object] | None) -> dict[str, object]:
+    latest, snapshot = published_snapshot(menu)
     if data is not None:
         return quote(snapshot, latest.version, data)
     return dict(menu=snapshot, version=latest.version, id=latest.pk)

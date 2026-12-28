@@ -4,12 +4,14 @@ import type {
   Selection,
 } from "@cafe/contracts";
 import { a } from "./ar.js";
+import type { Line } from "../pricing/cart.js";
 import { showMenu } from "../catalog/customer.js";
 export function account(
   root: HTMLElement,
   selection: Selection,
   refresh: () => void,
 ) {
+  const lines: Line[] = [];
   const seat = selection.table;
   if (!seat) return;
   const heading = selection.mode === "fixed" ? "fixed" : "shared";
@@ -34,6 +36,7 @@ export function account(
     panel.append(el);
   }
   function welcome() {
+    lines.length = 0;
     reset();
     text("h1", a.welcome);
     action(a.register, () => form("register"));
@@ -138,6 +141,7 @@ export function account(
         case "ok":
         case "refresh":
         case "logout":
+          if (data.state === "logout") lines.length = 0;
           void request();
           return;
         case "welcome":
@@ -150,7 +154,8 @@ export function account(
         case "empty": {
           root.classList.add("menu");
           root.dataset.mode = heading;
-          if (data.state === "menu") showMenu(panel, data);
+          if (data.state === "menu")
+            showMenu(panel, data, selection, lines, () => void request());
           else text("h1", a.empty);
           action(a.refresh, () => void request());
           action(a.logout, () => void request({ action: "logout" }));

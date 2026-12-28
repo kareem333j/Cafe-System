@@ -1,4 +1,5 @@
 import json
+from collections.abc import Callable
 from hashlib import sha256
 from typing import TypedDict
 
@@ -78,3 +79,18 @@ def quote(snapshot: Edition, number: int, data: dict[str, object]) -> dict[str, 
                 version=number,
             )
     raise Missing
+
+
+def unit_prices(
+    snapshot: Edition, number: int, requested: object
+) -> Callable[[object, object, object], int]:
+    version(requested, number)
+    products = {item["id"]: item["details"] for item in snapshot["items"]}
+
+    def price(product: object, size: object, extras: object) -> int:
+        details = products.get(str(identifier(product)))
+        if details is None:
+            raise Missing
+        return estimate(details, size, extras)
+
+    return price

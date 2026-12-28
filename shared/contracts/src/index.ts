@@ -70,3 +70,4 @@ export type {
 } from "./floor/plan.js";
 
 export type { CustomerCommand, CustomerResult } from "./identity/customer.js";
+export type { CartRequest, CartResult, CartRow } from "./pricing/cart.js";

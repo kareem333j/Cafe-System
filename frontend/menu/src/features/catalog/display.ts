@@ -1,0 +1,59 @@
+import type { MenuItem } from "@cafe/contracts";
+import { c } from "./ar.js";
+export const amount = (v: number) =>
+  String(BigInt(v) / 100n) +
+  "." +
+  String(BigInt(v) % 100n).padStart(2, "0") +
+  " " +
+  c.money;
+export function el<K extends keyof HTMLElementTagNameMap>(tag: K, label = "") {
+  const element = document.createElement(tag);
+  element.textContent = label;
+  return element;
+}
+export function image(item: MenuItem, edition: string, low: boolean) {
+  const frame = el("picture"),
+    img = el("img"),
+    ref = item.details.image,
+    local = ref.includes(":");
+  const url = (w: number, format: string) =>
+    local
+      ? "/api/v1/customer/" +
+        edition +
+        "/" +
+        item.id +
+        "/" +
+        w +
+        "." +
+        format +
+        "/"
+      : "/menu/media/" + ref + "-" + w + ".webp";
+  const variants = (format: string) =>
+    [96, 160, 320].map((w) => url(w, format) + " " + w + "w").join(",");
+  frame.className = ref.endsWith(":cut") ? "cut" : "";
+  img.alt = item.details.name;
+  img.width = 96;
+  img.height = 96;
+  img.loading = "lazy";
+  img.decoding = "async";
+  img.sizes = "96px";
+  const source = el("source");
+  source.type = "image/webp";
+  source.sizes = "96px";
+  source.srcset = low ? url(96, "webp") : variants("webp");
+  let failed = false;
+  img.onerror = () => {
+    if (!failed) {
+      failed = true;
+      source.remove();
+      img.src = url(96, local ? "jpeg" : "webp");
+      return;
+    }
+    const retry = el("button", c.retry);
+    retry.onclick = () => frame.replaceWith(image(item, edition, low));
+    frame.replaceChildren(retry);
+  };
+  frame.append(source, img);
+  img.src = url(96, local ? "jpeg" : "webp");
+  return frame;
+}

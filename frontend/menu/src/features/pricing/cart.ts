@@ -1,0 +1,373 @@
+import type {
+  CartRequest,
+  CartResult,
+  CartRow,
+  MenuItem,
+  PublishedMenu,
+  Selection,
+} from "@cafe/contracts";
+import { el, image, amount } from "../catalog/display.js";
+import { t } from "./ar.js";
+
+export type Line = {
+  row: CartRow;
+  note: string;
+  unit: number;
+  name: string;
+  edition: string;
+};
+function unit(item: MenuItem, row: CartRow) {
+  const d = item.details;
+  let value = d.sizes.length
+    ? d.sizes.find((s) => s.name === row.size)?.price
+    : row.size
+      ? undefined
+      : d.price;
+  if (value === undefined || !item.orderable) return;
+  for (const [name, n] of Object.entries(row.extras)) {
+    const o = d.extras.find((o) => o.name === name);
+    if (!o?.available || n > o.limit) return;
+    value += o.price * n;
+  }
+  return value;
+}
+function button(label: string, run: () => void) {
+  const b = el("button", label);
+  b.type = "button";
+  b.onclick = run;
+  return b;
+}
+function key(l: Line) {
+  return JSON.stringify([
+    l.edition,
+    l.row.id,
+    l.row.size,
+    Object.entries(l.row.extras).sort(([a], [b]) => a.localeCompare(b)),
+    l.note,
+  ]);
+}
+function count(lines: Line[]) {
+  return lines.reduce((sum, l) => sum + l.row.quantity, 0);
+}
+function commit(lines: Line[], next: Line, previous?: Line, single = false) {
+  const copy = structuredClone(lines);
+  if (previous) {
+    const index = lines.indexOf(previous);
+    const original = copy[index];
+    if (!original) return false;
+    if (single && original.row.quantity > 1) original.row.quantity--;
+    else copy.splice(index, 1);
+  }
+  const same = copy.find((l) => key(l) === key(next));
+  if (same) same.row.quantity += next.row.quantity;
+  else copy.push(next);
+  if (
+    copy.length > 50 ||
+    count(copy) > 1000 ||
+    copy.some((l) => l.row.quantity > 99)
+  )
+    return false;
+  lines.splice(0, lines.length, ...copy);
+  return true;
+}
+export function basket(
+  panel: HTMLElement,
+  data: PublishedMenu,
+  selection: Selection,
+  lines: Line[],
+  refresh: () => void,
+  low: () => boolean,
+) {
+  const dialog = el("dialog");
+  dialog.className = "cart";
+  panel.append(dialog);
+  const open = button(t.cart, () => review());
+  function badge() {
+    open.className = "basket";
+    open.hidden = !lines.length;
+    open.textContent = t.cart + " · " + count(lines);
+  }
+  function screen(title: string) {
+    dialog.replaceChildren(el("h2", title));
+    dialog.setAttribute("aria-label", title);
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+    dialog.focus();
+  }
+  function configure(item: MenuItem, prior?: Line, single = false) {
+    const d = item.details;
+    screen(d.name);
+    const back = () => (prior ? review() : dialog.close());
+    dialog.append(button(t.back, back));
+    if (d.image) dialog.append(image(item, data.id, low()));
+    if (d.description) dialog.append(el("p", d.description));
+    if (d.allergens) dialog.append(el("p", d.allergens));
+    const row: CartRow = prior
+      ? structuredClone(prior.row)
+      : { id: item.id, size: d.sizes[0]?.name ?? "", extras: {}, quantity: 1 };
+    if (single) row.quantity = 1;
+    const status = el("p");
+    status.role = "alert";
+    const sum = el("strong");
+    sum.role = "status";
+    const note = el("input");
+    note.type = "text";
+    note.maxLength = 200;
+    if (d.notes) note.value = prior?.note ?? "";
+    const save = button(prior ? t.save : t.add, () => {
+      const price = unit(item, row);
+      if (price === undefined) return;
+      if (
+        !commit(
+          lines,
+          {
+            row,
+            unit: price,
+            name: d.name,
+            note: note.value.trim(),
+            edition: data.id,
+          },
+          prior,
+          single,
+        )
+      ) {
+        status.textContent = t.limit;
+        return;
+      }
+      badge();
+      if (prior) review();
+      else dialog.close();
+    });
+    function update() {
+      const price = unit(item, row);
+      sum.textContent =
+        price === undefined ? t.invalid : amount(price * row.quantity);
+      save.disabled = price === undefined;
+      if (prior && prior.edition !== data.id && prior.unit !== price)
+        save.textContent = t.accept;
+      else save.textContent = prior ? t.save : t.add;
+    }
+    if (prior && prior.edition !== data.id) {
+      dialog.append(
+        el("p", t.review + " · " + t.previous + " " + amount(prior.unit)),
+      );
+      if (unit(item, row) === undefined || (!d.notes && prior.note)) {
+        dialog.append(el("p", t.blocked));
+        return;
+      }
+    }
+    if (d.sizes.length) {
+      const group = el("fieldset");
+      group.append(el("legend", t.size));
+      for (const s of d.sizes) {
+        const label = el("label", s.name + " · " + amount(s.price)),
+          radio = el("input");
+        radio.type = "radio";
+        radio.name = "size";
+        radio.checked = row.size === s.name;
+        radio.onchange = () => {
+          row.size = s.name;
+          update();
+        };
+        label.prepend(radio);
+        group.append(label);
+      }
+      dialog.append(group);
+    }
+    function step(
+      label: string,
+      min: number,
+      max: number,
+      value: number,
+      set: (n: number) => void,
+    ) {
+      const controls = el("section");
+      controls.className = "step";
+      const output = el("output");
+      const minus = button("−", () => change(-1)),
+        plus = button("+", () => change(1));
+      minus.setAttribute("aria-label", "− " + label);
+      plus.setAttribute("aria-label", "+ " + label);
+      function change(delta: number) {
+        value += delta;
+        minus.disabled = value <= min;
+        plus.disabled = value >= max;
+        output.textContent = String(value);
+        if (delta) {
+          set(value);
+          update();
+        }
+      }
+      change(0);
+      controls.append(el("span", label), minus, output, plus);
+      dialog.append(controls);
+    }
+    for (const o of d.extras) {
+      if (!o.available) {
+        dialog.append(el("p", o.name + " · " + t.unavailable));
+        continue;
+      }
+      step(
+        o.name + " · " + amount(o.price),
+        0,
+        o.limit,
+        Object.hasOwn(row.extras, o.name) ? (row.extras[o.name] ?? 0) : 0,
+        (n) => {
+          row.extras = Object.fromEntries([
+            ...Object.entries(row.extras).filter(([name]) => name !== o.name),
+            ...(n ? [[o.name, n]] : []),
+          ]);
+        },
+      );
+    }
+    if (d.notes) {
+      const label = el("label", t.note);
+      label.append(note);
+      dialog.append(label);
+    }
+    if (!single) step(t.count, 1, 99, row.quantity, (n) => (row.quantity = n));
+    dialog.append(sum, status, save);
+    update();
+  }
+  function review(undo?: () => void) {
+    badge();
+    screen(t.cart + " · " + t.table + " " + selection.table?.number);
+    dialog.append(button(t.continue, () => dialog.close()));
+    if (undo) dialog.append(button(t.undo, undo));
+    if (!lines.length) {
+      dialog.append(el("p", t.empty));
+      return;
+    }
+    let blocked = false;
+    const amounts: HTMLElement[] = [];
+    for (const l of lines) {
+      const r = l.row,
+        item = data.menu.items.find((i) => i.id === r.id);
+      const block = el("section");
+      block.className = "line";
+      const price = el("strong", amount(l.unit * r.quantity));
+      amounts.push(price);
+      if (item?.details.image) block.append(image(item, data.id, low()));
+      block.append(
+        el("h3", r.quantity + " × " + l.name),
+        el(
+          "p",
+          [
+            r.size,
+            ...Object.entries(r.extras).map(([name, n]) => n + " × " + name),
+            l.note,
+          ]
+            .filter(Boolean)
+            .join(" · "),
+        ),
+        price,
+      );
+      const current = item && unit(item, r);
+      if (!item || current === undefined || (!item.details.notes && l.note)) {
+        blocked = true;
+        block.append(el("p", t.blocked));
+      } else {
+        if (l.edition !== data.id) {
+          blocked = true;
+          block.append(
+            el(
+              "p",
+              t.review +
+                " · " +
+                item.details.name +
+                " · " +
+                t.previous +
+                " " +
+                amount(l.unit) +
+                " · " +
+                t.current +
+                " " +
+                amount(current),
+            ),
+          );
+        }
+        block.append(button(t.edit, () => configure(item, l)));
+        if (r.quantity > 1)
+          block.append(button(t.one, () => configure(item, l, true)));
+      }
+      block.append(
+        button(t.remove, () => {
+          const index = lines.indexOf(l);
+          lines.splice(index, 1);
+          review(() => {
+            lines.splice(index, 0, l);
+            review();
+          });
+        }),
+      );
+      dialog.append(block);
+    }
+    const status = el("p");
+    status.role = "status";
+    dialog.append(el("small", t.local), status);
+    if (blocked) return;
+    const check = button(t.check, () => void calculate());
+    dialog.append(check, el("small", t.hint));
+    async function calculate() {
+      check.disabled = true;
+      status.textContent = t.waiting;
+      const body: CartRequest = {
+        version: data.version,
+        lines: lines.map((l) => l.row),
+      };
+      try {
+        const response = await fetch("/api/v1/customer/quote/", {
+          method: "POST",
+          mode: "same-origin",
+          cache: "no-store",
+          redirect: "error",
+          signal: AbortSignal.timeout(12000),
+          headers: {
+            "Content-Type": "application/json",
+            "X-Selection": selection.nonce,
+            "X-CSRFToken":
+              document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/)?.[1] ?? "",
+          },
+          body: JSON.stringify(body),
+        });
+        const result: CartResult = await response.json();
+        if (!status.isConnected || !dialog.open) return;
+        if (result.state === "priced") {
+          if (
+            !response.ok ||
+            result.version !== data.version ||
+            result.lines.length !== lines.length
+          )
+            throw Error("quote");
+          amounts.forEach((node, i) => {
+            const value = result.lines[i];
+            if (value === undefined) throw Error("line");
+            node.textContent = amount(value);
+          });
+          status.textContent = t.sum + " · " + amount(result.total);
+        } else if (result.state === "invalid") status.textContent = t.invalid;
+        else {
+          status.textContent =
+            result.state === "changed" ? t.changed : t.expired;
+          check.replaceWith(
+            button(t.refresh, () => {
+              dialog.close();
+              refresh();
+            }),
+          );
+        }
+      } catch {
+        status.textContent = t.error;
+      } finally {
+        check.disabled = false;
+      }
+    }
+    void calculate();
+  }
+  badge();
+  if (lines.length) review();
+  return {
+    open,
+    choose: (item: MenuItem) => button(t.choose, () => configure(item)),
+  };
+}

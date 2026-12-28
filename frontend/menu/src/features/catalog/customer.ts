@@ -1,11 +1,7 @@
-import type { MenuItem, PublishedMenu } from "@cafe/contracts";
+import { el, amount, image } from "./display.js";
+import { basket, type Line } from "../pricing/cart.js";
+import type { Selection, PublishedMenu } from "@cafe/contracts";
 import { c } from "./ar.js";
-const amount = (v: number) =>
-  String(BigInt(v) / 100n) +
-  "." +
-  String(BigInt(v) % 100n).padStart(2, "0") +
-  " " +
-  c.money;
 function normalize(s: string) {
   return s
     .trim()
@@ -13,58 +9,13 @@ function normalize(s: string) {
     .replace(/[أإآ]/g, "ا")
     .replace(/[٠-٩]/g, (v) => String(v.charCodeAt(0) - 1632));
 }
-function el<K extends keyof HTMLElementTagNameMap>(tag: K, label = "") {
-  const element = document.createElement(tag);
-  element.textContent = label;
-  return element;
-}
-function image(item: MenuItem, edition: string, low: boolean) {
-  const frame = el("picture"),
-    img = el("img"),
-    ref = item.details.image,
-    local = ref.includes(":");
-  const url = (w: number, format: string) =>
-    local
-      ? "/api/v1/customer/" +
-        edition +
-        "/" +
-        item.id +
-        "/" +
-        w +
-        "." +
-        format +
-        "/"
-      : "/menu/media/" + ref + "-" + w + ".webp";
-  const variants = (format: string) =>
-    [96, 160, 320].map((w) => url(w, format) + " " + w + "w").join(",");
-  frame.className = ref.endsWith(":cut") ? "cut" : "";
-  img.alt = item.details.name;
-  img.width = 96;
-  img.height = 96;
-  img.loading = "lazy";
-  img.decoding = "async";
-  img.sizes = "96px";
-  const source = el("source");
-  source.type = "image/webp";
-  source.sizes = "96px";
-  source.srcset = low ? url(96, "webp") : variants("webp");
-  let failed = false;
-  img.onerror = () => {
-    if (!failed) {
-      failed = true;
-      source.remove();
-      img.src = url(96, local ? "jpeg" : "webp");
-      return;
-    }
-    const retry = el("button", c.retry);
-    retry.onclick = () => frame.replaceWith(image(item, edition, low));
-    frame.replaceChildren(retry);
-  };
-  frame.append(source, img);
-  img.src = url(96, local ? "jpeg" : "webp");
-  return frame;
-}
-export function showMenu(panel: HTMLElement, data: PublishedMenu) {
+export function showMenu(
+  panel: HTMLElement,
+  data: PublishedMenu,
+  selection: Selection,
+  lines: Line[],
+  refresh: () => void,
+) {
   const search = el("input");
   search.type = "search";
   search.placeholder = c.search;
@@ -92,6 +43,7 @@ export function showMenu(panel: HTMLElement, data: PublishedMenu) {
   low.checked =
     !!net?.saveData ||
     ["slow-2g", "2g", "3g"].includes(net?.effectiveType ?? "");
+  const bag = basket(panel, data, selection, lines, refresh, () => low.checked);
   let category = "";
   for (const group of [{ id: "", name: c.all }, ...data.menu.categories]) {
     const button = el("button", group.name);
@@ -140,6 +92,7 @@ export function showMenu(panel: HTMLElement, data: PublishedMenu) {
           );
         info.append(extras);
       }
+      if (item.orderable) info.append(bag.choose(item));
       row.append(info);
       list.append(row);
     }
@@ -147,6 +100,6 @@ export function showMenu(panel: HTMLElement, data: PublishedMenu) {
       list.append(el("p", data.menu.items.length ? c.noMatch : c.empty));
   }
   search.oninput = draw;
-  panel.append(el("h1", c.menu), search, choices, filters, list);
+  panel.append(el("h1", c.menu), search, choices, filters, list, bag.open);
   draw();
 }

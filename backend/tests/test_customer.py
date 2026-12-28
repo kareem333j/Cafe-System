@@ -227,3 +227,64 @@ class CustomerTests(CatalogFixture):
     @override_settings(CUSTOMER_PREVIEW_CODE="")
     def test_no_delivery(self) -> None:
         self.assertEqual(self.command(self.registration).status_code, 503)
+
+    def test_cart_scope_prices_and_availability(self) -> None:
+        review = self.client.get(self.first + "releases/").json()
+        self.send(
+            self.first + "releases/",
+            dict(kind="publish", source=None, version=0, revision=review["revision"]),
+        )
+        line = dict(id=self.product, size="Large", extras={"Shot": 2}, quantity=2)
+
+        def price(*lines: dict[str, object], version: int = 1) -> Response:
+            return self.guest.post(
+                self.account + "quote/",
+                dict(version=version, lines=lines),
+                content_type="application/json",
+                HTTP_X_SELECTION=self.nonce,
+            )
+
+        self.assertEqual(price(line).status_code, 403)
+        self.register()
+        more: dict[str, object] = dict(line, extras={}, quantity=1)
+        result = price(line, more)
+        self.assertEqual(result.status_code, 200)
+        self.assertEqual(result.json()["total"], 26500)
+        self.assertEqual(result.json()["lines"], [19000, 7500])
+        self.assertEqual(price(line, more).json(), result.json())
+        self.assertEqual(price(line, version=2).status_code, 409)
+        changes: list[dict[str, object]] = [
+            dict(quantity=True),
+            dict(quantity=0),
+            dict(price=1),
+            dict(extras={"Shot": 3}),
+            dict(size="Small"),
+        ]
+        for change in changes:
+            self.assertEqual(price({**line, **change}).status_code, 422)
+        self.assertEqual(price(dict(line, id=str(uuid4()))).status_code, 409)
+
+        def concurrent_review() -> Response:
+            try:
+                return price(line, more)
+            finally:
+                connection.close()
+
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            future = pool.submit(concurrent_review)
+            self.send(
+                self.first,
+                dict(kind="state", state="sold_out", id=self.product, version=1),
+            )
+            raced = future.result()
+        self.assertIn(raced.status_code, (200, 409))
+        if raced.status_code == 200:
+            self.assertEqual(raced.json(), result.json())
+        else:
+            self.assertNotIn("total", raced.json())
+        self.assertEqual(price(line).status_code, 409)
+        self.assertNotIn("total", price(line).json())
+        self.nonce = self.enter(
+            self.create_code(self.floor.replace(str(self.a), str(self.b)))
+        )
+        self.assertEqual(price(line).status_code, 409)
