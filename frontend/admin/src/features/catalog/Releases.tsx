@@ -24,7 +24,13 @@ function fields(item: MenuItem, category: string | undefined) {
     name: d.name,
     price: d.price,
     sizes: d.sizes.map((s) => [s.name, s.price]),
-    extras: d.extras.map((o) => [o.name, o.price, o.limit, o.available]),
+    extras: d.extras.map((o) => [
+      o.name,
+      o.price,
+      o.limit,
+      o.available,
+      o.group,
+    ]),
     description: d.description,
     allergens: d.allergens,
     photo: d.image,
@@ -97,8 +103,9 @@ function Product({
         ))}
         {d.extras.map((o) => (
           <p key={o.name}>
-            {m.extra} · {o.name} · {decimal(o.price)} {m.money} · {m.limit}{" "}
-            {o.limit} · {o.available ? m.available : m.unavailable}
+            {o.group === "sugar" ? m.sugar : m.extra} · {o.name} ·{" "}
+            {decimal(o.price)} {m.money} · {m.limit} {o.limit} ·{" "}
+            {o.available ? m.available : m.unavailable}
           </p>
         ))}
         {d.allergens && (

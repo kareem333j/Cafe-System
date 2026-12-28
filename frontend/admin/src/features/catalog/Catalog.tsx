@@ -418,6 +418,7 @@ function Workspace({
                       </strong>
                       {d.extras.map((o) => (
                         <p key={o.name}>
+                          {o.group === "sugar" ? m.sugar + " · " : ""}
                           {o.name} ·{" "}
                           {o.available
                             ? decimal(o.price) + " " + m.money

@@ -48,3 +48,29 @@ test("unavailable items, other item ids, missing sizes and invalid counts have n
   assert.equal(estimateUnit(item, { ...row, id: "elsewhere" }), undefined);
   assert.equal(estimateUnit(item, { ...row, size: "removed" }), undefined);
 });
+
+test("required sugar is exclusive and free for a configured item", () => {
+  const sugar = {
+    group: "sugar",
+    name: "none",
+    price: 0,
+    limit: 1,
+    available: true,
+  };
+  const configured = {
+    ...item,
+    details: {
+      ...item.details,
+      extras: [...item.details.extras, sugar, { ...sugar, name: "one" }],
+    },
+  };
+  assert.equal(estimateUnit(configured, row), undefined);
+  assert.equal(
+    estimateUnit(configured, { ...row, extras: { none: 1, one: 1 } }),
+    undefined,
+  );
+  assert.equal(
+    estimateUnit(configured, { ...row, extras: { one: 1, shot: 1 } }),
+    7000,
+  );
+});

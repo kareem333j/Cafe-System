@@ -1,4 +1,6 @@
 export const t = {
+  sugar: "السكر · اختار واحدة مجانًا",
+  sugarPrompt: "اختار السكر",
   duplicate: "نسخة بتخصيص مختلف",
   free: "مجاني",
   options: "إضافات اختيارية",

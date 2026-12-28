@@ -63,9 +63,28 @@ export function Editor({
     [extras, modify] = useState(
       start.extras.map((o) => ({ ...o, price: decimal(o.price) })),
     );
+  const sugar = extras.filter((o) => o.group === "sugar");
+  function sugarChoice(name: string) {
+    return {
+      name,
+      price: "0",
+      group: "sugar" as const,
+      limit: 1,
+      available: true,
+    };
+  }
   const patch = (p: Partial<ItemDetails>) => set({ ...details, ...p });
   function submit() {
     if (reviewing) return;
+    if (
+      sugar.length &&
+      (!sugar.some((o) => o.available) ||
+        new Set(extras.map((o) => o.name.trim().toLowerCase())).size !==
+          extras.length)
+    ) {
+      fail(m.sugarError);
+      return;
+    }
     try {
       const data = {
         ...details,
@@ -321,8 +340,82 @@ export function Editor({
             >
               ＋ {m.addSize}
             </button>
+            <div className="sugar-editor">
+              <h3>{m.sugar}</h3>
+              <p>{m.sugarHelp}</p>
+              {!sugar.length ? (
+                <button
+                  type="button"
+                  className="plus"
+                  disabled={extras.length > 57}
+                  onClick={() =>
+                    modify([...extras, ...m.sugarDefaults.map(sugarChoice)])
+                  }
+                >
+                  {m.enableSugar}
+                </button>
+              ) : (
+                <>
+                  {extras.map((o, i) => {
+                    if (o.group !== "sugar") return null;
+                    const change = (value: Partial<typeof o>) =>
+                      modify(
+                        extras.map((v, j) =>
+                          j === i ? { ...v, ...value } : v,
+                        ),
+                      );
+                    return (
+                      <div className="choices" key={i}>
+                        <label>
+                          {m.sugarLabel}
+                          <input
+                            name="sugarChoice"
+                            required
+                            maxLength={70}
+                            value={o.name}
+                            onChange={(e) => change({ name: e.target.value })}
+                          />
+                        </label>
+                        <label className="tick">
+                          <input
+                            type="checkbox"
+                            checked={o.available}
+                            onChange={(e) =>
+                              change({ available: e.target.checked })
+                            }
+                          />
+                          {m.available}
+                        </label>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            modify(extras.filter((_, j) => j !== i))
+                          }
+                        >
+                          {m.remove}
+                        </button>
+                      </div>
+                    );
+                  })}
+                  <button
+                    type="button"
+                    disabled={extras.length >= 60}
+                    onClick={() => modify([...extras, sugarChoice("")])}
+                  >
+                    {m.addSugar}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => modify(extras.filter((o) => !o.group))}
+                  >
+                    {m.disableSugar}
+                  </button>
+                </>
+              )}
+            </div>
             <h3>{m.extras}</h3>
             {extras.map((o, i) => {
+              if (o.group) return null;
               const update = (p: Partial<typeof o>) =>
                 modify(extras.map((v, j) => (i === j ? { ...v, ...p } : v)));
               return (

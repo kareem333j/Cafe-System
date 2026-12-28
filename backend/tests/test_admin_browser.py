@@ -211,6 +211,7 @@ class ManagementBrowser(LiveServerTestCase):
                     "Array.from(document.images).every(i=>i.naturalWidth>0 && getComputedStyle(i).objectFit==='contain')"
                 )
                 click("＋ إضافة حجم")
+                click("تفعيل اختيارات السكر")
                 click("＋ إضافة اختيار")
                 for field, value in [
                     ("size", "كبير"),
@@ -225,6 +226,8 @@ class ManagementBrowser(LiveServerTestCase):
                 click("معاينة الاختيارات")
                 expect(page.get_by_role("dialog")).to_contain_text("كبير")
                 expect(page.get_by_role("dialog")).to_contain_text("شوت")
+                expect(page.get_by_role("dialog")).to_contain_text("اختار السكر")
+                page.get_by_role("dialog").get_by_text("سكر واحدة", exact=True).click()
                 page.get_by_role("dialog").get_by_role("checkbox").check()
                 expect(page.get_by_role("dialog")).to_contain_text("85.00")
                 page.keyboard.press("Escape")
@@ -266,6 +269,14 @@ class ManagementBrowser(LiveServerTestCase):
                 dialog = customer.get_by_role("dialog")
                 for _ in range(2):
                     tap("اختار التفاصيل")
+                    expect(
+                        dialog.get_by_role("button", name="أضف للسلة")
+                    ).to_be_disabled()
+                    dialog.get_by_text("من غير سكر", exact=True).click()
+                    dialog.get_by_text("سكر واحدة", exact=True).click()
+                    expect(dialog.locator('input[name="sugar"]:checked')).to_have_count(
+                        1
+                    )
                     dialog.get_by_role("button", name="+ شوت").click()
                     expect(dialog.locator("strong")).to_contain_text("85.00")
                     tap("أضف للسلة")
@@ -371,6 +382,8 @@ class ManagementBrowser(LiveServerTestCase):
                 expect(prep.locator("article")).to_have_count(1)
                 expect(prep).not_to_contain_text("93.56")
                 expect(prep).to_contain_text("شوت")
+                expect(prep).to_contain_text("سكر واحدة")
+                expect(prep).not_to_contain_text("من غير سكر")
                 expect(prep).to_contain_text("تلج خفيف")
                 picture = prep.locator("img")
                 picture.scroll_into_view_if_needed()

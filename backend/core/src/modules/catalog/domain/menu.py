@@ -60,6 +60,14 @@ def options(value: object, extra: bool) -> list[dict[str, object]]:
         required = (
             {"name", "price", "limit", "available"} if extra else {"name", "price"}
         )
+        if extra and isinstance(row, dict) and "group" in row:
+            required.add("group")
+            if (
+                row["group"] != "sugar"
+                or row.get("price") != 0
+                or row.get("limit") != 1
+            ):
+                raise ValueError
         if not isinstance(row, dict) or set(row) != required:
             raise ValueError
         name = text(row["name"], 70)
@@ -73,6 +81,9 @@ def options(value: object, extra: bool) -> list[dict[str, object]]:
         ):
             raise ValueError
         result.append({**row, "name": name, "price": money(row["price"])})
+    sugar = [row for row in result if row.get("group") == "sugar"]
+    if sugar and not any(row["available"] for row in sugar):
+        raise ValueError
     return result
 
 
@@ -114,6 +125,11 @@ def estimate(details: dict[str, object], size: object, extras: object) -> int:
         price = money(details["price"])
     variants = {o["name"]: o for o in options(details["extras"], True)}
     if not isinstance(extras, dict):
+        raise ValueError
+    sugar = {
+        name for name, option in variants.items() if option.get("group") == "sugar"
+    }
+    if sugar and len(sugar.intersection(extras)) != 1:
         raise ValueError
     for name, count in extras.items():
         option = variants.get(name)

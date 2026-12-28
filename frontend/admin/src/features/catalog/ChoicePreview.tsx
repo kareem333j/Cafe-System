@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { estimateUnit, type MenuItem } from "@cafe/contracts";
+import { estimateUnit, selectSugar, type MenuItem } from "@cafe/contracts";
 import { Picture, decimal } from "./fields.js";
 import { m } from "./ar.js";
 
@@ -56,6 +56,8 @@ function Choices({
   const d = item.details;
   const [size, select] = useState(d.sizes[0]?.name ?? "");
   const [extras, setExtras] = useState<Record<string, number>>({});
+  const sugar = d.extras.filter((o) => o.group === "sugar"),
+    optional = d.extras.filter((o) => !o.group);
   const price = estimateUnit(item, { id: item.id, size, extras, quantity: 1 });
   function change(name: string, n: number) {
     const next = { ...extras, [name]: n };
@@ -94,10 +96,30 @@ function Choices({
             ))}
           </fieldset>
         )}
-        {!!d.extras.length && (
+        {!!sugar.length && (
+          <fieldset className="preview-sizes">
+            <legend>
+              {m.sugar} · {m.free}
+            </legend>
+            {sugar.map((o) => (
+              <label key={o.name}>
+                <input
+                  type="radio"
+                  name="previewSugar"
+                  disabled={!o.available}
+                  checked={Object.hasOwn(extras, o.name)}
+                  onChange={() => setExtras(selectSugar(extras, sugar, o.name))}
+                />
+                {o.name}
+                {!o.available && " · " + m.unavailable}
+              </label>
+            ))}
+          </fieldset>
+        )}
+        {!!optional.length && (
           <fieldset>
             <legend>{m.extras}</legend>
-            {d.extras.map((o) => {
+            {optional.map((o) => {
               const count = Object.hasOwn(extras, o.name)
                 ? (extras[o.name] ?? 0)
                 : 0;
@@ -142,7 +164,11 @@ function Choices({
       </div>
       <output>
         {m.estimate} ·{" "}
-        {price === undefined ? m.unavailable : decimal(price) + " " + m.money}
+        {price === undefined
+          ? sugar.length
+            ? m.sugarPrompt
+            : m.unavailable
+          : decimal(price) + " " + m.money}
       </output>
     </>
   );

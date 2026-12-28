@@ -474,3 +474,24 @@
 .preview-sizes label:focus-within {
   outline: 3px solid var(--success);
 }
+
+.sugar-editor {
+  padding: 16px;
+  margin-block: 20px;
+  background: #fff1cd;
+  border-radius: 16px;
+}
+.sugar-editor .choices {
+  border-bottom: 1px solid #dfd0ae;
+}
+.sugar-editor > button {
+  margin: 10px 0 0 8px;
+}
+.preview-sizes label:has(:disabled) {
+  opacity: 0.65;
+  text-decoration: line-through;
+}
+
+.preview-sizes:has([name="previewSugar"]) {
+  grid-template-columns: repeat(auto-fit, minmax(min(105px, 100%), 1fr));
+}

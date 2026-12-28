@@ -1,4 +1,4 @@
-import { estimateUnit as unit } from "@cafe/contracts";
+import { estimateUnit as unit, selectSugar } from "@cafe/contracts";
 import type {
   CartRequest,
   CartResult,
@@ -105,6 +105,8 @@ export function basket(
       ? structuredClone(prior.row)
       : { id: item.id, size: d.sizes[0]?.name ?? "", extras: {}, quantity: 1 };
     if (single || duplicate) row.quantity = 1;
+    const sugar = d.extras.filter((o) => o.group === "sugar"),
+      optional = d.extras.filter((o) => !o.group);
     const status = el("p");
     status.role = "alert";
     const sum = el("strong");
@@ -140,7 +142,12 @@ export function basket(
     function update() {
       const price = unit(item, row);
       sum.textContent =
-        price === undefined ? t.invalid : amount(price * row.quantity);
+        price === undefined
+          ? sugar.length &&
+            !sugar.some((o) => Object.hasOwn(row.extras, o.name))
+            ? t.sugarPrompt
+            : t.invalid
+          : amount(price * row.quantity);
       save.disabled =
         price === undefined || note.getAttribute("aria-invalid") === "true";
       if (prior && prior.edition !== data.id && prior.unit !== price)
@@ -202,8 +209,32 @@ export function basket(
       controls.append(el("span", label), minus, output, plus);
       dialog.append(controls);
     }
-    if (d.extras.length) dialog.append(el("h3", t.options));
-    for (const o of d.extras) {
+    if (sugar.length) {
+      const group = el("fieldset");
+      group.className = "sugar";
+      group.append(el("legend", t.sugar));
+      for (const o of sugar) {
+        const label = el(
+            "label",
+            o.name + (o.available ? "" : " · " + t.unavailable),
+          ),
+          radio = el("input");
+        radio.type = "radio";
+        radio.name = "sugar";
+        radio.required = true;
+        radio.disabled = !o.available;
+        radio.checked = Object.hasOwn(row.extras, o.name);
+        radio.onchange = () => {
+          row.extras = selectSugar(row.extras, sugar, o.name);
+          update();
+        };
+        label.prepend(radio);
+        group.append(label);
+      }
+      dialog.append(group);
+    }
+    if (optional.length) dialog.append(el("h3", t.options));
+    for (const o of optional) {
       if (!o.available) {
         dialog.append(el("p", o.name + " · " + t.unavailable));
         continue;

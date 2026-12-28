@@ -22,10 +22,28 @@ export function estimateUnit(item: MenuItem, row: CartRow) {
       ? undefined
       : d.price;
   if (row.id !== item.id || value === undefined || !item.orderable) return;
+  const sugar = d.extras.filter((o) => o.group === "sugar");
+  if (
+    sugar.length &&
+    sugar.filter((o) => Object.hasOwn(row.extras, o.name)).length !== 1
+  )
+    return;
   for (const [name, n] of Object.entries(row.extras)) {
     const o = d.extras.find((o) => o.name === name);
     if (!o?.available || !Number.isInteger(n) || n < 1 || n > o.limit) return;
+    if (o.group === "sugar" && (o.price !== 0 || o.limit !== 1)) return;
     value += o.price * n;
   }
   return value;
+}
+
+export function selectSugar(
+  extras: CartRow["extras"],
+  options: MenuItem["details"]["extras"],
+  name: string,
+) {
+  const next = { ...extras };
+  for (const option of options)
+    if (option.group === "sugar") delete next[option.name];
+  return { ...next, [name]: 1 };
 }
