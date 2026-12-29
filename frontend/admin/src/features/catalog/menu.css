@@ -516,3 +516,93 @@
 .conflict-editor {
   margin-block: 12px;
 }
+
+.release-impact {
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+}
+.impact-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.impact-controls button[aria-pressed="true"] {
+  background: var(--sun);
+  border: 2px solid var(--ink);
+  box-shadow: 0 3px var(--ink);
+  font-weight: 750;
+}
+.impact-body {
+  background: white;
+  border: 1px solid #e4ddd3;
+  border-radius: 18px;
+  padding: clamp(10px, 2vw, 24px);
+}
+.impact-body > p {
+  margin: 10px 0;
+}
+.release-impact table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: start;
+}
+.release-impact th,
+.release-impact td {
+  text-align: start;
+  padding: 12px 8px;
+  border-bottom: 1px solid #e4ddd3;
+}
+.release-impact thead {
+  background: var(--paper);
+}
+.release-impact th:first-child {
+  width: 34%;
+}
+.release-impact small {
+  display: block;
+  color: var(--muted);
+}
+.release-impact td b {
+  color: #126452;
+}
+.release-phone {
+  max-width: 390px;
+  margin: 20px auto 0;
+  padding: 14px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 24px;
+}
+.release-phone h3 {
+  font-size: 20px;
+}
+.impact-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
+  padding: 10px;
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 3px var(--ink);
+}
+.impact-card .picture {
+  max-width: 35%;
+}
+.impact-card .picture img {
+  border-radius: 10px;
+}
+@media (max-width: 600px) {
+  .release-impact th,
+  .release-impact td {
+    padding: 8px 3px;
+    font-size: 12px;
+  }
+  .impact-controls button {
+    font-size: 13px;
+    padding: 8px;
+  }
+}

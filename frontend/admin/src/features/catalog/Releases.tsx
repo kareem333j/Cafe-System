@@ -6,6 +6,7 @@ import type {
   ReleaseReceipt,
 } from "@cafe/contracts";
 import { Failure, request } from "../tenancy/api.js";
+import { ReleaseImpact } from "./ReleaseImpact.js";
 import { m } from "./ar.js";
 import { decimal, Picture } from "./fields.js";
 
@@ -292,6 +293,7 @@ export function Releases({ branch, id, path, denied, back }: Props) {
         </div>
         {data && diff && (
           <fieldset disabled={frozen || stale}>
+            <ReleaseImpact data={data} branch={branch} path={path} />
             <section className="report">
               <div className="line">
                 <h2>

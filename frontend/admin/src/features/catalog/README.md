@@ -23,3 +23,7 @@ The preview reflects visibility and availability. The build converts four design
 Save edits in the branch draft. Open the release review to compare both versions. Inspect categories, prices, options, photos and changed products, then confirm the review to activate the draft. Select an earlier version in the history to review a restoration. Restoring creates a new edition and keeps the working draft intact. Availability is operational and applies immediately across editions.
 
 [Release comparison](../../../../../docs/design/admin/releases.png) · [Design reference](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-2877)
+
+The review is scoped to one authorized branch. Compare list prices for products, sizes and extras, inspect availability and preview customer cards by category. Hidden products stay out of the preview. Sold-out products remain visible. Check group allowances and constraints in the detailed comparison before publishing. The preview does not place an order or change the active edition.
+
+[Price changes](../../../../../docs/design/review/impact.png) · [Availability](../../../../../docs/design/review/availability.png) · [Mobile preview](../../../../../docs/design/review/phone.png)
