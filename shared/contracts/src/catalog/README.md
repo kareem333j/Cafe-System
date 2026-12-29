@@ -31,3 +31,15 @@ Append the following paths to the management endpoint. All operations require a 
 - GET published/ returns PublishedMenu or 404 before first publication. POST published/ accepts PublishedQuote and returns PublishedPrice. The version here identifies the active menu, not the product. Prices use integer EGP piastres. No order is placed.
 
 Draft previews and draft quotes stay separate. Live product availability overrides edition history. Hidden products and empty categories are omitted from published reads. Unavailable and sold-out products cannot be priced for ordering.
+
+## Saved choices
+
+GET /api/v1/customer/favorites/ requires an active customer, an available selected table and X-Selection. It returns menuVersion and items scoped to that customer and branch. Each item includes id, version, current state, notify and selection (size and extras). A null selection records removal and retains the revision for the next save. Hidden products are omitted.
+
+POST to the same endpoint requires CSRF and a UUID Idempotency-Key. Send id and the last favorite version (0 for a new product) with exactly one of these changes.
+
+- Supply menuVersion, size and extras for a recipe validated against the current published menu.
+- Supply remove set to true to remove the saved recipe.
+- Supply notify as a boolean for an in-app availability reminder. It can only be enabled while the product is unavailable.
+
+The result contains the committed version. Retry an uncertain request with the same payload and key. A stale revision, changed key payload or unavailable recipe returns 409. The server accepts no notes, prices or quantities in this resource. Adding an item to a basket and placing an order remain separate actions.

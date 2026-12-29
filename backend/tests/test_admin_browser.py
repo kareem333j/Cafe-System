@@ -571,6 +571,31 @@ class ManagementBrowser(LiveServerTestCase):
                 expect(dialog.locator(".bill")).to_contain_text("109.15")
                 tap("حذف")
                 tap("كمّل اختيارك")
+                tap("اختار التفاصيل")
+                dialog.get_by_text("سكر واحدة", exact=True).click()
+                tap("+ بندق")
+                dialog.get_by_role("textbox").fill("تلج خفيف")
+                tap("احفظ في المفضلة")
+                expect(dialog).to_contain_text("اتحفظت اختياراتك")
+                tap("رجوع")
+                tap("المفضلة")
+                expect(dialog).to_contain_text("بندق")
+                expect(dialog).not_to_contain_text("تلج خفيف")
+                tap("تعديل")
+                expect(dialog.get_by_role("textbox")).to_have_value("")
+                dialog.get_by_text("من غير سكر", exact=True).click()
+                customer.route("**/customer/favorites/", drop_response, times=1)
+                tap("حدّث المفضلة")
+                expect(dialog).to_contain_text(
+                    "تعذّر الاتصال. حاول تاني بنفس الاختيارات."
+                )
+                tap("حدّث المفضلة")
+                expect(dialog).to_contain_text("اتحفظت اختياراتك")
+                tap("رجوع")
+                expect(dialog).to_contain_text("من غير سكر")
+                tap("إزالة من المفضلة")
+                expect(dialog).to_contain_text("لسه مفيش اختيارات")
+                tap("تصفّح المنيو")
                 for value, label in [
                     ("unavailable", "غير متاح"),
                     ("sold_out", "نفد حاليًا"),

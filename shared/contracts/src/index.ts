@@ -97,3 +97,5 @@ export {
   choiceConflict,
   reviewChoices,
 } from "./pricing/cart.js";
+
+export type { Favorite, FavoriteCommand } from "./catalog/menu.js";

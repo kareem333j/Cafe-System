@@ -3,7 +3,8 @@ import { showHistory } from "../orders/history.js";
 import { basket, type Line } from "../pricing/cart.js";
 import type { Selection, PublishedMenu } from "@cafe/contracts";
 import { a } from "../identity/ar.js";
-import { c } from "./ar.js";
+import { showFavorites } from "./favorites.js";
+import { c, f } from "./ar.js";
 function normalize(s: string) {
   return s
     .trim()
@@ -65,7 +66,8 @@ export function showMenu(
     choices.scrollIntoView({ block: "start" });
     choices.querySelector("button")?.focus({ preventScroll: true });
   };
-  tabs.append(home, menu, orders, account);
+  const favorites = el("button", f.title);
+  tabs.append(home, menu, favorites, orders, account);
   const tools = el("section"),
     toggle = el("button", c.options),
     heading = el("header"),
@@ -102,6 +104,17 @@ export function showMenu(
     !!net?.saveData ||
     ["slow-2g", "2g", "3g"].includes(net?.effectiveType ?? "");
   const bag = basket(panel, data, selection, lines, refresh, () => low.checked);
+  const saved = () =>
+    showFavorites(panel, data, selection, low.checked, (item, row, version) =>
+      bag.configure(
+        item,
+        { row, unit: 0, edition: data.id, note: "", name: item.details.name },
+        "repeat",
+        saved,
+        version,
+      ),
+    );
+  favorites.onclick = saved;
   const history = () =>
     showHistory(
       panel,

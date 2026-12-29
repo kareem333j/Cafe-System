@@ -14,6 +14,7 @@ from django.views.decorators.http import require_http_methods
 from core.src.modules.catalog.domain.edition import unit_prices
 from core.src.modules.catalog.domain.menu import Conflict as MenuConflict
 from core.src.modules.catalog.domain.menu import Missing
+from core.src.modules.catalog.infrastructure.favorites import recipes
 from core.src.modules.catalog.infrastructure.menu import Menu
 from core.src.modules.catalog.infrastructure.releases import (
     active,
@@ -48,6 +49,7 @@ def handle(
     fmt: str,
     cart: bool,
     history: bool,
+    favorites: bool,
 ) -> HttpResponse:
     session = request.session
     key = session.session_key
@@ -63,6 +65,23 @@ def handle(
     menu = Menu(tenant, identifier(ctx["branch"]))
     device = secret("device", key)
     valid = current(tenant, session.get("customer"))
+    if favorites:
+        if not valid:
+            raise PermissionDenied
+        try:
+            command = (
+                (
+                    identifier(request.headers.get("Idempotency-Key")),
+                    body(request, limit=32768),
+                )
+                if request.method == "POST"
+                else None
+            )
+            return JsonResponse(
+                recipes(menu, identifier(session["customer"]["id"]), command)
+            )
+        except (MenuConflict, Missing):
+            return JsonResponse({"state": "changed"}, status=409)
     if history:
         if not valid or request.method != "GET":
             raise PermissionDenied
@@ -142,9 +161,10 @@ def customer(
     fmt: str = "",
     cart: bool = False,
     history: bool = False,
+    favorites: bool = False,
 ) -> HttpResponse:
     try:
-        return handle(request, edition, item, width, fmt, cart, history)
+        return handle(request, edition, item, width, fmt, cart, history, favorites)
     except PermissionDenied:
         return JsonResponse({"state": "rescan"}, status=403)
     except Missing:

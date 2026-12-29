@@ -24,6 +24,7 @@ urlpatterns = [
     path("api/v1/customer/orders/", orders),
     path("api/v1/staff/<uuid:branch>/orders/", orders),
     path("api/v1/customer/", customer),
+    path("api/v1/customer/favorites/", customer, {"favorites": True}),
     path("api/v1/customer/history/", customer, {"history": True}),
     path("api/v1/customer/quote/", customer, {"cart": True}),
     path("api/v1/customer/<uuid:edition>/<uuid:item>/<int:width>.<str:fmt>/", customer),

@@ -12,6 +12,7 @@ from django.db import connection, transaction
 from django.test import Client, override_settings
 from django.utils import timezone
 
+from core.src.modules.catalog.models import FavoriteEvent
 from core.src.modules.floor.models import Visit
 from core.src.modules.identity.models import BranchAccess, Challenge, Customer
 from core.src.modules.orders.models import Order, OrderEvent
@@ -300,6 +301,91 @@ class CustomerTests(CatalogFixture):
             self.create_code(self.floor.replace(str(self.a), str(self.b)))
         )
         self.assertEqual(price(line).status_code, 409)
+
+    def test_favorites(self) -> None:
+        url = self.account + "favorites/"
+
+        def saved() -> Response:
+            return self.guest.get(url, HTTP_X_SELECTION=self.nonce)
+
+        self.assertEqual(saved().status_code, 403)
+        self.register()
+        review = self.client.get(self.first + "releases/").json()
+        self.send(
+            self.first + "releases/",
+            dict(kind="publish", source=None, version=0, revision=review["revision"]),
+        )
+        key = str(uuid4())
+        data = dict(
+            id=self.product, version=0, menuVersion=1, size="Large", extras={"Shot": 1}
+        )
+
+        def save(payload: dict[str, object], request_key: str = key) -> Response:
+            return self.guest.post(
+                url,
+                payload,
+                content_type="application/json",
+                HTTP_IDEMPOTENCY_KEY=request_key,
+                HTTP_X_SELECTION=self.nonce,
+            )
+
+        self.assertEqual(save(dict(data, note="private")).status_code, 400)
+        self.assertEqual(save(dict(data, menuVersion=0)).status_code, 409)
+        self.assertEqual(save(data).status_code, 200)
+        self.assertEqual(save(data).status_code, 200)
+        self.assertEqual(save(dict(data, extras={})).status_code, 409)
+        self.assertEqual(save(data, str(uuid4())).status_code, 409)
+        self.assertEqual(
+            saved().json()["items"],
+            [
+                dict(
+                    id=str(self.product),
+                    version=1,
+                    selection=dict(size="Large", extras={"Shot": 1}),
+                    notify=False,
+                    state="available",
+                )
+            ],
+        )
+        original = self.guest, self.nonce
+        self.guest = Client()
+        self.nonce = self.enter(self.code)
+        self.registration["phone"] = "01000000001"
+        with override_settings(CUSTOMER_PREVIEW_PHONE="+201000000001"):
+            self.register()
+        self.assertEqual(saved().json()["items"], [])
+        self.guest, self.nonce = original
+        with transaction.atomic():
+            bind_branch(self.tenant.pk, self.a)
+            self.assertEqual(FavoriteEvent.objects.count(), 1)
+            bind_branch(self.tenant.pk, self.b)
+            self.assertFalse(FavoriteEvent.objects.exists())
+            bind_branch(self.other.pk, self.c)
+            self.assertFalse(FavoriteEvent.objects.exists())
+        watch = dict(id=self.product, version=1, notify=True)
+        self.assertEqual(save(watch, str(uuid4())).status_code, 409)
+        for number, state in enumerate(["sold_out", "hidden", "available"], 1):
+            self.assertEqual(
+                self.send(
+                    self.first,
+                    dict(kind="state", id=self.product, version=number, state=state),
+                ).status_code,
+                200,
+            )
+            if state == "sold_out":
+                self.assertEqual(save(watch, str(uuid4())).status_code, 200)
+                self.assertEqual(saved().json()["items"][0]["state"], state)
+            elif state == "hidden":
+                self.assertEqual(saved().json()["items"], [])
+        self.assertTrue(saved().json()["items"][0]["notify"])
+        self.assertEqual(
+            save(
+                dict(id=self.product, version=2, remove=True), str(uuid4())
+            ).status_code,
+            200,
+        )
+        self.assertEqual(save(data).status_code, 200)
+        self.assertIsNone(saved().json()["items"][0]["selection"])
 
     def test_submit_recover_and_receive(self) -> None:
         url = self.account + "orders/"

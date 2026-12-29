@@ -101,3 +101,17 @@ export type PublishedPrice = {
   currency: "EGP";
   version: number;
 };
+
+export type Favorite = {
+  state: Availability;
+  id: string;
+  version: number;
+  selection: Pick<PublishedQuote, "size" | "extras"> | null;
+  notify: boolean;
+};
+export type FavoriteCommand = Pick<Favorite, "id" | "version"> &
+  (
+    | { remove: true }
+    | { notify: boolean }
+    | ({ menuVersion: number } & NonNullable<Favorite["selection"]>)
+  );

@@ -16,6 +16,7 @@ import type {
   PublishedMenu,
   Selection,
 } from "@cafe/contracts";
+import { favoriteEditor } from "../catalog/favorites.js";
 import { c } from "../catalog/ar.js";
 import { el, image, decimal, amount } from "../catalog/display.js";
 import { billView, submit } from "../orders/track.js";
@@ -118,6 +119,7 @@ export function basket(
     prior?: Line,
     mode: "all" | "single" | "duplicate" | "suggestion" | "repeat" = "all",
     returnToHistory?: () => void,
+    favoriteVersion = 0,
   ) {
     const single = mode === "single",
       duplicate = mode === "duplicate",
@@ -135,7 +137,8 @@ export function basket(
       else dialog.close();
     };
     dialog.append(button(t.back, back));
-    if (returnToHistory) dialog.append(el("p", o.repeatHint));
+    if (returnToHistory && !favoriteVersion)
+      dialog.append(el("p", o.repeatHint));
     if (d.description) dialog.append(el("p", d.description));
     const declaration = el("p");
     declaration.setAttribute("aria-live", "polite");
@@ -144,6 +147,12 @@ export function basket(
     const row: CartRow = proposal
       ? proposal.row
       : { id: item.id, size: d.sizes[0]?.name ?? "", extras: {}, quantity: 1 };
+    const favorite = favoriteEditor(
+      selection.nonce,
+      data.version,
+      row,
+      favoriteVersion,
+    );
     if (replacing) {
       row.quantity = previous.row.quantity;
       const info = el(
@@ -219,6 +228,7 @@ export function basket(
       declaration.textContent =
         c.allergens + " · " + choiceAllergens(d, row.extras);
       const price = unit(item, row);
+      favorite.update(price !== undefined);
       const clash = choiceConflict(d, row.extras);
       const problem = d.groups?.find((g) => {
         const { count } = groupUsage(g, d.extras, row.extras);
@@ -266,10 +276,11 @@ export function basket(
             : t.save
           : t.add;
     }
-    if (!replacing && prior && prior.edition !== data.id) {
-      dialog.append(
-        el("p", t.review + " · " + t.previous + " " + amount(prior.unit)),
-      );
+    if (!replacing && prior && (favoriteVersion || prior.edition !== data.id)) {
+      if (!favoriteVersion)
+        dialog.append(
+          el("p", t.review + " · " + t.previous + " " + amount(prior.unit)),
+        );
       const reason = changes(item, prior);
       if (reason) {
         const info = el(
@@ -542,7 +553,7 @@ export function basket(
     footer.append(save, sum);
     const scroll = el("section");
     scroll.className = "choice-body";
-    scroll.append(...dialog.children, status);
+    scroll.append(...dialog.children, status, favorite.box);
     dialog.append(scroll, warning, jump, footer);
     update();
   }

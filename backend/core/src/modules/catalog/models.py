@@ -80,3 +80,24 @@ class MenuRelease(LocalRow):
                 fields=["tenant", "branch", "version"], name="branch_menu_edition"
             )
         ]
+
+
+class FavoriteEvent(LocalRow):
+    customer = models.ForeignKey("identity.Customer", on_delete=models.PROTECT)
+    product = models.ForeignKey(Product, on_delete=models.PROTECT)
+    request_id = models.UUIDField()
+    digest = models.CharField(max_length=64)
+    selection = models.JSONField(null=True)
+    notify = models.BooleanField(default=False)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["tenant", "branch", "customer", "request_id"],
+                name="favorite_attempt",
+            ),
+            models.UniqueConstraint(
+                fields=["tenant", "branch", "customer", "product", "version"],
+                name="favorite_revision",
+            ),
+        ]
