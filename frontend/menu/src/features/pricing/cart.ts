@@ -76,6 +76,7 @@ export function basket(
   lines: Line[],
   refresh: () => void,
   low: () => boolean,
+  allowed: (item: MenuItem) => boolean,
 ) {
   const dialog = el("dialog");
   dialog.className = "cart";
@@ -623,7 +624,7 @@ export function basket(
         blocked = true;
         block.append(el("p", t.blocked));
         const alternatives = data.menu.items.filter(
-          (v) => v.orderable && v.id !== r.id,
+          (v) => v.orderable && allowed(v) && v.id !== r.id,
         );
         if (!alternatives.length) block.append(el("small", t.noAlternative));
         else
@@ -713,7 +714,10 @@ export function basket(
       return;
     }
     const suggestion = data.menu.items.find(
-      (item) => item.orderable && !lines.some((l) => l.row.id === item.id),
+      (item) =>
+        item.orderable &&
+        allowed(item) &&
+        !lines.some((l) => l.row.id === item.id),
     );
     if (suggestion) {
       const offer = el("section");

@@ -1,7 +1,7 @@
 import { el, amount, image } from "./display.js";
 import { showHistory } from "../orders/history.js";
 import { basket, type Line } from "../pricing/cart.js";
-import type { Selection, PublishedMenu } from "@cafe/contracts";
+import type { Selection, PublishedMenu, MenuItem } from "@cafe/contracts";
 import { a } from "../identity/ar.js";
 import { showFavorites } from "./favorites.js";
 import { c, f } from "./ar.js";
@@ -9,6 +9,8 @@ function normalize(s: string) {
   return s
     .trim()
     .toLowerCase()
+    .replace(/[ـً-ْٰ]/g, "")
+    .replace(/\s+/g, " ")
     .replace(/[أإآ]/g, "ا")
     .replace(/[٠-٩]/g, (v) => String(v.charCodeAt(0) - 1632));
 }
@@ -95,6 +97,45 @@ export function showMenu(
   }
   const only = option(c.only),
     low = option(c.saving);
+  const exclusion = el("input"),
+    exclusionLabel = el("label", c.exclude),
+    hint = el("p", c.excludeHint),
+    applied = el("section"),
+    clear = el("button", c.clearFilters),
+    summary = el("span");
+  exclusion.type = "text";
+  exclusion.maxLength = 120;
+  exclusion.autocomplete = "off";
+  exclusion.placeholder = c.excludeExample;
+  exclusion.oninput = draw;
+  exclusionLabel.className = "exclusion";
+  hint.id = "exclusion-help";
+  exclusion.setAttribute("aria-describedby", hint.id);
+  exclusionLabel.append(exclusion);
+  filters.append(exclusionLabel, hint);
+  applied.className = "applied";
+  summary.role = "status";
+  applied.append(summary, clear);
+  clear.onclick = () => {
+    only.checked = false;
+    exclusion.value = "";
+    draw();
+    toggle.focus();
+  };
+  let terms: string[] = [];
+  function allowed(item: MenuItem) {
+    if (!terms.length) return true;
+    const declarations = [
+      item.details.allergens,
+      ...item.details.extras
+        .filter((o) => o.group === "milk")
+        .map((o) => o.allergens),
+    ];
+    return declarations.every((value) => {
+      const text = normalize(value ?? "");
+      return !!text && !terms.some((term) => text.includes(term));
+    });
+  }
   const net = (
     navigator as Navigator & {
       connection?: { saveData?: boolean; effectiveType?: string };
@@ -103,7 +144,15 @@ export function showMenu(
   low.checked =
     !!net?.saveData ||
     ["slow-2g", "2g", "3g"].includes(net?.effectiveType ?? "");
-  const bag = basket(panel, data, selection, lines, refresh, () => low.checked);
+  const bag = basket(
+    panel,
+    data,
+    selection,
+    lines,
+    refresh,
+    () => low.checked,
+    allowed,
+  );
   const saved = () =>
     showFavorites(panel, data, selection, low.checked, (item, row, version) =>
       bag.configure(
@@ -149,9 +198,9 @@ export function showMenu(
   panel.classList.add("storefront");
   panel.append(top, profile);
   const featured = data.menu.items.find((item) => item.orderable);
+  const hero = el("aside");
   if (featured) {
-    const hero = el("aside"),
-      cup = el("img"),
+    const cup = el("img"),
       offer = el("section"),
       cta = el("button", c.now);
     cup.src = new URL("./cup.png", import.meta.url).href;
@@ -178,12 +227,21 @@ export function showMenu(
     choices.append(button);
   }
   function draw() {
+    terms = exclusion.value.split(/[,،]/).map(normalize).filter(Boolean);
+    applied.hidden = !terms.length && !only.checked;
+    summary.textContent = applied.hidden
+      ? ""
+      : [c.filtered, only.checked ? c.only : "", terms.join("، ")]
+          .filter(Boolean)
+          .join(" · ");
+    hero.hidden = !!featured && !allowed(featured);
     list.replaceChildren();
     for (const item of data.menu.items) {
       const d = item.details;
       if (
         (category && category !== item.category) ||
         (only.checked && !item.orderable) ||
+        !allowed(item) ||
         !normalize(d.name).includes(normalize(search.value))
       )
         continue;
@@ -234,11 +292,17 @@ export function showMenu(
       }
       list.append(row);
     }
-    count.textContent = String(list.children.length) + " " + c.items;
+    const total = list.childElementCount;
+    count.textContent =
+      total === 1
+        ? c.single
+        : total === 2
+          ? c.pair
+          : total + " " + (total >= 3 && total <= 10 ? c.items : c.item);
     if (!list.children.length)
       list.append(el("p", data.menu.items.length ? c.noMatch : c.empty));
   }
   search.oninput = draw;
-  panel.append(choices, heading, filters, list, bag.open, tabs);
+  panel.append(choices, heading, filters, applied, list, bag.open, tabs);
   draw();
 }

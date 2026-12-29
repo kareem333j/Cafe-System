@@ -278,6 +278,18 @@ class ManagementBrowser(LiveServerTestCase):
                     ),
                     2,
                 )
+                filters = customer.get_by_role("button", name="تصفية", exact=True)
+                filters.click()
+                excluded = customer.get_by_role(
+                    "textbox", name="استبعاد من بيانات الحساسية"
+                )
+                for query in ["حَلِيب", "فستق، شوفان"]:
+                    excluded.fill(query)
+                    expect(customer.locator(".products article")).to_have_count(0)
+                    expect(customer.locator(".storefront aside")).to_be_hidden()
+                filters.click()
+                customer.get_by_role("button", name="مسح التصفية", exact=True).click()
+                expect(customer.locator(".products article")).to_have_count(1)
                 customer.get_by_role("button", name="طلباتي", exact=True).click()
                 expect(customer.get_by_role("dialog")).to_contain_text(
                     "لسه ما طلبتش من الفرع ده"
