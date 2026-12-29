@@ -4,7 +4,7 @@ import type {
   WorkCommand,
   WorkLine,
 } from "@cafe/contracts";
-import { ar as a } from "./ar.js";
+import { ar as a, desk } from "./ar.js";
 
 const titles = {
   bar: a.prepBar,
@@ -55,57 +55,9 @@ export function watchPreparation(
   root: HTMLElement,
   branch: string,
   workspace: HTMLElement,
-  working: HTMLElement,
-  serving: HTMLElement,
 ) {
-  let canHandoff = false,
-    changedView = false;
-  function overview() {
-    return canHandoff && document.body.dataset.view === "orders";
-  }
-  function resetColumns() {
-    for (const column of [working, serving]) {
-      column.hidden = true;
-      column.replaceChildren();
-    }
-  }
-  function columns(tickets: WorkTicket[]) {
-    const pending: WorkTicket[] = [],
-      ready: WorkTicket[] = [];
-    for (const t of tickets) {
-      const open = t.lines.filter((l) => l.state !== "served");
-      if (!open.length) continue;
-      if (open.every((l) => l.state === "ready")) ready.push(t);
-      else pending.push(t);
-    }
-    function lane(column: HTMLElement, label: string, rows: WorkTicket[]) {
-      column.hidden = false;
-      column.replaceChildren(node("h3", label + " (" + rows.length + ")"));
-      for (const t of rows) {
-        const card = node("article");
-        card.append(
-          node(
-            "strong",
-            a.tableOrder + " " + t.table + " · " + t.id.slice(0, 8),
-          ),
-        );
-        for (const line of t.lines)
-          if (line.state !== "served")
-            card.append(
-              node(
-                "p",
-                line.quantity + " × " + line.name + " · " + stages[line.state],
-              ),
-            );
-        column.append(card);
-      }
-    }
-    lane(working, a.prepStarted, pending);
-    lane(serving, a.prepReady, ready);
-    working.append(button(a.prepRefresh, () => void sync()));
-  }
+  let changedView = false;
   function onView() {
-    resetColumns();
     clear();
     message.textContent = a.prepLoading;
     if (busy) changedView = true;
@@ -146,7 +98,9 @@ export function watchPreparation(
     const card = node("article"),
       title = node(
         "h3",
-        a.tableOrder + " " + t.table + " · " + t.id.slice(0, 8),
+        (t.table ? a.tableOrder + " " + t.table : desk.counter) +
+          " · " +
+          t.id.slice(0, 8),
       );
     card.append(
       title,
@@ -222,6 +176,29 @@ export function watchPreparation(
       }
       card.append(row);
     }
+    if (t.lines.length > 1) {
+      const action =
+        view === "handoff"
+          ? "serve"
+          : t.lines.some((line) => line.state === "waiting")
+            ? "start"
+            : "finish";
+      if (
+        action !== "serve" ||
+        t.lines.every((l) => l.state === "ready" || l.state === "served")
+      ) {
+        const bulk = button(
+          view === "handoff"
+            ? desk.serve
+            : action === "start"
+              ? a.batchStart
+              : a.batchFinish,
+          () => void sync({ id: t.id, version: t.version, action, all: true }),
+        );
+        bulk.className = "primary";
+        card.prepend(bulk);
+      }
+    }
     return card;
   }
   async function sync(command?: WorkCommand) {
@@ -255,7 +232,6 @@ export function watchPreparation(
         if (!response.ok) throw Error("stations");
         const { stations }: { stations: Station[] } = await response.json();
         if (stopped) return;
-        canHandoff = stations.includes("handoff");
         station = stations[0];
         root.hidden = !station;
         if (!station) return;
@@ -269,8 +245,8 @@ export function watchPreparation(
           }),
         );
       }
-      const summary = !command && overview();
-      const path = (summary ? "handoff" : station) + "/";
+      if (!command && document.body.dataset.view !== "prep") return;
+      const path = station + "/";
       if (command) {
         const result = await request(path, {
           method: "POST",
@@ -292,8 +268,7 @@ export function watchPreparation(
       if (stopped) return;
       if (response.status === 403) {
         clear();
-        resetColumns();
-        canHandoff = false;
+
         station = undefined;
         nav.replaceChildren();
         message.textContent = a.prepDenied;
@@ -303,10 +278,6 @@ export function watchPreparation(
       const { tickets }: { tickets: WorkTicket[] } = await response.json();
       if (stopped) return;
       if (changedView) return;
-      if (summary) {
-        columns(tickets);
-        return;
-      }
       const next = JSON.stringify(tickets);
       if (rendered !== next) {
         const view = station;
@@ -322,14 +293,7 @@ export function watchPreparation(
       if (!stopped) {
         root.hidden = false;
         clear();
-        resetColumns();
-        if (overview()) {
-          working.hidden = false;
-          working.append(
-            node("p", a.prepOffline),
-            button(a.prepRefresh, () => void sync()),
-          );
-        }
+
         message.textContent = a.prepOffline;
       }
     } finally {
@@ -347,7 +311,7 @@ export function watchPreparation(
   void sync();
   return () => {
     workspace.removeEventListener("viewchange", onView);
-    resetColumns();
+
     stopped = true;
     clearTimeout(timer);
     root.hidden = true;

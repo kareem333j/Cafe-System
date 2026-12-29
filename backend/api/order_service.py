@@ -5,7 +5,7 @@ from django.core.exceptions import PermissionDenied
 from django.http import HttpRequest
 from django.utils import timezone
 
-from core.src.modules.catalog.domain.edition import fingerprint, unit_prices
+from core.src.modules.catalog.domain.edition import Edition, fingerprint, unit_prices
 from core.src.modules.catalog.domain.menu import Conflict as MenuConflict
 from core.src.modules.catalog.domain.menu import options, selected_milk
 from core.src.modules.catalog.infrastructure.menu import Menu
@@ -58,8 +58,35 @@ def confirm(
     if not serving(records.tenant, records.branch, timezone.now()):
         return {"state": "closed"}
     release, snapshot = published_snapshot(Menu(records.tenant, records.branch))
-    price = unit_prices(snapshot, release.version, cart["version"])
-    result = calculate(price, release.version, cart)
+    lines, bill, total = price_lines(snapshot, release.version, cart, notes, policy)
+    visit = Floor(records.tenant, records.branch).open_visit(
+        identifier(str(seat["id"]))
+    )
+    saved = records.submit(
+        customer,
+        key,
+        nonce,
+        digest,
+        visit.pk,
+        seat["number"],
+        release.pk,
+        release.version,
+        lines,
+        total,
+        dict(bill=bill, policy=policy),
+    )
+    return records.receipt(saved)
+
+
+def price_lines(
+    snapshot: Edition,
+    version: int,
+    cart: dict[str, object],
+    notes: list[object],
+    policy: dict[str, object],
+) -> tuple[list[dict[str, object]], dict[str, int], int]:
+    price = unit_prices(snapshot, version, cart["version"])
+    result = calculate(price, version, cart)
     rows = cart["lines"]
     bill = charges(result["total"], policy)
     total = bill["total"]
@@ -88,20 +115,4 @@ def confirm(
                 unit=price(row["id"], row["size"], row["extras"]),
             )
         )
-    visit = Floor(records.tenant, records.branch).open_visit(
-        identifier(str(seat["id"]))
-    )
-    saved = records.submit(
-        customer,
-        key,
-        nonce,
-        digest,
-        visit.pk,
-        seat["number"],
-        release.pk,
-        release.version,
-        lines,
-        total,
-        dict(bill=bill, policy=policy),
-    )
-    return records.receipt(saved)
+    return lines, bill, total

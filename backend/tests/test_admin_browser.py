@@ -10,14 +10,12 @@ from django.contrib.auth.models import User
 from django.core.management import call_command
 from django.db import connections
 from django.test import LiveServerTestCase, override_settings
-from django_otp.oath import totp
-from django_otp.plugins.otp_totp.models import TOTPDevice
 from playwright.sync_api import Route, expect, sync_playwright
 
 from core.src.modules.identity.models import BranchAccess, ManagementGrant
 from core.src.modules.tenancy.models import Tenant
 
-from .test_customer import PHONE, PIN
+from .test_customer import PHONE
 from .test_customer import preview as customer_preview
 from .test_photos import sample
 
@@ -29,8 +27,7 @@ class ManagementBrowser(LiveServerTestCase):
     def test_setup(self) -> None:
         password = secrets.token_urlsafe()
         user = User.objects.create_user("owner", password=password)
-        device = TOTPDevice(user=user, confirmed=True)
-        device.save()
+
         tenant = Tenant.objects.create(name="Cafe")
         ManagementGrant.objects.create(user=user, tenant=tenant, owner=True)
         with sync_playwright() as p:
@@ -45,12 +42,12 @@ class ManagementBrowser(LiveServerTestCase):
                 page.goto(self.live_server_url + "/manage/")
                 page.locator("[name=username]").fill("owner")
                 page.locator("[name=password]").fill(password)
-                page.locator("[name=token]").fill(f"{totp(device.bin_key):06d}")
+                expect(page.locator("[name=token]")).to_have_count(0)
                 page.keyboard.press("Enter")
                 page.get_by_role("button", name="تعديل الاسم").click()
                 page.locator("[name=tenant]").fill("فنجان ووشّ")
                 page.get_by_role("button", name="حفظ اسم المنشأة").click()
-                expect(page.locator("header")).to_contain_text("فنجان")
+                expect(page.locator(".adm-content header")).to_contain_text("فنجان")
                 for field, value in [
                     ("name", "الدقي"),
                     ("address", "شارع التحرير، الجيزة"),
@@ -77,23 +74,63 @@ class ManagementBrowser(LiveServerTestCase):
                     route.abort()
 
                 page.route("**/api/v1/management/*/", drop_response, times=1)
-                page.locator("header button").click()
+                page.locator(".adm-content header button").click()
                 expect(page.locator(".notice")).to_contain_text("غير مؤكد")
                 page.locator(".notice button").click()
                 expect(page.locator(".good")).to_be_visible()
                 page.reload()
                 expect(page.locator("main h1")).to_contain_text("نظرة عامة")
-                page.get_by_role("button", name="الفروع", exact=True).click()
-                expect(page.locator("aside .selected")).to_have_count(1)
+                if os.getenv("COUNTER_CAPTURE"):
+                    page.locator(".sales-metrics").wait_for()
+                    page.screenshot(
+                        full_page=True,
+                        path=Path(os.environ["COUNTER_CAPTURE"]) / "admin.png",
+                    )
+                page.get_by_role("button", name="فريق العمل").click()
+                expect(page.locator(".team-grid")).to_be_visible()
+                page.get_by_role("button", name="كاشير", exact=True).click()
+                expect(page.get_by_label("التحصيل وإدارة الشيفت")).to_be_checked()
+                employee = page.locator(".team-grid form")
+                employee.locator("[name=username]").fill("service.test")
+                employee.locator("[name=password]").fill(secrets.token_urlsafe())
+                employee.locator(".primary").click()
+                page.get_by_role("button", name="تعديل", exact=True).click()
+                employee.locator("[name=username]").fill("service.updated")
+                employee.locator("[name=password]").fill(secrets.token_urlsafe())
+                employee.locator(".primary").click()
+                expect(page.locator(".team-grid section strong")).to_have_text(
+                    "service.updated"
+                )
+                page.get_by_role("button", name="تعديل", exact=True).click()
+                if os.getenv("COUNTER_CAPTURE"):
+                    page.screenshot(
+                        full_page=True,
+                        path=Path(os.environ["COUNTER_CAPTURE"]) / "team.png",
+                    )
+                page.once("dialog", lambda d: d.accept())
+                page.get_by_role("button", name="حذف من الفرع").click()
+                expect(page.locator(".team-grid section strong")).to_have_count(0)
+                page.get_by_role("button", name="المحذوفون").click()
+                page.get_by_role("button", name="استعادة كحساب موقوف").click()
+                expect(page.locator(".team-grid section strong")).to_have_count(0)
+                page.get_by_role("button", name="إلغاء", exact=True).click()
+                page.locator(".adm-topbar").get_by_role(
+                    "button", name="إعداد الفرع", exact=True
+                ).click()
+                expect(page.locator(".adm-branch-select option:checked")).to_have_count(
+                    1
+                )
                 expect(
-                    page.locator("aside button").filter(has_text="الدقي")
+                    page.locator(".adm-branch-select option").filter(has_text="الدقي")
                 ).to_have_count(1)
                 expect(page.locator("[name=name]")).to_have_value("الدقي")
                 expect(page.locator("[name=closes]")).to_have_value("02:00")
                 expect(page.locator(".chip")).to_contain_text("2027-01-01")
                 page.get_by_role("button", name="نظرة عامة").click()
                 expect(page.locator("main")).to_contain_text("الدقي")
-                page.get_by_role("button", name="الفروع", exact=True).click()
+                page.locator(".adm-topbar").get_by_role(
+                    "button", name="إعداد الفرع", exact=True
+                ).click()
                 expect(page.locator("[name=name]")).to_have_value("الدقي")
                 page.evaluate("document.fonts.ready")
                 if os.getenv("ADMIN_CAPTURE") == "1":
@@ -115,6 +152,9 @@ class ManagementBrowser(LiveServerTestCase):
                             branch_id=branch_id,
                             can_read=True,
                             can_receive_orders=True,
+                            can_collect=True,
+                            can_create_orders=True,
+                            can_search_history=True,
                             can_prepare_bar=True,
                             can_handoff=True,
                         )
@@ -143,9 +183,9 @@ class ManagementBrowser(LiveServerTestCase):
                 customer.get_by_text("أول مرة", exact=False).click()
                 customer.locator("[name=phone]").fill(PHONE)
                 customer.locator("[name=password]").fill(password)
-                customer.get_by_text("طلب رمز التحقق").click()
-                customer.locator("[name=code]").fill(PIN)
-                customer.get_by_text("تأكيد ودخول المنيو").click()
+                customer.locator("[name=name]").fill("سارة")
+                customer.get_by_text("إنشاء الحساب", exact=True).click()
+                expect(customer.locator("[name=code]")).to_have_count(0)
                 expect(customer.locator(".account h1")).to_contain_text("لسه مش متاح")
                 self.assertNotIn("#", customer.url)
                 if os.getenv("FLOOR_CAPTURE") == "1":
@@ -180,8 +220,10 @@ class ManagementBrowser(LiveServerTestCase):
                         "document.documentElement.scrollWidth<=innerWidth"
                     )
                 )
-                page.get_by_role("button", name="إعداد الفرع").click()
-                page.locator("aside button").filter(has_text="إضافة فرع").click()
+                page.locator(".adm-topbar").get_by_role(
+                    "button", name="إعداد الفرع"
+                ).click()
+                page.locator(".adm-branch-select").select_option("__new__")
                 for field, value in [
                     ("name", "المعادي"),
                     ("address", "شارع النيل"),
@@ -190,10 +232,12 @@ class ManagementBrowser(LiveServerTestCase):
                     ("day_start", "04:00"),
                 ]:
                     page.locator(f"[name={field}]").fill(value)
-                page.locator("header button").click()
-                expect(page.locator("aside .selected")).to_contain_text("المعادي")
+                page.locator(".adm-content header button").click()
+                expect(
+                    page.locator(".adm-branch-select option:checked")
+                ).to_contain_text("المعادي")
                 page.reload()
-                page.locator("aside button").filter(has_text="الدقي").click()
+                page.locator(".adm-branch-select").select_option(label="الدقي")
 
                 def click(label: str) -> None:
                     page.get_by_role("button", name=label, exact=True).click()
@@ -267,7 +311,9 @@ class ManagementBrowser(LiveServerTestCase):
                 click("مراجعة ونشر")
                 page.locator(".approval input").check()
                 click("نشر المسودة")
-                expect(page.locator("header")).to_contain_text("الإصدار النشط 1")
+                expect(page.locator(".adm-content header")).to_contain_text(
+                    "الإصدار النشط 1"
+                )
                 click("العودة للمسودة")
                 customer.reload()
                 expect(customer.locator("main")).to_contain_text("75.00")
@@ -278,6 +324,12 @@ class ManagementBrowser(LiveServerTestCase):
                     ),
                     2,
                 )
+                if os.getenv("COUNTER_CAPTURE"):
+                    customer.set_viewport_size({"width": 1366, "height": 850})
+                    customer.screenshot(
+                        path=Path(os.environ["COUNTER_CAPTURE"]) / "customer.png"
+                    )
+                    customer.set_viewport_size({"width": 390, "height": 844})
                 filters = customer.get_by_role("button", name="تصفية", exact=True)
                 filters.click()
                 excluded = customer.get_by_role(
@@ -420,7 +472,9 @@ class ManagementBrowser(LiveServerTestCase):
                 expect(page.locator(".release-phone")).not_to_contain_text("75.00")
                 page.locator(".approval input").check()
                 click("نشر المسودة")
-                expect(page.locator("header")).to_contain_text("الإصدار النشط 2")
+                expect(page.locator(".adm-content header")).to_contain_text(
+                    "الإصدار النشط 2"
+                )
                 click("العودة للمسودة")
                 tap("السلة · 1")
                 tap("تحديث السلة")
@@ -444,7 +498,9 @@ class ManagementBrowser(LiveServerTestCase):
                 click("مراجعة ونشر")
                 page.locator(".approval input").check()
                 click("نشر المسودة")
-                expect(page.locator("header")).to_contain_text("الإصدار النشط 3")
+                expect(page.locator(".adm-content header")).to_contain_text(
+                    "الإصدار النشط 3"
+                )
                 click("العودة للمسودة")
                 tap("تأكيد وإرسال الطلب")
                 tap("مراجعة السلة")
@@ -496,6 +552,28 @@ class ManagementBrowser(LiveServerTestCase):
                 terminal.locator("#branches button").first.click()
                 expect(terminal.locator("#orders article")).to_have_count(1)
                 expect(terminal.locator("#orders article")).to_contain_text("109.15")
+                terminal.locator("#orders input").fill("xyz")
+                expect(terminal.locator("#orders article")).to_have_count(0)
+                terminal.locator("#orders input").clear()
+                terminal.locator(".products article").first.wait_for()
+                terminal.keyboard.press("F2")
+                expect(terminal.locator(".finder input")).to_be_focused()
+                for width, height in [(960, 620), (1280, 720), (1920, 1080)]:
+                    terminal.set_viewport_size({"width": width, "height": height})
+                    self.assertTrue(
+                        terminal.evaluate(
+                            """()=>['aside','.basket','.picker','.live-board'].every(s=>{const r=document.querySelector(s).getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&r.height>0})"""
+                        ),
+                        width,
+                    )
+                terminal.set_viewport_size({"width": 1280, "height": 720})
+                if os.getenv("COUNTER_CAPTURE"):
+                    terminal.wait_for_timeout(300)
+                    terminal.wait_for_timeout(300)
+                    terminal.screenshot(
+                        full_page=True,
+                        path=Path(os.environ["COUNTER_CAPTURE"]) / "counter.png",
+                    )
                 terminal.get_by_text("قبول الطلب", exact=True).click()
                 expect(terminal.locator("#orders article")).to_have_count(0)
                 tap("تحديث حالة الطلب")
@@ -556,11 +634,141 @@ class ManagementBrowser(LiveServerTestCase):
                 expect(customer.locator("li[aria-current=step]")).to_contain_text(
                     "وصل لترابيزتك"
                 )
-                terminal.close()
+                tap("خدمات الترابيزة والتقييم")
+                tap("طلب مياه")
+                expect(dialog).to_contain_text("في انتظار الفريق")
+                tap("5 من 5")
+                dialog.locator("input").fill("خدمة سريعة")
+                tap("إرسال التقييم")
+                expect(dialog).to_contain_text("شكرًا لتقييمك")
+                customer.keyboard.press("Escape")
                 customer.goto(shared)
                 expect(
                     customer.get_by_role("button", name="ترابيزة 12 · التراس")
                 ).to_have_count(0)
+                terminal.locator("#show-orders").click()
+                terminal.set_default_timeout(6500)
+
+                def desk(label: str) -> None:
+                    terminal.get_by_role("button", name=label, exact=True).click()
+
+                desk("فتح الشيفت")
+                desk("تم توصيل المياه")
+                desk("تسجيل الدفع")
+                expect(terminal.get_by_role("dialog")).to_contain_text("109.15")
+                if os.getenv("COUNTER_CAPTURE"):
+                    terminal.wait_for_timeout(300)
+                    terminal.screenshot(
+                        path=Path(os.environ["COUNTER_CAPTURE"]) / "payment.png",
+                    )
+                desk("تأكيد استلام النقدية")
+                expect(terminal.locator(".metrics")).to_contain_text("109.15")
+                desk("طلبات اليوم المنتهية")
+                desk("طباعة الفاتورة")
+                expect(terminal.locator(".thermal-sheet")).to_contain_text("109.15")
+                if os.getenv("COUNTER_CAPTURE"):
+                    terminal.wait_for_timeout(300)
+                    terminal.screenshot(
+                        path=Path(os.environ["COUNTER_CAPTURE"]) / "receipt.png",
+                    )
+                terminal.emulate_media(media="print")
+                expect(terminal.locator(".thermal-sheet")).to_be_visible()
+                terminal.emulate_media(media="screen")
+                terminal.keyboard.press("Escape")
+                terminal.locator("#show-prep").click()
+                desk("الفواتير")
+                terminal.get_by_role("dialog").get_by_role(
+                    "button", name="طباعة الفاتورة"
+                ).click()
+                expect(terminal.locator(".thermal-sheet")).to_contain_text("109.15")
+                terminal.keyboard.press("Escape")
+                terminal.locator("#show-orders").click()
+                desk("متابعة الطلبات")
+                desk("＋ طلب جديد")
+                terminal.get_by_placeholder("اسم العميل").fill("سارة")
+                terminal.get_by_placeholder("رقم الموبايل").fill(PHONE)
+                terminal.locator(".products article button:first-child").first.click()
+                terminal.get_by_label("سكر واحدة", exact=True).check()
+                terminal.get_by_label("بندق", exact=True).check()
+                desk("إضافة")
+                desk("زيادة الكمية")
+                expect(terminal.locator(".cart-head b")).to_have_text("2")
+                desk("تقليل الكمية")
+                desk("تخصيص")
+                expect(terminal.get_by_label("بندق", exact=True)).to_be_checked()
+                desk("حفظ التعديل")
+                expect(terminal.locator(".cart-total .amounts")).to_be_visible()
+                terminal.locator(".finder input").fill("xyz")
+                expect(terminal.locator(".products article")).to_have_count(0)
+                terminal.locator(".finder input").clear()
+                terminal.locator("#show-prep").click()
+                terminal.locator("#show-orders").click()
+                expect(terminal.locator(".cart-head b")).to_have_text("1")
+                expect(
+                    terminal.get_by_role("button", name="حذف", exact=True)
+                ).to_be_visible()
+                if os.getenv("COUNTER_CAPTURE"):
+                    terminal.screenshot(
+                        path=Path(os.environ["COUNTER_CAPTURE"]) / "manual.png",
+                        mask=[terminal.get_by_placeholder("رقم الموبايل")],
+                    )
+                terminal.keyboard.press("F8")
+                desk("تأكيد الطلب")
+                desk("تحضير الطلب بالكامل")
+                desk("تجهيز الطلب بالكامل")
+                expect(terminal.locator("#serving")).to_contain_text("سارة")
+                terminal.keyboard.press("F4")
+                terminal.get_by_role("dialog").get_by_role("textbox").fill("سارة")
+                terminal.get_by_role("dialog").get_by_role(
+                    "button", name="بحث العملاء"
+                ).click()
+                expect(terminal.get_by_role("dialog").locator("article")).to_have_count(
+                    2
+                )
+                terminal.keyboard.press("Escape")
+                desk("إنهاء الشيفت")
+                terminal.get_by_placeholder("كلمة مرور الموظف").fill(password)
+                terminal.get_by_role("dialog").get_by_role(
+                    "button", name="إنهاء الشيفت"
+                ).click()
+                expect(
+                    terminal.get_by_role("button", name="فتح الشيفت")
+                ).to_be_visible()
+                for width in (360, 768, 1366):
+                    terminal.set_viewport_size({"width": width, "height": 900})
+                    self.assertTrue(
+                        terminal.evaluate(
+                            "document.documentElement.scrollWidth<=innerWidth"
+                        ),
+                        width,
+                    )
+                terminal.set_viewport_size({"width": 360, "height": 800})
+                terminal.locator(".register-jump button").nth(1).click()
+                expect(terminal.locator(".cart-head")).to_be_in_viewport()
+                terminal.close()
+                sales = browser.new_page(storage_state=page.context.storage_state())
+                sales.set_viewport_size({"width": 1440, "height": 1100})
+                sales.goto(self.live_server_url + "/manage/")
+                expect(sales.locator(".feedback")).to_contain_text("خدمة سريعة")
+                sales.locator(".month-report summary").click()
+                expect(sales.locator(".month-report")).to_contain_text("109.15")
+                with sales.expect_download() as export:
+                    sales.get_by_role("button", name="تصدير أيام الشهر").click()
+                self.assertIn("109.15", export.value.path().read_text(encoding="utf-8"))
+                if os.getenv("COUNTER_CAPTURE"):
+                    sales.screenshot(
+                        full_page=True,
+                        path=Path(os.environ["COUNTER_CAPTURE"]) / "sales.png",
+                    )
+                for width in (360, 768, 1366):
+                    sales.set_viewport_size({"width": width, "height": 900})
+                    self.assertTrue(
+                        sales.evaluate(
+                            "document.documentElement.scrollWidth<=innerWidth"
+                        ),
+                        width,
+                    )
+                sales.close()
                 tap("ترابيزة 11 · التراس")
                 tap("تأكيد الترابيزة")
                 expect(customer.get_by_role("searchbox")).to_be_visible()
@@ -632,8 +840,8 @@ class ManagementBrowser(LiveServerTestCase):
                         expect(page.locator("article")).to_have_count(0)
                     click("إدارة المنيو")
                     expect(page.locator("article select")).to_have_value(value)
-                page.locator("aside summary").click()
-                page.locator("aside input").fill(str(other))
+                page.locator(".branch-jump summary").click()
+                page.locator(".branch-jump input").fill(str(other))
                 click("فتح")
                 expect(page.locator("article")).to_have_count(1)
                 expect(page.locator("article")).to_contain_text("88.00")
@@ -759,7 +967,9 @@ class ManagementBrowser(LiveServerTestCase):
                 page.route("**/releases/", drop_response, times=1)
                 click("نشر المسودة")
                 click("إعادة المحاولة")
-                expect(page.locator("header")).to_contain_text("الإصدار النشط 1")
+                expect(page.locator(".adm-content header")).to_contain_text(
+                    "الإصدار النشط 1"
+                )
                 click("العودة للمسودة")
                 click("تعديل")
                 page.locator("[name=sizePrice]").fill("99")
@@ -790,21 +1000,25 @@ class ManagementBrowser(LiveServerTestCase):
                     )
                 page.locator(".approval input").check()
                 click("نشر المسودة")
-                expect(page.locator("header")).to_contain_text("الإصدار النشط 2")
+                expect(page.locator(".adm-content header")).to_contain_text(
+                    "الإصدار النشط 2"
+                )
                 page.locator("aside button").filter(has_text="إصدار 1").click()
                 expect(page.locator(".compare-release>div").last).to_contain_text(
                     "88.00"
                 )
                 page.locator(".approval input").check()
                 click("استعادة الإصدار")
-                expect(page.locator("header")).to_contain_text("الإصدار النشط 3")
+                expect(page.locator(".adm-content header")).to_contain_text(
+                    "الإصدار النشط 3"
+                )
                 click("العودة للمسودة")
                 expect(page.locator("article")).to_contain_text("99.00")
                 customer.reload()
                 expect(customer.get_by_role("searchbox")).to_be_visible()
                 expect(customer.locator("article")).to_have_count(0)
                 customer.close()
-                page.locator(".exit").click()
+                page.locator(".adm-logout").click()
                 expect(page.locator("[name=username]")).to_be_visible()
             finally:
                 browser.close()

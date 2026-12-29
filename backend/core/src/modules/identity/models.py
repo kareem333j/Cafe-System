@@ -12,6 +12,11 @@ class BranchAccess(models.Model):
     branch = models.ForeignKey("tenancy.Branch", on_delete=models.PROTECT)
     active = models.BooleanField(default=True)
     can_read = models.BooleanField(default=False)
+    archived = models.BooleanField(default=False)
+    revision = models.PositiveIntegerField(default=1)
+    can_create_orders = models.BooleanField(default=False)
+    can_search_history = models.BooleanField(default=False)
+    can_collect = models.BooleanField(default=False)
     can_receive_orders = models.BooleanField(default=False)
     can_prepare_bar = models.BooleanField(default=False)
     can_prepare_kitchen = models.BooleanField(default=False)
@@ -55,6 +60,7 @@ class ManagementGrant(models.Model):
 
 
 class Customer(models.Model):
+    name = models.CharField(max_length=100, default="")
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     tenant = models.ForeignKey("tenancy.Tenant", on_delete=models.PROTECT)
     lookup = models.CharField(max_length=64)
@@ -103,4 +109,17 @@ class CustomerAction(models.Model):
             models.UniqueConstraint(
                 fields=["tenant", "request_id"], name="customer_request_once"
             )
+        ]
+
+
+class TeamAction(models.Model):
+    access = models.ForeignKey(BranchAccess, on_delete=models.PROTECT)
+    actor_id = models.PositiveBigIntegerField()
+    key = models.UUIDField()
+    digest = models.CharField(max_length=64)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["actor_id", "key"], name="team_action_once")
         ]

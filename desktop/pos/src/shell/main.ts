@@ -137,8 +137,6 @@ async function render(session: StaffSession, choose = false) {
       el("preparation"),
       current.branch_id,
       workspace,
-      el("working"),
-      el("serving"),
     );
     stopOrders = () => {
       stopQueue();
@@ -251,6 +249,14 @@ async function exitSession() {
   logoutPending = true;
   await api.logout();
   logoutPending = false;
+  try {
+    for (let i = sessionStorage.length - 1; i >= 0; i--) {
+      const k = sessionStorage.key(i);
+      if (k && k.startsWith("cafe.pos.draft:")) sessionStorage.removeItem(k);
+    }
+  } catch {
+    // Ignore storage restriction on logout cleanup.
+  }
   showLogin();
   error.classList.add("success");
   error.textContent = ar.signedOut;

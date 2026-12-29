@@ -59,8 +59,8 @@ async function logout() {
 }
 export const api = {
   session: () => request<{ grants: ManagementGrant[] }>("session"),
-  login: (username: string, password: string, token: string) =>
-    request("login", { username, password, token }),
+  login: (username: string, password: string) =>
+    request("login", { username, password }),
   logout,
   load: (scope: string) => request<PlaceSetup>(scope),
   save: (scope: string, body: SetupChange, key: string) =>

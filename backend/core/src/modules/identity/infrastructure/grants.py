@@ -52,6 +52,10 @@ def workstations(user: int, tenant: UUID, branch: UUID) -> list[str]:
     if not may_read(user, tenant, branch):
         return []
     grant = BranchAccess.objects.get(user_id=user, tenant_id=tenant, branch_id=branch)
+    return permitted_stations(grant)
+
+
+def permitted_stations(grant: BranchAccess) -> list[str]:
     flags = {
         "bar": grant.can_prepare_bar,
         "kitchen": grant.can_prepare_kitchen,

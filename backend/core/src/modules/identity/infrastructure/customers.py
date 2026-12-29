@@ -134,7 +134,10 @@ def perform(
         raise ValueError
     index = device
     if action in ("login", "register"):
-        if set(data) != {"action", "phone", "password"}:
+        if set(data) != {"action", "phone", "password"} and not (
+            action == "register"
+            and set(data) == {"action", "phone", "password", "name"}
+        ):
             raise ValueError
         phone = normalize(data["phone"])
         raw = password(data["password"])
@@ -151,7 +154,31 @@ def perform(
         return "limited", None
     account = None
     if action == "register":
-        result = signup(tenant, device, phone, index, raw)
+        if "name" in data:
+            name = data["name"]
+            if (
+                not isinstance(name, str)
+                or not name.isprintable()
+                or not 1 <= len(name.strip()) <= 100
+            ):
+                raise ValueError
+            try:
+                cipher = Fernet(settings.CUSTOMER_PHONE_KEY)
+            except ValueError as exc:
+                raise Unconfigured from exc
+            customer, created = Customer.objects.get_or_create(
+                tenant_id=tenant,
+                lookup=index,
+                defaults={
+                    "name": name.strip(),
+                    "encrypted_phone": cipher.encrypt(phone.encode()),
+                    "password": make_password(raw),
+                },
+            )
+            account = customer if created else None
+            result = "ok" if created else "exists"
+        else:
+            result = signup(tenant, device, phone, index, raw)
     elif action == "verify":
         account = verify(tenant, device, data["code"])
         result = "ok" if account else "invalid_code"

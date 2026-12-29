@@ -1,0 +1,481 @@
+/* ══════════════════════════════════════════════════
+   UNIFIED PERSISTENT ADMIN SHELL & EXECUTIVE NAVBAR
+   Identical across Overview, Branches, Catalog, Floor,
+   Receipt Designer, and Team.
+   ══════════════════════════════════════════════════ */
+.adm-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: #f4eee4;
+}
+
+.adm-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  min-height: 62px;
+  padding: 8px 18px;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid #3f2620;
+  background: linear-gradient(180deg, #2c1915 0%, #21120f 100%);
+  box-shadow: 0 2px 12px #1a0d0b30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: nowrap;
+}
+
+.adm-topbar-start {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.adm-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline-end: 16px;
+  border-inline-end: 1px solid #422923;
+  flex-shrink: 0;
+}
+
+.adm-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #ffe25d 0%, #f5c81a 100%);
+  color: #21120f;
+  box-shadow:
+    inset 0 1px 0 #fff3ad,
+    0 2px 6px #00000040;
+  flex: none;
+}
+.adm-brand-mark svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.adm-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.adm-brand-text strong {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #fff6e5;
+  white-space: nowrap;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.adm-brand-text small {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #d7c3ae;
+}
+
+/* Segmented Pill Dock */
+.adm-dock {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #140b09;
+  border: 1px solid #3a231e;
+  box-shadow: inset 0 1px 2px #00000059;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  max-width: 100%;
+}
+.adm-dock::-webkit-scrollbar {
+  display: none;
+}
+
+.adm-topbar .adm-dock button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 35px;
+  height: 35px;
+  padding: 0 12px;
+  margin: 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #dfd0be;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: none;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+.adm-topbar .adm-dock button svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.78;
+  flex: none;
+}
+.adm-topbar .adm-dock button:hover:not(:disabled) {
+  background: #ffffff14;
+  color: #fff8ee;
+}
+.adm-topbar .adm-dock button:hover:not(:disabled) svg {
+  opacity: 1;
+}
+.adm-topbar .adm-dock button[aria-current="page"] {
+  background: var(--sun);
+  color: #21120f;
+  font-weight: 800;
+  box-shadow:
+    inset 0 1px 0 #fff2ab,
+    0 1px 3px #0000004d;
+}
+.adm-topbar .adm-dock button[aria-current="page"] svg {
+  opacity: 1;
+  stroke-width: 2.15;
+}
+.adm-topbar .adm-dock button:disabled {
+  opacity: 0.42;
+}
+
+/* Right controls (scope, branch selector, logout) */
+.adm-topbar-end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.adm-topbar .adm-select {
+  width: auto;
+  min-width: 112px;
+  max-width: 180px;
+  height: 36px;
+  margin: 0;
+  padding: 0 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #f6ebe0;
+  background: #301c17;
+  border: 1px solid #52332b;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.adm-topbar .adm-select option {
+  background: #fffdf9;
+  color: #2b1815;
+}
+.adm-topbar .adm-select:hover:not(:disabled),
+.adm-topbar .adm-select:focus {
+  border-color: var(--sun);
+  outline: none;
+}
+
+.adm-topbar .adm-logout {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  height: 36px;
+  padding: 0 12px;
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #f3e6d6;
+  background: #301c17;
+  border: 1px solid #52332b;
+  border-radius: 10px;
+  white-space: nowrap;
+  box-shadow: none;
+}
+.adm-topbar .adm-logout svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.adm-topbar .adm-logout:hover:not(:disabled) {
+  background: #a93226;
+  border-color: #c84b3e;
+  color: #fff;
+}
+
+/* Unified page content container below the persistent navbar */
+.adm-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hide legacy duplicate sidebars and strip old sidebar gradient background */
+.adm-content > .layout,
+.adm-content > .dashboard {
+  display: block !important;
+  min-height: 0 !important;
+  background: #f4eee4 !important;
+}
+.adm-content > .layout:not(.releases) > aside {
+  display: none !important;
+}
+.adm-content > .layout > main {
+  max-width: 1460px;
+  margin: 0 auto;
+  padding: 24px clamp(16px, 2.5vw, 36px) 36px;
+}
+
+/* Subtle sub-header strip for Floor QR mode & Catalog branch ID */
+.adm-content .rd-studio {
+  min-height: calc(100dvh - 62px);
+}
+.adm-content .rd-topbar {
+  position: static;
+  background: #fffdf9;
+  color: #2b1815;
+  border-bottom: 1px solid #e2d6c5;
+}
+.adm-content .rd-topbar p {
+  color: #795d51;
+}
+.adm-content .rd-back-btn {
+  display: none;
+}
+.adm-content .rd-branch-chip {
+  background: #2b1815;
+  color: #ffda39;
+}
+.adm-content .rd-topbar-actions button:not(.primary) {
+  background: #faf5ec;
+  border: 1px solid #d5c7b5;
+  color: #2b1815;
+}
+.adm-content .rd-dirty-pill {
+  color: #8f5807;
+  background: #fdf4e3;
+  border-color: #eed9b2;
+}
+.adm-content .rd-tabs {
+  top: 62px;
+}
+
+/* Inline quick-actions strip for Floor QR Mode (formerly hidden in Floor's old sidebar) */
+.adm-mode-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  background: #fffdf9;
+  border: 1px solid #e2d6c5;
+  border-radius: 14px;
+}
+.adm-mode-strip span {
+  font-size: 13px;
+  font-weight: 700;
+  color: #6b5348;
+}
+.adm-mode-strip button {
+  min-height: 36px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  border-radius: 9px;
+}
+
+/* ── Polished Specialty-Coffee Craft for Team, Overview & Branches ── */
+.adm-content main > header {
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+  border-bottom: 1.5px solid #e2d6c5;
+}
+.adm-content main > header h1 {
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 800;
+  color: #2b1815;
+  line-height: 1.3;
+}
+.adm-content .team {
+  max-width: 1460px;
+  margin: 0 auto;
+  padding: 24px clamp(16px, 2.5vw, 36px) 36px;
+}
+.adm-content .team-grid > section,
+.adm-content .team-grid > form,
+.adm-content .grid > section,
+.adm-content .grid > form,
+.adm-content .overview > section,
+.adm-content .sales-panel {
+  background: #fffdf9;
+  border: 1px solid #e2d6c5;
+  border-radius: 18px;
+  box-shadow: 0 2px 10px #2b18150b;
+}
+.adm-content .team .roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: 6px;
+}
+.adm-content .team .roles button {
+  min-height: 34px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  border-radius: 9px;
+}
+.adm-content .team .roles button[aria-pressed="true"] {
+  background: #2b1815;
+  color: #ffda39;
+  border-color: #2b1815;
+}
+.adm-content .stats section {
+  background: #fffdf9;
+  border: 1px solid #e2d6c5;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px #2b181509;
+}
+.adm-content .stats section:first-child {
+  background: linear-gradient(135deg, #2c1915 0%, #3d241f 100%);
+  border-color: #2c1915;
+}
+.adm-content .stats section:first-child p {
+  color: #e4d4c2;
+}
+.adm-content .stats section:first-child strong {
+  color: #ffda39;
+}
+
+/* Responsive topbar on tablets and phones */
+@media (max-width: 1120px) {
+  .adm-topbar {
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .adm-topbar-start {
+    flex: 1 1 100%;
+    gap: 10px;
+  }
+  .adm-topbar-end {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .adm-content .rd-tabs {
+    top: 108px;
+  }
+}
+
+@media (max-width: 640px) {
+  .adm-brand {
+    padding-inline-end: 10px;
+  }
+  .adm-brand-text small {
+    display: none;
+  }
+  .adm-topbar .adm-select {
+    flex: 1 1 auto;
+    max-width: none;
+  }
+}
+
+@media print {
+  .adm-topbar,
+  .screen-only {
+    display: none !important;
+  }
+  .adm-shell,
+  .adm-content {
+    display: block !important;
+    background: #fff !important;
+  }
+}
+
+.adm-content .releases > aside {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  position: static;
+  height: auto;
+  overflow: auto;
+  gap: 10px;
+  padding: 10px clamp(16px, 2.5vw, 36px);
+  background: #fffdf9;
+  color: var(--ink);
+  border-bottom: 1px solid #ded4c7;
+}
+.adm-content .releases > aside > * {
+  flex-shrink: 0;
+  margin: 0;
+  width: auto;
+  text-align: start;
+  color: inherit;
+}
+.adm-content .releases > aside > small {
+  display: none;
+}
+.adm-content .releases > aside .mark {
+  font-size: 15px;
+}
+.adm-content .releases > aside button {
+  padding: 6px 12px;
+  background: white;
+  border: 1px solid #d5c7b5;
+  border-radius: 7px;
+  color: var(--ink);
+}
+.adm-content .releases > aside button.selected {
+  background: var(--ink);
+  color: white;
+}
+.adm-content .releases > aside button small {
+  color: inherit;
+}
+.branch-jump {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #fffdf9;
+  margin-block: 12px;
+  overflow-wrap: anywhere;
+}
+.branch-jump summary {
+  cursor: pointer;
+  font-size: 14px;
+}
+.branch-jump form {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.branch-jump label {
+  min-width: 0;
+  flex: 1 1 260px;
+}

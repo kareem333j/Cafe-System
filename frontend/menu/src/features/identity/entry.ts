@@ -54,7 +54,7 @@ export function account(
     const f = document.createElement("form");
     panel.append(f);
     function input(
-      name: "phone" | "password" | "code",
+      name: "name" | "phone" | "password" | "code",
       type: string,
       autocomplete: string,
     ) {
@@ -75,6 +75,12 @@ export function account(
     if (mode === "verify") {
       input("code", "text", "one-time-code").inputMode = "numeric";
     } else {
+      if (mode === "register") {
+        const name = input("name", "text", "name");
+        name.dir = "auto";
+        name.minLength = 1;
+        name.maxLength = 100;
+      }
       input("phone", "tel", "tel");
       input(
         "password",
@@ -105,6 +111,9 @@ export function account(
           ? { action: mode, code: String(data.get("code")) }
           : {
               action: mode,
+              ...(mode === "register"
+                ? { name: String(data.get("name")).trim() }
+                : {}),
               phone: String(data.get("phone")),
               password: String(data.get("password")),
             };
@@ -177,6 +186,9 @@ export function account(
           return;
         case "invalid_code":
           form("verify", a.invalid_code);
+          return;
+        case "exists":
+          form("login", a.exists);
           return;
         case "invalid":
         case "denied":

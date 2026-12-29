@@ -38,17 +38,6 @@ export function SignIn({
               maxLength={1024}
             />
           </label>
-          <label>
-            {t.token}
-            <input
-              name="token"
-              autoComplete="one-time-code"
-              inputMode="numeric"
-              pattern="[0-9]{6}"
-              required
-              maxLength={6}
-            />
-          </label>
           <button className="primary">{busy ? t.loading : t.enter}</button>
         </fieldset>
       </form>

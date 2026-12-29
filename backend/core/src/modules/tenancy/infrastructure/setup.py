@@ -36,7 +36,9 @@ def hm(value: time | None) -> str:
 
 def snapshot(tenant: UUID, only: UUID | None) -> dict[str, object]:
     place = Tenant.objects.get(pk=tenant)
-    rows = Branch.objects.filter(tenant_id=tenant)
+    rows = Branch.objects.defer("receipt_logo", "receipt_template").filter(
+        tenant_id=tenant
+    )
     if only:
         rows = rows.filter(pk=only)
     return {
@@ -97,7 +99,8 @@ def save(
             branch = Branch(pk=target, tenant_id=tenant)
         else:
             found = (
-                Branch.objects.select_for_update()
+                Branch.objects.defer("receipt_logo", "receipt_template")
+                .select_for_update()
                 .filter(pk=target, tenant_id=tenant)
                 .first()
             )

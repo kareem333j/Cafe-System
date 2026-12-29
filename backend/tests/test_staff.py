@@ -61,6 +61,26 @@ class StaffTests(TransactionTestCase):
     def select(self, index: int = 0) -> HttpResponse:
         return self.post("branch", {"branch_id": str(self.ids[index])})
 
+    def test_branch_directory_constant_queries(self) -> None:
+        from django.test.utils import CaptureQueriesContext
+
+        from api.services import available_branches
+
+        with CaptureQueriesContext(connection) as first:
+            self.assertEqual(len(available_branches(self.user.pk)), 1)
+        for branch in self.ids[1:]:
+            BranchAccess.objects.create(
+                user=self.user,
+                tenant=self.other if branch == self.ids[2] else self.tenant,
+                branch_id=branch,
+                can_read=True,
+            )
+        with CaptureQueriesContext(connection) as many:
+            rows = available_branches(self.user.pk)
+        self.assertEqual({r["branch_id"] for r in rows}, {str(k) for k in self.ids})
+        self.assertEqual(len(first), len(many))
+        self.assertFalse(Branch.objects.exists())
+
     def test_session_flow_and_replay(self) -> None:
         self.assertTrue(self.user.password.startswith("argon2$argon2id$"))
         original = self.client.cookies["csrftoken"].value

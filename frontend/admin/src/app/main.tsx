@@ -1,7 +1,6 @@
 import { Floor } from "../features/floor/Floor.js";
-import { f } from "../features/floor/ar.js";
+import { ReceiptDesigner } from "../features/printing/ReceiptDesigner.js";
 import { Catalog } from "../features/catalog/Catalog.js";
-import { m } from "../features/catalog/ar.js";
 import { SignIn } from "../features/identity/SignIn.js";
 import { BranchFields } from "../features/tenancy/BranchFields.js";
 import { useState, useEffect, useRef, type FormEvent } from "react";
@@ -14,6 +13,9 @@ import type {
   SetupChange,
 } from "@cafe/contracts";
 import { api, Failure } from "../features/tenancy/api.js";
+import { AdminShell, type AdminPage } from "./AdminShell.js";
+import { Sales } from "./Sales.js";
+import { Team } from "./Team.js";
 import { ar as t } from "./ar.js";
 
 for (const [name, color] of Object.entries(brand))
@@ -31,6 +33,8 @@ const blank = (): OperatingSettings => ({
 });
 type Pending = { scope: string; data: SetupChange; key: string };
 function App() {
+  const [team, setTeam] = useState(false);
+  const [receiptOpen, setReceiptOpen] = useState(false);
   const [overview, showOverview] = useState(true);
   const [floor, setFloor] = useState(false);
   const [catalog, setCatalog] = useState(false);
@@ -63,6 +67,8 @@ function App() {
     pending.current = null;
   }
   function clear() {
+    setTeam(false);
+    setReceiptOpen(false);
     showOverview(true);
     setFloor(false);
     setCatalog(false);
@@ -153,7 +159,6 @@ function App() {
       await api.login(
         String(data.get("username")),
         String(data.get("password")),
-        String(data.get("token")),
       );
       await init();
     }, "login");
@@ -207,8 +212,45 @@ function App() {
   );
   if (!place)
     return <SignIn signIn={signIn} msg={msg} frozen={frozen} busy={busy} />;
-  if (floor && form.id)
-    return (
+
+  const activePage: AdminPage =
+    team && form.id && place.owner
+      ? "team"
+      : floor && form.id
+        ? "floor"
+        : catalog && form.id
+          ? "catalog"
+          : receiptOpen && form.id
+            ? "receipt"
+            : overview
+              ? "overview"
+              : "branches";
+
+  function navigate(next: AdminPage) {
+    if (next === activePage) return;
+    if (activePage === "branches" && changed && !leave()) return;
+    setTeam(next === "team");
+    setFloor(next === "floor");
+    setCatalog(next === "catalog");
+    setReceiptOpen(next === "receipt");
+    showOverview(next === "overview");
+  }
+
+  const enabled = place.branches.filter((b) => b.order_policy?.enabled).length;
+  const configured = place.branches.filter((b) => b.order_policy).length;
+  const title = form.name || t.new;
+
+  let content = null;
+  if (activePage === "team" && form.id) {
+    content = (
+      <Team
+        branch={form.name}
+        path={scope + "/team/" + form.id}
+        exit={() => setTeam(false)}
+      />
+    );
+  } else if (activePage === "floor" && form.id) {
+    content = (
       <Floor
         scope={scope}
         branch={form.id}
@@ -226,8 +268,8 @@ function App() {
         }}
       />
     );
-  if (catalog && form.id)
-    return (
+  } else if (activePage === "catalog" && form.id) {
+    content = (
       <Catalog
         place={place}
         initial={form.id}
@@ -245,273 +287,241 @@ function App() {
         }}
       />
     );
-  const enabled = place.branches.filter((b) => b.order_policy?.enabled).length;
-  const configured = place.branches.filter((b) => b.order_policy).length;
-  const title = form.name || t.new;
-  return (
-    <div className="layout">
-      <aside>
-        <div className="mark">{t.brand}</div>
-        <p>{t.title}</p>
-        <button
-          aria-current={overview ? "page" : undefined}
-          disabled={frozen || changed || !place.branches.length}
-          onClick={() => showOverview(true)}
-        >
-          {t.overview}
-        </button>
-        <button
-          aria-current={!overview ? "page" : undefined}
-          disabled={frozen}
-          onClick={() => showOverview(false)}
-        >
-          {t.branches}
-        </button>
-        <button
-          disabled={!form.id || frozen || changed}
-          onClick={() => setCatalog(true)}
-        >
-          {m.menu}
-        </button>
-        <button
-          disabled={!form.id || frozen || changed}
-          onClick={() => setFloor(true)}
-        >
-          {f.title}
-        </button>
-        <label>
-          {t.scope}
-          <select
-            disabled={frozen}
-            value={scope}
-            onChange={(e) => {
-              const id = e.target.value;
-              if (leave()) void run(() => load(id));
-            }}
-          >
-            {grants.map((g) => (
-              <option key={g.id} value={g.id}>
-                {g.name} · {g.owner ? t.owner : t.manager}
-                {grants.length > 1 ? " · " + g.id.slice(0, 6) : ""}
-              </option>
-            ))}
-          </select>
-        </label>
-        <h3>{t.branches}</h3>
-        {place.branches.map((b) => (
-          <button
-            className={b.id === form.id ? "selected" : ""}
-            disabled={frozen}
-            key={b.id}
-            onClick={() => {
-              if (leave()) {
-                choose(b);
-                showOverview(false);
-              }
-            }}
-          >
-            {b.name}
-            {place.branches.filter((row) => row.name === b.name).length > 1 && (
-              <small>{b.id?.slice(0, 6)}</small>
-            )}
-          </button>
-        ))}
-        {place.owner && (
-          <button
-            className={!form.id ? "selected" : ""}
-            disabled={frozen}
-            onClick={() => {
-              if (leave()) {
-                choose();
-                showOverview(false);
-              }
-            }}
-          >
-            ＋ {t.create}
-          </button>
-        )}
-        <button
-          className="exit"
-          disabled={busy}
-          onClick={() => {
-            if (leave()) signOut();
-          }}
-        >
-          {t.logout}
-        </button>
-      </aside>
-      {overview ? (
-        <main className="overview">
-          <header>
-            <div>
-              <h1>{t.overview}</h1>
-              <p>
-                {place.name} / {t.allBranches}
-              </p>
-            </div>
-            <button
-              className="primary"
-              disabled={frozen}
-              onClick={() => showOverview(false)}
-            >
-              {t.openBranch} · {title}
-            </button>
-          </header>
-          {msg}
-          <div className="stats">
-            {[
-              [t.allBranches, place.branches.length],
-              [t.active, enabled],
-              [t.configured, configured],
-              [t.review, place.branches.length - configured],
-            ].map(([label, value]) => (
-              <section key={label}>
-                <p>{label}</p>
-                <strong>{value}</strong>
-              </section>
-            ))}
-          </div>
-          <section>
-            <h2>{t.branchSummary}</h2>
-            {place.branches.map((b) => (
-              <div className="line" key={b.id}>
-                <strong>{b.name}</strong>
-                <bdi>
-                  {b.opens || "—"} – {b.closes || "—"}
-                </bdi>
-                <span>
-                  {b.order_policy
-                    ? b.order_policy.enabled
-                      ? t.active
-                      : t.inactive
-                    : t.pending}
-                </span>
-                <button
-                  disabled={frozen}
-                  onClick={() => {
-                    choose(b);
-                    showOverview(false);
-                  }}
-                >
-                  {t.openBranch}
-                </button>
+  } else if (activePage === "receipt" && form.id) {
+    content = (
+      <ReceiptDesigner
+        grantId={scope}
+        branchId={form.id}
+        branchName={form.name}
+        tenantName={place.name}
+        back={() => setReceiptOpen(false)}
+        denied={() => {
+          clear();
+          setMessage(t.denied);
+        }}
+      />
+    );
+  } else {
+    content = (
+      <div className="layout dashboard">
+        {overview ? (
+          <main className="overview">
+            <header>
+              <div>
+                <h1>{t.overview}</h1>
+                <p>
+                  {place.name} / {t.allBranches}
+                </p>
               </div>
-            ))}
-          </section>
-        </main>
-      ) : (
-        <main>
-          <header>
-            <div>
-              <h1>{t.edit}</h1>
-              <p>
-                {place.name} / {title}
-              </p>
+              <button
+                className="primary"
+                disabled={frozen}
+                onClick={() => showOverview(false)}
+              >
+                {t.openBranch} · {title}
+              </button>
+            </header>
+            {msg}
+            <div className="stats">
+              {[
+                [t.allBranches, place.branches.length],
+                [t.active, enabled],
+                [t.configured, configured],
+                [t.review, place.branches.length - configured],
+              ].map(([label, value]) => (
+                <section key={label}>
+                  <p>{label}</p>
+                  <strong>{value}</strong>
+                </section>
+              ))}
             </div>
-            <button
-              className="primary"
-              form="branch"
-              disabled={frozen || !dirty || same || editing || !!date}
-            >
-              {busy ? t.saving : t.save}
-            </button>
-          </header>
-          {msg}
-          <div className="grid">
-            <form
-              id="branch"
-              onSubmit={(e) => {
-                e.preventDefault();
-                if (dirty && !same && !date && !editing) commit(form);
-              }}
-            >
-              <h2>{t.details}</h2>
-              <BranchFields
-                owner={place.owner}
-                form={form}
-                change={change}
-                date={date}
-                setDate={setDate}
-                same={same}
-                disabled={frozen || editing}
+            {place.owner && form.id && (
+              <Sales
+                key={scope + form.id}
+                path={scope + "/sales/" + form.id}
+                name={title}
+                zone={form.timezone}
               />
-            </form>
+            )}
             <section>
-              <h2>{t.ready}</h2>
-              <div className="line">
-                <span>{t.tenant}</span>
-                <strong>{place.name}</strong>
-                {place.owner && !editing && (
+              <h2>{t.branchSummary}</h2>
+              {place.branches.map((b) => (
+                <div className="line" key={b.id}>
+                  <strong>{b.name}</strong>
+                  <bdi>
+                    {b.opens || "—"} – {b.closes || "—"}
+                  </bdi>
+                  <span>
+                    {b.order_policy
+                      ? b.order_policy.enabled
+                        ? t.active
+                        : t.inactive
+                      : t.pending}
+                  </span>
                   <button
-                    disabled={dirty || frozen}
+                    disabled={frozen}
                     onClick={() => {
-                      setEditing(true);
-                      setName(place.name);
-                      setMessage("");
+                      choose(b);
+                      showOverview(false);
                     }}
                   >
-                    {t.rename}
+                    {t.openBranch}
                   </button>
-                )}
-              </div>
-              {editing && (
-                <form
-                  className="rename"
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    commit({ tenant_name: name, version: place.version });
-                  }}
-                >
-                  <fieldset disabled={frozen}>
-                    <label>
-                      {t.renameHint}
-                      <input
-                        value={name}
-                        name="tenant"
-                        required
-                        maxLength={160}
-                        onChange={(e) => setName(e.target.value)}
-                      />
-                    </label>
-                    <p>{t.placeImpact}</p>
-                    <button className="primary">{t.saveName}</button>
-                    <button type="button" onClick={() => setEditing(false)}>
-                      {t.cancel}
-                    </button>
-                  </fieldset>
-                </form>
-              )}
-              <div className="line">
-                {t.selected}
-                <strong>{title}</strong>
-              </div>
-              <div className="line">
-                {t.hours}
-                <bdi>
-                  {form.opens || "—"} – {form.closes || "—"}
-                </bdi>
-              </div>
-              <div className="line">
-                {t.serviceRate}
-                <span>{form.order_policy?.service || t.pending}</span>
-              </div>
-              <div className="line">
-                {t.taxRate}
-                <span>{form.order_policy?.tax || t.pending}</span>
-              </div>
-              <div className="line">
-                {t.devices}
-                <span>{t.test}</span>
-              </div>
-              <div className="note">
-                {dirty && <b>{t.draft}</b>}
-                <p>{t.impact}</p>
-              </div>
+                </div>
+              ))}
             </section>
-          </div>
-        </main>
-      )}
-    </div>
+          </main>
+        ) : (
+          <main>
+            <header>
+              <div>
+                <h1>{t.edit}</h1>
+                <p>
+                  {place.name} / {title}
+                </p>
+              </div>
+              <button
+                className="primary"
+                form="branch"
+                disabled={frozen || !dirty || same || editing || !!date}
+              >
+                {busy ? t.saving : t.save}
+              </button>
+            </header>
+            {msg}
+            <div className="grid">
+              <form
+                id="branch"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (dirty && !same && !date && !editing) commit(form);
+                }}
+              >
+                <h2>{t.details}</h2>
+                <BranchFields
+                  owner={place.owner}
+                  form={form}
+                  change={change}
+                  date={date}
+                  setDate={setDate}
+                  same={same}
+                  disabled={frozen || editing}
+                />
+              </form>
+              <section>
+                <h2>{t.ready}</h2>
+                <div className="line">
+                  <span>{t.tenant}</span>
+                  <strong>{place.name}</strong>
+                  {place.owner && !editing && (
+                    <button
+                      disabled={dirty || frozen}
+                      onClick={() => {
+                        setEditing(true);
+                        setName(place.name);
+                        setMessage("");
+                      }}
+                    >
+                      {t.rename}
+                    </button>
+                  )}
+                </div>
+                {editing && (
+                  <form
+                    className="rename"
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      commit({ tenant_name: name, version: place.version });
+                    }}
+                  >
+                    <fieldset disabled={frozen}>
+                      <label>
+                        {t.renameHint}
+                        <input
+                          value={name}
+                          name="tenant"
+                          required
+                          maxLength={160}
+                          onChange={(e) => setName(e.target.value)}
+                        />
+                      </label>
+                      <p>{t.placeImpact}</p>
+                      <button className="primary">{t.saveName}</button>
+                      <button type="button" onClick={() => setEditing(false)}>
+                        {t.cancel}
+                      </button>
+                    </fieldset>
+                  </form>
+                )}
+                <div className="line">
+                  {t.selected}
+                  <strong>{title}</strong>
+                </div>
+                <div className="line">
+                  {t.hours}
+                  <bdi>
+                    {form.opens || "—"} – {form.closes || "—"}
+                  </bdi>
+                </div>
+                <div className="line">
+                  {t.serviceRate}
+                  <span>{form.order_policy?.service || t.pending}</span>
+                </div>
+                <div className="line">
+                  {t.taxRate}
+                  <span>{form.order_policy?.tax || t.pending}</span>
+                </div>
+                <div className="line">
+                  {t.devices}
+                  <span>{t.test}</span>
+                </div>
+                <div className="note">
+                  {dirty && <b>{t.draft}</b>}
+                  <p>{t.impact}</p>
+                </div>
+              </section>
+            </div>
+          </main>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <AdminShell
+      page={activePage}
+      place={place}
+      grants={grants}
+      scope={scope}
+      branchId={form.id}
+      frozen={frozen}
+      onNavigate={navigate}
+      onScopeChange={(id) => {
+        if (leave()) void run(() => load(id));
+      }}
+      onBranchChange={(id) => {
+        const nextBranch = place.branches.find((b) => b.id === id);
+        if (nextBranch && leave()) {
+          choose(nextBranch);
+          if (activePage === "overview") showOverview(false);
+        }
+      }}
+      onCreateBranch={() => {
+        if (leave()) {
+          choose();
+          setTeam(false);
+          setFloor(false);
+          setCatalog(false);
+          setReceiptOpen(false);
+          showOverview(false);
+        }
+      }}
+      onLogout={() => {
+        if (leave()) signOut();
+      }}
+    >
+      {content}
+    </AdminShell>
   );
 }
 createRoot(document.getElementById("root")!).render(<App />);

@@ -45,3 +45,21 @@ class Work:
         }[action]
         status = "partially_served" if "served" in states else "preparing"
         return event, status, states
+
+    def batch(self, station: str, action: str) -> tuple[str, str, list[str]]:
+        indices = [
+            i
+            for i in range(len(self.states))
+            if self.visible(station, i)
+            and self.states[i]
+            not in (("served",) if station == "handoff" else ("ready", "served"))
+        ]
+        if not indices:
+            raise InvalidStep
+        first = min(STEPS.index(self.states[i]) for i in indices)
+        task = self
+        for i in indices:
+            if STEPS.index(self.states[i]) == first:
+                event, state, updated = task.advance(station, i, first, action)
+                task = Work(self.stations, updated)
+        return event, state, updated

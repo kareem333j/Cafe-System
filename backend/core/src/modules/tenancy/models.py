@@ -11,6 +11,9 @@ class Tenant(models.Model):
 
 class Branch(models.Model):
     order_policy = models.JSONField(default=dict)
+    receipt_template = models.JSONField(default=dict)
+    receipt_logo = models.BinaryField(default=bytes)
+    receipt_version = models.PositiveIntegerField(default=0)
     version = models.PositiveIntegerField(default=1)
     address = models.CharField(max_length=300, default="")
     timezone = models.CharField(max_length=64, default="")

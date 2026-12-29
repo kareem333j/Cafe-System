@@ -26,7 +26,7 @@ def grants(
     uid: int, device: object, grant_id: UUID | None = None
 ) -> list[ManagementGrant]:
     devices = apps.get_model("otp_totp", "TOTPDevice")
-    if (
+    if device != "password" and (
         not isinstance(device, int)
         or not devices.objects.select_for_update()
         .filter(pk=device, user_id=uid, confirmed=True, user__is_active=True)
@@ -34,7 +34,7 @@ def grants(
     ):
         raise PermissionDenied
     rows = (
-        ManagementGrant.objects.filter(active=True, user_id=uid)
+        ManagementGrant.objects.filter(active=True, user_id=uid, user__is_active=True)
         .select_related("tenant")
         .select_for_update(of=("self",))
     )
@@ -56,13 +56,6 @@ def verify_provisioning(actor: int, owner: int) -> None:
         .order_by("pk")
     }
     if len(accounts) != 2 or not accounts[actor].has_perm("tenancy.add_tenant"):
-        raise PermissionDenied
-    devices = apps.get_model("otp_totp", "TOTPDevice")
-    if (
-        not devices.objects.select_for_update()
-        .filter(user_id=owner, confirmed=True)
-        .exists()
-    ):
         raise PermissionDenied
 
 

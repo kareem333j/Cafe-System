@@ -9,6 +9,7 @@ from core.src.modules.floor.models import Area, DiningTable, Visit
 from core.src.modules.identity.models import BranchAccess, Customer
 from core.src.modules.orders.infrastructure.records import Records
 from core.src.modules.orders.models import OrderEvent
+from core.src.modules.preparation.domain.work import InvalidStep, Work
 from core.src.modules.tenancy.infrastructure.scope import bind_branch
 from core.src.modules.tenancy.models import Branch, Tenant
 
@@ -16,6 +17,21 @@ from .test_catalog import sample
 
 
 class PreparationTests(TransactionTestCase):
+    def test_station_batch_does_not_advance_other_stations(self) -> None:
+        stations = ["bar", "kitchen", "bar"]
+        task = Work(stations, ["waiting", "waiting", "preparing"])
+        with self.assertRaises(InvalidStep):
+            task.batch("bar", "finish")
+        _, state, lines = task.batch("bar", "start")
+        self.assertEqual(lines, ["preparing", "waiting", "preparing"])
+        _, state, lines = Work(stations, lines).batch("bar", "finish")
+        self.assertEqual(lines, ["ready", "waiting", "ready"])
+        with self.assertRaises(InvalidStep):
+            Work(stations, lines).batch("handoff", "serve")
+        self.assertEqual(
+            Work(stations, ["ready"] * 3).batch("handoff", "serve")[2], ["served"] * 3
+        )
+
     def setUp(self) -> None:
         self.tenant = Tenant.objects.create(name="Test").pk
         self.branch = uuid4()

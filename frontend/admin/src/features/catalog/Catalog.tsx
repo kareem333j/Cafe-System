@@ -190,31 +190,7 @@ function Workspace({
             ))}
           </select>
         </label>
-        <details>
-          <summary>{m.addId}</summary>
-          <small dir="ltr">{id}</small>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              const b = place.branches.find(
-                (b) => b.id === code.trim().toLowerCase(),
-              );
-              if (!b?.id) tell(m.idError);
-              else if (leave()) open(b.id);
-            }}
-          >
-            <label>
-              {m.addId}
-              <input
-                dir="ltr"
-                required
-                value={code}
-                onChange={(e) => enter(e.target.value)}
-              />
-            </label>
-            <button disabled={blocked}>{m.open}</button>
-          </form>
-        </details>
+
         <button
           className="exit"
           disabled={busy}
@@ -272,6 +248,31 @@ function Workspace({
             </div>
           )}
         </header>
+        <details className="branch-jump">
+          <summary>{m.addId}</summary>
+          <small dir="ltr">{id}</small>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              const b = place.branches.find(
+                (b) => b.id === code.trim().toLowerCase(),
+              );
+              if (!b?.id) tell(m.idError);
+              else if (leave()) open(b.id);
+            }}
+          >
+            <label>
+              {m.addId}
+              <input
+                dir="ltr"
+                required
+                value={code}
+                onChange={(e) => enter(e.target.value)}
+              />
+            </label>
+            <button disabled={blocked}>{m.open}</button>
+          </form>
+        </details>
         <div role="status">
           {busy ? m.busy : message}
           {!busy && pending && (
@@ -379,108 +380,137 @@ function Workspace({
                 </p>
               )}
               {!!items.length && (
-                <div className="columns">
-                  <span>{m.name}</span>
-                  <span>{m.category}</span>
-                  <span>{m.prices}</span>
-                  <span>{m.station}</span>
-                  <span>{m.availability}</span>
-                  <span>{preview ? m.previewChoices : m.edit}</span>
+                <div className="catalog-grid">
+                  {items.map((item) => {
+                    const d = item.details;
+                    const catName = menu.categories.find(
+                      (c) => c.id === item.category,
+                    )?.name;
+                    const extraTags = d.extras.filter((o) => o.available);
+                    return (
+                      <article
+                        key={item.id}
+                        className={`product prod-card st-${d.state}`}
+                      >
+                        <div className="prod-card-head">
+                          <div className="prod-media" data-photo={d.image}>
+                            <Picture
+                              key={d.image}
+                              path={path() + "/photos"}
+                              item={d}
+                            />
+                          </div>
+                          <div className="prod-head-info">
+                            <div className="prod-badges">
+                              {catName && (
+                                <span className="prod-cat-chip">{catName}</span>
+                              )}
+                              <span
+                                className={`prod-station-chip is-${d.station}`}
+                              >
+                                {m[d.station]}
+                              </span>
+                            </div>
+                            <h2>{d.name}</h2>
+                            <strong className="prod-price">
+                              {d.sizes.length
+                                ? d.sizes
+                                    .map((s) => s.name + " " + decimal(s.price))
+                                    .join(" · ")
+                                : decimal(d.price)}{" "}
+                              {m.money}
+                            </strong>
+                          </div>
+                        </div>
+
+                        <div className="prod-card-body">
+                          {d.description && (
+                            <p className="prod-desc">{d.description}</p>
+                          )}
+                          {(d.allergens || extraTags.length > 0) && (
+                            <div className="prod-chips">
+                              {d.allergens && (
+                                <span className="prod-chip is-allergen">
+                                  {m.allergens}: {d.allergens}
+                                </span>
+                              )}
+                              {extraTags.slice(0, 4).map((o) => (
+                                <span key={o.name} className="prod-chip">
+                                  + {o.name} ({decimal(o.price)})
+                                </span>
+                              ))}
+                              {extraTags.length > 4 && (
+                                <span className="prod-chip">
+                                  +{extraTags.length - 4}
+                                </span>
+                              )}
+                            </div>
+                          )}
+                          {d.conflicts?.map(([a, b], i) => (
+                            <p key={i} className="prod-meta-note">
+                              {m.incompatible} · {a} + {b}
+                            </p>
+                          ))}
+                          {d.groups?.map((g) => (
+                            <p key={g.name} className="prod-meta-note">
+                              {g.name} · {g.minimum}–{g.maximum} ·{" "}
+                              {g.members.join("، ")}
+                            </p>
+                          ))}
+                        </div>
+
+                        <div className="prod-card-foot">
+                          {preview ? (
+                            <>
+                              <b className={"state " + d.state}>{m[d.state]}</b>
+                              <ChoicePreview
+                                item={item}
+                                path={path() + "/photos"}
+                              />
+                            </>
+                          ) : (
+                            <>
+                              <State
+                                value={d.state}
+                                change={(state) =>
+                                  save({
+                                    kind: "state",
+                                    id: item.id,
+                                    version: item.version,
+                                    state,
+                                  })
+                                }
+                              />
+                              <div className="prod-foot-btns">
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    tell("");
+                                    edit({ item, copy: false });
+                                  }}
+                                >
+                                  {m.edit}
+                                </button>
+                                <button
+                                  type="button"
+                                  disabled={!destinations.length}
+                                  title={destinations.length ? m.copy : m.empty}
+                                  onClick={() => {
+                                    tell("");
+                                    edit({ item, copy: true });
+                                  }}
+                                >
+                                  {m.copy}
+                                </button>
+                              </div>
+                            </>
+                          )}
+                        </div>
+                      </article>
+                    );
+                  })}
                 </div>
               )}
-              {items.map((item) => {
-                const d = item.details;
-                return (
-                  <article key={item.id} className="product">
-                    <Picture key={d.image} path={path() + "/photos"} item={d} />
-                    <div className="info">
-                      <p>
-                        {
-                          menu.categories.find((c) => c.id === item.category)
-                            ?.name
-                        }
-                      </p>
-                      <h2>{d.name}</h2>
-                      <span>{m[d.station]}</span>
-                      {d.description && <p>{d.description}</p>}
-                      {d.allergens && (
-                        <p>
-                          {m.allergens} · {d.allergens}
-                        </p>
-                      )}
-                      <strong>
-                        {d.sizes.length
-                          ? d.sizes
-                              .map((s) => s.name + " " + decimal(s.price))
-                              .join(" / ")
-                          : decimal(d.price)}{" "}
-                        {m.money}
-                      </strong>
-                      {d.conflicts?.map(([a, b], i) => (
-                        <p key={i}>
-                          {m.incompatible} · {a} + {b}
-                        </p>
-                      ))}
-                      {d.groups?.map((g) => (
-                        <p key={g.name}>
-                          {g.name} · {m.groupRange} {g.minimum} {m.upTo}{" "}
-                          {g.maximum} · {m.freeCount} {g.free} · {m.priority} ·{" "}
-                          {g.members.join("، ")}
-                        </p>
-                      ))}
-                      {d.extras.map((o) => (
-                        <p key={o.name}>
-                          {o.group ? m[o.group] + " · " : ""}
-                          {o.name} ·{" "}
-                          {o.available
-                            ? decimal(o.price) + " " + m.money
-                            : m.unavailable}
-                          {o.allergens &&
-                            " · " + m.milkStatement + " · " + o.allergens}
-                        </p>
-                      ))}
-                    </div>
-                    {preview ? (
-                      <>
-                        <b className={"state " + d.state}>{m[d.state]}</b>
-                        <ChoicePreview item={item} path={path() + "/photos"} />
-                      </>
-                    ) : (
-                      <div className="actions">
-                        <State
-                          value={d.state}
-                          change={(state) =>
-                            save({
-                              kind: "state",
-                              id: item.id,
-                              version: item.version,
-                              state,
-                            })
-                          }
-                        />
-                        <button
-                          onClick={() => {
-                            tell("");
-                            edit({ item, copy: false });
-                          }}
-                        >
-                          {m.edit}
-                        </button>
-                        <button
-                          disabled={!destinations.length}
-                          title={destinations.length ? m.copy : m.empty}
-                          onClick={() => {
-                            tell("");
-                            edit({ item, copy: true });
-                          }}
-                        >
-                          {m.copy}
-                        </button>
-                      </div>
-                    )}
-                  </article>
-                );
-              })}
             </fieldset>
           ))}
       </main>

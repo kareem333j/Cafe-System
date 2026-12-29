@@ -15,14 +15,14 @@ export type WorkLine = {
   image: string;
 };
 export type WorkTicket = {
+  version: number;
   id: string;
   table: number;
   created: string;
   lines: WorkLine[];
 };
-export type WorkCommand = {
+export type WorkCommand = ({ index: number } | { all: true }) & {
   id: string;
-  index: number;
   version: number;
   action: "start" | "finish" | "serve";
 };

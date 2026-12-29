@@ -16,7 +16,7 @@ from core.src.modules.identity.infrastructure.management import grants
 from core.src.modules.identity.infrastructure.sessions import lock_live_session
 from core.src.modules.identity.models import ManagementGrant
 from core.src.modules.tenancy.infrastructure.branches import (
-    describe,
+    directory,
     lock_catalog_branches,
 )
 from core.src.modules.tenancy.infrastructure.scope import bind_branch
@@ -85,10 +85,16 @@ def execute(
         customer = request.GET.get("view") == "customer"
         result = menu.snapshot(customer)
         if not customer and not grant.owner:
-            result["destinations"] = [
-                {**describe(tenant, g.branch_id), "grant": str(g.pk)}
+            destinations = {
+                g.branch_id: str(g.pk)
                 for g in allowed
                 if g.tenant_id == tenant and g.branch_id and g.branch_id != branch_id
+            }
+            result["destinations"] = [
+                {**description, "grant": destinations[UUID(description["branch_id"])]}
+                for description in directory(
+                    uid, [(tenant, k) for k in destinations], management=True
+                )
             ]
         return result
 

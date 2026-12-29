@@ -11,6 +11,8 @@ const modules = [
   "shell/devices.js",
   "shell/main.js",
   "shell/orders.js",
+  "shell/controls.js",
+  "shell/register.js",
   "shell/preparation.js",
   "shell/ar.js",
   "connectivity/staff.js",
@@ -20,10 +22,17 @@ for (const path of modules) {
   const source = await readFile(base + "dist/" + path, "utf8");
   await writeFile(
     output + path,
-    source.replaceAll('"@cafe/devices"', '"../devices/index.js"'),
+    source
+      .replaceAll('"@cafe/contracts"', '"./pricing.js"')
+      .replaceAll('"@cafe/devices"', '"../devices/index.js"'),
   );
   files.push(path);
 }
+await copyFile(
+  "shared/contracts/dist/pricing/cart.js",
+  output + "shell/pricing.js",
+);
+files.push("shell/pricing.js");
 await mkdir(output + "devices", { recursive: true });
 for (const file of ["index.js", "browser.js"]) {
   await copyFile("desktop/devices/dist/" + file, output + "devices/" + file);

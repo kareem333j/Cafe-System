@@ -14,7 +14,17 @@
   </head>
   <body>
     <aside>
-      <div class="logo">{{brand}}<small>{{station}}</small></div>
+      <div class="logo">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28">
+            <path d="M5 11h14v7a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6v-7z" />
+            <path d="M19 12.5h2.5a3 3 0 0 1 0 6H19" />
+            <path d="M9.5 7.5c0-1.4 1.2-2 1.2-3.5" />
+            <path d="M14.5 7.5c0-1.4 1.2-2 1.2-3.5" />
+          </svg>
+        </span>
+        <span class="brand-text">{{brand}}<small>{{station}}</small></span>
+      </div>
       <div class="current">
         <svg viewBox="0 0 24 24">
           <circle cx="12" cy="7" r="4" />
@@ -22,9 +32,23 @@
         >{{access}}
       </div>
       <nav id="workspace" hidden>
-        <button id="show-orders">{{live}}</button
-        ><button id="show-prep">{{preparation}}</button
-        ><button id="show-devices">{{equipment}}</button>
+        <button id="show-orders">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 3h7v9H3zM14 3h7v5h-7zM3 16h7v5H3zM14 12h7v9h-7z" /></svg
+          >{{live}}</button
+        ><button id="show-prep">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 17a9 9 0 0 1 18 0H3zm-1 4h20M12 8V4m-2 0h4" /></svg
+          >{{preparation}}</button
+        ><button id="invoices" hidden>
+          <svg viewBox="0 0 24 24">
+            <path d="M5 3h14v18l-4-2-3 2-3-2-4 2zM9 8h6m-6 4h6" /></svg
+          >{{invoices}}</button
+        ><button id="show-devices">
+          <svg viewBox="0 0 24 24">
+            <path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6z" /></svg
+          >{{equipment}}
+        </button>
       </nav>
       <div class="foot">
         <svg viewBox="0 0 24 24">
@@ -106,14 +130,17 @@
             </div>
             <div id="ready" hidden>
               <div class="seal">✓</div>
-              <h3 id="confirmed" tabindex="-1"></h3>
+              <div class="ready-head">
+                <h3 id="confirmed" tabindex="-1"></h3>
+                <button id="switch" type="button">{{change}}</button>
+              </div>
               <p>{{next}}</p>
+              <section id="console"></section>
               <div class="live-board">
                 <section id="orders"></section>
                 <section id="working" hidden></section>
                 <section id="serving" hidden></section>
               </div>
-              <button id="switch">{{change}}</button>
             </div>
             <div id="recover" hidden>
               <button id="retry" class="primary">{{retry}}</button>

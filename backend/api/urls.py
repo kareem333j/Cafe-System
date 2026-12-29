@@ -2,10 +2,18 @@ from django.urls import path
 
 from . import floor, management, staff
 from .catalog import catalog
+from .counter import counter, counter_image
 from .customer import customer
 from .orders import orders
 from .photos import photos
 from .preparation import preparation
+from .receipt import (
+    management_receipt,
+    management_receipt_logo,
+    staff_receipt_logo,
+)
+from .sales import sales
+from .team import team
 from .views import branch_detail
 from .visit_menu import visit_menu
 
@@ -15,6 +23,34 @@ layout = "api/v1/management/<uuid:grant_id>/floor/<uuid:branch_id>/"
 work = "api/v1/staff/<uuid:branch>/preparation/"
 visit = "api/v1/customer/orders/<uuid:target>/menu/"
 urlpatterns = [
+    path("api/v1/customer/service/", orders, {"service": True}),
+    path("api/v1/management/<uuid:grant_id>/sales/<uuid:branch>/", sales),
+    path(
+        "api/v1/management/<uuid:grant_id>/sales/<uuid:branch>/<str:day>/month/",
+        sales,
+        {"monthly": True},
+    ),
+    path("api/v1/management/<uuid:grant_id>/sales/<uuid:branch>/<str:day>/", sales),
+    path("api/v1/management/<uuid:grant_id>/team/<uuid:branch>/", team),
+    path("api/v1/staff/<uuid:branch>/counter/logo/", staff_receipt_logo),
+    path(
+        "api/v1/management/<uuid:grant_id>/receipt/<uuid:branch_id>/",
+        management_receipt,
+    ),
+    path(
+        "api/v1/management/<uuid:grant_id>/receipt/<uuid:branch_id>/logo/",
+        management_receipt_logo,
+    ),
+    path("api/v1/staff/<uuid:branch>/counter/", counter),
+    path(
+        "api/v1/staff/<uuid:branch>/counter/image/<uuid:target>/<int:index>/",
+        counter_image,
+    ),
+    path(
+        "api/v1/staff/<uuid:branch>/counter/photo/<uuid:target>/",
+        counter_image,
+        {"menu_item": True},
+    ),
     path(visit, visit_menu),
     path(visit + "lines/<int:index>/", visit_menu),
     path(visit + "<uuid:edition>/<uuid:item>/<int:width>.<str:fmt>/", visit_menu),

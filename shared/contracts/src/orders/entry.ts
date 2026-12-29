@@ -9,6 +9,7 @@ export type Bill = {
 };
 export type Submission = { cart: CartRequest; notes: string[]; quote: string };
 export type Ticket = {
+  paid?: boolean;
   id: string;
   table: number;
   state:

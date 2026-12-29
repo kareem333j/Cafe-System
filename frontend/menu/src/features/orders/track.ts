@@ -8,7 +8,8 @@ import type {
 import { amount, el, image } from "../catalog/display.js";
 import { c } from "../catalog/ar.js";
 import { t } from "../pricing/ar.js";
-import { o } from "./ar.js";
+import { services } from "./service.js";
+import { o, helpText as h } from "./ar.js";
 const storage = "cafe.order.attempt";
 function action(label: string, click: () => void) {
   const b = el("button", label);
@@ -149,8 +150,11 @@ function track(root: HTMLElement, key: string, initial?: Ticket) {
   let displayed = 0;
   function show(order: Ticket) {
     status.textContent = "";
-    if (order.state !== "served")
-      timer = window.setTimeout(() => void update(), 5000);
+    if (!order.paid)
+      timer = window.setTimeout(
+        () => void update(),
+        order.state === "served" ? 10000 : 5000,
+      );
     if (order.version === displayed) return;
     displayed = order.version;
     const base = "/api/v1/customer/orders/" + order.id + "/menu/";
@@ -160,7 +164,7 @@ function track(root: HTMLElement, key: string, initial?: Ticket) {
     mascot.src = new URL("../catalog/cup.png", import.meta.url).href;
     mascot.alt = "";
     const copy = el("section");
-    const title = el("h1", o[order.state]);
+    const title = el("h1", order.paid ? h.paid : o[order.state]);
     title.setAttribute("aria-live", "polite");
     copy.append(el("b", o.receipt + " · " + order.id.slice(0, 8)), title);
     hero.append(copy, mascot);
@@ -198,7 +202,7 @@ function track(root: HTMLElement, key: string, initial?: Ticket) {
     for (const [i, l] of order.lines.entries()) {
       const card = el("section");
       card.className = "tracked-line";
-      if (l.details.image)
+      if (l.details.image && !order.paid)
         card.append(image(l, "", true, false, base, base + "lines/" + i + "/"));
       card.append(
         el(
@@ -231,7 +235,13 @@ function track(root: HTMLElement, key: string, initial?: Ticket) {
       hero,
       timeline,
       totals,
-      action(o.viewMenu, () => visitMenu(root, base)),
+      order.paid
+        ? action(h.print, () => {
+            lines.open = true;
+            window.print();
+          })
+        : action(o.viewMenu, () => visitMenu(root, base)),
+      action(h.title, () => services(root, key, order.state === "served")),
       lines,
     );
   }
@@ -245,7 +255,9 @@ function track(root: HTMLElement, key: string, initial?: Ticket) {
       if ("id" in result) show(result);
       else {
         displayed = 0;
-        root.querySelector<HTMLDialogElement>(".visit-menu")?.close();
+        root
+          .querySelector<HTMLDialogElement>(".visit-menu, .service-sheet")
+          ?.close();
         content.replaceChildren(el("p", o[result.state]));
         if (result.state === "missing" || result.state === "denied")
           content.append(

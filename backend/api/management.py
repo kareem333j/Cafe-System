@@ -31,7 +31,9 @@ def denied() -> JsonResponse:
 @require_POST
 @sensitive_variables()
 def sign_in(request: HttpRequest) -> JsonResponse:
-    data = fields(request, "username", "password", "token")
+    data = fields(request, "username", "password") or fields(
+        request, "username", "password", "token"
+    )
     if not data or len(data["username"]) > 150 or len(data["password"]) > 1024:
         return JsonResponse({"code": "invalid_request"}, status=400)
     if not allow_attempt(data["username"], request.META.get("REMOTE_ADDR", "")):
@@ -39,7 +41,7 @@ def sign_in(request: HttpRequest) -> JsonResponse:
             {"code": "rate_limited"}, status=429, headers={"Retry-After": "60"}
         )
     user = authenticate(request, username=data["username"], password=data["password"])
-    device = verify(user.pk, data["token"]) if user else None
+    device = verify(user.pk, data["token"]) if user and "token" in data else "password"
     if not user or device is None:
         return JsonResponse({"code": "invalid_credentials"}, status=401)
     with transaction.atomic():

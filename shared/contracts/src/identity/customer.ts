@@ -1,6 +1,11 @@
 import type { PublishedMenu } from "../catalog/menu.js";
 export type CustomerCommand =
-  | { action: "register" | "login"; phone: string; password: string }
+  | {
+      action: "register" | "login";
+      name?: string;
+      phone: string;
+      password: string;
+    }
   | { action: "verify"; code: string }
   | { action: "logout" };
 export type CustomerResult =
@@ -10,6 +15,7 @@ export type CustomerResult =
         | "empty"
         | "welcome"
         | "verify"
+        | "exists"
         | "invalid_code"
         | "denied"
         | "stale"

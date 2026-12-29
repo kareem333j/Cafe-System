@@ -20,7 +20,7 @@ Manage branches, staff permissions, QR settings, menus, and reports. Check role 
 
 ## Branch setup
 
-Run pnpm dev:admin after following the [backend setup](../../backend/README.md). Open [the loopback preview](http://localhost:8000/manage/) using localhost. Use a provisioned management account with an authenticator. The browser test provisions synthetic accounts in a disposable database.
+Run pnpm dev:admin after following the [backend setup](../../backend/README.md). Open [the loopback preview](http://localhost:8000/manage/) using localhost. Use a provisioned management username and password. Branch owners can manage the team and view daily collections. The browser test provisions synthetic accounts in a disposable database.
 
 The React and Vite build is in frontend/admin/dist/site. Serve it under /manage/ on the same HTTPS origin as Django. Owner and branch roles use [management contracts](../../shared/contracts/src/tenancy/README.md). Changes stay in memory until explicit save. A failed response can be retried with the same request key. A conflicting version requires a reload. Changes do not activate ordering, open a shift or change historical sales.
 

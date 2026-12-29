@@ -20,7 +20,7 @@ from .floor import body
 
 def board(book: Records, station: str) -> JsonResponse:
     tickets = []
-    for row, _, stages in book.work(station):
+    for row, sequence, stages in book.work(station):
         lines = []
         for index, line in enumerate(row.lines):
             details = line["details"]
@@ -49,6 +49,7 @@ def board(book: Records, station: str) -> JsonResponse:
             tickets.append(
                 dict(
                     id=row.pk,
+                    version=sequence,
                     table=row.table_number,
                     created=row.created_at,
                     lines=lines,
@@ -71,12 +72,12 @@ def handle(
         raise PermissionDenied
     tenant = identifier(request.session["tenant_id"])
     actor = request.user.pk
+    lock_catalog_branches(tenant, {branch})
     allowed = workstations(actor, tenant, branch)
     if not station and request.method == "GET":
         return JsonResponse({"stations": allowed})
     if station not in allowed:
         raise PermissionDenied
-    lock_catalog_branches(tenant, {branch})
     book = Records(tenant, branch)
     if target is not None:
         if request.method != "GET":
@@ -97,11 +98,12 @@ def handle(
     if request.method == "GET":
         return board(book, station)
     data = body(request)
-    if set(data) != {"id", "index", "version", "action"}:
+    bulk = data.get("all") is True
+    if set(data) != {"id", "all" if bulk else "index", "version", "action"}:
         raise ValueError
     key = identifier(request.headers.get("Idempotency-Key"))
     order = identifier(data["id"])
-    line, version, action = data["index"], data["version"], data["action"]
+    line, version, action = data.get("index", 0), data["version"], data["action"]
     if type(line) is not int or type(version) is not int or not isinstance(action, str):
         raise ValueError
     command = dict(data, station=station)
@@ -111,7 +113,12 @@ def handle(
             raise Stale
         row, sequence, stages = current
         task = Work([r["details"]["station"] for r in row.lines], stages)
-        event, state, updated = task.advance(station, line, version, action)
+        if bulk:
+            if version != sequence:
+                raise Stale
+            event, state, updated = task.batch(station, action)
+        else:
+            event, state, updated = task.advance(station, line, version, action)
         book.advance(row, sequence, actor, key, command, event, state, updated)
     return JsonResponse({"saved": True})
 

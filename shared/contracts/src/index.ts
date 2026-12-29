@@ -35,6 +35,14 @@ export type {
   SetupResult,
 } from "./tenancy/setup.js";
 export type {
+  ReceiptSection,
+  ReceiptBlockAlign,
+  ReceiptTextSize,
+  ReceiptTextBlock,
+  ReceiptTemplate,
+  ReceiptSettingsPayload,
+} from "./tenancy/receipt.js";
+export type {
   Availability,
   SizeChoice,
   ExtraChoice,

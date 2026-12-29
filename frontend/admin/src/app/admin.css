@@ -268,7 +268,8 @@ section,
     grid-template-columns: 1fr;
   }
   .layout {
-    grid-template-columns: 205px minmax(0, 1fr);
+    --rail: 205px;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
   }
 }
 @media (max-width: 740px) {
@@ -397,4 +398,326 @@ body {
   background: var(--sun);
   color: var(--ink);
   border-radius: 12px;
+}
+
+.dashboard aside details {
+  border-top: 1px solid #ffffff29;
+  padding: 8px 0;
+  min-width: 0;
+}
+.dashboard summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 4px;
+  font-weight: 700;
+  font-size: 14px;
+  color: #ffeab1;
+}
+.dashboard summary::after {
+  content: "＋";
+  margin-inline-start: auto;
+}
+.dashboard details[open] summary::after {
+  content: "−";
+}
+.dashboard summary svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+}
+.dashboard details button {
+  width: 100%;
+  padding: 9px 16px;
+  margin: 3px 0;
+  min-height: 43px;
+  font-size: 14px;
+  border-color: transparent;
+}
+.dashboard details button[aria-current="page"] {
+  background: var(--sun);
+  color: var(--ink);
+}
+.dashboard details button.selected {
+  color: var(--paper);
+  border-color: #ffffff42;
+  background: #ffffff18;
+}
+.dashboard details select {
+  width: 100%;
+}
+.dashboard .stats section {
+  box-shadow: 0 5px 20px #321b1309;
+  border: 1px solid #e8dfd6;
+}
+.team {
+  max-width: 1240px;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+.team-grid form {
+  background: white;
+  border-radius: 22px;
+  padding: 24px;
+}
+.team-grid h3 {
+  margin: 18px 0 8px;
+}
+.team-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  margin: 10px 0;
+}
+.team-check input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: #126452;
+}
+.roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.roles button {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+@media (min-width: 1001px) {
+  .layout.dashboard {
+    background: linear-gradient(
+      to left,
+      var(--ink) var(--rail, clamp(210px, 16.66vw, 270px)),
+      transparent 0
+    );
+  }
+  .month-report .sales-top button {
+    width: auto;
+  }
+  .layout > aside {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    overflow: auto;
+  }
+}
+@media (max-width: 1000px) {
+  .dashboard aside details {
+    flex: 1 1 190px;
+  }
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  button {
+    transition:
+      background-color 0.17s,
+      box-shadow 0.17s;
+  }
+  .stats section {
+    transition: transform 0.2s;
+  }
+  .stats section:hover {
+    transform: translateY(-3px);
+  }
+}
+
+.sales-panel {
+  margin-bottom: 22px;
+  overflow-wrap: anywhere;
+}
+.sales-top,
+.sales-metrics {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.sales-top div {
+  flex: 1 1 275px;
+}
+.sales-top input {
+  width: auto;
+  margin: 0;
+}
+.sales-metrics {
+  margin: 18px 0;
+}
+.sales-metrics div {
+  flex: 1 1 150px;
+  background: #f8f5ef;
+  padding: 14px 20px;
+  border-radius: 16px;
+}
+.sales-metrics div:first-child {
+  background: #dbefe6;
+  color: #126452;
+}
+.sales-metrics strong {
+  font-size: 24px;
+}
+.sales-table {
+  overflow: auto;
+}
+.sales-table table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+.sales-table td,
+.sales-table th {
+  text-align: start;
+  padding: 10px;
+  border-bottom: 1px solid #eee4d5;
+}
+@media (max-width: 740px) {
+  .dashboard aside details {
+    flex-basis: 100%;
+  }
+  .layout > aside details button {
+    max-width: 100%;
+  }
+  .sales-panel {
+    padding: 14px;
+  }
+}
+
+.feedback p {
+  padding: 0.8rem;
+  border-bottom: 1px solid #e7ded3;
+  overflow-wrap: anywhere;
+}
+.feedback b {
+  color: #9c531b;
+  margin-inline-end: 1rem;
+}
+
+.month-report {
+  border-top: 1px solid #e8dfd4;
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+.month-report summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #00685b;
+}
+.month-report .sales-top {
+  justify-content: space-between;
+  margin-block: 14px;
+}
+.week {
+  display: grid;
+  grid-template-columns: 5rem 1fr minmax(6rem, auto);
+  gap: 12px;
+  align-items: center;
+  margin-block: 10px;
+  font-size: 14px;
+}
+.week meter {
+  width: 100%;
+  min-width: 0;
+  height: 24px;
+}
+.week meter::-webkit-meter-optimum-value {
+  background: #147965;
+}
+.week strong {
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 550px) {
+  .week {
+    grid-template-columns: auto 1fr;
+  }
+  .week meter {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .week strong {
+    min-width: 0;
+  }
+}
+
+.dashboard > aside,
+.dashboard > aside .mark,
+.dashboard > aside button,
+.dashboard > aside p,
+.dashboard > aside summary,
+.dashboard > aside select {
+  text-align: start;
+  justify-content: flex-start;
+}
+.dashboard > aside .mark {
+  font-size: 21px;
+  letter-spacing: 0;
+  padding-inline: 10px;
+}
+.dashboard > aside > p {
+  margin: 0 10px 12px;
+  opacity: 0.74;
+}
+.dashboard > aside details button {
+  border-radius: 7px;
+  padding: 9px 36px 9px 8px;
+  font-weight: 500;
+  min-height: 40px;
+}
+.dashboard > aside details button[aria-current="page"],
+.dashboard > aside details button.selected {
+  background: #ffffff18;
+  color: #ffdc70;
+  box-shadow: inset -3px 0 #ffcc48;
+}
+.dashboard > aside summary {
+  font-size: 14px;
+  gap: 10px;
+  align-items: center;
+}
+.dashboard > aside summary:after {
+  margin-inline-start: auto;
+}
+.dashboard > aside details button:not(:disabled):hover {
+  background: #ffffff13;
+  color: white;
+}
+.team-grid .roles button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.team-grid .remove-member {
+  color: #a32923;
+  border-color: #e4c7c2;
+}
+.team-grid input[type="search"] {
+  margin: 12px 0;
+}
+.team-grid .line {
+  gap: 8px;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.team-grid .roles {
+  margin-block: 10px;
+}
+.team button {
+  text-align: start;
+  border-radius: 8px;
+}
+.team-grid > section,
+.team-grid form {
+  min-width: 0;
 }

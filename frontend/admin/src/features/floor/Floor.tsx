@@ -187,6 +187,24 @@ export function Floor({
         </button>
       </aside>
       <main>
+        <div className="adm-mode-strip screen-only">
+          <span>{f.modes}:</span>
+          {(["fixed", "shared"] as const).map((mode) => (
+            <button
+              key={mode}
+              type="button"
+              disabled={frozen || !plan}
+              aria-pressed={mode === plan?.mode}
+              className={mode === plan?.mode ? "selected" : ""}
+              onClick={() => {
+                if (mode !== plan?.mode && confirm(f.switchMode))
+                  save({ kind: "mode", mode });
+              }}
+            >
+              {f[mode]}
+            </button>
+          ))}
+        </div>
         <header>
           <div>
             <h1>

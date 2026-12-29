@@ -54,6 +54,82 @@ class SetupTests(TransactionTestCase):
             HTTP_IDEMPOTENCY_KEY=key or str(uuid4()),
         ).status_code
 
+    def test_receipt_retry_stays_in_branch(self) -> None:
+        self.assertEqual(self.save(branch()), 200)
+        self.assertEqual(self.save(dict(branch(), name="Second")), 200)
+        first, second = self.client.get(self.url).json()["branches"]
+        urls = [self.url + "receipt/" + r["id"] + "/" for r in (first, second)]
+        template = self.client.get(urls[0]).json()["template"]
+        payload = dict(version=0, template=template)
+        key = str(uuid4())
+        self.assertEqual(self.save(payload, key, urls[0]), 200)
+        self.assertEqual(self.save(payload, key, urls[0]), 200)
+        self.assertEqual(self.save(payload, key, urls[1]), 409)
+        self.assertEqual(self.client.get(urls[1]).json()["version"], 0)
+
+    def test_team(self) -> None:
+        self.assertEqual(self.save(branch()), 200)
+        site = self.client.get(self.url).json()["branches"][0]["id"]
+        url = self.url + "team/" + site + "/"
+        flags = dict(
+            active=True,
+            can_receive_orders=True,
+            can_collect=True,
+            can_create_orders=True,
+            can_search_history=True,
+            can_prepare_bar=True,
+            can_prepare_kitchen=False,
+            can_handoff=True,
+        )
+        raw = secrets.token_urlsafe()
+        create: dict[str, object] = dict(username="cashier", password=raw, flags=flags)
+        key = str(uuid4())
+        self.assertEqual(self.save(create, key, url), 200)
+        self.assertEqual(self.save(create, key, url), 200)
+        (member,) = self.client.get(url).json()["members"]
+        self.assertNotIn("password", member)
+        worker = Client()
+        self.assertEqual(
+            worker.post(
+                "/api/v1/staff/login/",
+                dict(username="cashier", password=raw),
+                content_type="application/json",
+            ).status_code,
+            200,
+        )
+        self.assertEqual(worker.get(url).status_code, 403)
+        command = dict(id=member["id"], version=1, flags=dict(flags, active=False))
+        self.assertEqual(self.save(command, url=url), 200)
+        self.assertEqual(self.save(command, url=url), 409)
+        self.assertFalse(worker.get("/api/v1/staff/session/").json()["authenticated"])
+
+        self.assertTrue(member["editable"])
+        new_password = secrets.token_urlsafe()
+        update = dict(
+            id=member["id"],
+            version=2,
+            flags=flags,
+            username="shiftlead",
+            password=new_password,
+        )
+        self.assertEqual(self.save(update, url=url), 200)
+        employee = User.objects.get(username="shiftlead")
+        self.assertTrue(employee.check_password(new_password))
+        self.assertFalse(employee.check_password(raw))
+        remove = dict(id=member["id"], version=3, archived=True)
+        self.assertEqual(self.save(remove, url=url), 200)
+        archived = self.client.get(url).json()["members"][0]
+        self.assertTrue(archived["archived"])
+        self.assertFalse(any(archived["flags"].values()))
+        self.assertEqual(
+            self.save(dict(remove, version=4, archived=False), url=url), 200
+        )
+        self.assertFalse(self.client.get(url).json()["members"][0]["flags"]["active"])
+        ManagementGrant.objects.create(
+            user=employee, tenant_id=self.tenant.pk, owner=True
+        )
+        self.assertEqual(self.save(dict(update, version=5), url=url), 403)
+
     def test_replay_version_and_scope(self) -> None:
         key = str(uuid4())
         self.assertEqual(self.save(branch(), key), 200)

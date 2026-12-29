@@ -23,3 +23,17 @@ GET /api/v1/customer/history/ requires the live customer cookie, an available se
 Repeat one reviewed unit or review a completed order at its original quantities against the current menu. Never copy notes or submit automatically. If any line is no longer valid, reject the whole batch and offer individual review. The server still prices and validates the resulting basket.
 
 GET /api/v1/customer/orders/{target}/menu/ returns the current published menu for browsing during an open visit. Append {edition}/{item}/{width}.{fmt}/ for a menu rendition or lines/{index}/ for the ordered line's 160px WebP. All require the live session, customer, branch, selection, active code and open order. Missing renditions return 404 and invalid scope returns 403. This grants no ordering capability.
+
+
+## Counter, service and reporting
+
+Use same-origin session cookies, the current CSRF token on POST and a UUID Idempotency-Key for mutations. Keep the key stable across identical retries. Never cache personal data.
+
+- GET /api/v1/staff/{branch}/counter/ returns active tickets, paid tickets for the branch business day and the signed-in operator's shift. A matching X-Board-Revision allows an unchanged response. Use ?menu=1 for the published catalog.
+- POST to the counter for search, quote, create, accept, start, finish, serve, resolve, open, close and pay. Order transitions include the displayed version. Payments include the exact integer total and shift ID. Reload on conflict.
+- GET or POST /api/v1/customer/service/ with X-Order-Key from submission. Submit water, help or bill during an unpaid visit. Rating accepts stars 1–5 and a single-line note of up to 250 characters after service. Paid receipts expose paid=true.
+- Owner routes under /api/v1/management/{grant}/ include team/{branch}/ for access and sales/{branch}/ for the current operating day. Append YYYY-MM-DD/ to sales for another day. The unpaid count is current, even for past reports.
+- Append YYYY-MM-DD/month/ to a branch sales path to fetch aggregated daily amounts for that month. The day number is the local operating day. Days without payments are omitted and shown as zero in the UI.
+- A counter search accepts a name, a full phone, or # followed by eight hexadecimal order digits. A prefix may match multiple receipts. Confirm the full ID, date and total before reprinting.
+- The counter response includes manual, history and menuVersion. Quote, create and menu reads require can_create_orders. Nonempty history searches require can_search_history. Both capabilities require receipt of orders. Today's paid tickets remain accessible to receiving employees.
+- Owner team updates include id, version and the full flags set. For editable employees, supply username and optionally a new password. To remove or restore branch membership send only id, version and archived. Restoration retains no operational grants. Retry mutations with the original Idempotency-Key and identical payload.

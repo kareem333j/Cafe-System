@@ -3,6 +3,8 @@ from typing import cast
 from uuid import UUID
 
 from django.core.serializers.json import DjangoJSONEncoder
+from django.db.models import Exists, F, Func, JSONField, Value
+from django.db.models.functions import JSONObject
 
 from ..domain.edition import Edition, content, effective, fingerprint, quote
 from ..domain.menu import Conflict, Missing, product, version
@@ -115,37 +117,44 @@ def review(
     return dict(id=release.pk, version=release.version)
 
 
+def menu_image(menu: Menu, item_id: UUID, edition_id: UUID | None = None) -> str:
+    """Read only the requested image reference from the current release."""
+    scope = dict(tenant_id=menu.tenant, branch_id=menu.branch)
+    visible = Product.objects.filter(**scope, pk=item_id).exclude(
+        details__state="hidden"
+    )
+    image = Func(
+        F("snapshot"),
+        Value("$.items[*] ? (@.id == $target).details.image"),
+        JSONObject(target=Value(str(item_id))),
+        function="jsonb_path_query_first",
+        output_field=JSONField(),
+    )
+    latest = (
+        MenuRelease.objects.filter(Exists(visible), **scope)
+        .order_by("-version")
+        .annotate(image_ref=image)
+        .values_list("pk", "image_ref")
+        .first()
+    )
+    if (
+        not latest
+        or (edition_id is not None and latest[0] != edition_id)
+        or not isinstance(latest[1], str)
+    ):
+        raise Missing
+    return latest[1]
+
+
 def public_photo(
     menu: Menu, edition_id: UUID, item_id: UUID, width: int, fmt: str
 ) -> bytes:
     from .photos import checked, rendition
 
-    latest = (
-        MenuRelease.objects.filter(tenant_id=menu.tenant, branch_id=menu.branch)
-        .order_by("-version")
-        .first()
-    )
-    if (
-        not latest
-        or latest.pk != edition_id
-        or fmt not in ("webp", "jpeg")
-        or width not in (96, 160, 320, 480, 720)
-    ):
+    if fmt not in ("webp", "jpeg") or width not in (96, 160, 320, 480, 720):
         raise Missing
-    if (
-        not Product.objects.filter(
-            tenant_id=menu.tenant, branch_id=menu.branch, pk=item_id
-        )
-        .exclude(details__state="hidden")
-        .exists()
-    ):
+    ref = menu_image(menu, item_id, edition_id)
+    photo = checked(menu.tenant, menu.branch, ref, True)
+    if not photo:
         raise Missing
-    for item in latest.snapshot["items"]:
-        if item["id"] != str(item_id):
-            continue
-        ref = item["details"]["image"]
-        photo = checked(menu.tenant, menu.branch, ref, True)
-        if not photo:
-            raise Missing
-        return rendition(photo, ref.split(":")[1] + f"-{width}.{fmt}")
-    raise Missing
+    return rendition(photo, ref.split(":")[1] + f"-{width}.{fmt}")

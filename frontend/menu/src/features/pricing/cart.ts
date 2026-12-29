@@ -18,7 +18,14 @@ import type {
 } from "@cafe/contracts";
 import { favoriteEditor } from "../catalog/favorites.js";
 import { c } from "../catalog/ar.js";
-import { el, image, decimal, amount } from "../catalog/display.js";
+import {
+  el,
+  image,
+  decimal,
+  amount,
+  makeSheetHandle,
+  attachBottomSheet,
+} from "../catalog/display.js";
 import { billView, submit } from "../orders/track.js";
 import { o } from "../orders/ar.js";
 import { t } from "./ar.js";
@@ -80,6 +87,7 @@ export function basket(
 ) {
   const dialog = el("dialog");
   dialog.className = "cart";
+  attachBottomSheet(dialog);
   panel.append(dialog);
   const open = button(t.cart, () => review());
   function badge() {
@@ -91,8 +99,10 @@ export function basket(
   dialog.addEventListener("close", () => recovery?.abort());
   function screen(title: string) {
     recovery?.abort();
-    dialog.className = "cart";
-    dialog.replaceChildren(el("h2", title));
+    dialog.className = "cart bottom-sheet";
+    dialog.style.transform = "";
+    dialog.style.transition = "";
+    dialog.replaceChildren(makeSheetHandle(dialog), el("h2", title));
     dialog.setAttribute("aria-label", title);
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
@@ -552,10 +562,23 @@ export function basket(
     if (!single) step(t.count, 1, 99, row.quantity, (n) => (row.quantity = n));
     const footer = el("footer");
     footer.append(save, sum);
+    const grab = dialog.querySelector(".sheet-grab");
+    const headingEl = dialog.querySelector("h2");
+    const backBtnEl = dialog.querySelector("button");
+    const rest = Array.from(dialog.children).filter(
+      (node) => node !== grab && node !== headingEl && node !== backBtnEl,
+    );
+    const topBar = el("div");
+    topBar.className = "sheet-top-bar";
+    const headRow = el("div");
+    headRow.className = "sheet-head-row";
+    if (headingEl && backBtnEl) headRow.append(headingEl, backBtnEl);
+    if (grab) topBar.append(grab);
+    if (headRow.childElementCount) topBar.append(headRow);
     const scroll = el("section");
     scroll.className = "choice-body";
-    scroll.append(...dialog.children, status, favorite.box);
-    dialog.append(scroll, warning, jump, footer);
+    scroll.append(...rest, status, favorite.box);
+    dialog.replaceChildren(topBar, scroll, warning, jump, footer);
     update();
   }
   function review(undo?: () => void) {

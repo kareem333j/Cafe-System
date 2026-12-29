@@ -25,7 +25,7 @@ For a local server, set a stable private DJANGO_SECRET_KEY, use HTTPS for secure
 
 ## Staff access
 
-A pre-provisioned active Django user needs an active BranchAccess grant with can_read enabled. Django admin and superuser accounts are excluded. Credential and authenticator enrollment require trusted provisioning. The management console requires a password and a confirmed TOTP device. The [desktop sign-in screen](../desktop/pos/README.md) uses the session API. The staff API grants branch read access only.
+A pre-provisioned active Django user needs an active BranchAccess grant with can_read enabled. Django admin and superuser accounts are excluded. Management and staff sign in using a username and password. An owner can create branch employees and change their operational grants in Team. The [desktop sign-in screen](../desktop/pos/README.md) uses the session API. Reading, receiving, stations, handoff and collection have separate permissions. Enable receiving for counter access.
 
 The current session lifetime is eight hours from sign-in. A branch switch preserves that deadline. Schedule Django clearsessions for expired sessions before deployment. Login attempts are limited to five per account bucket and thirty per direct IP bucket per minute, including successful attempts. The limiter uses bounded keyed buckets in PostgreSQL. Configure and test the trusted network boundary before deploying behind a proxy. Never trust a client-supplied forwarding header.
 
@@ -35,7 +35,7 @@ See the [branch contract](../shared/contracts/src/tenancy/README.md). The servic
 
 ## Provision a place
 
-Use a trusted platform console with PostgreSQL 17 and the locked Python environment. Apply migrations on the intended development database first. The operator needs an active Django account with tenancy.add_tenant, a password and a confirmed six-digit django-otp TOTP device. The owner must be a different active user with a confirmed authenticator. Enrollment and billing are outside this command. Never pass passwords or TOTP secrets as command arguments.
+Use a trusted platform console with PostgreSQL 17 and the locked Python environment. Apply migrations on the intended development database first. The operator needs an active Django account with tenancy.add_tenant, a password and a confirmed six-digit django-otp TOTP device. The owner must be a different active user with a usable password. Enrollment and billing are outside this command. Never pass passwords or TOTP secrets as command arguments.
 
 ~~~sh
 uv run --directory backend --locked python manage.py create_place --help
@@ -61,12 +61,16 @@ The dependency audit flags CVE-2026-137940 in Pillow 13.0.0. The worker does not
 
 ## Local customer preview
 
-Use an isolated development database and synthetic data. Set CAFE_CUSTOMER_INDEX_KEY to an independent random secret of at least 32 characters and CAFE_CUSTOMER_PHONE_KEY to a separately generated Fernet key. Keep both stable and separate from DJANGO_SECRET_KEY. Set CAFE_PREVIEW_PHONE to a synthetic international mobile number and CAFE_PREVIEW_CODE to six test digits only for the loopback preview. Do not commit any values. Run pnpm dev:admin after migrations, publish a branch menu and open its table link. The preview does not contact a messaging provider. Normal server settings disable new registration without a delivery implementation.
+Use an isolated development database and synthetic data. Set CAFE_CUSTOMER_INDEX_KEY to an independent random secret of at least 32 characters and CAFE_CUSTOMER_PHONE_KEY to a separately generated Fernet key. Keep both stable and separate from DJANGO_SECRET_KEY. Set CAFE_PREVIEW_PHONE to a synthetic international mobile number and CAFE_PREVIEW_CODE to six test digits only for the loopback preview. Do not commit any values. Run pnpm dev:admin after migrations, publish a branch menu and open its table link. The preview does not contact a messaging provider. Normal registration uses a name, phone and password. The synthetic recipient and code are only for testing the legacy challenge flow. A phone number is not verified proof of ownership.
 
 ## Order intake
 
-Migrate the tenancy, identity and orders apps before enabling intake. With an owner grant, open the branch settings and configure its three percentage fields, whether service is taxable and the intake checkbox. Zero is explicit. Existing branches start disabled. Provision a dedicated non-admin cashier with an active BranchAccess grant and both can_read and can_receive_orders for the relevant branch. Read access alone cannot receive orders. Open the POS and select that branch. Use synthetic data for local trials. The current flow stops at acceptance and does not perform checkout or close visits.
+Migrate the tenancy, identity and orders apps before enabling intake. With an owner grant, open the branch settings and configure its three percentage fields, whether service is taxable and the intake checkbox. Zero is explicit. Existing branches start disabled. Provision a dedicated non-admin cashier with an active BranchAccess grant and both can_read and can_receive_orders for the relevant branch. Read access alone cannot receive orders. Open the POS and select that branch. Use synthetic data for local trials. For a full cashier, also grant the preparation stations, handoff and collection. Open a shift before collection. Payment closes the visit. See [counter setup](../docs/adr/0024-counter.md).
 
 ## Preparation and handoff
 
 Apply the identity and orders migrations. Provision active, branch-specific BranchAccess memberships with can_read and only the necessary additional flags. Use can_prepare_bar for drinks, can_prepare_kitchen for food and can_handoff for assembly and delivery. All three are off by default and independent of cashier acceptance. After signing in and selecting the branch in the POS, the operator sees the granted stations. See [station transitions](../shared/contracts/src/preparation/README.md). The preparation board reads accepted orders every five seconds. Delivery does not close the table or record a payment.
+
+## Optional Windows development profile
+
+On the provisioned workstation, run `pnpm db:local` to start the private PostgreSQL 17 cluster if needed and apply pending migrations. Use `pnpm dev:local` to build the clients, migrate and serve the preview with its photo worker at http://localhost:8000. The local profile uses cafe_dev on 127.0.0.1 port 57421. It does not import business data, create accounts or enable ordering. Keep the ignored .cafe-local directory private and outside source control. Its connection.json contains database credentials and application keys required to read stored data. The default commands and test environment remain independent. Use a separate disposable database and test role for the integration suite.

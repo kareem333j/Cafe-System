@@ -196,3 +196,14 @@ class Floor:
         if Visit.objects.filter(**self.scope, table=seat, closed_at=None).exists():
             raise Conflict
         return Visit.objects.create(**self.scope, table=seat)
+
+    def settle_visit(self, visit: UUID) -> None:
+        from django.utils import timezone
+
+        if (
+            Visit.objects.filter(**self.scope, pk=visit, closed_at=None).update(
+                closed_at=timezone.now()
+            )
+            != 1
+        ):
+            raise Conflict

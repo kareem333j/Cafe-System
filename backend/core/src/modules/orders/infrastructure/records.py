@@ -59,11 +59,11 @@ class Records:
 
     def submit(
         self,
-        customer: UUID,
+        customer: UUID | None,
         key: UUID,
         selection: UUID,
         digest: str,
-        visit: UUID,
+        visit: UUID | None,
         table: int,
         edition: UUID,
         version: int,

@@ -5,7 +5,7 @@ from django.db import transaction
 from core.src.modules.audit.infrastructure.decisions import record
 from core.src.modules.identity.infrastructure.grants import may_read, staff_choices
 from core.src.modules.tenancy.application.read_branch import ReadBranch
-from core.src.modules.tenancy.infrastructure.branches import describe, lookup
+from core.src.modules.tenancy.infrastructure.branches import directory, lookup
 
 
 @transaction.atomic(durable=True)
@@ -20,7 +20,7 @@ def read_branch(
 
 @transaction.atomic(durable=True)
 def available_branches(user_id: int) -> list[dict[str, str]]:
-    return [describe(tenant, key) for tenant, key in staff_choices(user_id)]
+    return directory(user_id, staff_choices(user_id))
 
 
 def choose_branch(user_id: int, branch_id: UUID) -> UUID | None:

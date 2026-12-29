@@ -5,13 +5,17 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import time
 from typing import TYPE_CHECKING
 from unittest.mock import patch
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from cryptography.fernet import Fernet
 from django.db import connection, transaction
 from django.test import Client, override_settings
+from django.test.utils import CaptureQueriesContext
 from django.utils import timezone
 
+from core.src.modules.catalog.domain.menu import Missing
+from core.src.modules.catalog.infrastructure.menu import Menu
+from core.src.modules.catalog.infrastructure.releases import menu_image
 from core.src.modules.catalog.models import FavoriteEvent
 from core.src.modules.floor.models import Visit
 from core.src.modules.identity.models import BranchAccess, Challenge, Customer
@@ -301,6 +305,179 @@ class CustomerTests(CatalogFixture):
             self.create_code(self.floor.replace(str(self.a), str(self.b)))
         )
         self.assertEqual(price(line).status_code, 409)
+
+    def test_counter(self) -> None:
+        self.assertEqual(
+            self.command(dict(self.registration, name="Sara")).json()["state"], "ok"
+        )
+        self.command({"action": "logout"})
+        self.assertEqual(
+            self.command(dict(self.registration, name="Other")).json()["state"],
+            "exists",
+        )
+        self.assertEqual(self.get().json()["state"], "welcome")
+        release = self.first + "releases/"
+        self.send(
+            release,
+            dict(
+                kind="publish",
+                source=None,
+                version=0,
+                revision=self.client.get(release).json()["revision"],
+            ),
+        )
+        raw = secrets.token_urlsafe()
+        self.user.set_password(raw)
+        self.user.save()
+        staff = Client()
+        staff.force_login(self.user)
+        session = staff.session
+        session.update(dict(tenant_id=str(self.tenant.pk), branch_id=str(self.a)))
+        session.save()
+        url = f"/api/v1/staff/{self.a}/counter/"
+        self.assertEqual(staff.get(url).status_code, 403)
+        access = BranchAccess.objects.create(
+            user=self.user,
+            tenant=self.tenant,
+            branch_id=self.a,
+            can_read=True,
+            can_receive_orders=True,
+            can_handoff=True,
+        )
+        with transaction.atomic():
+            bind_branch(self.tenant.pk, self.a)
+            Branch.objects.filter(pk=self.a).update(
+                order_policy=dict(
+                    discount="0", service="0", tax="0", tax_service=False, enabled=True
+                ),
+                timezone="UTC",
+                opens=time.min,
+                closes=time.max,
+            )
+
+        def send(action: str, key: str = "", **args: object) -> Response:
+            return staff.post(
+                url,
+                dict(action=action, **args),
+                content_type="application/json",
+                HTTP_IDEMPOTENCY_KEY=key or str(uuid4()),
+            )
+
+        self.assertEqual(
+            staff.get(url.replace(str(self.a), str(self.b))).status_code, 403
+        )
+        self.assertEqual(send("open").status_code, 403)
+        self.assertEqual(send("quote").status_code, 403)
+        self.assertEqual(staff.get(url + "?menu=1").status_code, 403)
+        self.assertEqual(send("search", query=PHONE).status_code, 403)
+        access.can_create_orders = True
+        access.can_search_history = True
+        access.can_collect = True
+        access.save()
+        self.assertEqual(send("open").status_code, 200)
+        shift = staff.get(url).json()["shift"]
+        cart = dict(
+            version=1,
+            lines=[
+                dict(id=self.product, size="Large", extras={"Shot": 1}, quantity=q)
+                for q in [1, 2]
+            ],
+        )
+        bill = send("quote", cart=cart, notes=["", ""]).json()["bill"]
+        create = dict(cart=cart, notes=["", ""], bill=bill, name="Sara", phone=PHONE)
+        key = str(uuid4())
+        target = send("create", key, **create).json()["id"]
+        self.assertEqual(send("create", key, **create).json()["id"], target)
+        self.assertEqual(send("start", id=target, version=2).status_code, 403)
+        access.can_prepare_bar = True
+        access.save()
+        self.assertEqual(send("start", id=target, version=2).status_code, 200)
+        self.assertEqual(send("finish", id=target, version=2).status_code, 409)
+        self.assertEqual(send("finish", id=target, version=3).status_code, 200)
+        self.assertEqual(
+            send("search", query=PHONE).json()["orders"][0]["stages"],
+            ["ready", "ready"],
+        )
+        payment = dict(id=target, version=4, amount=25500, shift=shift)
+        self.assertEqual(
+            send("pay", str(uuid4()), **dict(payment, amount=1)).status_code, 409
+        )
+
+        def collect(k: str) -> int:
+            try:
+                return send("pay", k, **payment).status_code
+            finally:
+                connection.close()
+
+        keys = [str(uuid4()), str(uuid4())]
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            responses = list(pool.map(collect, keys))
+        self.assertEqual(sorted(responses), [200, 409])
+        self.assertEqual(
+            send("pay", keys[responses.index(200)], **payment).status_code, 200
+        )
+        self.assertEqual(staff.get(url).json()["total"], 25500)
+        self.assertEqual(
+            send("search", query="#" + target[:8]).json()["orders"][0]["id"], target
+        )
+        self.assertEqual(send("search", query="#invalid").status_code, 422)
+        self.assertEqual(
+            send("close", password="wrong", shift=shift, total=25500).status_code, 403
+        )
+        self.assertEqual(
+            send("close", password=raw, shift=shift, total=25500).json()["total"], 25500
+        )
+        self.assertIsNone(staff.get(url).json()["shift"])
+        self.assertTrue(staff.get(url).json()["orders"][0]["paid"])
+        revision = staff.get(url).json()["revision"]
+        self.assertEqual(
+            staff.get(url, HTTP_X_BOARD_REVISION=revision).json(), dict(unchanged=True)
+        )
+        report = f"/api/v1/management/{self.grant.pk}/sales/{self.a}/"
+        self.assertEqual(staff.get(report).status_code, 403)
+        owner = Client()
+        self.assertEqual(
+            owner.post(
+                "/api/v1/management/login/",
+                dict(username=self.user.username, password=raw),
+                content_type="application/json",
+            ).status_code,
+            200,
+        )
+        self.assertEqual(owner.get(report).json()["total"], 25500)
+        month = owner.get(report + owner.get(report).json()["day"] + "/month/").json()
+        self.assertEqual(sum(r["total"] for r in month["daily"]), 25500)
+        self.assertEqual(
+            staff.get(report + owner.get(report).json()["day"] + "/month/").status_code,
+            403,
+        )
+        self.assertEqual(
+            owner.get(report + "2024-02-13/month/").json(),
+            {"first": "2024-02-01", "days": 29, "daily": []},
+        )
+        self.assertEqual(owner.get(report + "9999-12-31/").status_code, 422)
+        self.assertEqual(
+            owner.get(report.replace(str(self.a), str(self.b))).json()["total"], 0
+        )
+        self.assertEqual(
+            owner.get(report.replace(str(self.a), str(self.c))).status_code, 403
+        )
+
+        self.assertEqual(send("open").status_code, 200)
+        with transaction.atomic():
+            bind_branch(self.tenant.pk, self.a)
+            menu = Menu(self.tenant.pk, self.a)
+            self.assertEqual(menu_image(menu, UUID(str(self.product))), "latte")
+            with self.assertRaises(Missing):
+                menu_image(menu, UUID(str(self.product)), uuid4())
+        with CaptureQueriesContext(connection) as small:
+            before = staff.get(url).json()
+        for _ in range(8):
+            self.assertEqual(send("create", **create).status_code, 200)
+        with CaptureQueriesContext(connection) as large:
+            after = staff.get(url).json()
+        self.assertEqual(len(after["orders"]), len(before["orders"]) + 8)
+        self.assertEqual(len(small), len(large))
 
     def test_favorites(self) -> None:
         url = self.account + "favorites/"
