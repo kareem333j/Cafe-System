@@ -448,6 +448,24 @@ class ManagementBrowser(LiveServerTestCase):
                     expect(customer.locator("h1")).to_contain_text("مستني قبول")
                 customer.reload()
                 expect(customer.locator("h1")).to_contain_text("مستني قبول")
+                expect(customer.locator("li[aria-current=step]")).to_contain_text(
+                    "وصلنا طلبك"
+                )
+                customer.locator(".order-progress summary").click()
+                expect(customer.locator(".tracked-line")).to_contain_text("بندق")
+                expect(customer.locator(".tracked-line img")).to_have_count(1)
+                tap("ارجع للمنيو")
+                expect(dialog).to_contain_text("آيس لاتيه")
+                expect(dialog.get_by_role("button", name="أضف للسلة")).to_have_count(0)
+                tap("متابعة الطلب")
+                customer.route(
+                    "**/customer/orders/", lambda route: route.abort(), times=1
+                )
+                tap("تحديث حالة الطلب")
+                expect(customer.locator("[role=status]")).to_contain_text(
+                    "آخر حالة محفوظة"
+                )
+                expect(customer.locator("h1")).to_contain_text("مستني قبول")
                 terminal = browser.new_page()
                 terminal.goto(self.live_server_url + "/pos/")
                 terminal.locator("#username").fill("cashier")
@@ -513,6 +531,9 @@ class ManagementBrowser(LiveServerTestCase):
                 expect(prep.locator("article")).to_have_count(0)
                 tap("تحديث حالة الطلب")
                 expect(customer.locator("h1")).to_contain_text("تم تسليم")
+                expect(customer.locator("li[aria-current=step]")).to_contain_text(
+                    "وصل لترابيزتك"
+                )
                 terminal.close()
                 customer.goto(shared)
                 expect(

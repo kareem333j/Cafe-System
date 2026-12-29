@@ -7,12 +7,17 @@ from .orders import orders
 from .photos import photos
 from .preparation import preparation
 from .views import branch_detail
+from .visit_menu import visit_menu
 
 media = "api/v1/management/<uuid:grant_id>/catalog/<uuid:branch_id>/photos/"
 branch_menu = "api/v1/management/<uuid:grant_id>/catalog/<uuid:branch_id>/"
 layout = "api/v1/management/<uuid:grant_id>/floor/<uuid:branch_id>/"
 work = "api/v1/staff/<uuid:branch>/preparation/"
+visit = "api/v1/customer/orders/<uuid:target>/menu/"
 urlpatterns = [
+    path(visit, visit_menu),
+    path(visit + "lines/<int:index>/", visit_menu),
+    path(visit + "<uuid:edition>/<uuid:item>/<int:width>.<str:fmt>/", visit_menu),
     path(work, preparation),
     path(work + "<str:station>/", preparation),
     path(work + "<str:station>/<uuid:target>/<int:index>/image/", preparation),

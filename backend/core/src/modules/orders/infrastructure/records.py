@@ -25,6 +25,19 @@ class Records:
             **self.scope, customer_id=customer, request_id=key
         ).first()
 
+    def active_order(
+        self, customer: UUID, selection: UUID, target: UUID
+    ) -> Order | None:
+        return Order.objects.filter(
+            **self.scope,
+            pk=target,
+            customer_id=customer,
+            selection=selection,
+            visit__tenant_id=self.tenant,
+            visit__branch_id=self.branch,
+            visit__closed_at=None,
+        ).first()
+
     def receipt(self, row: Order) -> dict[str, object]:
         event = OrderEvent.objects.filter(**self.scope, order=row).latest("version")
         return dict(

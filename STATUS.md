@@ -243,3 +243,7 @@
 [مراجعة V13 وC17](docs/design/review/choices.md) و[قرار العزل](docs/adr/0021-customer-history.md). أضيف مسار قراءة آمن لسجل الحساب داخل الفرع في backend/api/customer.py وorders/infrastructure/records.py بعشر نتائج للصفحة. لا تُرسل الملاحظات أو مفاتيح المحاولات. يفصل frontend/menu بين الرئيسية والمنيو وطلباتي وحسابي. يمكن مراجعة وحدة من صنف أو آخر طلب مكتمل ظاهر بالكميات الأصلية دون ملاحظات، مع رفض الإضافة الجماعية إن تغيّر التوفر. راجع shared/contracts/src/orders.
 
 فشل اختبار المسار قبل إنشائه ثم نجحت اختبارات test_customer.py مع عميلين بنفس الطاولة وفرع آخر ومنشأة أخرى. نجح pnpm check مع PostgreSQL 17 و٦٧ اختبار Django و١٥ Node. بعد إضافة التكرار الكامل نجح pnpm lint وpnpm typecheck وpnpm format:check وpnpm build:frontend وuv run --directory backend --locked python manage.py test tests.test_admin_browser، ثم pnpm build:menu وفحص الواجهة بعروض ٣٢٠ و٣٩٠ و٤٣٠ و٧٦٨. حزمة العميل 38.61 kB (gzip 13.79). نجح فحص GitHub للجزء 91a694c. التالي مراجعة التتبع C15 واستعادة الحالة بعد الانقطاع.
+
+## ٢٩ ديسمبر ٢٠٢٦ — متابعة الزيارة
+
+ربط orders/track.ts وapi/visit_menu.py بحالة الطلب وتفاصيل السطور والحساب والتصفح فقط أثناء الزيارة. انظر ADR 0022 وdocs/design/review/choices.md لإطاري 1:21 و2:456. نجح pnpm check على PostgreSQL 17 (٦٧ Django و١٥ Node) وفحص متصفح محلي بعد فشل المسار قبل تنفيذه. أعدنا pnpm build:menu بعد ضبط حواف الشخصية. حزمة العميل 41.72 kB و14.69 gzip. نجح CI للجزء e29a330. التالي المفضلة الخاصة بالحساب والفرع.

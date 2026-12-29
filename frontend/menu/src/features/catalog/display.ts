@@ -9,10 +9,12 @@ export function el<K extends keyof HTMLElementTagNameMap>(tag: K, label = "") {
   return element;
 }
 export function image(
-  item: MenuItem,
+  item: Pick<MenuItem, "details" | "id">,
   edition: string,
   low: boolean,
   detail = false,
+  base = "/api/v1/customer/",
+  frozen?: string,
 ) {
   const frame = el("picture"),
     img = el("img"),
@@ -21,15 +23,8 @@ export function image(
     wide = detail && !local;
   const url = (w: number, format: string) =>
     local
-      ? "/api/v1/customer/" +
-        edition +
-        "/" +
-        item.id +
-        "/" +
-        w +
-        "." +
-        format +
-        "/"
+      ? (frozen ??
+        base + edition + "/" + item.id + "/" + w + "." + format + "/")
       : "/menu/media/" + ref + (wide ? "-wide-" : "-") + w + ".webp";
   const variants = (format: string) =>
     [96, 160, 320].map((w) => url(w, format) + " " + w + "w").join(",");
@@ -46,7 +41,7 @@ export function image(
   const source = el("source");
   source.type = "image/webp";
   source.sizes = img.sizes;
-  source.srcset = low ? url(96, "webp") : variants("webp");
+  source.srcset = low || frozen ? url(96, "webp") : variants("webp");
   let failed = false;
   img.onerror = () => {
     if (!failed) {
@@ -56,7 +51,8 @@ export function image(
       return;
     }
     const retry = el("button", c.retry);
-    retry.onclick = () => frame.replaceWith(image(item, edition, low, detail));
+    retry.onclick = () =>
+      frame.replaceWith(image(item, edition, low, detail, base, frozen));
     frame.replaceChildren(retry);
   };
   frame.append(source, img);

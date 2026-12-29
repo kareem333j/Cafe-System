@@ -444,6 +444,12 @@ class CustomerTests(CatalogFixture):
         access.save()
         self.assertEqual(staff.get(queue).status_code, 403)
 
+        view = url + str(saved["id"]) + "/menu/"
+        self.assertEqual(self.guest.get(view).json()["version"], 1)
+        self.assertEqual(self.guest.post(view).status_code, 405)
+        self.assertEqual(clients[1 - index].get(view).status_code, 403)
+        self.assertEqual(Client().get(view).status_code, 403)
+        self.assertEqual(self.guest.get(view + "lines/50/").status_code, 404)
         history = self.account + "history/"
         area = self.client.get(self.floor).json()["areas"][0]["id"]
         self.send(
@@ -457,6 +463,7 @@ class CustomerTests(CatalogFixture):
         for i, client in enumerate(clients):
             self.guest = client
             live = self.enter(token)
+            self.assertEqual(client.get(view).status_code, 403)
             self.assertEqual(
                 client.get(history, HTTP_X_SELECTION=nonces[i]).status_code, 403
             )
