@@ -34,3 +34,4 @@ __pycache__/
 
 # Private local development cluster and credentials
 /.cafe-local/
+*.cafedesk

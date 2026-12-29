@@ -22,6 +22,7 @@ export function SignIn({
           <label>
             {t.username}
             <input
+              id="username"
               name="username"
               autoComplete="username"
               required
@@ -31,6 +32,7 @@ export function SignIn({
           <label>
             {t.password}
             <input
+              id="password"
               name="password"
               type="password"
               autoComplete="current-password"

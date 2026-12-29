@@ -1,5 +1,6 @@
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { randomBytes } from "node:crypto";
 import { resolve } from "node:path";
 
 const home = resolve(".cafe-local");
@@ -61,5 +62,16 @@ if (status.status === 3) {
   throw new Error("Cannot check local PostgreSQL 17 status");
 const python = ["run", "--directory", "backend", "--locked", "python"];
 run("uv", [...python, "manage.py", "migrate", "--noinput"]);
+const pairing = resolve(home, "Station.cafedesk");
+if (!existsSync(pairing))
+  writeFileSync(
+    pairing,
+    "http://localhost:8000\n" + randomBytes(32).toString("hex") + "\n",
+    { flag: "wx", mode: 0o600 },
+  );
+const [origin, key] = readFileSync(pairing, "utf8").trim().split(/\r?\n/);
+if (origin !== "http://localhost:8000" || !/^[a-f0-9]{64}$/.test(key))
+  throw new Error("Invalid local station profile");
+env.CAFE_DESKTOP_KEYS = key;
 if (process.argv[2] === "serve")
   run("uv", [...python, "preview.py", "--photos"]);

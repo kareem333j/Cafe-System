@@ -20,8 +20,14 @@ INSTALLED_APPS = [
     "core.src.modules.audit",
     "worker",
 ]
+DESKTOP_KEYS = tuple(
+    key
+    for key in os.getenv("CAFE_DESKTOP_KEYS", "").split(",")
+    if len(key) == 64 and key.isascii()
+)
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "api.device.require_device",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",

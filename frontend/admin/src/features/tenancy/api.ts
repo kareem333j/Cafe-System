@@ -1,4 +1,5 @@
 import type {
+  DesktopLogin,
   ManagementGrant,
   PlaceSetup,
   SetupChange,
@@ -58,9 +59,10 @@ async function logout() {
   if (response.status !== 204) throw new Failure(502);
 }
 export const api = {
-  session: () => request<{ grants: ManagementGrant[] }>("session"),
+  session: () =>
+    request<{ grants: ManagementGrant[]; operations?: boolean }>("session"),
   login: (username: string, password: string) =>
-    request("login", { username, password }),
+    request<DesktopLogin>("login", { username, password }),
   logout,
   load: (scope: string) => request<PlaceSetup>(scope),
   save: (scope: string, body: SetupChange, key: string) =>

@@ -62,7 +62,7 @@ class PosTests(LiveServerTestCase):
                 page.keyboard.press("Tab")
                 page.keyboard.type("wrong")
                 page.keyboard.press("Enter")
-                expect(page.locator("#error")).to_contain_text("بيانات")
+                expect(page.get_by_role("status")).to_contain_text("بيانات")
                 page.locator("#password").fill(password)
                 page.keyboard.press("Enter")
                 expect(page.locator("#branches button")).to_have_count(2)

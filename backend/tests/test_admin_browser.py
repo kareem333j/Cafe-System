@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 from uuid import UUID
 
+from django.conf import settings
 from django.contrib.auth.models import User
 from django.core.management import call_command
 from django.db import connections
@@ -19,9 +20,16 @@ from .test_customer import PHONE
 from .test_customer import preview as customer_preview
 from .test_photos import sample
 
+DEVICE = secrets.token_hex(32)
+HEADERS = {"X-Cafe-Device": DEVICE}
+
 
 @override_settings(
-    ROOT_URLCONF="api.pos_urls", STATIC_URL="/static/", **customer_preview()
+    MIDDLEWARE=["api.device.require_device", *settings.MIDDLEWARE],
+    DESKTOP_KEYS=(DEVICE,),
+    ROOT_URLCONF="api.pos_urls",
+    STATIC_URL="/static/",
+    **customer_preview(),
 )
 class ManagementBrowser(LiveServerTestCase):
     def test_setup(self) -> None:
@@ -37,8 +45,20 @@ class ManagementBrowser(LiveServerTestCase):
                 or (str(edge) if edge.is_file() else None)
             )
             try:
-                page = browser.new_page(viewport={"width": 1440, "height": 900})
+                page = browser.new_page(
+                    extra_http_headers=HEADERS, viewport={"width": 1440, "height": 900}
+                )
                 page.set_default_timeout(5000)
+                visitor = browser.new_page()
+                for route_path in (
+                    "/manage/",
+                    "/pos/",
+                    "/api/v1/management/session/",
+                    "/api/v1/staff/session/",
+                ):
+                    result = visitor.request.get(self.live_server_url + route_path)
+                    self.assertEqual(result.status, 404)
+                visitor.close()
                 page.goto(self.live_server_url + "/manage/")
                 page.locator("[name=username]").fill("owner")
                 page.locator("[name=password]").fill(password)
@@ -544,12 +564,12 @@ class ManagementBrowser(LiveServerTestCase):
                     "آخر حالة محفوظة"
                 )
                 expect(customer.locator("h1")).to_contain_text("مستني قبول")
-                terminal = browser.new_page()
-                terminal.goto(self.live_server_url + "/pos/")
-                terminal.locator("#username").fill("cashier")
-                terminal.locator("#password").fill(password)
+                terminal = browser.new_page(extra_http_headers=HEADERS)
+                terminal.goto(self.live_server_url + "/manage/")
+                terminal.locator("[name=username]").fill("cashier")
+                terminal.locator("[name=password]").fill(password)
                 terminal.keyboard.press("Enter")
-                terminal.locator("#branches button").first.click()
+                expect(terminal.locator("#branches")).to_be_hidden()
                 expect(terminal.locator("#orders article")).to_have_count(1)
                 expect(terminal.locator("#orders article")).to_contain_text("109.15")
                 terminal.locator("#orders input").fill("xyz")
@@ -746,7 +766,10 @@ class ManagementBrowser(LiveServerTestCase):
                 terminal.locator(".register-jump button").nth(1).click()
                 expect(terminal.locator(".cart-head")).to_be_in_viewport()
                 terminal.close()
-                sales = browser.new_page(storage_state=page.context.storage_state())
+                sales = browser.new_page(
+                    extra_http_headers=HEADERS,
+                    storage_state=page.context.storage_state(),
+                )
                 sales.set_viewport_size({"width": 1440, "height": 1100})
                 sales.goto(self.live_server_url + "/manage/")
                 expect(sales.locator(".feedback")).to_contain_text("خدمة سريعة")

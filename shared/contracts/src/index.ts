@@ -20,6 +20,7 @@ export const moduleIds = [
 export type ModuleId = (typeof moduleIds)[number];
 export type { BranchDetail, BranchReadError } from "./tenancy/branch.js";
 export type {
+  DesktopLogin,
   StaffCredentials,
   StaffBranch,
   StaffSession,

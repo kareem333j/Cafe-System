@@ -25,6 +25,7 @@ type Props = {
   onScopeChange: (id: string) => void;
   onBranchChange: (id: string) => void;
   onCreateBranch: () => void;
+  onOperations: (() => void) | null;
   onLogout: () => void;
   children: ReactNode;
 };
@@ -79,6 +80,7 @@ export function AdminShell({
   onScopeChange,
   onBranchChange,
   onCreateBranch,
+  onOperations,
   onLogout,
   children,
 }: Props) {
@@ -178,6 +180,16 @@ export function AdminShell({
             {place.owner && <option value="__new__">＋ {t.create}</option>}
           </select>
 
+          {onOperations && (
+            <button
+              type="button"
+              className="adm-logout adm-operations"
+              disabled={frozen}
+              onClick={onOperations}
+            >
+              {t.operations}
+            </button>
+          )}
           <button
             type="button"
             className="adm-logout"

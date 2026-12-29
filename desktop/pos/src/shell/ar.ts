@@ -48,6 +48,7 @@ export const ar = {
   hide: "إخفاء كلمة المرور",
   userHint: "اسم المستخدم",
   passHint: "اكتب كلمة المرور",
+  management: "الإدارة",
   login: "تسجيل الدخول",
   logout: "تسجيل الخروج",
   steps: "قبل فتح الوردية",

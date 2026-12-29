@@ -1,9 +1,15 @@
-import { Floor } from "../features/floor/Floor.js";
-import { ReceiptDesigner } from "../features/printing/ReceiptDesigner.js";
-import { Catalog } from "../features/catalog/Catalog.js";
 import { SignIn } from "../features/identity/SignIn.js";
 import { BranchFields } from "../features/tenancy/BranchFields.js";
-import { useState, useEffect, useRef, type FormEvent } from "react";
+import {
+  lazy,
+  Suspense,
+  Component,
+  type ReactNode,
+  useState,
+  useEffect,
+  useRef,
+  type FormEvent,
+} from "react";
 import { createRoot } from "react-dom/client";
 import { brand } from "@cafe/ui-tokens";
 import type {
@@ -14,9 +20,48 @@ import type {
 } from "@cafe/contracts";
 import { api, Failure } from "../features/tenancy/api.js";
 import { AdminShell, type AdminPage } from "./AdminShell.js";
-import { Sales } from "./Sales.js";
-import { Team } from "./Team.js";
 import { ar as t } from "./ar.js";
+
+const Floor = lazy(() =>
+  import("../features/floor/Floor.js").then((mod) => ({ default: mod.Floor })),
+);
+const ReceiptDesigner = lazy(() =>
+  import("../features/printing/ReceiptDesigner.js").then((mod) => ({
+    default: mod.ReceiptDesigner,
+  })),
+);
+const Catalog = lazy(() =>
+  import("../features/catalog/Catalog.js").then((mod) => ({
+    default: mod.Catalog,
+  })),
+);
+const Sales = lazy(() =>
+  import("./Sales.js").then((mod) => ({ default: mod.Sales })),
+);
+const Team = lazy(() =>
+  import("./Team.js").then((mod) => ({ default: mod.Team })),
+);
+class WorkspaceBoundary extends Component<
+  { children: ReactNode },
+  { failed: boolean }
+> {
+  override state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  override render() {
+    if (this.state.failed)
+      return (
+        <section role="alert">
+          <p>{t.offline}</p>
+          <button type="button" onClick={() => location.reload()}>
+            {t.reload}
+          </button>
+        </section>
+      );
+    return this.props.children;
+  }
+}
 
 for (const [name, color] of Object.entries(brand))
   document.documentElement.style.setProperty("--" + name, color);
@@ -33,6 +78,7 @@ const blank = (): OperatingSettings => ({
 });
 type Pending = { scope: string; data: SetupChange; key: string };
 function App() {
+  const [operations, setOperations] = useState(false);
   const [team, setTeam] = useState(false);
   const [receiptOpen, setReceiptOpen] = useState(false);
   const [overview, showOverview] = useState(true);
@@ -89,7 +135,8 @@ function App() {
     choose(data.branches.find((b) => b.id === selected) ?? data.branches[0]);
   }
   async function init() {
-    const { grants: rows } = await api.session();
+    const { grants: rows, operations: allowed } = await api.session();
+    setOperations(allowed === true);
     if (!rows.length) {
       clear();
       return;
@@ -154,12 +201,18 @@ function App() {
     event.preventDefault();
     const f = event.currentTarget;
     const data = new FormData(f);
-    f.reset();
+    const password = f.elements.namedItem("password");
+    if (password instanceof HTMLInputElement) password.value = "";
     void run(async () => {
-      await api.login(
+      const result = await api.login(
         String(data.get("username")),
         String(data.get("password")),
       );
+      if (result.workspace === "pos") {
+        location.replace("/pos/");
+        return;
+      }
+      if (result.workspace !== "manage") throw new Failure(403);
       await init();
     }, "login");
   }
@@ -489,6 +542,13 @@ function App() {
 
   return (
     <AdminShell
+      onOperations={
+        operations
+          ? () => {
+              if (leave()) location.replace("/pos/");
+            }
+          : null
+      }
       page={activePage}
       place={place}
       grants={grants}
@@ -520,7 +580,11 @@ function App() {
         if (leave()) signOut();
       }}
     >
-      {content}
+      <WorkspaceBoundary key={activePage}>
+        <Suspense fallback={<p role="status">{t.loading}</p>}>
+          {content}
+        </Suspense>
+      </WorkspaceBoundary>
     </AdminShell>
   );
 }

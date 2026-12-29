@@ -61,6 +61,43 @@ class StaffTests(TransactionTestCase):
     def select(self, index: int = 0) -> HttpResponse:
         return self.post("branch", {"branch_id": str(self.ids[index])})
 
+    def test_desktop_login_routes_from_live_memberships(self) -> None:
+        from core.src.modules.identity.models import ManagementGrant
+
+        creds = {"username": self.user.username, "password": self.password}
+
+        def enter(**extra: str) -> HttpResponse:
+            return self.client.post(
+                "/api/v1/management/login/",
+                dict(creds, **extra),
+                content_type="application/json",
+                secure=True,
+                HTTP_ORIGIN="https://testserver",
+                HTTP_X_CSRFTOKEN=self.client.cookies["csrftoken"].value,
+            )
+
+        self.assertEqual(enter().json()["workspace"], "pos")
+        self.assertNotIn("admin_device", self.client.session)
+        self.assertEqual(self.client.session["branch_id"], str(self.ids[0]))
+        manager = ManagementGrant.objects.create(
+            user=self.user, tenant=self.tenant, owner=True
+        )
+        self.assertEqual(enter().json()["workspace"], "manage")
+        self.assertTrue(self.client.get(BASE + "session/").json()["management"])
+        self.assertTrue(
+            self.client.get("/api/v1/management/session/").json()["operations"]
+        )
+        self.grant.active = False
+        self.grant.save()
+        self.assertEqual(enter().json()["workspace"], "manage")
+        self.assertFalse(
+            self.client.get("/api/v1/management/session/").json()["operations"]
+        )
+        manager.active = False
+        manager.save()
+        self.assertEqual(enter().status_code, 401)
+        self.assertEqual(enter(role="admin").status_code, 400)
+
     def test_branch_directory_constant_queries(self) -> None:
         from django.test.utils import CaptureQueriesContext
 

@@ -1,17 +1,25 @@
 import json
+from datetime import timedelta
 from uuid import UUID
 
+from django.conf import settings
 from django.contrib.auth import authenticate, login
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
 from django.http import HttpRequest, JsonResponse
+from django.utils import timezone
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.debug import sensitive_variables
 from django.views.decorators.http import require_http_methods, require_POST
 
+from core.src.modules.identity.infrastructure.grants import staff_choices
 from core.src.modules.identity.infrastructure.limits import allow_attempt
-from core.src.modules.identity.infrastructure.management import grants, verify
+from core.src.modules.identity.infrastructure.management import (
+    can_manage,
+    grants,
+    verify,
+)
 from core.src.modules.identity.infrastructure.sessions import lock_live_session
 from core.src.modules.tenancy.infrastructure.setup import (
     Conflict,
@@ -20,6 +28,7 @@ from core.src.modules.tenancy.infrastructure.setup import (
     snapshot,
 )
 
+from .services import choose_branch
 from .staff import fields
 
 
@@ -44,16 +53,32 @@ def sign_in(request: HttpRequest) -> JsonResponse:
     device = verify(user.pk, data["token"]) if user and "token" in data else "password"
     if not user or device is None:
         return JsonResponse({"code": "invalid_credentials"}, status=401)
-    with transaction.atomic():
-        try:
-            grants(user.pk, device)
-        except PermissionDenied:
-            return denied()
+    management = can_manage(user.pk)
+    selected = None
+    if not management:
+        with transaction.atomic():
+            choices = staff_choices(user.pk)
+            if "token" in data or not choices:
+                return JsonResponse({"code": "invalid_credentials"}, status=401)
+            if len(choices) == 1:
+                tenant, branch = choices[0]
+                if choose_branch(user.pk, branch) != tenant:
+                    return denied()
+                selected = (str(tenant), str(branch))
     request.session.flush()
     login(request, user)
-    request.session["admin_device"] = device
-    request.session.set_expiry(1800)
-    return JsonResponse({"authenticated": True})
+    if management:
+        request.session["admin_device"] = device
+        request.session.set_expiry(1800)
+    else:
+        request.session.set_expiry(
+            timezone.now() + timedelta(seconds=settings.SESSION_COOKIE_AGE)
+        )
+        if selected:
+            request.session["tenant_id"], request.session["branch_id"] = selected
+    return JsonResponse(
+        {"authenticated": True, "workspace": "manage" if management else "pos"}
+    )
 
 
 @never_cache
@@ -74,10 +99,11 @@ def setup(request: HttpRequest, grant_id: UUID | None = None) -> JsonResponse:
                     return JsonResponse({"code": "invalid_request"}, status=405)
                 return JsonResponse(
                     {
+                        "operations": bool(staff_choices(request.user.pk)),
                         "grants": [
                             {"id": row.pk, "name": row.tenant.name, "owner": row.owner}
                             for row in available
-                        ]
+                        ],
                     }
                 )
             grant = available[0]

@@ -1,3 +1,7 @@
+export type DesktopLogin = Readonly<{
+  authenticated: true;
+  workspace: "manage" | "pos";
+}>;
 export type StaffCredentials = Readonly<{ username: string; password: string }>;
 export type StaffBranch = Readonly<{
   branch_id: string;
@@ -8,6 +12,7 @@ export type StaffSession =
   | Readonly<{ authenticated: false }>
   | Readonly<{
       authenticated: true;
+      management: boolean;
       branches: readonly StaffBranch[];
       selected: string | null;
     }>;

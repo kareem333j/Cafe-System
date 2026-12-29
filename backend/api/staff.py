@@ -13,6 +13,7 @@ from django.views.decorators.debug import sensitive_variables
 from django.views.decorators.http import require_GET, require_POST
 
 from core.src.modules.identity.infrastructure.limits import allow_attempt
+from core.src.modules.identity.infrastructure.management import can_manage
 from core.src.modules.identity.infrastructure.sessions import lock_live_session
 
 from .services import available_branches, choose_branch
@@ -45,13 +46,20 @@ def session(request: HttpRequest) -> JsonResponse:
     if request.user.is_authenticated:
         branches = available_branches(request.user.pk)
         selected = request.session.get("branch_id")
+        management = "admin_device" in request.session and can_manage(request.user.pk)
         if branches:
             if selected not in {b["branch_id"] for b in branches}:
                 selected = None
             return JsonResponse(
-                {"authenticated": True, "branches": branches, "selected": selected}
+                {
+                    "authenticated": True,
+                    "branches": branches,
+                    "selected": selected,
+                    "management": management,
+                }
             )
-        logout(request)
+        if not management:
+            logout(request)
     return JsonResponse({"authenticated": False})
 
 

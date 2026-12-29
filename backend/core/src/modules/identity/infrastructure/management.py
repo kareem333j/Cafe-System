@@ -22,6 +22,12 @@ def verify(user_id: int, token: str) -> int | None:
     return None
 
 
+def can_manage(uid: int) -> bool:
+    return ManagementGrant.objects.filter(
+        user_id=uid, active=True, user__is_active=True
+    ).exists()
+
+
 def grants(
     uid: int, device: object, grant_id: UUID | None = None
 ) -> list[ManagementGrant]:

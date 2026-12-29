@@ -47,7 +47,7 @@ Use an active ManagementGrant with owner false and a matching branch to delegate
 
 ## Private product photos
 
-After migrating the database, run pnpm dev:admin from the repository root. The preview starts a separate worker and stops it with the server. For a standalone management server, run the worker separately against the same PostgreSQL database.
+After migrating the database, follow the [Windows station provisioning steps](../desktop/README.md). Private routes require a configured device key. The preview starts a separate worker and stops it with the server. For a standalone management server, run the worker separately against the same PostgreSQL database.
 
 ~~~sh
 uv run --directory backend --locked python manage.py photo_worker

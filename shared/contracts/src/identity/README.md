@@ -1,5 +1,7 @@
 # Staff sessions
 
+The [Windows station](../../../../desktop/README.md) sends X-Cafe-Device from the native host. This is checked before private routes. POST /api/v1/management/login/ accepts StaffCredentials and returns DesktopLogin. Management takes priority when both grants exist. GET /api/v1/management/session/ reports operations access alongside active grants. StaffSession reports management access for dual sessions. A lone branch is selected at operator entry. The older staff login endpoint remains for API compatibility.
+
 Use the same HTTPS origin and include cookies. Never persist passwords or session IDs in application storage. The server uses an HttpOnly session cookie. Read the current csrftoken cookie before every POST and send it as X-CSRFToken. Login rotates the CSRF token. Never cache responses.
 
 | Method | Path | Input | Success |

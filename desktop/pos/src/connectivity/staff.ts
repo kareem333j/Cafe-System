@@ -1,7 +1,6 @@
 import type {
   StaffBranch,
   StaffSession,
-  StaffCredentials,
   StaffBranchSelection,
   StaffBranchResult,
   BranchDetail,
@@ -39,6 +38,7 @@ function parseSession(data: unknown): StaffSession {
     ) {
       return {
         authenticated: true,
+        management: data.management === true,
         branches: data.branches,
         selected: data.selected,
       };
@@ -75,8 +75,6 @@ export function staffClient(send: typeof fetch, csrf: () => string) {
   }
   return {
     session: async () => parseSession(await request("staff/session")),
-    login: async (data: StaffCredentials) =>
-      parseSession(await request("staff/login", data)),
     logout: async () => {
       if ((await request("staff/logout", {})) !== null)
         throw new StaffFailure(502);

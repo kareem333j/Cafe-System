@@ -18,7 +18,7 @@ Send same-origin cookies and the current CSRF token on POST. Session scope comes
 | Method | Path | Input and result |
 | --- | --- | --- |
 | GET | /api/v1/management/session/ | Sets the CSRF cookie and lists current grants |
-| POST | /api/v1/management/login/ | Username, password and six-digit token as username, password and token. Refresh CSRF after login |
+| POST | /api/v1/management/login/ | Employee username and password. Returns DesktopLogin with workspace manage or pos. Refresh CSRF after login |
 | GET | /api/v1/management/{grant_id}/ | PlaceSetup for one verified owner or manager scope |
 | POST | /api/v1/management/{grant_id}/ | SetupChange and UUID Idempotency-Key header. Returns SetupResult |
 | POST | /api/v1/management/logout/ | Invalidates the current session |

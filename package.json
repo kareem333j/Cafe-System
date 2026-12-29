@@ -7,6 +7,7 @@
     "node": ">=24 <25"
   },
   "scripts": {
+    "build:windows": "node tools/windows.mjs",
     "db:local": "node tools/local-dev.mjs",
     "dev:local": "pnpm build && node tools/local-dev.mjs serve",
     "lint": "eslint frontend desktop shared tools tests --max-warnings=0 && uv run --directory backend --locked ruff check .",
@@ -22,10 +23,10 @@
     "build:backend": "uv run --directory backend --locked python manage.py check",
     "build:desktop": "tsc -b desktop && node tools/build-pos.mjs",
     "build:shared": "tsc -b shared",
-    "dev:desktop": "pnpm build:desktop && uv run --directory backend --locked python preview.py",
+    "dev:desktop": "pnpm build && uv run --directory backend --locked python preview.py --photos",
     "build:menu": "pnpm --filter @cafe/menu exec vite build --base=/menu/ --outDir=dist/site && node frontend/admin/build-media.mjs menu",
     "build:admin": "pnpm --filter @cafe/admin exec vite build --base=/manage/ --outDir=dist/site && node frontend/admin/build-media.mjs",
-    "dev:admin": "pnpm build:frontend && uv run --directory backend --locked python preview.py --photos"
+    "dev:admin": "pnpm dev:desktop"
   },
   "devDependencies": {
     "typescript": "5.9.2",

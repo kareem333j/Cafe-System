@@ -6,25 +6,14 @@ Handle branch orders, preparation, delivery, shifts, and receipts. The shell con
 
 ## Staff entry
 
-The RTL screen follows [O01](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=4-3522) through branch confirmation. Compare the Edge captures of [sign-in](../../docs/design/pos/login.png), [branch selection](../../docs/design/pos/branches.png) and [confirmation](../../docs/design/pos/confirmed.png). The [pre-shift device checks](src/features/printing/README.md) cover sound, sample printing and reconnect recovery. Opening a cash drawer and starting a shift are pending.
-
-From the repository root, install the locked dependencies and configure a [development database](../../backend/README.md). Use an active non-admin employee with a readable branch grant. Run migrations on that development database before starting the preview.
-
-~~~sh
-pnpm install --frozen-lockfile --ignore-scripts
-uv sync --directory backend --locked
-uv run --directory backend --locked python manage.py migrate
-pnpm dev:desktop
-~~~
-
-Open [the local preview](http://localhost:8000/pos/) on this machine. Keep the localhost hostname for secure cookies. The preview serves the POS and API together. Serve the built desktop/pos/dist/site directory and API on the same HTTPS origin for integration. The build prints total asset bytes and a compressed estimate including the two local Alexandria font subsets. No native shell is required for this preview.
+Use the [Windows station](../README.md) for sign-in and branch selection. Managers and employees share the same form. The pre-shift device checks cover sound, sample printing and recovery after disconnection. The historical O01 sign-in captures predate the unified entry.
 
 ## Browser test
 
 Run the following against a disposable test database. The test generates its own staff credentials and grants. On Windows it uses Edge if installed in its standard location. Set POS_BROWSER_PATH to override the browser executable. Otherwise install the Playwright browser first.
 
 ~~~sh
-pnpm build:desktop
+pnpm build
 uv run --directory backend --locked playwright install chromium
 uv run --directory backend --locked python manage.py test tests.test_pos
 ~~~

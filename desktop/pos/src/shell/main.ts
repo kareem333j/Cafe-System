@@ -13,10 +13,7 @@ function el<T extends HTMLElement = HTMLElement>(id: string): T {
   if (!node) throw new Error("Missing element " + id);
   return node as T;
 }
-const username = el<HTMLInputElement>("username"),
-  password = el<HTMLInputElement>("password"),
-  form = el<HTMLFormElement>("login"),
-  error = el("error"),
+const error = el("error"),
   logout = el("logout"),
   retry = el("retry"),
   branches = el("branches");
@@ -35,19 +32,13 @@ function scheduleReconnect(delay: number) {
     status("server", ar.reconnecting, false);
     void run(async () => {
       const state = await api.session();
-      if (!form.hidden && !state.authenticated) {
-        failures = 0;
-        status("server", ar.connected, true);
-        return;
-      }
       await render(state);
     });
   }, delay);
 }
 let busy = false,
   logoutPending = false,
-  signedIn = false,
-  retryAt = 0;
+  signedIn = false;
 function status(id: string, text: string, ok: boolean) {
   const item = el(id);
   item.textContent = text;
@@ -88,7 +79,7 @@ function panel(id: string) {
     failures = 0;
     window.clearTimeout(reconnectTimer);
   }
-  for (const section of ["login", "choose", "ready", "recover"])
+  for (const section of ["choose", "ready", "recover"])
     el(section).hidden = section !== id;
   logout.hidden = !signedIn || logoutPending;
   el("heading").textContent =
@@ -97,21 +88,12 @@ function panel(id: string) {
     id === "choose" ? ar.allowed : id === "ready" ? ar.details : ar.intro;
   el("check").hidden = logoutPending;
 }
-function mask() {
-  password.type = "password";
-  el("reveal").setAttribute("aria-label", ar.show);
-  el("reveal").setAttribute("aria-pressed", "false");
-}
 function showLogin() {
   signedIn = false;
-  branches.replaceChildren();
-  form.reset();
-  mask();
-  status("account", ar.waiting, false);
-  status("branch", ar.waiting, false);
-  el("confirmed").textContent = "";
-  panel("login");
+  panel("");
+  location.replace("/manage/");
 }
+el("management").onclick = () => location.replace("/manage/");
 async function render(session: StaffSession, choose = false) {
   status("server", ar.connected, true);
   if (!session.authenticated) {
@@ -119,8 +101,7 @@ async function render(session: StaffSession, choose = false) {
     return;
   }
   signedIn = true;
-  form.reset();
-  mask();
+  el("management").hidden = !session.management;
   branches.replaceChildren();
   status("account", ar.active, true);
   const current = session.branches.find(
@@ -170,23 +151,13 @@ function recover() {
   status("server", ar.offline, false);
   status("account", ar.waiting, false);
   status("branch", ar.waiting, false);
-  password.value = "";
-  mask();
+  el("management").hidden = true;
   branches.replaceChildren();
   el("confirmed").textContent = "";
   error.textContent = logoutPending ? ar.failedLogout : ar.network;
   retry.textContent = logoutPending ? ar.retryLogout : ar.retry;
   panel("recover");
   scheduleReconnect(Math.min(30000, 1000 * 2 ** Math.min(failures++, 5)));
-}
-function cooldown() {
-  const remaining = Math.ceil((retryAt - Date.now()) / 1000);
-  el<HTMLButtonElement>("submit").disabled = remaining > 0 || busy;
-  if (remaining > 0) {
-    if (!form.hidden)
-      error.textContent = ar.throttle + " " + remaining + " " + ar.seconds;
-    window.setTimeout(cooldown, 1000);
-  } else if (error.textContent?.startsWith(ar.throttle)) error.textContent = "";
 }
 async function run(action: () => Promise<void>) {
   if (busy) return;
@@ -201,25 +172,6 @@ async function run(action: () => Promise<void>) {
     await action();
   } catch (reason) {
     if (
-      reason instanceof StaffFailure &&
-      reason.status === 429 &&
-      !form.hidden &&
-      !logoutPending
-    ) {
-      retryAt = Date.now() + reason.delay * 1000;
-      password.value = "";
-      mask();
-      cooldown();
-    } else if (
-      reason instanceof StaffFailure &&
-      reason.status === 401 &&
-      !signedIn &&
-      !logoutPending
-    ) {
-      password.value = "";
-      mask();
-      error.textContent = ar.invalid;
-    } else if (
       reason instanceof StaffFailure &&
       [401, 403, 404].includes(reason.status) &&
       !logoutPending
@@ -238,9 +190,7 @@ async function run(action: () => Promise<void>) {
     el("work").inert = false;
     el("work").setAttribute("aria-busy", "false");
     el("loading").hidden = true;
-    if (retryAt <= Date.now()) el<HTMLButtonElement>("submit").disabled = false;
-    if (!form.hidden) (username.value ? password : username).focus();
-    else if (!retry.hidden && !el("recover").hidden) retry.focus();
+    if (!retry.hidden && !el("recover").hidden) retry.focus();
     else if (!el("ready").hidden) el("confirmed").focus();
     else el("heading").focus();
   }
@@ -262,28 +212,6 @@ async function exitSession() {
   error.textContent = ar.signedOut;
   status("server", ar.connected, true);
 }
-form.onsubmit = (e) => {
-  e.preventDefault();
-  if (busy || Date.now() < retryAt) return;
-  void run(async () => {
-    const pending = api.login({
-      username: username.value,
-      password: password.value,
-    });
-    password.value = "";
-    mask();
-    await render(await pending);
-  });
-};
-el("reveal").onclick = () => {
-  if (password.type === "text") {
-    mask();
-    return;
-  }
-  password.type = "text";
-  el("reveal").setAttribute("aria-pressed", "true");
-  el("reveal").setAttribute("aria-label", ar.hide);
-};
 logout.onclick = () => void run(exitSession);
 retry.onclick = () =>
   void run(async () => {
