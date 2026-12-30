@@ -1,6 +1,7 @@
 from getpass import getpass
 from uuid import UUID
 
+from django.conf import settings
 from django.contrib.auth import authenticate
 from django.core.exceptions import PermissionDenied
 from django.core.management.base import BaseCommand, CommandError, CommandParser
@@ -29,7 +30,10 @@ class Command(BaseCommand):
         if not allow_attempt(username, "local-provision"):
             raise CommandError("Retry later.")
         user = authenticate(username=username, password=getpass("Operator password: "))
-        if not user or not verify(user.pk, getpass("Authenticator code: ")):
+        if not user or (
+            settings.PLATFORM_MFA
+            and not verify(user.pk, getpass("Authenticator code: "))
+        ):
             raise CommandError("Authentication failed.")
         try:
             return str(create_place(user.pk, owner, key, str(options["name"])))

@@ -26,7 +26,7 @@ def normalize(value: object) -> str:
 def password(value: object) -> str:
     if (
         not isinstance(value, str)
-        or not 10 <= len(value) <= 128
+        or not 8 <= len(value) <= 128
         or not value.strip()
         or not value.isprintable()
     ):

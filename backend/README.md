@@ -35,13 +35,13 @@ See the [branch contract](../shared/contracts/src/tenancy/README.md). The servic
 
 ## Provision a place
 
-Use a trusted platform console with PostgreSQL 17 and the locked Python environment. Apply migrations on the intended development database first. The operator needs an active Django account with tenancy.add_tenant, a password and a confirmed six-digit django-otp TOTP device. The owner must be a different active user with a usable password. Enrollment and billing are outside this command. Never pass passwords or TOTP secrets as command arguments.
+Use a trusted platform console with PostgreSQL 17 and the locked Python environment. Apply migrations on the intended development database first. The operator needs an active Django account with tenancy.add_tenant, a password and, when CAFE_PLATFORM_MFA=1, a confirmed six-digit django-otp TOTP device. The owner must be a different active user with a usable password. Enrollment and billing are outside this command. Never pass passwords or TOTP secrets as command arguments.
 
 ~~~sh
 uv run --directory backend --locked python manage.py create_place --help
 ~~~
 
-Supply --operator with the operator username, --owner-id with the existing owner user ID, --name with the place name and --request-id with a fresh UUIDv4. Reuse the same request ID and inputs after an uncertain response. The command prompts privately for the operator password and current code. It creates one tenant and one owner grant in a single transaction. It gives the operator no branch management permissions.
+Supply --operator with the operator username, --owner-id with the existing owner user ID, --name with the place name and --request-id with a fresh UUIDv4. Reuse the same request ID and inputs after an uncertain response. The command prompts privately for the operator password and, only when enabled, the current code. It creates one tenant and one owner grant in a single transaction. It gives the operator no branch management permissions.
 
 Use an active ManagementGrant with owner false and a matching branch to delegate settings for that branch. POS BranchAccess grants are independent. Keep TOTP keys out of application logs, client bundles and exported fixtures. Before production, review authenticator enrollment, key storage and rotation, session lifetimes and separate administrative access. See [the decision record](../docs/adr/0007-branch-setup.md).
 
@@ -77,7 +77,13 @@ On the provisioned workstation, run `pnpm db:local` to start the private Postgre
 
 ## Seller portal trial
 
-From the repository root, use a private interactive terminal to run `pnpm db:local seller`. Choose a new platform username and a unique password of at least 14 characters. Add the displayed secret to an authenticator and confirm the current code. Do not log or share the secret. Run `pnpm dev:local` if the preview is stopped. Sign in at [Seller control](http://localhost:8000/control/) with the next code. This account does not grant access to cafe operations.
+From the repository root, use a private interactive terminal to run `pnpm db:local seller`. Choose a new platform username and a unique password of at least 8 characters. Passwords for sellers, cafe owners, employees and customers accept 8 to 128 printable characters without composition rules. Whitespace alone is invalid. Run `pnpm dev:local` if the preview is stopped. Sign in at [Seller control](http://localhost:8000/control/) using the username and password. This account does not grant access to cafe operations.
+
+Use `pnpm db:local reset-seller` from the private server console to replace a forgotten seller password. Existing seller sessions fail on their next request. This command cannot reset an ordinary cafe account. Restrict server console access to trusted operators.
+
+Platform MFA is disabled by default. To restore it, prepare confirmed TOTP devices before switching the server and operator commands to `CAFE_PLATFORM_MFA=1`. New sellers created with this setting must enroll and confirm a device. Existing sellers without one cannot sign in under this setting. Existing devices are retained. Keep the enrollment secret private. Use the next code after enrollment.
+
+The activation HTTPS test runs Django on loopback with a temporary certificate trusted only by its test client. It does not install a trust root, configure a public domain or exercise the Windows trust store.
 
 Issue a trial for a new cafe. Deliver the activation key privately to the installer and the owner invitation privately to the named owner. Each secret is shown once. The owner sets a password at [Owner setup](http://localhost:8000/control/invite/) within 24 hours. Reissuing an invitation invalidates the previous code. Windows activation still requires trusted HTTPS and separate station pairing. The local preview does not provide a public endpoint.
 

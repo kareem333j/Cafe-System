@@ -67,7 +67,7 @@ export function account(
       field.setAttribute("autocomplete", autocomplete);
       field.dir = "ltr";
       field.maxLength = name === "password" ? 128 : name === "phone" ? 40 : 6;
-      field.minLength = name === "password" ? 10 : name === "phone" ? 8 : 6;
+      field.minLength = name === "password" || name === "phone" ? 8 : 6;
       label.append(field);
       f.append(label);
       return field;

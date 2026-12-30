@@ -65,21 +65,21 @@
 <section class="card">
 {% if view == "login" %}
 <h1>دخول البائع</h1><p>لإدارة حسابات الكافيهات وتراخيص التشغيل.</p>
-{% if failed %}<p role="alert">راجع بيانات الدخول ورمز التحقق وصلاحية إدارة المنصة.</p>{% endif %}
+{% if failed %}<p role="alert">راجع بيانات الدخول {% if require_otp %}ورمز التحقق {% endif %}وصلاحية إدارة المنصة.</p>{% endif %}
 <form method="post" action="/control/">{% csrf_token %}
 <label>اسم المستخدم<input name="username" required autocomplete="username" maxlength="150"></label>
 <label>كلمة المرور<input type="password" name="password" required autocomplete="current-password" maxlength="1024"></label>
-<label>رمز تطبيق المصادقة<input name="otp" inputmode="numeric" pattern="[0-9]{6}" required autocomplete="one-time-code"></label>
+{% if require_otp %}<label>رمز تطبيق المصادقة<input name="otp" inputmode="numeric" pattern="[0-9]{6}" required autocomplete="one-time-code"></label>{% endif %}
 <button class="primary" name="action" value="login">تسجيل الدخول</button></form>
 <a href="/control/invite/">استلمت دعوة لفتح كافيه؟</a>
 {% elif view == "invite" %}
-<h1>تجهيز حساب المالك</h1><p>استخدم رمز الدعوة خلال ٢٤ ساعة. اختَر كلمة مرور من ١٢ حرفًا على الأقل، لا تتضمن اسم المستخدم ولا تتكون من أرقام فقط.</p>
+<h1>تجهيز حساب المالك</h1><p>استخدم رمز الدعوة خلال ٢٤ ساعة. اختَر كلمة مرور من ٨ أحرف على الأقل.</p>
 {% if failed %}<p role="alert">راجع الدعوة واسم المستخدم وتطابق كلمتي المرور.</p>{% endif %}
 <form method="post" action="/control/invite/">{% csrf_token %}
 <label>اسم المستخدم<input name="username" required autocomplete="username"></label>
 <label>رمز الدعوة<input name="code" type="password" dir="ltr" required autocomplete="off"></label>
-<label>كلمة المرور<input name="password" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label>
-<label>تأكيد كلمة المرور<input name="confirm" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label>
+<label>كلمة المرور<input name="password" type="password" required minlength="8" maxlength="128" autocomplete="new-password"></label>
+<label>تأكيد كلمة المرور<input name="confirm" type="password" required minlength="8" maxlength="128" autocomplete="new-password"></label>
 <button class="primary" name="action" value="redeem">تفعيل الحساب</button></form>
 {% elif view == "issued" %}
 <h1>{{ name }}</h1><p>اسم المستخدم <bdi>{{ username }}</bdi></p>

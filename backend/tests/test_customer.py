@@ -48,7 +48,7 @@ class CustomerTests(CatalogFixture):
         super().setUp()
         self.guest = Client()
         self.account = "/api/v1/customer/"
-        self.raw = secrets.token_urlsafe()
+        self.raw = secrets.token_hex(4)
         self.registration: dict[str, object] = dict(
             action="register", phone="٠١٠٠٠٠٠٠٠٠٠", password=self.raw
         )

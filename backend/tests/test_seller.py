@@ -45,7 +45,6 @@ class SellerTests(TransactionTestCase):
                 action="login",
                 username="seller",
                 password=self.password,
-                otp=f"{totp(self.device.bin_key):06d}",
             )
         )
         self.assertEqual(result.status_code, 302)
@@ -65,6 +64,69 @@ class SellerTests(TransactionTestCase):
             secure=True,
             HTTP_ORIGIN="https://testserver",
             HTTP_X_CSRFTOKEN=self.client.cookies["csrftoken"].value,
+        )
+
+    def test_mfa_switch_rechecks_existing_session(self) -> None:
+        with override_settings(PLATFORM_MFA=True):
+            self.assertEqual(self.post(self.create).status_code, 403)
+            self.assertFalse(Tenant.objects.exists())
+            data = dict(
+                action="login", username=self.user.username, password=self.password
+            )
+            self.assertEqual(self.post(data).status_code, 401)
+            self.assertEqual(
+                self.post(
+                    dict(data, otp=f"{totp(self.device.bin_key):06d}")
+                ).status_code,
+                302,
+            )
+            self.assertEqual(self.client.get(self.url, secure=True).status_code, 200)
+
+    def test_console_enrollment_and_reset(self) -> None:
+        from io import StringIO
+        from unittest.mock import patch
+
+        from django.core.management import CommandError, call_command
+
+        class Terminal(StringIO):
+            def isatty(self) -> bool:
+                return True
+
+        prompt = "core.src.modules.platform.management.commands.create_seller.getpass"
+
+        def change(name: str, raw: str, reset: bool = True) -> None:
+            with (
+                patch("builtins.input", return_value=name),
+                patch(prompt, side_effect=[raw, raw]),
+            ):
+                call_command("create_seller", reset=reset, stdout=Terminal())
+
+        raw = str(secrets.randbelow(100000000)).zfill(8)
+        with self.assertRaises(CommandError):
+            change("another", raw[:7], False)
+        change("another", raw, False)
+        another = User.objects.get(username="another")
+        self.assertTrue(another.check_password(raw))
+        self.assertFalse(TOTPDevice.objects.filter(user=another).exists())
+        normal = User.objects.create_user("normal")
+        with self.assertRaises(CommandError):
+            change(normal.username, raw)
+        change(self.user.username, raw)
+        self.assertEqual(self.post(self.create).status_code, 403)
+        self.assertFalse(Tenant.objects.exists())
+        self.assertEqual(
+            self.post(
+                dict(
+                    action="login", username=self.user.username, password=self.password
+                )
+            ).status_code,
+            401,
+        )
+        self.assertEqual(
+            self.post(
+                dict(action="login", username=self.user.username, password=raw)
+            ).status_code,
+            302,
         )
 
     def test_boundary(self) -> None:
@@ -211,6 +273,7 @@ class SellerTests(TransactionTestCase):
         )
         self.assertFalse(User.objects.get(username="demo.owner").is_active)
 
+    @override_settings(PLATFORM_MFA=True)
     def test_operator_enrollment(self) -> None:
         from base64 import b32decode
         from io import StringIO

@@ -5,8 +5,6 @@ from pathlib import Path
 from django.conf import settings
 from django.contrib.auth.models import Permission, User
 from django.test import LiveServerTestCase, override_settings
-from django_otp.oath import totp
-from django_otp.plugins.otp_totp.models import TOTPDevice
 from playwright.sync_api import expect, sync_playwright
 
 
@@ -26,8 +24,6 @@ class SellerBrowser(LiveServerTestCase):
                 codename__in=["manage_subscriptions", "add_activationtrial"],
             )
         )
-        device = TOTPDevice(user=seller, confirmed=True)
-        device.save()
         with sync_playwright() as p:
             edge = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
             browser = p.chromium.launch(
@@ -44,7 +40,7 @@ class SellerBrowser(LiveServerTestCase):
                 )
                 page.locator("[name=username]").fill("publisher")
                 page.locator("[name=password]").fill(password)
-                page.locator("[name=otp]").fill(f"{totp(device.bin_key):06d}")
+                self.assertEqual(page.locator("[name=otp]").count(), 0)
                 with page.expect_response(
                     lambda r: r.request.method == "POST"
                 ) as signin:
@@ -72,7 +68,7 @@ class SellerBrowser(LiveServerTestCase):
                 expect(page.locator("summary")).to_contain_text("ترقية معروضة")
                 owner = browser.new_page(viewport={"width": 360, "height": 820})
                 owner.goto(self.live_server_url + "/control/invite/")
-                chosen = secrets.token_urlsafe()
+                chosen = secrets.token_hex(4)
                 for name, value in [
                     ("username", "tahrir.owner"),
                     ("code", code),

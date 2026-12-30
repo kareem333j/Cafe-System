@@ -2,6 +2,7 @@ import secrets
 from datetime import timedelta
 from uuid import UUID
 
+from django.conf import settings
 from django.contrib.auth.models import User
 from django.core.exceptions import PermissionDenied
 from django.db.models import Count, Q
@@ -11,7 +12,9 @@ from ..models import ActivationTrial, Subscription, SubscriptionEvent
 from .activation import fingerprint
 
 
-def operator(uid: int, device: int, signature: str, issuing: bool = False) -> User:
+def operator(
+    uid: int, device: int | None, signature: str, issuing: bool = False
+) -> User:
     from django.apps import apps
 
     user = User.objects.select_for_update().filter(pk=uid, is_active=True).first()
@@ -22,6 +25,10 @@ def operator(uid: int, device: int, signature: str, issuing: bool = False) -> Us
     ):
         raise PermissionDenied
     if issuing and not user.has_perm("platform.add_activationtrial"):
+        raise PermissionDenied
+    if not settings.PLATFORM_MFA:
+        return user
+    if device is None:
         raise PermissionDenied
     otp = apps.get_model("otp_totp", "TOTPDevice")
     if not otp.objects.filter(pk=device, user_id=uid, confirmed=True).exists():

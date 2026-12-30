@@ -1,6 +1,6 @@
 # Branch menu API
 
-[TypeScript definitions](menu.ts) cover the management endpoint at `/api/v1/management/{grant}/catalog/{branch}/`. The server requires an active MFA session for that scope. GET returns a branch snapshot. GET with `?view=customer` omits hidden items and empty categories. Only available items are orderable. Sold-out and unavailable items keep their distinct labels.
+[TypeScript definitions](menu.ts) cover the management endpoint at `/api/v1/management/{grant}/catalog/{branch}/`. The server requires an active management session for that scope. GET returns a branch snapshot. GET with `?view=customer` omits hidden items and empty categories. Only available items are orderable. Sold-out and unavailable items keep their distinct labels.
 
 POST accepts one JSON command with CSRF and a UUID Idempotency-Key header. Repeat uncertain writes with the same payload and key. Successful writes return the target id and version.
 

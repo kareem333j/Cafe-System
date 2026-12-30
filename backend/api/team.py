@@ -1,11 +1,6 @@
 from uuid import UUID
 
 from django.contrib.auth.models import User
-from django.contrib.auth.password_validation import (
-    CommonPasswordValidator,
-    NumericPasswordValidator,
-    UserAttributeSimilarityValidator,
-)
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import IntegrityError, transaction
 from django.db.models import QuerySet
@@ -60,12 +55,6 @@ def credentials(user: User, data: dict[str, object]) -> None:
     user.username = username.strip()
     if "password" in data:
         raw = password(data["password"])
-        for validator in (
-            CommonPasswordValidator(),
-            NumericPasswordValidator(),
-            UserAttributeSimilarityValidator(),
-        ):
-            validator.validate(raw, user)
         user.set_password(raw)
     user.full_clean()
     user.save()

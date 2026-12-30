@@ -105,20 +105,15 @@ def new_owner(username: str) -> int:
 def activate_owner(owner: int, password: str) -> None:
     from django.contrib.auth.models import User
 
+    from ..domain.customer import password as check_password
+
+    check_password(password)
     user = (
         User.objects.select_for_update()
         .filter(pk=owner, is_active=False, is_staff=False, is_superuser=False)
         .first()
     )
-    if (
-        not user
-        or user.has_usable_password()
-        or len(password) < 12
-        or len(password) > 128
-        or password.isdecimal()
-        or user.username.casefold() in password.casefold()
-        or not password.strip()
-    ):
+    if not user or user.has_usable_password():
         raise ValueError
     user.set_password(password)
     user.is_active = True

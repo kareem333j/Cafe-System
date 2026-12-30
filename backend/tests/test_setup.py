@@ -4,7 +4,7 @@ from uuid import uuid4
 
 from django.contrib.auth.models import User
 from django.db import connection, transaction
-from django.test import Client, TransactionTestCase
+from django.test import Client, TransactionTestCase, override_settings
 from django_otp.oath import totp
 from django_otp.plugins.otp_totp.models import TOTPDevice
 
@@ -104,7 +104,7 @@ class SetupTests(TransactionTestCase):
         self.assertFalse(worker.get("/api/v1/staff/session/").json()["authenticated"])
 
         self.assertTrue(member["editable"])
-        new_password = secrets.token_urlsafe()
+        new_password = secrets.token_hex(4)
         update = dict(
             id=member["id"],
             version=2,
@@ -282,6 +282,7 @@ class SetupTests(TransactionTestCase):
         self.assertEqual(self.save(foreign), 403)
         self.assertEqual(self.client.get(self.url).json()["branches"], [])
 
+    @override_settings(PLATFORM_MFA=True)
     def test_setup_command_requires_mfa(self) -> None:
         from io import StringIO
         from unittest.mock import patch

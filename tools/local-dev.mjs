@@ -75,5 +75,7 @@ if (origin !== "http://localhost:8000" || !/^[a-f0-9]{64}$/.test(key))
 env.CAFE_DESKTOP_KEYS = key;
 if (process.argv[2] === "seller")
   run("uv", [...python, "manage.py", "create_seller"]);
+if (process.argv[2] === "reset-seller")
+  run("uv", [...python, "manage.py", "create_seller", "--reset"]);
 if (process.argv[2] === "serve")
   run("uv", [...python, "preview.py", "--photos"]);

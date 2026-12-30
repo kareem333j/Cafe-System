@@ -2,6 +2,7 @@ from pathlib import Path
 from secrets import token_urlsafe
 from uuid import uuid4
 
+from django.conf import settings
 from django.contrib.auth import authenticate
 from django.core.exceptions import PermissionDenied
 from django.db import IntegrityError, transaction
@@ -37,6 +38,7 @@ def page(
     context = Context(
         dict(
             view=view,
+            require_otp=settings.PLATFORM_MFA,
             csrf_token=get_token(request),
             key=str(uuid4()),
             nonce=nonce,
@@ -61,8 +63,10 @@ def login(request: HttpRequest) -> HttpResponse:
     if not allow_attempt(username, request.META.get("REMOTE_ADDR", "")):
         return page(request, "limited", 429)
     user = authenticate(request, username=username, password=data.get("password", ""))
-    device = verify(user.pk, data.get("otp", "")) if user else None
-    if not user or not device:
+    if not user:
+        return page(request, "login", 401, failed=True)
+    device = verify(user.pk, data.get("otp", "")) if settings.PLATFORM_MFA else None
+    if settings.PLATFORM_MFA and not device:
         return page(request, "login", 401, failed=True)
     signature = user.get_session_auth_hash()
     with transaction.atomic():

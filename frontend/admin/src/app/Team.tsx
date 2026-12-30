@@ -230,7 +230,7 @@ export function Team({
                     type="password"
                     name="password"
                     autoComplete="new-password"
-                    minLength={10}
+                    minLength={8}
                     placeholder={selected ? a.keep : undefined}
                     required={!selected}
                     maxLength={128}

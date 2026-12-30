@@ -213,6 +213,7 @@ class ActivationTests(TransactionTestCase):
         )
         self.assertEqual(TrialEvent.objects.filter(action="activated").count(), 1)
 
+    @override_settings(PLATFORM_MFA=True)
     def test_operator_command_requires_interactive_output_and_mfa(self) -> None:
         password = secrets.token_urlsafe()
         self.actor.set_password(password)
