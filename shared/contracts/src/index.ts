@@ -108,3 +108,5 @@ export {
 } from "./pricing/cart.js";
 
 export type { Favorite, FavoriteCommand } from "./catalog/menu.js";
+
+export type { MenuLink, MenuDirectory, PublicMenu } from "./catalog/public.js";

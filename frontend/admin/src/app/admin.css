@@ -739,3 +739,26 @@ body {
     margin-bottom: 10px;
   }
 }
+
+.public-link summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.public-link fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 14px;
+  align-items: center;
+  margin: 16px 0;
+}
+.public-link input:not([type="checkbox"]) {
+  display: block;
+  width: 100%;
+}
+.public-link input[type="checkbox"] {
+  width: auto;
+  margin-inline-end: 8px;
+}
+.public-link p {
+  margin-block: 10px;
+}

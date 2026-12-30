@@ -7,6 +7,7 @@ from .customer import customer
 from .orders import orders
 from .photos import photos
 from .preparation import preparation
+from .public_menu import browse
 from .receipt import (
     management_receipt,
     management_receipt_logo,
@@ -22,7 +23,12 @@ branch_menu = "api/v1/management/<uuid:grant_id>/catalog/<uuid:branch_id>/"
 layout = "api/v1/management/<uuid:grant_id>/floor/<uuid:branch_id>/"
 work = "api/v1/staff/<uuid:branch>/preparation/"
 visit = "api/v1/customer/orders/<uuid:target>/menu/"
+public_branch_menu = "api/v1/<slug:site>/branches/<slug:branch>/menu"
 urlpatterns = [
+    path(
+        "api/v1/management/<uuid:grant_id>/public-menu/<uuid:public_branch>/",
+        management.setup,
+    ),
     path("api/v1/customer/service/", orders, {"service": True}),
     path("api/v1/management/<uuid:grant_id>/sales/<uuid:branch>/", sales),
     path(
@@ -83,4 +89,11 @@ urlpatterns = [
     path("api/v1/staff/branch/", staff.select_branch),
     path("api/v1/staff/logout/", staff.sign_out),
     path("api/v1/branches/<uuid:branch_id>/", branch_detail),
+    path("api/v1/<slug:site>/", browse),
+    path("api/v1/<slug:site>/menu", browse, {"page": True}),
+    path(public_branch_menu, browse),
+    path(
+        public_branch_menu + "/<uuid:edition>/<uuid:item>/<int:width>.<str:fmt>/",
+        browse,
+    ),
 ]

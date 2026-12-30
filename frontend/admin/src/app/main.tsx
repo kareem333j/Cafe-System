@@ -1,3 +1,4 @@
+import { PublicLink } from "./PublicLink.js";
 import { SignIn } from "../features/identity/SignIn.js";
 import { BranchFields } from "../features/tenancy/BranchFields.js";
 import {
@@ -394,6 +395,13 @@ function App() {
                 path={scope + "/sales/" + form.id}
                 name={title}
                 zone={form.timezone}
+              />
+            )}
+            {place.owner && form.id && (
+              <PublicLink
+                key={scope + form.id}
+                path={scope + "/public-menu/" + form.id}
+                name={title}
               />
             )}
             <section>

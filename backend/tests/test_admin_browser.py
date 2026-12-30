@@ -147,6 +147,17 @@ class ManagementBrowser(LiveServerTestCase):
                 expect(page.locator("[name=closes]")).to_have_value("02:00")
                 expect(page.locator(".chip")).to_contain_text("2027-01-01")
                 page.get_by_role("button", name="نظرة عامة").click()
+                panel = page.locator(".public-link")
+                panel.locator("summary").click()
+                panel.locator("[name=site]").fill("cafe-one")
+                panel.locator("[name=branch]").fill("dokki")
+                panel.locator("[name=enabled]").check()
+                panel.get_by_role("button", name="حفظ الرابط").click()
+                public_url = panel.get_by_label("رابط الفرع").input_value()
+                self.assertEqual(
+                    public_url,
+                    self.live_server_url + "/api/v1/cafe-one/menu?branch=dokki",
+                )
                 expect(page.locator("main")).to_contain_text("الدقي")
                 page.locator(".adm-topbar").get_by_role(
                     "button", name="إعداد الفرع", exact=True
@@ -335,6 +346,26 @@ class ManagementBrowser(LiveServerTestCase):
                     "الإصدار النشط 1"
                 )
                 click("العودة للمسودة")
+                guest = browser.new_page(viewport={"width": 360, "height": 790})
+                guest.route("**/api/v1/cafe-one/", lambda route: route.abort())
+                guest.goto(public_url)
+                expect(guest.locator("article").first).to_contain_text("75.00")
+                for width in (360, 1280):
+                    guest.set_viewport_size({"width": width, "height": 800})
+                    self.assertTrue(
+                        guest.evaluate(
+                            "document.documentElement.scrollWidth <= innerWidth"
+                        )
+                    )
+                    product_image = guest.locator("article img").first
+                    product_image.evaluate("img=>img.decode()")
+                    self.assertEqual(
+                        product_image.evaluate("img=>getComputedStyle(img).objectFit"),
+                        "contain",
+                    )
+                guest.get_by_role("searchbox").fill("xyz-none")
+                expect(guest.locator("article").first).to_be_hidden()
+                guest.close()
                 customer.reload()
                 expect(customer.locator("main")).to_contain_text("75.00")
                 expect(customer.locator("article")).to_contain_text("75.00")

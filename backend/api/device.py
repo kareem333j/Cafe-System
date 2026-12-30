@@ -5,6 +5,20 @@ from collections.abc import Callable
 
 from django.conf import settings
 from django.http import HttpRequest, HttpResponse, HttpResponseNotFound
+from django.urls import Resolver404, resolve
+
+
+def public_read(request: HttpRequest) -> bool:
+    if request.method not in ("GET", "HEAD") or not request.path_info.startswith(
+        "/api/v1/"
+    ):
+        return False
+    from .public_menu import browse
+
+    try:
+        return resolve(request.path_info).func is browse
+    except Resolver404:
+        return False
 
 
 def require_device(
@@ -12,7 +26,11 @@ def require_device(
 ) -> Callable[[HttpRequest], HttpResponse]:
     def gate(request: HttpRequest) -> HttpResponse:
         path = request.path_info
-        if path.startswith(("/menu/", "/api/v1/customer/")) or path == "/api/v1/scan/":
+        if (
+            path.startswith(("/menu/", "/api/v1/customer/"))
+            or path == "/api/v1/scan/"
+            or public_read(request)
+        ):
             return get_response(request)
         presented = request.headers.get("X-Cafe-Device", "")
         if not (

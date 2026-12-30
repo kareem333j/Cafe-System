@@ -21,6 +21,7 @@ from core.src.modules.identity.infrastructure.management import (
     verify,
 )
 from core.src.modules.identity.infrastructure.sessions import lock_live_session
+from core.src.modules.tenancy.infrastructure.routes import configure
 from core.src.modules.tenancy.infrastructure.setup import (
     Conflict,
     save,
@@ -84,7 +85,11 @@ def sign_in(request: HttpRequest) -> JsonResponse:
 @never_cache
 @ensure_csrf_cookie
 @require_http_methods(["GET", "POST"])
-def setup(request: HttpRequest, grant_id: UUID | None = None) -> JsonResponse:
+def setup(
+    request: HttpRequest,
+    grant_id: UUID | None = None,
+    public_branch: UUID | None = None,
+) -> JsonResponse:
     if not request.user.is_authenticated or "admin_device" not in request.session:
         return denied() if grant_id else JsonResponse({"grants": []})
     try:
@@ -107,8 +112,16 @@ def setup(request: HttpRequest, grant_id: UUID | None = None) -> JsonResponse:
                     }
                 )
             grant = available[0]
+            if public_branch and (not grant.owner or grant.branch_id is not None):
+                raise PermissionDenied
             scope(grant.tenant_id, grant.pk, grant.branch_id)
             if request.method == "GET":
+                if public_branch:
+                    return JsonResponse(
+                        configure(
+                            grant.tenant_id, public_branch, grant.pk, request.user.pk
+                        )
+                    )
                 return JsonResponse(snapshot(grant.tenant_id, grant.branch_id))
             if request.content_type != "application/json" or len(request.body) > 16384:
                 raise ValueError
@@ -116,6 +129,17 @@ def setup(request: HttpRequest, grant_id: UUID | None = None) -> JsonResponse:
             if not isinstance(data, dict):
                 raise ValueError
             key = UUID(request.headers.get("Idempotency-Key", ""))
+            if public_branch:
+                return JsonResponse(
+                    configure(
+                        grant.tenant_id,
+                        public_branch,
+                        grant.pk,
+                        request.user.pk,
+                        key,
+                        data,
+                    )
+                )
             return JsonResponse(
                 save(
                     grant.tenant_id,

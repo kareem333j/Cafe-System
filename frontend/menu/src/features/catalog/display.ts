@@ -9,7 +9,7 @@ export function el<K extends keyof HTMLElementTagNameMap>(tag: K, label = "") {
   return element;
 }
 export function image(
-  item: Pick<MenuItem, "details" | "id">,
+  item: { id: string; details: Pick<MenuItem["details"], "name" | "image"> },
   edition: string,
   low: boolean,
   detail = false,

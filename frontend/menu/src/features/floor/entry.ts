@@ -5,7 +5,8 @@ import { t } from "./ar.js";
 const root = document.querySelector("main")!;
 document.title = t.title;
 const code = location.hash.slice(1);
-history.replaceState(null, "", location.pathname);
+const site = /^\/api\/v1\/([a-z0-9-]+)\/menu$/.exec(location.pathname)?.[1];
+if (!site) history.replaceState(null, "", location.pathname);
 function add<K extends keyof HTMLElementTagNameMap>(tag: K, text: string) {
   const el = document.createElement(tag);
   el.textContent = text;
@@ -113,7 +114,14 @@ async function load(command?: ScanCommand) {
     action(t.retry, () => void load(command));
   }
 }
-if (!resume(root, !!code)) void load(code ? { token: code } : undefined);
+if (site) {
+  void import("../catalog/public.js")
+    .then(({ browse }) => browse(root, site))
+    .catch(() => {
+      add("h1", t.offline);
+      action(t.retry, () => location.reload());
+    });
+} else if (!resume(root, !!code)) void load(code ? { token: code } : undefined);
 
 window.addEventListener("hashchange", () => {
   if (location.hash) location.reload();

@@ -48,3 +48,21 @@ class SetupEvent(models.Model):
                 fields=["grant_id", "actor_id", "key"], name="setup_request"
             )
         ]
+
+
+class MenuSite(models.Model):
+    tenant = models.OneToOneField(Tenant, primary_key=True, on_delete=models.PROTECT)
+    slug = models.CharField(max_length=48, unique=True)
+
+
+class MenuLink(models.Model):
+    site = models.ForeignKey(MenuSite, on_delete=models.PROTECT)
+    branch = models.OneToOneField(Branch, primary_key=True, on_delete=models.PROTECT)
+    slug = models.CharField(max_length=48)
+    enabled = models.BooleanField(default=False)
+    version = models.PositiveIntegerField()
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["site", "slug"], name="menu_branch_slug")
+        ]

@@ -1,4 +1,11 @@
 export const c = {
+  publicMenu: "قائمة المشروبات والأكل",
+  branchPicker: "اختار الفرع",
+  browseHint: "للطلب امسح كود الطاولة في المكان",
+  missingBranch: "رابط الفرع غير متاح حاليًا",
+  publicError: "تعذّر تحميل المنيو",
+  reloadMenu: "حاول تاني",
+  sizesLabel: "الأحجام",
   all: "الكل",
   picks: "اختياراتنا ليك",
   greeting: "صباحك قهوة!",
