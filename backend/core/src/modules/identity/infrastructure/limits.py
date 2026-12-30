@@ -53,3 +53,10 @@ def customer_attempt(
         _consume(i * SLOTS + _slot("customer", value), limit, clock)
         for i, (value, limit) in enumerate(limits, 2)
     )
+
+
+@transaction.atomic
+def activation_attempt(
+    address: str, clock: Callable[[], datetime] = timezone.now
+) -> bool:
+    return _consume(6 * SLOTS + _slot("activation", address), 30, clock)

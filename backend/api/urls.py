@@ -1,6 +1,7 @@
 from django.urls import path
 
 from . import floor, management, staff
+from .activation import activation
 from .catalog import catalog
 from .counter import counter, counter_image
 from .customer import customer
@@ -25,6 +26,7 @@ work = "api/v1/staff/<uuid:branch>/preparation/"
 visit = "api/v1/customer/orders/<uuid:target>/menu/"
 public_branch_menu = "api/v1/<slug:site>/branches/<slug:branch>/menu"
 urlpatterns = [
+    path("api/v1/platform/activation/", activation),
     path(
         "api/v1/management/<uuid:grant_id>/public-menu/<uuid:public_branch>/",
         management.setup,

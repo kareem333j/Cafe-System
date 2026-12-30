@@ -110,3 +110,5 @@ export {
 export type { Favorite, FavoriteCommand } from "./catalog/menu.js";
 
 export type { MenuLink, MenuDirectory, PublicMenu } from "./catalog/public.js";
+
+export type { TrialRequest, TrialResponse } from "./platform/activation.js";

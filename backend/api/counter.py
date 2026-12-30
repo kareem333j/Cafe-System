@@ -404,12 +404,20 @@ def execute(
         return manual(book, uid, key, data)
     if action in ("open", "close", "pay") and not collect:
         raise PermissionDenied
+    if action == "pay" and type(data.get("amount")) is not int:
+        raise ValueError
+    if action == "close" and type(data.get("total")) is not int:
+        raise ValueError
     if action in ("open", "close"):
         closing = action == "close"
         previous = shifts.filter(request_id=key).first()
         if previous:
             if previous.closing != closing or (
-                closing and str(previous.shift) != data["shift"]
+                closing
+                and (
+                    str(previous.shift) != data["shift"]
+                    or previous.total != data["total"]
+                )
             ):
                 raise Stale
             return JsonResponse(dict(total=previous.total))
