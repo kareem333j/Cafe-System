@@ -58,11 +58,24 @@ class PosTests(LiveServerTestCase):
                     page.evaluate('document.fonts.check("16px Alexandria", "الفرع")')
                 )
                 capture("login")
+                page.set_viewport_size({"width": 534, "height": 511})
+
+                def check_dialog_fit() -> None:
+                    self.assertTrue(
+                        page.evaluate(
+                            """() => document.documentElement.scrollHeight <= innerHeight
+                            && document.documentElement.scrollWidth <= innerWidth"""
+                        )
+                    )
+
+                check_dialog_fit()
                 page.locator("#username").fill("operator")
                 page.keyboard.press("Tab")
                 page.keyboard.type("wrong")
                 page.keyboard.press("Enter")
                 expect(page.get_by_role("status")).to_contain_text("بيانات")
+                check_dialog_fit()
+                page.set_viewport_size({"width": 1440, "height": 900})
                 page.locator("#password").fill(password)
                 page.keyboard.press("Enter")
                 expect(page.locator("#branches button")).to_have_count(2)

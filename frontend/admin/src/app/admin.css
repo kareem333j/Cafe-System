@@ -242,6 +242,7 @@ section,
   font-size: 13px;
 }
 .signin {
+  padding: 6px 12px;
   min-height: 100vh;
   display: grid;
   place-items: center;
@@ -720,4 +721,21 @@ body {
 .team-grid > section,
 .team-grid form {
   min-width: 0;
+}
+
+@media (max-height: 560px) {
+  .signin form:has(.notice:not(:empty)) {
+    padding-block-end: 16px;
+  }
+  .signin .notice:not(:empty) {
+    margin: 6px 0;
+    padding: 4px 8px;
+    font-size: 13px;
+  }
+  .signin form:has(.notice:not(:empty)) :is(label, button) {
+    margin-top: 8px;
+  }
+  .signin form:has(.notice:not(:empty)) .mark {
+    margin-bottom: 10px;
+  }
 }

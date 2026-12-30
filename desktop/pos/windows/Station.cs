@@ -8,11 +8,13 @@ using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
-internal sealed class Station : Form
+internal sealed class Station : ApplicationContext
 {
     private static readonly string Home = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CafeSys", "Station");
     private static readonly string Profile = Path.Combine(Home, "station.dat");
     private static readonly string[] Texts = LoadStrings();
+    private readonly Panel surface = new Panel { Dock = DockStyle.Fill };
+    private bool workspace;
     private readonly WebView2 view = new WebView2();
     private readonly Label notice = new Label();
     private readonly Button retry = new Button();
@@ -38,11 +40,9 @@ internal sealed class Station : Form
 
     private Station()
     {
-        Text = Texts[0];
-        WindowState = FormWindowState.Maximized;
-        MinimumSize = new Size(720, 540);
-        BackColor = Color.FromArgb(252, 248, 239);
-        Font = new Font("Segoe UI", 12);
+        MainForm = CreateWindow(false, Screen.PrimaryScreen.WorkingArea);
+        surface.Font = new Font("Segoe UI", 12);
+        MainForm.Controls.Add(surface);
         var panel = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 1 };
         card.AutoSize = true;
         card.Anchor = AnchorStyles.None;
@@ -50,7 +50,7 @@ internal sealed class Station : Form
         card.Padding = new Padding(28);
         card.BackColor = Color.White;
         card.RightToLeft = RightToLeft.Yes;
-        card.Controls.Add(new Label { Text = Texts[0], Font = new Font(Font.FontFamily, 19, FontStyle.Bold), AutoSize = true, Padding = new Padding(0,0,0,18) });
+        card.Controls.Add(new Label { Text = Texts[0], Font = new Font(surface.Font.FontFamily, 19, FontStyle.Bold), AutoSize = true, Padding = new Padding(0,0,0,18) });
         notice.MaximumSize = new Size(440,0);
         notice.AutoSize = true;
         notice.Padding = new Padding(0,0,0,18);
@@ -69,22 +69,69 @@ internal sealed class Station : Form
         pair.Text = Texts[3];
         pair.Click += delegate { Pair(); };
         panel.Controls.Add(card);
-        Controls.Add(panel);
+        surface.Controls.Add(panel);
         view.Dock = DockStyle.Fill;
         view.Visible = false;
         view.CreationProperties = new CoreWebView2CreationProperties {
             UserDataFolder = Path.Combine(Home,"Runtime"),
             IsInPrivateModeEnabled = true
         };
-        Controls.Add(view);
+        surface.Controls.Add(view);
         view.BringToFront();
-        Shown += delegate {
+        MainForm.Shown += delegate {
             try {
                 if (!File.Exists(Profile)) { Status(2,false); return; }
                 byte[] plain = ProtectedData.Unprotect(File.ReadAllBytes(Profile),null,DataProtectionScope.CurrentUser);
                 Connect(Encoding.UTF8.GetString(plain),false);
             } catch (Exception) { Status(4,false); }
         };
+    }
+
+    private static Form CreateWindow(bool signedIn, Rectangle area)
+    {
+        var window = new Form {
+            Text = signedIn ? Texts[0] : Texts[11],
+            StartPosition = FormStartPosition.Manual,
+            BackColor = Color.FromArgb(246,243,238),
+            MaximizeBox = signedIn,
+            FormBorderStyle = signedIn ? FormBorderStyle.Sizable : FormBorderStyle.FixedDialog
+        };
+        if (signedIn) {
+            window.MinimumSize = new Size(720,540);
+            window.Size = new Size(Math.Min(1280,area.Width), Math.Min(850,area.Height));
+            window.WindowState = FormWindowState.Maximized;
+        } else {
+            int side = Math.Min(540, Math.Min(area.Width,area.Height));
+            window.Size = new Size(side,side);
+        }
+        window.Location = new Point(area.Left + (area.Width-window.Width)/2,
+                                    area.Top + (area.Height-window.Height)/2);
+        return window;
+    }
+
+    // Transfer the existing WebView and its private session before closing the old form.
+    private void SwitchWindow(bool signedIn)
+    {
+        if (workspace == signedIn || MainForm == null || MainForm.IsDisposed) return;
+        var previous = MainForm;
+        var next = CreateWindow(signedIn, Screen.FromControl(previous).WorkingArea);
+        workspace = signedIn;
+        MainForm = next;
+        next.Controls.Add(surface);
+        next.Show();
+        previous.Close();
+        view.Focus();
+    }
+
+    private void OnResponse(object sender, CoreWebView2WebResourceResponseReceivedEventArgs e)
+    {
+        if (e.Request.Method != "POST" || !Trusted(e.Request.Uri)) return;
+        string path = new Uri(e.Request.Uri).AbsolutePath;
+        if (path == "/api/v1/management/login/" && e.Response.StatusCode == 200)
+            surface.BeginInvoke(new Action(() => SwitchWindow(true)));
+        else if ((path == "/api/v1/staff/logout/" || path == "/api/v1/management/logout/")
+                 && e.Response.StatusCode == 204)
+            surface.BeginInvoke(new Action(() => SwitchWindow(false)));
     }
 
     private void Status(int index, bool allowRetry)
@@ -98,7 +145,7 @@ internal sealed class Station : Form
     private void Pair()
     {
         using (var dialog = new OpenFileDialog { Title = Texts[1], Filter = "Cafe Station (*.cafedesk)|*.cafedesk" }) {
-            if (dialog.ShowDialog(this) != DialogResult.OK) return;
+            if (dialog.ShowDialog(MainForm) != DialogResult.OK) return;
             try {
                 if (new FileInfo(dialog.FileName).Length > 1024) throw new InvalidDataException();
                 Connect(File.ReadAllText(dialog.FileName),true);
@@ -115,7 +162,7 @@ internal sealed class Station : Form
             || uri.PathAndQuery != "/" || uri.Fragment != "" || uri.UserInfo != ""
             || !Regex.IsMatch(parts[1], "^[0-9a-f]{64}$")) throw new InvalidDataException();
         if (save) {
-            if (MessageBox.Show(this, Texts[8] + Environment.NewLine + uri.AbsoluteUri, Texts[1],
+            if (MessageBox.Show(MainForm, Texts[8] + Environment.NewLine + uri.AbsoluteUri, Texts[1],
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
             Directory.CreateDirectory(Home);
             File.WriteAllBytes(Profile, ProtectedData.Protect(Encoding.UTF8.GetBytes(config),null,DataProtectionScope.CurrentUser));
@@ -146,6 +193,8 @@ internal sealed class Station : Form
             await view.EnsureCoreWebView2Async(null);
             var core = view.CoreWebView2;
             var settings = core.Settings;
+            core.WebResourceResponseReceived += OnResponse;
+            settings.IsZoomControlEnabled = false;
             settings.AreDevToolsEnabled = false;
             settings.AreDefaultContextMenusEnabled = false;
             settings.AreHostObjectsAllowed = false;

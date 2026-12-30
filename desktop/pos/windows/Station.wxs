@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
   <Product Name="Cafe Station" Id="*" UpgradeCode="D8C09E52-D8F5-4824-A912-64CED55334D2"
-           Manufacturer="Cafe System" Language="1033" Version="1.0.0">
+           Manufacturer="Cafe System" Language="1033" Version="1.0.1">
     <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited" Platform="x64" />
     <MajorUpgrade DowngradeErrorMessage="A newer version of Cafe Station is already installed." />
     <MediaTemplate EmbedCab="yes" />
