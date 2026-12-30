@@ -42,3 +42,25 @@ jobs:
           "$browser" --version
           echo "POS_BROWSER_PATH=$browser" >> "$GITHUB_ENV"
       - run: pnpm check
+  windows-trial:
+    runs-on: windows-2022
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install cryptography==51.0.1
+      - name: Verify CNG identity recovery across processes
+        shell: pwsh
+        run: |
+          $compiler = Join-Path $env:SystemRoot 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
+          $probe = Join-Path $env:RUNNER_TEMP 'TrialProbe.exe'
+          & $compiler /nologo /platform:x64 "/out:$probe" /r:System.Security.dll /r:System.Net.Http.dll /r:System.Web.Extensions.dll desktop\pos\windows\TrialActivation.cs tests\windows\TrialProbe.cs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/windows/check_trial.py $probe
+      - name: Build the Windows installer
+        run: node tools/windows.mjs

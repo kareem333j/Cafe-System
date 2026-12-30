@@ -31,10 +31,14 @@ internal sealed class Station : ApplicationContext
     }
 
     [STAThread]
-    private static void Main()
+    private static void Main(string[] args)
     {
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
+        if (args.Length == 1 && args[0] == "--activation") {
+            using (var trial = new TrialDialog(Home, Texts)) Application.Run(trial);
+            return;
+        }
         Application.Run(new Station());
     }
 
@@ -55,7 +59,11 @@ internal sealed class Station : ApplicationContext
         notice.AutoSize = true;
         notice.Padding = new Padding(0,0,0,18);
         card.Controls.Add(notice);
-        foreach (var button in new [] { retry, pair }) {
+        var trial = new Button { Text = Texts[12] };
+        trial.Click += delegate {
+            using (var dialog = new TrialDialog(Home, Texts)) dialog.ShowDialog(MainForm);
+        };
+        foreach (var button in new [] { retry, pair, trial }) {
             button.Width = 420;
             button.Height = 46;
             button.FlatStyle = FlatStyle.Flat;

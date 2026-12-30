@@ -25,3 +25,11 @@ For a separate test server, supply the same settings as the [Django backend](../
 Protect both staff assets and APIs at the same origin. The development preview serves the built interfaces through Django. A deployment must enforce the same device gate for static files and avoid shared caching. Remove compromised keys from server configuration and restart the server. Invalidate affected sessions. Reopen the station and choose a new profile when authorization fails. Uninstalling the application leaves its Windows user profile, so revoke the workstation separately.
 
 Device possession cannot prove an uncompromised client. Keep business logic, permission checks, payment decisions and private data on the server. The Windows shell and rendered interface are inspectable. No offline sales or embedded PostgreSQL service are included.
+
+## Windows activation trial (1.0.2)
+
+Open **Custom Cafe Trial** from Start after installation, or select the trial button on the pairing screen. Confirm the exact HTTPS origin with the platform operator through a trusted channel. The test service requires a valid trusted certificate. The HTTP loopback preview cannot activate keys. Only use synthetic trial credentials. Never paste a key into a command, URL, log, or station profile.
+
+On a lost response, enter the same origin and trial key from the same Windows account. A DPAPI-protected record and a non-exportable software CNG signing key preserve the request identity across restarts. If the record or key is damaged or the reservation expired, contact the operator. Reinstallation does not reset the server reservation. The trial receipt grants no staff permissions. Keep the existing station pairing for sign-in.
+
+The [trial decision](../docs/adr/0028-windows-trial.md) covers storage and rollback. The Windows CI job builds the MSI and checks recovery using a separate console probe with synthetic replies. The probe is excluded from the installer.

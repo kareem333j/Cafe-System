@@ -142,9 +142,13 @@ run(
   "/out:dist\\CafeStation.exe",
   "/win32icon:dist\\station.ico",
   "/r:System.Security.dll",
+  "/r:System.Net.Http.dll",
+  "/r:System.Web.Extensions.dll",
   ...libs.map((name) => "/r:dist\\" + name),
   "/resource:ar.txt,ar.txt",
   "Station.cs",
+  "TrialActivation.cs",
+  "TrialDialog.cs",
 );
 run(
   resolve(wix, "tools/candle.exe"),
