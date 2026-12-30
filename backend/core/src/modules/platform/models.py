@@ -66,3 +66,34 @@ class TrialEvent(models.Model):
                 name="trial_action",
             ),
         ]
+
+
+class Subscription(models.Model):
+    trial = models.OneToOneField(
+        ActivationTrial, primary_key=True, on_delete=models.PROTECT
+    )
+    owner = models.OneToOneField("auth.User", on_delete=models.PROTECT)
+    invite_digest = models.CharField(max_length=64, default="")
+    invite_expires = models.DateTimeField()
+    version = models.PositiveIntegerField(default=1)
+
+    class Meta:
+        permissions = [("manage_subscriptions", "Manage Custom Cafe subscriptions")]
+
+
+class SubscriptionEvent(models.Model):
+    account = models.ForeignKey(Subscription, on_delete=models.PROTECT)
+    operator = models.PositiveBigIntegerField()
+    request_id = models.UUIDField(unique=True)
+    action = models.CharField(max_length=12)
+    digest = models.CharField(max_length=64)
+    reason = models.CharField(max_length=200)
+    version = models.PositiveIntegerField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["account", "version"], name="subscription_revision"
+            )
+        ]

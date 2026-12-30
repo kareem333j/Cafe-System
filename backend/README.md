@@ -74,3 +74,11 @@ Apply the identity and orders migrations. Provision active, branch-specific Bran
 ## Optional Windows development profile
 
 On the provisioned workstation, run `pnpm db:local` to start the private PostgreSQL 17 cluster if needed and apply pending migrations. Use `pnpm dev:local` to build the clients, migrate and serve the preview with its photo worker at http://localhost:8000. The local profile uses cafe_dev on 127.0.0.1 port 57421. It does not import business data, create accounts or enable ordering. Keep the ignored .cafe-local directory private and outside source control. Its connection.json contains database credentials and application keys required to read stored data. The default commands and test environment remain independent. Use a separate disposable database and test role for the integration suite.
+
+## Seller portal trial
+
+From the repository root, use a private interactive terminal to run `pnpm db:local seller`. Choose a new platform username and a unique password of at least 14 characters. Add the displayed secret to an authenticator and confirm the current code. Do not log or share the secret. Run `pnpm dev:local` if the preview is stopped. Sign in at [Seller control](http://localhost:8000/control/) with the next code. This account does not grant access to cafe operations.
+
+Issue a trial for a new cafe. Deliver the activation key privately to the installer and the owner invitation privately to the named owner. Each secret is shown once. The owner sets a password at [Owner setup](http://localhost:8000/control/invite/) within 24 hours. Reissuing an invitation invalidates the previous code. Windows activation still requires trusted HTTPS and separate station pairing. The local preview does not provide a public endpoint.
+
+Standard permits one branch. An owner must accept an offered Pro upgrade in management before creating more branches. Suspension blocks subsequent scoped server requests. It cannot erase downloaded data or remotely close disconnected clients. Connection modes record intended entitlements only. See [ADR 0029](../docs/adr/0029-seller.md).

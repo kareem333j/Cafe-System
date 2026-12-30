@@ -267,6 +267,23 @@ function App() {
   if (!place)
     return <SignIn signIn={signIn} msg={msg} frozen={frozen} busy={busy} />;
 
+  const subscription = place.owner && place.plan && (
+    <section className="license-summary">
+      <strong>{place.plan === "standard" ? t.singleBranch : t.proPlan}</strong>
+      {place.proPending && (
+        <>
+          <p>{t.upgradeHint}</p>
+          <button
+            type="button"
+            disabled={frozen || changed}
+            onClick={() => commit({ action: "accept_pro" })}
+          >
+            {t.upgradePlan}
+          </button>
+        </>
+      )}
+    </section>
+  );
   const activePage: AdminPage =
     team && form.id && place.owner
       ? "team"
@@ -376,6 +393,7 @@ function App() {
               </button>
             </header>
             {msg}
+            {subscription}
             <div className="stats">
               {[
                 [t.allBranches, place.branches.length],
@@ -450,6 +468,7 @@ function App() {
               </button>
             </header>
             {msg}
+            {subscription}
             <div className="grid">
               <form
                 id="branch"

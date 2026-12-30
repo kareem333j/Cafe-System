@@ -20,14 +20,17 @@ def scope(tenant: UUID, grant: UUID, branch: UUID | None) -> None:
         raise RuntimeError("Missing transaction")
     with connection.cursor() as cursor:
         cursor.execute(
-            "SELECT set_config('cafe.tenant',%s,true),set_config('cafe.grant',%s,true),set_config('cafe.owner_tenant',%s,true),set_config('cafe.branch',%s,true)",
+            "SELECT set_config('cafe.tenant',%s,true),set_config('cafe.grant',%s,true),set_config('cafe.owner_tenant',%s,true),set_config('cafe.branch',%s,true) WHERE NOT EXISTS (SELECT 1 FROM tenancy_tenant WHERE id=%s AND suspended)",
             [
                 str(tenant),
                 str(grant),
                 "" if branch else str(tenant),
                 str(branch) if branch else "",
+                tenant,
             ],
         )
+        if not cursor.fetchone():
+            raise PermissionDenied
 
 
 def hm(value: time | None) -> str:
@@ -45,6 +48,8 @@ def snapshot(tenant: UUID, only: UUID | None) -> dict[str, object]:
         "name": place.name,
         "version": place.version,
         "owner": only is None,
+        "plan": place.plan,
+        "proPending": place.pro_pending and only is None,
         "branches": [
             dict(
                 id=str(b.pk),
@@ -71,11 +76,17 @@ def save(
     key: UUID,
     data: dict[str, object],
 ) -> dict[str, object]:
-    values = normalized(data)
+    accepting = data == {"action": "accept_pro"}
+    if accepting and only:
+        raise PermissionDenied
+    values = {} if accepting else normalized(data)
     target = UUID(str(data["id"])) if "id" in data else None
     if only and target != only:
         raise PermissionDenied
     digest = sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
+    place = Tenant.objects.select_for_update().get(pk=tenant)
+    if place.suspended:
+        raise PermissionDenied
     previous = SetupEvent.objects.filter(
         tenant_id=tenant, grant_id=grant, actor_id=uid, key=key
     ).first()
@@ -83,8 +94,15 @@ def save(
         if previous.digest != digest:
             raise Conflict
         return {"id": previous.branch_id, "version": previous.version}
-    if "tenant_name" in values:
-        place = Tenant.objects.select_for_update().get(pk=tenant)
+    if accepting:
+        if not place.pro_pending or place.plan != "standard":
+            raise Conflict
+        place.plan = "pro"
+        place.pro_pending = False
+        place.version += 1
+        place.save(update_fields=["plan", "pro_pending", "version"])
+        action, version = "plan.accepted", place.version
+    elif "tenant_name" in values:
         if place.version != data["version"]:
             raise Conflict
         place.name = str(values["tenant_name"])
@@ -93,6 +111,12 @@ def save(
         action, version = "tenant.renamed", place.version
     else:
         new = target is None
+        if (
+            new
+            and place.plan == "standard"
+            and Branch.objects.filter(tenant_id=tenant).exists()
+        ):
+            raise Conflict
         target = target or uuid4()
         bind_branch(tenant, target)
         if new:
@@ -171,3 +195,30 @@ def assigned_branches(tenant: UUID, grant: UUID, branch: UUID | None) -> list[UU
     if branch:
         rows = rows.filter(pk=branch)
     return list(rows.values_list("pk", flat=True))
+
+
+def start_subscription(tenant: UUID, plan: str) -> None:
+    if plan not in ("standard", "pro") or not Tenant.objects.filter(
+        pk=tenant, plan=""
+    ).update(plan=plan):
+        raise Conflict
+
+
+def subscription_change(tenant: UUID, action: str, confirm: str) -> None:
+    place = Tenant.objects.select_for_update().get(pk=tenant)
+    if not place.plan or confirm != place.name:
+        raise Conflict
+    if (
+        action == "offer"
+        and place.plan == "standard"
+        and not place.suspended
+        and not place.pro_pending
+    ):
+        place.pro_pending = True
+    elif action in ("resume", "suspend") and place.suspended == (action == "resume"):
+        place.suspended = action == "suspend"
+    elif action == "invite" and not place.suspended:
+        return
+    else:
+        raise Conflict
+    place.save(update_fields=["suspended", "pro_pending"])

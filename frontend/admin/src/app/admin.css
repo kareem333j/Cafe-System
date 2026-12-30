@@ -762,3 +762,16 @@ body {
 .public-link p {
   margin-block: 10px;
 }
+
+.license-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  border-inline-start: 4px solid #ffdc39;
+}
+.license-summary button {
+  margin-inline-start: auto;
+  background: #ffdc39;
+}

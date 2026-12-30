@@ -4,6 +4,20 @@ from django.db import models
 
 
 class Tenant(models.Model):
+    plan = models.CharField(max_length=8, default="")
+    suspended = models.BooleanField(default=False)
+    pro_pending = models.BooleanField(default=False)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(plan="standard")
+                | models.Q(plan="pro", pro_pending=False)
+                | models.Q(plan="", pro_pending=False, suspended=False),
+                name="tenant_entitlements",
+            )
+        ]
+
     version = models.PositiveIntegerField(default=1)
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     name = models.CharField(max_length=160)

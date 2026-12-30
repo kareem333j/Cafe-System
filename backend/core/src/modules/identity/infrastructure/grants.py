@@ -14,6 +14,7 @@ def may_read(user_id: int, tenant_id: UUID, branch_id: UUID) -> bool:
             tenant_id=tenant_id,
             branch_id=branch_id,
             active=True,
+            tenant__suspended=False,
             can_read=True,
         )
         .exists()
@@ -29,6 +30,7 @@ def staff_choices(
         user__is_staff=False,
         user__is_superuser=False,
         active=True,
+        tenant__suspended=False,
         can_read=True,
     )
     if branch_id is not None:

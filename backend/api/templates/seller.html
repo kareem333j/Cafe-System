@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Custom Cafe | إدارة التراخيص</title>
+<style nonce="{{ nonce }}">{% include "seller.css" %}</style>
+</head>
+<body>
+<header><div class="bar">
+<strong dir="ltr"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12h19v7a9 9 0 0 1-9 9h-1a9 9 0 0 1-9-9zM23 14h2a4 4 0 0 1 0 8h-2M9 8q-3-2 0-5M16 8q-3-2 0-5"/></svg>Custom Cafe</strong>
+{% if view == "dashboard" %}<form method="post" action="/control/">{% csrf_token %}<button class="exit" name="action" value="logout">تسجيل الخروج</button></form>{% else %}<span>بوابة التراخيص</span>{% endif %}
+</div></header>
+<main>
+{% if view == "dashboard" %}
+<div class="heading"><div><p>مساحة البائع · بيئة التجربة</p><h1>العملاء والتراخيص</h1></div><a class="primary" href="#issue">＋ إضافة عميل</a></div>
+<div class="stats">
+<article>إجمالي العملاء<b>{{ stats.total }}</b></article>
+<article>أجهزة مفعّلة<b>{{ stats.active }}</b></article>
+<article>باقة Pro<b>{{ stats.pro }}</b></article>
+<article>تراخيص موقوفة<b>{{ stats.paused }}</b></article>
+</div>
+<div class="layout">
+<section>
+<form class="search" method="get"><input type="search" name="q" value="{{ query }}" maxlength="80" aria-label="بحث العملاء" placeholder="ابحث باسم الكافيه أو المستخدم"><button>بحث</button>{% if query %}<a href="/control/">مسح</a>{% endif %}</form>
+{% for row in accounts %}{% with place=row.trial.tenant %}
+<details>
+<summary><span><strong>{{ place.name }}</strong> <small><bdi>{{ row.owner.username }}</bdi></small></span>
+<span>{% if place.plan == "pro" %}Pro{% else %}Standard{% endif %}{% if place.pro_pending %} · ترقية معروضة{% endif %}</span>
+{% if place.suspended %}<mark class="paused">موقوف</mark>{% elif row.trial.activated %}<mark>مفعّل</mark>{% elif row.trial.expires and row.trial.expires <= now %}<mark class="paused">انتهى الحجز</mark>{% elif row.trial.attempt %}<mark class="pending">محجوز</mark>{% else %}<mark class="pending">بانتظار التفعيل</mark>{% endif %}<i aria-hidden="true">⌄</i></summary>
+<div class="drawer">
+<p>رقم الترخيص <bdi>{{ row.pk }}</bdi></p>
+<p>وضع التشغيل المطلوب · {% if row.trial.mode == "online" %}أونلاين{% elif row.trial.mode == "offline" %}محلي{% else %}مزدوج{% endif %} · صدر في {{ row.trial.created_at|date:"Y-m-d" }}</p>
+<p>حساب المالك · {% if not row.invite_digest %}تم إعداد كلمة المرور{% elif row.invite_expires <= now %}انتهت الدعوة{% else %}بانتظار إعداد كلمة المرور{% endif %}</p>
+<p>التعليق يمنع الطلبات الجديدة على الخادم. لا يوقف جهازًا منفصلًا عن الشبكة.</p>
+<form method="post" action="/control/">{% csrf_token %}
+<input type="hidden" name="tenant" value="{{ place.pk }}"><input type="hidden" name="version" value="{{ row.version }}"><input type="hidden" name="key" value="{{ key }}">
+<label>اكتب اسم الكافيه لتأكيد الإجراء<input name="confirm" required maxlength="160" autocomplete="off"></label>
+<label>سبب التعديل<input name="reason" required maxlength="200"></label>
+<div class="actions">
+{% if place.suspended %}<button name="action" value="resume">استئناف الترخيص</button>{% else %}
+{% if place.plan == "standard" and not place.pro_pending %}<button name="action" value="offer">عرض ترقية Pro</button>{% endif %}
+{% if row.invite_digest %}<button name="action" value="invite">استبدال الدعوة</button>{% endif %}
+<button name="action" class="danger" value="suspend">تعليق الترخيص</button>{% endif %}
+</div></form></div>
+</details>
+{% endwith %}{% empty %}<div class="empty"><h2>لا توجد نتائج</h2><p>راجع البحث أو أضف أول عميل من نموذج الإصدار.</p></div>{% endfor %}
+<nav>{% if prev %}<a href="?page={{ prev }}&amp;q={{ query|urlencode }}">السابق</a>{% endif %} صفحة {{ page }} {% if next %}<a href="?page={{ next }}&amp;q={{ query|urlencode }}">التالي</a>{% endif %}</nav>
+</section>
+<aside>
+<section id="issue">
+<h2>إصدار ترخيص تجريبي</h2><p>ينشئ كافيه جديدًا وحساب مالك مستقلًا. وضع التشغيل يُسجّل للتجربة فقط.</p>
+<form method="post" action="/control/">{% csrf_token %}
+<input type="hidden" name="key" value="{{ key }}">
+<label>اسم الكافيه<input name="name" maxlength="160" required></label>
+<label>اسم مستخدم المالك<input name="username" dir="ltr" autocomplete="off" placeholder="cafe.owner" minlength="3" maxlength="64" required></label><small>٣ إلى ٦٤ حرفًا إنجليزيًا أو رقمًا، ويمكن استخدام النقطة والشرطة والشرطة السفلية.</small>
+<label>الباقة<select name="plan"><option value="standard">Standard · فرع واحد</option><option value="pro">Pro · عدة فروع</option></select></label>
+<label>وضع التشغيل<select name="mode"><option value="online">أونلاين</option><option value="offline">محلي</option><option value="hybrid">مزدوج</option></select></label>
+<button class="primary" name="action" value="issue">إنشاء الحساب وإصدار المفتاح</button>
+</form></section>
+<section><h2>آخر الإجراءات</h2>
+{% for event in events %}<div class="event"><strong>{{ event.account.trial.tenant.name }}</strong> · {% if event.action == "issue" %}إصدار{% elif event.action == "offer" %}عرض ترقية{% elif event.action == "suspend" %}تعليق{% elif event.action == "invite" %}استبدال دعوة{% else %}استئناف{% endif %}<small>{{ event.created_at|date:"Y-m-d H:i" }} UTC · مشغّل {{ event.operator }}</small>{% if event.reason %}<small>{{ event.reason }}</small>{% endif %}</div>{% empty %}<p>لا توجد إجراءات بعد.</p>{% endfor %}
+</section></aside></div>
+{% else %}
+<section class="card">
+{% if view == "login" %}
+<h1>دخول البائع</h1><p>لإدارة حسابات الكافيهات وتراخيص التشغيل.</p>
+{% if failed %}<p role="alert">راجع بيانات الدخول ورمز التحقق وصلاحية إدارة المنصة.</p>{% endif %}
+<form method="post" action="/control/">{% csrf_token %}
+<label>اسم المستخدم<input name="username" required autocomplete="username" maxlength="150"></label>
+<label>كلمة المرور<input type="password" name="password" required autocomplete="current-password" maxlength="1024"></label>
+<label>رمز تطبيق المصادقة<input name="otp" inputmode="numeric" pattern="[0-9]{6}" required autocomplete="one-time-code"></label>
+<button class="primary" name="action" value="login">تسجيل الدخول</button></form>
+<a href="/control/invite/">استلمت دعوة لفتح كافيه؟</a>
+{% elif view == "invite" %}
+<h1>تجهيز حساب المالك</h1><p>استخدم رمز الدعوة خلال ٢٤ ساعة. اختَر كلمة مرور من ١٢ حرفًا على الأقل، لا تتضمن اسم المستخدم ولا تتكون من أرقام فقط.</p>
+{% if failed %}<p role="alert">راجع الدعوة واسم المستخدم وتطابق كلمتي المرور.</p>{% endif %}
+<form method="post" action="/control/invite/">{% csrf_token %}
+<label>اسم المستخدم<input name="username" required autocomplete="username"></label>
+<label>رمز الدعوة<input name="code" type="password" dir="ltr" required autocomplete="off"></label>
+<label>كلمة المرور<input name="password" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label>
+<label>تأكيد كلمة المرور<input name="confirm" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label>
+<button class="primary" name="action" value="redeem">تفعيل الحساب</button></form>
+{% elif view == "issued" %}
+<h1>{{ name }}</h1><p>اسم المستخدم <bdi>{{ username }}</bdi></p>
+<p role="alert">احفظ البيانات الآن. لن تظهر هذه القيم مرة أخرى. سلّمها للمالك عبر قناة آمنة.</p>
+{% if token %}<h2>مفتاح تجربة Windows</h2><code id="trial-key">{{ token }}</code>{% endif %}
+<h2>رمز دعوة المالك</h2><code id="owner-code">{{ code }}</code>
+<p>يفتح المالك صفحة <a href="/control/invite/">تجهيز الحساب</a> خلال ٢٤ ساعة ويحدد كلمة مروره بنفسه.</p>
+<a class="primary" href="/control/">عودة إلى التراخيص</a>
+{% elif view == "done" %}<h1>الحساب جاهز</h1><p>افتح محطة العمل المقترنة وسجّل الدخول باسم المستخدم وكلمة المرور.</p>
+{% else %}<h1>تعذر تنفيذ الطلب</h1>
+{% if view == "limited" %}<p>انتظر دقيقة قبل إعادة المحاولة.</p>{% elif view == "conflict" %}<p>راجع قائمة العملاء أولًا. قد يكون الطلب محفوظًا أو الاسم محجوزًا أو الترخيص تغيّر.</p>{% else %}<p>راجع البيانات المطلوبة قبل المحاولة مرة أخرى.</p>{% endif %}
+<a href="/control/">العودة للوحة</a>{% endif %}
+</section>
+{% endif %}
+</main></body></html>

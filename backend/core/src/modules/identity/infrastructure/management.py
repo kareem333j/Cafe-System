@@ -24,7 +24,7 @@ def verify(user_id: int, token: str) -> int | None:
 
 def can_manage(uid: int) -> bool:
     return ManagementGrant.objects.filter(
-        user_id=uid, active=True, user__is_active=True
+        user_id=uid, active=True, tenant__suspended=False, user__is_active=True
     ).exists()
 
 
@@ -40,7 +40,9 @@ def grants(
     ):
         raise PermissionDenied
     rows = (
-        ManagementGrant.objects.filter(active=True, user_id=uid, user__is_active=True)
+        ManagementGrant.objects.filter(
+            active=True, tenant__suspended=False, user_id=uid, user__is_active=True
+        )
         .select_related("tenant")
         .select_for_update(of=("self",))
     )
@@ -73,9 +75,9 @@ def grant_owner(tenant_id: UUID, owner: int) -> None:
 
 def photo_grants() -> list[UUID]:
     return list(
-        ManagementGrant.objects.filter(active=True, user__is_active=True).values_list(
-            "pk", flat=True
-        )
+        ManagementGrant.objects.filter(
+            active=True, tenant__suspended=False, user__is_active=True
+        ).values_list("pk", flat=True)
     )
 
 
@@ -83,6 +85,41 @@ def live_grant(key: UUID) -> ManagementGrant | None:
     return (
         ManagementGrant.objects.select_for_update(of=("self", "user"))
         .select_related("user")
-        .filter(pk=key, active=True, user__is_active=True)
+        .filter(pk=key, active=True, tenant__suspended=False, user__is_active=True)
         .first()
     )
+
+
+def new_owner(username: str) -> int:
+    import re
+
+    from django.contrib.auth.models import User
+
+    if not re.fullmatch(r"[a-z0-9][a-z0-9._-]{2,63}", username):
+        raise ValueError
+    if User.objects.filter(username__iexact=username).exists():
+        raise FileExistsError
+    return User.objects.create_user(username, is_active=False).pk
+
+
+def activate_owner(owner: int, password: str) -> None:
+    from django.contrib.auth.models import User
+
+    user = (
+        User.objects.select_for_update()
+        .filter(pk=owner, is_active=False, is_staff=False, is_superuser=False)
+        .first()
+    )
+    if (
+        not user
+        or user.has_usable_password()
+        or len(password) < 12
+        or len(password) > 128
+        or password.isdecimal()
+        or user.username.casefold() in password.casefold()
+        or not password.strip()
+    ):
+        raise ValueError
+    user.set_password(password)
+    user.is_active = True
+    user.save(update_fields=["password", "is_active"])

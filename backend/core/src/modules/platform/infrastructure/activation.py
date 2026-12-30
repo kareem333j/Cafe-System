@@ -22,7 +22,7 @@ def fingerprint(token: str) -> str:
 
 
 @sensitive_variables()
-@transaction.atomic(durable=True)
+@transaction.atomic
 def issue(actor: int, tenant: UUID, request_id: UUID, plan: str, mode: str) -> str:
     user = User.objects.select_for_update().filter(pk=actor, is_active=True).first()
     if not user or not user.has_perm("platform.add_activationtrial"):
@@ -65,8 +65,9 @@ def claim(
         raise PermissionDenied from exc
     with transaction.atomic(durable=True):
         trial = (
-            ActivationTrial.objects.select_for_update()
-            .filter(fingerprint=fingerprint(proof.token))
+            ActivationTrial.objects.select_related("tenant")
+            .select_for_update(of=("self",))
+            .filter(fingerprint=fingerprint(proof.token), tenant__suspended=False)
             .first()
         )
         now = clock()
@@ -92,6 +93,9 @@ def claim(
             TrialEvent.objects.create(trial=trial, action="activated")
         if trial.activated is not None:
             return dict(
-                state="active", receipt=str(trial.pk), plan=trial.plan, mode=trial.mode
+                state="active",
+                receipt=str(trial.pk),
+                plan=trial.tenant.plan or trial.plan,
+                mode=trial.mode,
             )
         return dict(state="reserved", challenge=trial.challenge)

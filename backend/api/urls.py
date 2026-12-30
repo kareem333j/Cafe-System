@@ -15,6 +15,7 @@ from .receipt import (
     staff_receipt_logo,
 )
 from .sales import sales
+from .seller import seller
 from .team import team
 from .views import branch_detail
 from .visit_menu import visit_menu
@@ -26,6 +27,8 @@ work = "api/v1/staff/<uuid:branch>/preparation/"
 visit = "api/v1/customer/orders/<uuid:target>/menu/"
 public_branch_menu = "api/v1/<slug:site>/branches/<slug:branch>/menu"
 urlpatterns = [
+    path("control/", seller),
+    path("control/invite/", seller, {"invite": True}),
     path("api/v1/platform/activation/", activation),
     path(
         "api/v1/management/<uuid:grant_id>/public-menu/<uuid:public_branch>/",

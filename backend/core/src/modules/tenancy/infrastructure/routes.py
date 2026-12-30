@@ -86,7 +86,9 @@ def public_scope(site: str) -> None:
 def directory(site: str) -> dict[str, object]:
     public_scope(site)
     rows = list(
-        MenuLink.objects.filter(site__slug=site, enabled=True)
+        MenuLink.objects.filter(
+            site__slug=site, site__tenant__suspended=False, enabled=True
+        )
         .order_by("slug")
         .values_list("site__tenant__name", "slug", "branch__name")
     )
@@ -100,7 +102,9 @@ def directory(site: str) -> dict[str, object]:
 def resolve_branch(site: str, branch: str) -> tuple[UUID, UUID]:
     public_scope(site)
     row = (
-        MenuLink.objects.filter(site__slug=site, slug=branch, enabled=True)
+        MenuLink.objects.filter(
+            site__slug=site, site__tenant__suspended=False, slug=branch, enabled=True
+        )
         .values_list("site_id", "branch_id")
         .first()
     )

@@ -18,12 +18,15 @@ export type OperatingSettings = {
   };
 };
 export type PlaceSetup = {
+  plan?: "" | "standard" | "pro";
+  proPending?: boolean;
   name: string;
   version: number;
   owner: boolean;
   branches: OperatingSettings[];
 };
 export type SetupChange =
+  | { action: "accept_pro" }
   | OperatingSettings
   | { tenant_name: string; version: number };
 export type SetupResult = { id: string | null; version: number };

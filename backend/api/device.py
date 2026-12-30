@@ -28,7 +28,7 @@ def require_device(
         path = request.path_info
         if (
             path.startswith(("/menu/", "/api/v1/customer/"))
-            or path == "/api/v1/scan/"
+            or path in ("/api/v1/scan/", "/control/", "/control/invite/")
             or (request.method == "POST" and path == "/api/v1/platform/activation/")
             or public_read(request)
         ):

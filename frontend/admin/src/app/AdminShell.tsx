@@ -177,7 +177,10 @@ export function AdminShell({
                 {(counts.get(b.name) ?? 0) > 1 ? ` · ${b.id?.slice(0, 6)}` : ""}
               </option>
             ))}
-            {place.owner && <option value="__new__">＋ {t.create}</option>}
+            {place.owner &&
+              (place.plan !== "standard" || place.branches.length === 0) && (
+                <option value="__new__">＋ {t.create}</option>
+              )}
           </select>
 
           {onOperations && (
