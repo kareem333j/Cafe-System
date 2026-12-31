@@ -16,6 +16,16 @@ function Show-TestWindow($window) {
 }
 try {
     Show-TestWindow $form
+    Add-Type -TypeDefinition 'using System; using System.Runtime.InteropServices;
+    public static class CafeFrameChecks {
+        [DllImport("user32.dll")] public static extern int GetWindowLong(IntPtr h, int index);
+        [DllImport("user32.dll")] public static extern IntPtr SendMessage(IntPtr h, int m, IntPtr w, IntPtr l);
+    }'
+    $style = [CafeFrameChecks]::GetWindowLong($form.Handle,-16)
+    [void][CafeFrameChecks]::SendMessage($form.Handle,0x112,[IntPtr]0xF030,[IntPtr]::Zero)
+    if ($form.WindowState -ne 'Normal' -or ($style -band 0x50000) -or !($style -band 0x20000)) {
+        throw 'Fixed frame allowed native maximize or lacked minimize'
+    }
     $bar = $setup.BaseType.GetField('Bar',$instance).GetValue($form)
     if ($form.FormBorderStyle -ne 'None' -or $form.MaximizeBox -or !$bar.Visible) { throw 'Unexpected setup frame' }
     $name = $setup.GetField('name',$instance).GetValue($form)

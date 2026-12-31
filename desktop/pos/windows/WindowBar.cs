@@ -5,7 +5,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
-[assembly:System.Reflection.AssemblyVersion("1.0.4.0")]
+[assembly:System.Reflection.AssemblyVersion("1.0.5.0")]
 
 internal class CafeWindow : Form
 {
@@ -43,8 +43,26 @@ internal class CafeWindow : Form
         WindowState=WindowState==FormWindowState.Maximized ? FormWindowState.Normal : FormWindowState.Maximized;
     }
 
+    // Borderless Forms can retain WS_MAXIMIZEBOX even when MaximizeBox is false.
+    protected override CreateParams CreateParams
+    {
+        get {
+            const int minimize=0x20000, maximize=0x10000, thickFrame=0x40000;
+            var parameters=base.CreateParams;
+            parameters.Style |= minimize;
+            if(resizable) parameters.Style |= maximize;
+            else parameters.Style &= ~(maximize | thickFrame);
+            return parameters;
+        }
+    }
+
     protected override void WndProc(ref Message m)
     {
+        const int systemCommand=0x112, size=0xF000, maximize=0xF030;
+        if(!resizable && m.Msg==systemCommand) {
+            long command=m.WParam.ToInt64() & 0xFFF0;
+            if(command==size || command==maximize) return;
+        }
         base.WndProc(ref m);
         if(m.Msg!=0x84 || !resizable || WindowState!=FormWindowState.Normal) return;
         Point p=PointToClient(Cursor.Position);
