@@ -1,3 +1,4 @@
+@import "../../../../shared/ui-tokens/station.css";
 @import "@fontsource-variable/alexandria/index.css";
 * {
   box-sizing: border-box;
@@ -71,7 +72,7 @@ button {
   min-height: 45px;
   background: white;
 }
-button:hover:not(:disabled) {
+button:where(:hover:not(:disabled)) {
   border-color: var(--ink);
   background: var(--paper);
 }
@@ -406,7 +407,7 @@ body {
   padding: 8px 0;
   min-width: 0;
 }
-.dashboard summary {
+.dashboard > aside summary {
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -416,14 +417,14 @@ body {
   font-size: 14px;
   color: #ffeab1;
 }
-.dashboard summary::after {
+.dashboard > aside summary::after {
   content: "＋";
   margin-inline-start: auto;
 }
-.dashboard details[open] summary::after {
+.dashboard > aside details[open] summary::after {
   content: "−";
 }
-.dashboard summary svg {
+.dashboard > aside summary svg {
   width: 20px;
   height: 20px;
   fill: none;
@@ -431,7 +432,7 @@ body {
   stroke-width: 1.7;
   stroke-linejoin: round;
 }
-.dashboard details button {
+.dashboard > aside details button {
   width: 100%;
   padding: 9px 16px;
   margin: 3px 0;
@@ -439,16 +440,16 @@ body {
   font-size: 14px;
   border-color: transparent;
 }
-.dashboard details button[aria-current="page"] {
+.dashboard > aside details button[aria-current="page"] {
   background: var(--sun);
   color: var(--ink);
 }
-.dashboard details button.selected {
+.dashboard > aside details button.selected {
   color: var(--paper);
   border-color: #ffffff42;
   background: #ffffff18;
 }
-.dashboard details select {
+.dashboard > aside details select {
   width: 100%;
 }
 .dashboard .stats section {

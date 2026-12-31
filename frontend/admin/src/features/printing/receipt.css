@@ -833,3 +833,152 @@
     margin: 0 !important;
   }
 }
+
+@media screen {
+  .rd-studio .rd-topbar {
+    margin: 0;
+  }
+  .rd-studio .rd-topbar-actions button.primary {
+    min-height: 38px;
+    min-width: 120px;
+  }
+  .rd-studio .rd-topbar-actions button.primary:disabled {
+    opacity: 1;
+    color: #6e5841;
+    background: #f1e8d9;
+    border-color: #d5c7b5;
+    box-shadow: none;
+  }
+  .rd-studio .rd-inspector {
+    container-type: inline-size;
+  }
+  @container (max-width:450px) {
+    .rd-studio .rd-tabs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .rd-studio .rd-tabs button {
+      white-space: normal;
+      line-height: 1.45;
+      min-height: 30px;
+    }
+  }
+  .adm-shell:has(.rd-studio) {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .adm-shell:has(.rd-studio) > header {
+    flex: none;
+  }
+  .adm-content:has(.rd-studio),
+  .adm-content .rd-studio {
+    min-height: 0;
+    flex: 1 1 0;
+    overflow: hidden;
+  }
+  .rd-studio > :not(.rd-body) {
+    flex: none;
+  }
+  .rd-studio .rd-body {
+    grid-template-rows: minmax(0, 1fr);
+    overflow: hidden;
+  }
+  .rd-studio aside.rd-inspector {
+    overflow: hidden;
+    min-width: 0;
+  }
+  .adm-content .rd-tabs {
+    width: 100%;
+    position: static;
+    flex: none;
+  }
+  .rd-studio .rd-tab-content {
+    min-height: 0;
+    flex: 1;
+    overflow: auto;
+  }
+  .rd-studio .rd-tab-content > * {
+    flex: none;
+  }
+  .rd-studio main.rd-canvas {
+    min-height: 0;
+    min-width: 0;
+    align-items: safe center;
+  }
+  .rd-studio main.rd-canvas > * {
+    flex: none;
+  }
+  .rd-studio .rd-desk {
+    position: static;
+  }
+  .rd-studio :is(.rd-tab-content, .rd-canvas) {
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #bfae9b transparent;
+  }
+  .rd-studio
+    aside.rd-inspector
+    button[aria-pressed="true"]:hover:not(:disabled) {
+    background: #432e25;
+    color: #ffdf80;
+  }
+  .adm-content .rd-topbar-actions button:not(.primary):hover:not(:disabled) {
+    background: #ede1cf;
+    color: #2b1815;
+  }
+  .rd-studio
+    .rd-preset-bar
+    button:hover:not(:disabled):not([aria-pressed="true"]) {
+    background: #f3e6d5;
+    color: #2b1815;
+  }
+  @media (min-width: 700px) {
+    .rd-studio .rd-body {
+      grid-template-columns: clamp(330px, 33vw, 462px) minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 960px), (max-height: 700px) {
+    .rd-studio .rd-topbar,
+    .rd-studio .rd-preset-bar {
+      gap: 6px;
+      padding: 6px 12px;
+    }
+    .rd-studio .rd-topbar p {
+      display: none;
+    }
+    .rd-studio .rd-preset-bar {
+      flex-wrap: wrap;
+      overflow-x: auto;
+    }
+    .rd-studio .rd-preset-group {
+      max-width: 100%;
+      overflow: auto;
+      scrollbar-width: thin;
+      flex-wrap: nowrap;
+      flex: none;
+    }
+    .rd-studio .rd-preset-group > * {
+      flex: none;
+      white-space: nowrap;
+    }
+    .rd-studio .rd-tabs {
+      padding: 6px;
+    }
+    .rd-studio main.rd-canvas {
+      padding: 8px;
+    }
+  }
+  @media (max-width: 699px) {
+    .rd-studio .rd-body {
+      grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .rd-studio .rd-topbar-actions {
+      flex-wrap: nowrap;
+      overflow: auto;
+      max-width: 100%;
+    }
+    .rd-studio .rd-topbar-actions > * {
+      flex: none;
+    }
+  }
+}

@@ -187,7 +187,7 @@
   border-radius: 10px;
   cursor: pointer;
 }
-.adm-topbar .adm-select option {
+:where(.adm-topbar .adm-select) option {
   background: #fffdf9;
   color: #2b1815;
 }
@@ -518,5 +518,147 @@
     background: #49352a;
     color: #ffda83;
     box-shadow: inset 0 0 0 1px #ffda8326;
+  }
+}
+
+@media screen {
+  .adm-topbar-start {
+    container-type: inline-size;
+  }
+  .adm-topbar-end {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  [data-frame="joined"] .adm-topbar {
+    padding: 0 var(--station-brand) 0 var(--station-controls);
+    height: var(--station-toolbar);
+    min-height: var(--station-toolbar);
+    border-top: 0;
+    gap: 10px;
+  }
+  [data-frame="joined"] .adm-topbar-end {
+    max-width: 55%;
+    flex-wrap: nowrap;
+  }
+  [data-frame="joined"] .adm-topbar .adm-select {
+    min-width: 78px;
+    max-width: 152px;
+  }
+  [data-frame="joined"] .adm-topbar .adm-logout {
+    padding-inline: 9px;
+  }
+  [data-station] .adm-topbar .adm-dock button[aria-current="page"]:hover,
+  [data-station] .adm-topbar .adm-dock button[aria-current="page"] {
+    color: #ffdc91;
+    background: #513a2d;
+    box-shadow: inset 0 -2px #efbd68;
+  }
+  .adm-topbar .adm-operations:hover:not(:disabled) {
+    background: #54392e;
+    border-color: #b7936e;
+  }
+  .adm-topbar :is(button, select):focus-visible {
+    outline: 2px solid #ffd383;
+    outline-offset: -2px;
+  }
+  @container (max-width: 780px) {
+    [data-station] .adm-dock button {
+      padding-inline: 8px;
+      font-size: 12px;
+      gap: 4px;
+    }
+  }
+  @container (min-width:620px) and (max-width:710px) {
+    [data-station] .adm-dock button:not([aria-current]) svg {
+      display: none;
+    }
+  }
+  @container (max-width: 619px) {
+    [data-station] .adm-dock button:not([aria-current]) span {
+      display: none;
+    }
+    [data-station] .adm-dock button {
+      min-width: 36px;
+    }
+  }
+  @container (max-width: 335px) {
+    [data-station] .adm-dock button span {
+      display: none;
+    }
+  }
+  @media (min-width: 700px) and (max-width: 1120px) {
+    [data-station] .adm-topbar {
+      flex-wrap: nowrap;
+      min-height: 50px;
+      padding-block: 5px;
+    }
+    [data-station] .adm-topbar-start {
+      flex: 1 1 auto;
+    }
+    [data-station] .adm-topbar-end {
+      width: auto;
+      max-width: 56%;
+    }
+    [data-station] .adm-topbar .adm-select {
+      min-width: 84px;
+    }
+  }
+  .adm-content main.overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .adm-content main.overview > .stats,
+  .adm-content main.overview > * {
+    margin-block: 0;
+  }
+  .adm-content main.overview summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    color: #215e55;
+    padding-block: 6px;
+    list-style: none;
+  }
+  .adm-content main.overview summary:hover {
+    color: #723d14;
+  }
+  .adm-content main.overview summary::after {
+    content: "";
+    margin-inline-start: auto;
+    width: 8px;
+    height: 8px;
+    flex: none;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .adm-content main.overview details[open] summary::after {
+    transform: rotate(225deg);
+  }
+  .adm-content .overview details[open] summary {
+    border-bottom: 1px solid #e7dbce;
+    padding-bottom: 14px;
+    margin-bottom: 12px;
+  }
+  .adm-content .public-link {
+    border-inline-start: 3px solid #32786d;
+  }
+  .adm-content .grid,
+  .adm-content .team-grid {
+    gap: 18px;
+  }
+  .adm-content .grid > * {
+    min-width: 0;
+  }
+  .adm-content :is(.overview, .team, .grid) button:not(:disabled):hover {
+    border-color: #916848;
+  }
+  .adm-shell button.primary:not(:disabled):hover,
+  .signin button.primary:not(:disabled):hover {
+    background: #ffca28;
+    color: #291b18;
   }
 }

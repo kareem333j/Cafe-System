@@ -144,6 +144,8 @@ export function AdminShell({
               <button
                 key={item.id}
                 data-page={item.id}
+                title={item.label}
+                aria-label={item.label}
                 type="button"
                 aria-current={page === item.id ? "page" : undefined}
                 disabled={item.disabled}

@@ -30,6 +30,19 @@
       if (list().some((b) => id(b) === pages[i] && enabled(b))) return i;
     return -1;
   }
+  // Only the matching native host can reserve the two ends of the web toolbar.
+  const wide = window.matchMedia("(min-width: 1121px) and (resolution: 1dppx)");
+  function frame(page) {
+    const html = document.documentElement;
+    const merged = Boolean(
+      page &&
+      wide.matches &&
+      getComputedStyle(html).getPropertyValue("--station-toolbar").trim() ===
+        "52px",
+    );
+    html.dataset.frame = merged ? "joined" : "stacked";
+    return merged;
+  }
   function sync() {
     const button = current(),
       page = id(button);
@@ -58,7 +71,8 @@
     const caption = [button?.textContent?.trim(), page && branch]
       .filter(Boolean)
       .join("   ·   ");
-    const title = "CC/" + flags + "/" + caption.slice(0, 100);
+    const title =
+      (frame(page) ? "CJ/" : "CC/") + flags + "/" + caption.slice(0, 100);
     if (document.title !== title) document.title = title;
   }
   function go(direction) {
@@ -130,6 +144,7 @@
     value: Object.freeze({ go, backup }),
   });
   function start() {
+    wide.addEventListener("change", sync);
     let lastRoot = root();
     const observer = new MutationObserver((changes) => {
       const next = root();

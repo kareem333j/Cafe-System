@@ -87,6 +87,7 @@ class PosTests(LiveServerTestCase):
                 capture("branches")
                 page.get_by_role("button", name="الدقي", exact=False).click()
                 expect(page.locator("#confirmed")).to_contain_text("الدقي")
+                expect(page.locator("html")).to_have_attribute("data-frame", "joined")
                 capture("confirmed")
                 expect(page.locator("aside .logo")).to_have_count(0)
                 page.locator("#show-devices").click()

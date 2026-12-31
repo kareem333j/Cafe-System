@@ -5,7 +5,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
-[assembly:System.Reflection.AssemblyVersion("1.0.6.0")]
+[assembly:System.Reflection.AssemblyVersion("1.0.7.0")]
 
 internal class CafeWindow : Form
 {
@@ -25,6 +25,7 @@ internal class CafeWindow : Form
         Resize+=delegate {
             Padding=workspace && WindowState==FormWindowState.Normal ? new Padding(4) : Padding.Empty;
             if(WindowState!=FormWindowState.Minimized) ChromeStyle.Round(this,WindowState==FormWindowState.Maximized);
+            LayoutToolbar();
             Bar.UpdateMax();
         };
     }
@@ -40,6 +41,36 @@ internal class CafeWindow : Form
         Controls.Add(body);
         body.Dock=DockStyle.Fill;
         body.BringToFront();
+    }
+
+    // Keep native drag and window buttons above WebView2, leaving its central
+    // toolbar visible and interactive. No JavaScript-to-native commands.
+    internal bool Joined { get; private set; }
+    internal void JoinToolbar(bool join)
+    {
+        if(!resizable || Joined==join) return;
+        SuspendLayout();
+        Joined=join;
+        Bar.Dock=join ? DockStyle.None : DockStyle.Top;
+        if(join) {
+            Bar.BringToFront();
+            Bar.Bounds=new Rectangle(Padding.Left,Padding.Top,DisplayRectangle.Width,WindowBar.BarHeight);
+        } else {
+            Bar.Region=null;
+            Bar.SendToBack();
+        }
+        ResumeLayout(true);
+        LayoutToolbar();
+        Bar.Invalidate();
+    }
+
+    void LayoutToolbar()
+    {
+        if(!Joined) return;
+        Bar.Bounds=new Rectangle(Padding.Left,Padding.Top,DisplayRectangle.Width,WindowBar.BarHeight);
+        var visible=new Region(Bar.ClientRectangle);
+        visible.Exclude(new Rectangle(326,0,Math.Max(0,Bar.Width-326-204),Bar.Height));
+        Bar.Region=visible;
     }
 
     internal Rectangle WorkArea { set {MaximizedBounds=value;} }
@@ -259,7 +290,7 @@ internal sealed class WindowBar : Control
         g.InterpolationMode=InterpolationMode.HighQualityBicubic;
         int divider=minimize.Right+9;
         using(var line=new Pen(Color.FromArgb(90,69,59))) g.DrawLine(line,divider,15,divider,37);
-        int left=options.Right+12;
+        int left=host.Joined ? Width-198 : options.Right+12;
         int end=Width-61;
         if(end<left) return;
         using(var tile=ChromeStyle.Box(Width-50,8,36,36,10)) {
@@ -276,7 +307,10 @@ internal sealed class WindowBar : Control
             int span=end-left;
             int labelWidth=TextRenderer.MeasureText(title,bold).Width+4;
             Color muted=Color.FromArgb(221,199,177);
-            if(span>=labelWidth+160) {
+            if(host.Joined) {
+                TextRenderer.DrawText(g,title,bold,new Rectangle(left,0,span,Height),Color.White,flags);
+                using(var line=new Pen(Color.FromArgb(88,65,57))) g.DrawLine(line,left-4,14,left-4,38);
+            } else if(span>=labelWidth+160) {
                 int split=end-labelWidth-10;
                 TextRenderer.DrawText(g,title,bold,new Rectangle(end-labelWidth,0,labelWidth,Height),Color.White,flags);
                 using(var dot=new SolidBrush(Color.FromArgb(223,177,100))) g.FillEllipse(dot,split-2,24,4,4);

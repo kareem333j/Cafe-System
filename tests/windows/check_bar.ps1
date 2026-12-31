@@ -48,6 +48,17 @@ try {
                 throw 'Frame mismatch or overlap'
             }
         }
+        $join = $work.GetType().GetMethod('JoinToolbar',$instance)
+        foreach ($size in @(1440,1280,1920)) {
+            $work.Size = [Drawing.Size]::new($size,780)
+            $join.Invoke($work,@($true))
+            [Windows.Forms.Application]::DoEvents()
+            if ($body.Top -ne $header.Top -or $header.Width -ne $body.Width -or
+                $header.Region.IsVisible(500,22) -or !$header.Region.IsVisible(120,22) -or
+                !$header.Region.IsVisible(($header.Width-50),22)) { throw 'Toolbar hit regions' }
+        }
+        $join.Invoke($work,@($false))
+        if ($body.Top -ne $header.Bottom -or $header.Region) { throw 'Stacked toolbar overlap' }
     } finally { $work.Dispose() }
     $name = $setup.GetField('name',$instance).GetValue($form)
     $name.Text = $label

@@ -150,8 +150,9 @@ internal sealed class Station : ApplicationContext
         var bar=((CafeWindow)MainForm).Bar;
         var core=view.CoreWebView2;
         string value=core.DocumentTitle ?? "";
-        bool valid=Trusted(core.Source) && Regex.IsMatch(value,@"^CC/[01]{3}/");
+        bool valid=Trusted(core.Source) && Regex.IsMatch(value,@"^C[CJ]/[01]{3}/");
         bool management=new Uri(core.Source).AbsolutePath=="/manage/";
+        ((CafeWindow)MainForm).JoinToolbar(valid && value.StartsWith("CJ/",StringComparison.Ordinal));
         bar.CanExport=valid && management && value[5]=='1';
         bar.Navigation(valid && value[3]=='1',valid && value[4]=='1',true);
         string section=WindowBar.Words[management?29:30];

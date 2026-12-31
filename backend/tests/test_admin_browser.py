@@ -112,6 +112,40 @@ class ManagementBrowser(LiveServerTestCase):
                         full_page=True,
                         path=Path(os.environ["COUNTER_CAPTURE"]) / "admin.png",
                     )
+                expect(page.locator("html")).to_have_attribute("data-frame", "joined")
+                page.locator('button[data-page="receipt"]').click()
+                tools = page.locator(".rd-tab-content")
+                expect(tools).to_be_visible()
+                for width in (1440, 960, 720):
+                    page.set_viewport_size({"width": width, "height": 670})
+                    expect(page.locator("html")).to_have_attribute(
+                        "data-frame", "joined" if width >= 1121 else "stacked"
+                    )
+                    self.assertTrue(
+                        page.evaluate(
+                            """() => {
+                              const root = document.documentElement;
+                              return root.scrollHeight <= innerHeight &&
+                                root.scrollWidth <= innerWidth &&
+                                document.querySelector(".adm-dock").scrollWidth <=
+                                  document.querySelector(".adm-dock").clientWidth &&
+                                [...document.querySelectorAll(".rd-tabs button")].every(
+                                  el => el.scrollWidth <= el.clientWidth
+                                ) &&
+                                getComputedStyle(root).scrollbarWidth === 'none';
+                            }"""
+                        )
+                    )
+                    self.assertTrue(
+                        tools.evaluate(
+                            """el => {
+                              el.scrollTop = 150;
+                              return el.scrollTop > 0 && window.scrollY === 0;
+                            }"""
+                        )
+                    )
+                page.set_viewport_size({"width": 1440, "height": 900})
+                page.locator('button[data-page="overview"]').click()
                 page.get_by_role("button", name="فريق العمل").click()
                 expect(page.locator(".team-grid")).to_be_visible()
                 expect(page.locator(".adm-brand")).to_have_count(0)

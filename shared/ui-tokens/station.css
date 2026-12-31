@@ -1,0 +1,113 @@
+/* The title bar occupies both ends of the first row in a joined window. */
+@media screen {
+  html[data-station] {
+    --station-toolbar: 52px;
+    --station-controls: 336px;
+    --station-brand: 214px;
+  }
+  html[data-station],
+  [data-station] body {
+    scrollbar-width: none;
+  }
+  [data-station]::-webkit-scrollbar,
+  [data-station] body::-webkit-scrollbar {
+    display: none;
+  }
+  :where(button, select, summary):focus-visible {
+    outline: 3px solid #008677;
+    outline-offset: 2px;
+  }
+  select:not([multiple]) {
+    cursor: pointer;
+    text-overflow: ellipsis;
+  }
+  select option {
+    background: #fffdf9;
+    color: #321e19;
+  }
+  @supports (appearance: base-select) {
+    select:not([multiple]):not([size]),
+    select:not([multiple]):not([size])::picker(select) {
+      appearance: base-select;
+    }
+    select:not([multiple]):not([size]):not([hidden]) {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    select::picker-icon {
+      content: "";
+      width: 7px;
+      height: 7px;
+      flex: none;
+      border: solid currentColor;
+      border-width: 0 1.6px 1.6px 0;
+      transform: translateY(-2px) rotate(45deg);
+      margin-inline: 4px;
+    }
+    select:open::picker-icon {
+      transform: translateY(2px) rotate(225deg);
+    }
+    select::picker(select) {
+      padding: 5px;
+      margin-block: 5px;
+      border: 1px solid #d8c9bb;
+      border-radius: 12px;
+      background: #fffdf9;
+      box-shadow:
+        0 12px 32px #24131026,
+        0 2px 6px #24131012;
+      min-width: min(200px, 90vw);
+      max-width: 94vw;
+      max-height: min(360px, 50dvh);
+      overflow: auto;
+      scrollbar-width: thin;
+    }
+    body select option {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      min-height: 38px;
+      padding: 8px 12px;
+      font:
+        550 13px/1.6 "Alexandria Variable",
+        Alexandria,
+        Tahoma,
+        sans-serif;
+      border-radius: 8px;
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+    body select option:checked {
+      background: #f8e8cb;
+      color: #623910;
+      font-weight: 750;
+    }
+    body select option:is(:hover, :focus-visible):not(:disabled) {
+      background: #432b24;
+      color: #fffaf2;
+    }
+    select option::checkmark {
+      order: 1;
+      margin-inline-start: auto;
+    }
+    select option:disabled {
+      color: #786b63;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :where(button, summary, select) {
+      transition:
+        background-color 140ms,
+        color 140ms,
+        border-color 140ms,
+        box-shadow 140ms;
+    }
+    select::picker-icon {
+      transition: transform 150ms;
+    }
+  }
+}
