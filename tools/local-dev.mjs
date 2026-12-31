@@ -61,6 +61,10 @@ if (status.status === 3) {
 } else if (status.status !== 0)
   throw new Error("Cannot check local PostgreSQL 17 status");
 const python = ["run", "--directory", "backend", "--locked", "python"];
+if (process.argv[2] === "backup") {
+  run("uv", [...python, "manage.py", "cafe_backup", ...process.argv.slice(3)]);
+  process.exit(0);
+}
 run("uv", [...python, "manage.py", "migrate", "--noinput"]);
 const pairing = resolve(home, "Station.cafedesk");
 if (!existsSync(pairing))
@@ -77,5 +81,7 @@ if (process.argv[2] === "seller")
   run("uv", [...python, "manage.py", "create_seller"]);
 if (process.argv[2] === "reset-seller")
   run("uv", [...python, "manage.py", "create_seller", "--reset"]);
-if (process.argv[2] === "serve")
+if (process.argv[2] === "serve") {
+  env.CAFE_SERVER_BACKUPS = resolve(home, "server-vault");
   run("uv", [...python, "preview.py", "--photos"]);
+}

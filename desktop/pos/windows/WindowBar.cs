@@ -5,7 +5,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
-[assembly:System.Reflection.AssemblyVersion("1.0.7.0")]
+[assembly:System.Reflection.AssemblyVersion("1.0.8.0")]
 
 internal class CafeWindow : Form
 {
@@ -128,6 +128,7 @@ internal sealed class WindowBar : Control
     internal Action Forward {get;set;}
     internal Action RefreshPage {get;set;}
     internal Action RestoreBrand {get;set;}
+    internal Action OpenBackup {get;set;}
     internal Action Export {get;set;}
     internal Action SaveBrand {get;set;}
     internal Action<int> Zoom {get;set;}
@@ -261,6 +262,7 @@ internal sealed class WindowBar : Control
         }
         if(SaveBrand!=null) Item(8,SaveBrand);
         if(RestoreBrand!=null) Item(9,RestoreBrand);
+        if(CanExport && OpenBackup!=null) Item(40,OpenBackup);
         if(CanExport && Export!=null) Item(10,Export);
         if(menu.Items.Count>0) menu.Items.Add(new ToolStripSeparator());
         if(Zoom!=null) {

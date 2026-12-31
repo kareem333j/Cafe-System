@@ -253,34 +253,36 @@ export function Team({
                 </button>
               ))}
             </div>
-            {(Object.keys(a.permissions) as Flag[]).map((k) => (
-              <label key={k} className="team-check">
-                <input
-                  type="checkbox"
-                  checked={flags[k]}
-                  onChange={(e) =>
-                    change({
-                      ...flags,
-                      [k]: e.target.checked,
-                      ...([
-                        "can_collect",
-                        "can_create_orders",
-                        "can_search_history",
-                      ].includes(k) && e.target.checked
-                        ? { can_receive_orders: true }
-                        : k === "can_receive_orders" && !e.target.checked
-                          ? {
-                              can_collect: false,
-                              can_create_orders: false,
-                              can_search_history: false,
-                            }
-                          : {}),
-                    })
-                  }
-                />
-                {a.permissions[k]}
-              </label>
-            ))}
+            <div className="permission-grid">
+              {(Object.keys(a.permissions) as Flag[]).map((k) => (
+                <label key={k} className="team-check">
+                  <input
+                    type="checkbox"
+                    checked={flags[k]}
+                    onChange={(e) =>
+                      change({
+                        ...flags,
+                        [k]: e.target.checked,
+                        ...([
+                          "can_collect",
+                          "can_create_orders",
+                          "can_search_history",
+                        ].includes(k) && e.target.checked
+                          ? { can_receive_orders: true }
+                          : k === "can_receive_orders" && !e.target.checked
+                            ? {
+                                can_collect: false,
+                                can_create_orders: false,
+                                can_search_history: false,
+                              }
+                            : {}),
+                      })
+                    }
+                  />
+                  {a.permissions[k]}
+                </label>
+              ))}
+            </div>
             <button className="primary">{selected ? a.update : a.add}</button>
           </fieldset>
           <p role="status">{busy ? t.loading : message}</p>

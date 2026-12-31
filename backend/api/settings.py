@@ -62,3 +62,7 @@ CUSTOMER_PREVIEW_PHONE = ""
 CUSTOMER_PREVIEW_CODE = ""
 
 PLATFORM_MFA = os.environ.get("CAFE_PLATFORM_MFA", "0") == "1"
+
+# Never generate an ephemeral key for recovery files.
+CAFE_BACKUP_KEY = os.getenv("CAFE_BACKUP_KEY", os.getenv("DJANGO_SECRET_KEY", ""))
+CAFE_RECOVERY_TARGET = os.getenv("CAFE_RECOVERY_TARGET", "") == "isolated"

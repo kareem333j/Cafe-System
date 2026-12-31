@@ -51,7 +51,6 @@ export function BranchFields({
             {(["tax_service", "enabled"] as const).map((k) => (
               <label key={k}>
                 <input
-                  style={{ width: "auto" }}
                   type="checkbox"
                   name={k}
                   checked={policy[k]}

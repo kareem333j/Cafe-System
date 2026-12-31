@@ -115,6 +115,7 @@ internal sealed class Station : ApplicationContext
         bar.RefreshPage=delegate {
             if(initialized && Confirm(20)) view.Reload();
         };
+        bar.OpenBackup=delegate { if(bar.CanExport) Command("openBackup()"); };
         bar.Export=delegate {
             if(bar.CanExport && Confirm(38)) {
                 var json=new System.Web.Script.Serialization.JavaScriptSerializer();
@@ -285,6 +286,28 @@ internal sealed class Station : ApplicationContext
             settings.IsGeneralAutofillEnabled = false;
             settings.AreBrowserAcceleratorKeysEnabled = false;
             view.AllowExternalDrop = false;
+            core.DownloadStarting += (sender,args) => {
+                if(!args.ResultFilePath.EndsWith(".cafebackup",StringComparison.OrdinalIgnoreCase)) return;
+                if(!workspace || !Trusted(core.Source) || !((CafeWindow)MainForm).Bar.CanExport) {
+                    args.Cancel=true;
+                    return;
+                }
+                var deferral=args.GetDeferral();
+                surface.BeginInvoke(new Action(delegate {
+                    try {
+                        using(var save=new SaveFileDialog {
+                            Title=WindowBar.Words[41],Filter="Custom Cafe (*.cafebackup)|*.cafebackup",
+                            DefaultExt="cafebackup",OverwritePrompt=true,RestoreDirectory=true,
+                            FileName="CustomCafe-"+DateTime.Now.ToString("yyyy-MM-dd-HHmmss")+".cafebackup"
+                        }) {
+                            if(save.ShowDialog(MainForm)==DialogResult.OK &&
+                                save.FileName.EndsWith(".cafebackup",StringComparison.OrdinalIgnoreCase))
+                                args.ResultFilePath=save.FileName;
+                            else args.Cancel=true;
+                        }
+                    } finally {deferral.Complete();}
+                }));
+            };
             core.NewWindowRequested += (s,e) => e.Handled = true;
             core.PermissionRequested += (s,e) => e.State = CoreWebView2PermissionState.Deny;
             core.NavigationStarting += (s,e) => {

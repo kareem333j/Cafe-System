@@ -16,7 +16,7 @@ The Windows Forms host uses the installed Evergreen WebView2 Runtime and .NET Fr
 1. On Windows x64 with Node 24 and the Windows .NET Framework compiler, run `pnpm build:windows`. The build downloads hash-pinned WebView2 SDK and WiX archives from NuGet and verifies both before extraction. The per-user installer is `desktop/pos/windows/dist/CustomCafeSetup.exe`. The unsigned development build needs publisher signing before distribution.
 2. On the configured local workstation, run `pnpm dev:local` from the repository root. Keep the server running. This builds both employee interfaces and the public menu and starts the local API and photo worker. The database and accounts live on the server. No default account is installed.
 3. Run CustomCafeSetup.exe. Enter the cafe name, select a PNG or JPEG logo or keep the cup, and review the preview before installing. Close the running station first. Open the named shortcut from Start or the desktop. Choose the private `.cafe-local/Station.cafedesk` profile on first launch and verify the displayed origin. Do not send this file to other users. The station stores its copy under the current Windows user's DPAPI protection and opens an InPrivate session.
-4. Sign in with the assigned employee username and password. Version 1.0.7 shows the cafe identity once in the native title bar and retains a fixed, centered 540-pixel square sign-in window. Successful authentication closes it and opens the maximized workspace. Signing out returns to a new sign-in window. A manager with both grants can switch workspaces. Operators with multiple branches select one. A single branch is selected automatically on operator login.
+4. Sign in with the assigned employee username and password. Version 1.0.8 shows the cafe identity once in the native title bar and retains a fixed, centered 540-pixel square sign-in window. Successful authentication closes it and opens the maximized workspace. Signing out returns to a new sign-in window. A manager with both grants can switch workspaces. Operators with multiple branches select one. A single branch is selected automatically on operator login.
 
 ## Local branding
 
@@ -27,6 +27,8 @@ Distribute only CustomCafeSetup.exe. The setup wizard embeds an original illustr
 Use Continue to review the cafe name and logo, then install. Back returns to the editable preview. In the workspace the header shows the current section and branch when available. It offers section history, reload with confirmation, zoom controls and window controls. Sign-in stays fixed at 540 pixels. Deploy the matching admin and POS assets with this build.
 
 Use the save icon for a portable .cafebrand file containing only the display name and logo. Choose a new filename. Restore it from the setup menu and review the preview before committing. Owners can also export saved branch settings from the management window menu to a JSON download. Keep this file private. It includes addresses, opening schedules and order policy. It does not include sales, orders, users, catalog, pairing keys or license secrets. The JSON is a reference export without automatic import. See [the window decision](../docs/adr/0032-native-window.md).
+
+The owner can also open Backups in the overview or the Windows menu to download an encrypted .cafebackup file and compare it with the current cafe. Keep the recovery keys separately. An operator restores into an isolated database. See [recovery and retention](../docs/adr/0033-cafe-backup.md).
 
 ## Device provisioning
 

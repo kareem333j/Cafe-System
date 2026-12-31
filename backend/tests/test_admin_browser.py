@@ -28,6 +28,7 @@ HEADERS = {"X-Cafe-Device": DEVICE}
 @override_settings(
     MIDDLEWARE=["api.device.require_device", *settings.MIDDLEWARE],
     DESKTOP_KEYS=(DEVICE,),
+    CAFE_BACKUP_KEY=secrets.token_urlsafe(48),
     ROOT_URLCONF="api.pos_urls",
     STATIC_URL="/static/",
     **customer_preview(),
@@ -91,7 +92,12 @@ class ManagementBrowser(LiveServerTestCase):
                     ("tax", "5"),
                 ]:
                     page.locator(f"[name={field}]").fill(value)
-                page.locator("[name=tax_service]").check()
+                tax = page.locator("[name=tax_service]")
+                self.assertTrue(
+                    tax.evaluate("""el => el.offsetHeight === 19 &&
+                    getComputedStyle(el.parentElement).display === "flex" """)
+                )
+                tax.check()
                 page.locator("[name=enabled]").check()
 
                 def drop_response(route: Route) -> None:
@@ -159,6 +165,17 @@ class ManagementBrowser(LiveServerTestCase):
                 self.assertEqual(exported["branches"][0]["name"], "الدقي")
                 self.assertTrue(exported["branches"][0]["order_policy"]["enabled"])
                 self.assertNotIn("id", exported["branches"][0])
+                page.evaluate("window.cafeNavigation.openBackup()")
+                vault = page.locator("#backups")
+                expect(vault).to_be_visible()
+                with page.expect_download() as copy:
+                    vault.locator("button.primary").click()
+                archive = copy.value.path()
+                self.assertTrue(archive.read_bytes().startswith(b"CCBK"))
+                vault.locator("input").set_input_files(archive)
+                expect(vault.locator("dd")).to_have_count(4)
+                expect(vault.locator("dd").nth(1)).to_have_text("0")
+                vault.locator("form button").click()
                 page.get_by_role("button", name="كاشير", exact=True).click()
                 expect(page.get_by_label("التحصيل وإدارة الشيفت")).to_be_checked()
                 employee = page.locator(".team-grid form")

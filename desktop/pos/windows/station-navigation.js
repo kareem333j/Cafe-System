@@ -141,7 +141,14 @@
     }
   }
   Object.defineProperty(window, "cafeNavigation", {
-    value: Object.freeze({ go, backup }),
+    value: Object.freeze({
+      go,
+      backup,
+      openBackup() {
+        if (owner() && !document.querySelector("dialog[open]"))
+          document.getElementById("backups")?.showModal();
+      },
+    }),
   });
   function start() {
     wide.addEventListener("change", sync);

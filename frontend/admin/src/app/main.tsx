@@ -21,7 +21,7 @@ import type {
 } from "@cafe/contracts";
 import { api, Failure } from "../features/tenancy/api.js";
 import { AdminShell, type AdminPage } from "./AdminShell.js";
-import { ar as t } from "./ar.js";
+import { ar as t, backupText } from "./ar.js";
 
 if ("cafeNavigation" in window)
   document.documentElement.dataset.station = "true";
@@ -386,13 +386,28 @@ function App() {
                   {place.name} / {t.allBranches}
                 </p>
               </div>
-              <button
-                className="primary"
-                disabled={frozen}
-                onClick={() => showOverview(false)}
-              >
-                {t.openBranch} · {title}
-              </button>
+              <div className="overview-actions">
+                {place.owner && (
+                  <button
+                    type="button"
+                    disabled={frozen}
+                    onClick={() =>
+                      document
+                        .querySelector<HTMLDialogElement>("#backups")
+                        ?.showModal()
+                    }
+                  >
+                    {backupText.title}
+                  </button>
+                )}
+                <button
+                  className="primary"
+                  disabled={frozen}
+                  onClick={() => showOverview(false)}
+                >
+                  {t.openBranch} · {title}
+                </button>
+              </div>
             </header>
             {msg}
             {subscription}

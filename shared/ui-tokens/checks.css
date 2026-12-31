@@ -1,0 +1,75 @@
+@media screen {
+  body label:has(> input[type="checkbox"]):not([hidden]) {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    line-height: 1.6;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+  }
+  body label:has(> input[type="checkbox"]:disabled) {
+    cursor: not-allowed;
+  }
+  body label > input[type="checkbox"]:not([hidden]) {
+    appearance: none;
+    position: relative;
+    display: inline-grid;
+    place-content: center;
+    flex: 0 0 19px;
+    width: 19px;
+    height: 19px;
+    min-width: 19px;
+    min-height: 19px;
+    margin: 0;
+    padding: 0;
+    border: 1.5px solid #947f71;
+    border-radius: 5px;
+    background: #fffefa;
+    cursor: inherit;
+    accent-color: #126452;
+    box-shadow: inset 0 1px 2px #48241310;
+    outline: none;
+  }
+  body label > input[type="checkbox"]:checked {
+    background: #126452;
+    border-color: #126452;
+    box-shadow: 0 1px 3px #12645224;
+  }
+  body label > input[type="checkbox"]:checked::before {
+    content: "";
+    width: 9px;
+    height: 5px;
+    border: solid white;
+    border-width: 0 0 2px 2px;
+    transform: translateY(-1px) rotate(-45deg);
+  }
+  body label:hover > input[type="checkbox"]:enabled {
+    border-color: #126452;
+    box-shadow: 0 0 0 3px #12645217;
+  }
+  body label > input[type="checkbox"]:focus-visible {
+    outline: 2px solid #008675;
+    outline-offset: 3px;
+  }
+  body label > input[type="checkbox"]:disabled {
+    opacity: 0.62;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    body label > input[type="checkbox"] {
+      transition:
+        background-color 120ms,
+        border-color 120ms,
+        box-shadow 120ms;
+    }
+  }
+  @media (forced-colors: active) {
+    body label > input[type="checkbox"]:not([hidden]) {
+      appearance: auto;
+    }
+    body label > input[type="checkbox"]:checked::before {
+      content: none;
+    }
+  }
+}

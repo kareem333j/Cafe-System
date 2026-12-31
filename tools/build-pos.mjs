@@ -67,7 +67,9 @@ await writeFile(
     "}\n" +
     (await readFile(base + "src/shell/pos.css", "utf8")) +
     "\n" +
-    (await readFile("shared/ui-tokens/station.css", "utf8")),
+    (await readFile("shared/ui-tokens/station.css", "utf8")) +
+    "\n" +
+    (await readFile("shared/ui-tokens/checks.css", "utf8")),
 );
 let raw = 0,
   compressed = 0;

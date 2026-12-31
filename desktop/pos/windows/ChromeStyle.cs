@@ -61,8 +61,8 @@ internal static class ChromeStyle
                 case 7:
                     for(int i=0;i<3;i++)g.FillEllipse(fill,4.5f+i*6,10.5f,3,3);
                     break;
-                case 8: case 9:
-                    int head=id==8?14:4;
+                case 40: case 8: case 9:
+                    int head=id==9?4:14;
                     g.DrawLine(p,12,4,12,14);
                     g.DrawLine(p,7,9,12,head);g.DrawLine(p,17,9,12,head);
                     g.DrawLines(p,new[]{new Point(4,15),new Point(4,19),new Point(20,19),new Point(20,15)});break;

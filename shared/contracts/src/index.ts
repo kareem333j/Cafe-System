@@ -112,3 +112,10 @@ export type { Favorite, FavoriteCommand } from "./catalog/menu.js";
 export type { MenuLink, MenuDirectory, PublicMenu } from "./catalog/public.js";
 
 export type { TrialRequest, TrialResponse } from "./platform/activation.js";
+
+export type BackupComparison = {
+  unchanged: number;
+  changed: number;
+  archive_only: number;
+  current_only: number;
+};

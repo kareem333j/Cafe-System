@@ -5,6 +5,7 @@ import { m } from "../features/catalog/ar.js";
 import { r as receiptText } from "../features/printing/ar.js";
 import { ar as t, stationName, teamText as group } from "./ar.js";
 import "./admin-shell.css";
+import { Backups } from "./Backups.js";
 
 export type AdminPage =
   | "overview"
@@ -221,6 +222,7 @@ export function AdminShell({
         </div>
       </header>
 
+      {place.owner && <Backups grant={scope} key={scope} />}
       <div className="adm-content" data-page={page}>
         {children}
       </div>

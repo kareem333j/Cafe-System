@@ -3,6 +3,7 @@
 import os
 import subprocess
 import sys
+from contextlib import ExitStack
 from pathlib import Path
 
 from django.conf import settings
@@ -14,14 +15,17 @@ if __name__ == "__main__":
     settings.CUSTOMER_PREVIEW_PHONE = os.environ.get("CAFE_PREVIEW_PHONE", "")
     settings.CUSTOMER_PREVIEW_CODE = os.environ.get("CAFE_PREVIEW_CODE", "")
     server = ["preview.py", "runserver", "localhost:8000", "--noreload"]
-    if "--photos" in sys.argv:
-        with subprocess.Popen(
-            [sys.executable, str(Path(__file__).with_name("manage.py")), "photo_worker"]
-        ) as worker:
-            try:
-                execute_from_command_line(server)
-            finally:
-                if worker.poll() is None:
-                    worker.terminate()
-    else:
+    with ExitStack() as stack:
+        jobs = []
+        if "--photos" in sys.argv:
+            jobs.append(["photo_worker"])
+        if directory := os.getenv("CAFE_SERVER_BACKUPS"):
+            jobs.append(["backup_worker", "--folder", directory])
+        for job in jobs:
+            process = stack.enter_context(
+                subprocess.Popen(
+                    [sys.executable, str(Path(__file__).with_name("manage.py")), *job]
+                )
+            )
+            stack.callback(process.terminate)
         execute_from_command_line(server)

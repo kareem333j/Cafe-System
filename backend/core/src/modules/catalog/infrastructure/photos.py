@@ -39,7 +39,8 @@ def upload(
         photo.status = "queued"
         photo.lease = None
         photo.grant_id = grant
-        photo.save(update_fields=["grant_id", "version", "status", "lease"])
+        photo.original = raw
+        photo.save(update_fields=["grant_id", "version", "status", "lease", "original"])
     CatalogEvent.objects.create(
         tenant_id=tenant,
         branch_id=branch,
