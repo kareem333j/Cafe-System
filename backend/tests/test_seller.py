@@ -57,6 +57,34 @@ class SellerTests(TransactionTestCase):
             key=str(uuid4()),
         )
 
+    def test_public_prices(self) -> None:
+        data = dict(
+            action="prices",
+            key=str(uuid4()),
+            revision="0",
+            standard="349.75",
+            pro="",
+            period="year",
+            currency="EGP",
+        )
+        self.assertEqual(self.post(data).status_code, 302)
+        self.assertEqual(self.post(data).status_code, 302)
+        self.assertContains(self.client.get("/", secure=True), "349.75")
+        self.assertEqual(self.post(dict(data, key=str(uuid4()))).status_code, 409)
+        self.assertEqual(
+            self.post(
+                dict(data, key=str(uuid4()), revision="1", standard="-1")
+            ).status_code,
+            400,
+        )
+        self.assertEqual(
+            self.post(
+                dict(data, key=str(uuid4()), revision="1", standard="")
+            ).status_code,
+            302,
+        )
+        self.assertNotContains(self.client.get("/", secure=True), "349.75")
+
     def post(self, data: dict[str, str], path: str = "/control/") -> HttpResponse:
         return self.client.post(
             path,

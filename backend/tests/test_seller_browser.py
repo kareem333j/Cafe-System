@@ -16,6 +16,42 @@ from playwright.sync_api import expect, sync_playwright
     DESKTOP_KEYS=("c" * 64,),
 )
 class SellerBrowser(LiveServerTestCase):
+    def test_demo_checkout(self) -> None:
+        with sync_playwright() as p:
+            edge = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
+            browser = p.chromium.launch(
+                executable_path=os.getenv("POS_BROWSER_PATH")
+                or (str(edge) if edge.is_file() else None)
+            )
+            try:
+                page = browser.new_page()
+                sent: list[str] = []
+                page.on(
+                    "request",
+                    lambda req: sent.append(req.url) if "/api/" in req.url else None,
+                )
+                page.goto(self.live_server_url + "/demo/")
+                expect(page.locator(".product-card")).to_have_count(32)
+                for width in (320, 390, 1024, 1440):
+                    page.set_viewport_size({"width": width, "height": 760})
+                    self.assertTrue(
+                        page.evaluate("document.body.scrollWidth<=innerWidth")
+                    )
+                    self.assertTrue(
+                        page.locator(".product-card").first.evaluate(
+                            "(c)=>c.clientHeight>=c.scrollHeight-1 && c.clientHeight>110"
+                        )
+                    )
+                page.locator(".product-pick").first.click()
+                page.locator(".product-custom").nth(1).click()
+                page.locator(".editor-footer button").last.click()
+                page.locator(".basket-actions button").first.click()
+                page.locator(".dialog-actions button").first.click()
+                expect(page.locator(".picker-status")).to_contain_text("140.00")
+                self.assertEqual(sent, [])
+            finally:
+                browser.close()
+
     def test_issue_and_redeem(self) -> None:
         password = secrets.token_urlsafe()
         seller = User.objects.create_user("publisher", password=password)
@@ -49,6 +85,16 @@ class SellerBrowser(LiveServerTestCase):
                 self.assertEqual(
                     signin.value.status, 302, page.locator("body").inner_text()[:120]
                 )
+                page.locator("[name=standard]").fill("249.50")
+                page.locator("[name=pro]").fill("399")
+                page.locator("[name=period]").select_option("year")
+                page.locator("[value=prices]").click()
+                expect(page.locator("[name=standard]")).to_have_value("249.50")
+                public = browser.new_page()
+                public.goto(self.live_server_url + "/")
+                expect(public.locator(".price").first).to_contain_text("249.50 EGP")
+                expect(public.locator(".price").last).to_contain_text("399.00 EGP")
+                public.close()
                 page.locator("[name=name]").fill("قهوة التحرير")
                 page.locator("[name=username]").fill("tahrir.owner")
                 page.locator("[value=issue]").click()

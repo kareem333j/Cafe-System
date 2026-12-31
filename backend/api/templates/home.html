@@ -1,0 +1,33 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Custom Cafe | نظام كاشير وإدارة للكافيهات</title>
+<meta name="description" content="جرّب كاشير Custom Cafe وتعرّف على المنيو الرقمي وإدارة الطلبات ومتابعة الفروع وباقات التشغيل.">
+<style nonce="{{ nonce }}">{% include "site.css" %}</style></head><body>
+<header><div class="wrap row">{% include "brand.html" %}<nav><a href="#product">المميزات</a><a href="#pricing">الباقات والأسعار</a><a href="#faq">الأسئلة الشائعة</a></nav><a class="btn dark" href="/owner/">دخول المالك ↗</a></div></header>
+<main><div class="wrap hero"><div>
+<span class="kicker">نظام تشغيل للكافيهات</span>
+<h1>من أول طلب<br>لآخر <em>تقفيلة.</em></h1>
+<p>استقبل الطلبات، وزّعها على البار والمطبخ، وتابع تحصيل كل فرع من موبايلك. فريقك يشتغل من شاشة واحدة، وكل طلب له مكانه.</p>
+<div class="buttons"><a class="btn dark" href="/demo/">جرّب الكاشير الآن ←</a><a class="btn" href="#pricing">قارن الباقات</a></div>
+<small>تجربة مباشرة بمنتجات وأسعار توضيحية، بدون تسجيل.</small></div>
+<a class="scene" href="/demo/" aria-label="فتح تجربة الكاشير">
+<div class="terminal"><div class="row"><b>طلبات الكاونتر</b><span>● عرض تجريبي</span></div>
+<div class="work"><div class="tiles">
+<div><img alt="" src="/demo/media/latte-320.webp">آيس لاتيه<strong>٧٥ ج.م</strong></div>
+<div><img alt="" src="/demo/media/croissant-320.webp">كرواسون<strong>٥٥ ج.م</strong></div>
+<div><img alt="" src="/demo/media/cappuccino-320.webp">كابتشينو<strong>٦٥ ج.م</strong></div>
+<div><img alt="" src="/demo/media/cheesecake-320.webp">تشيز كيك<strong>٩٠ ج.م</strong></div>
+</div><div class="ticket"><b>طلب تجريبي</b><hr>١ × آيس لاتيه<br>١ × كرواسون<hr>الإجمالي<strong>١٣٠ ج.م</strong><span>جرّب الطلب ←</span></div></div></div></a></div>
+<section id="product"><div class="wrap"><span class="kicker">داخل الكافيه</span><h2>كل فريق شايف الخطوة اللي عليه</h2>
+<div class="columns"><article><i>01</i><h3>منيو على الموبايل</h3>العميل يمسح رمز الطاولة ويختار الحجم والإضافات ويراجع تفاصيل طلبه قبل التأكيد.</article><article><i>02</i><h3>كاشير وتحضير</h3>أضف الأصناف، عدّل الكميات، وتابع الطلب من الاستلام لحد التجهيز والدفع وطباعة الفاتورة.</article><article><i>03</i><h3>متابعة المالك</h3>اختار الفرع وشوف المحصّل والفواتير المدفوعة والطلبات غير المدفوعة حسب توقيت الفرع.</article></div></div></section>
+<section class="wrap" id="pricing"><span class="kicker">الباقات والأسعار</span><h2>اختار حسب عدد فروعك</h2><div class="plans">
+<article><h3>Standard</h3>لتشغيل فرع واحد
+{% with amount=pricing.standard %}{% include "amount.html" %}{% endwith %}
+<ul><li>كاشير وطلبات وفواتير</li><li>منيو رقمي وإدارة الطاولات</li><li>صلاحيات الفريق ومتابعة التحصيل</li></ul><a class="btn" href="/demo/">تجربة الكاشير ←</a></article>
+<article class="pro"><h3>Pro</h3>لإدارة عدة فروع
+{% with amount=pricing.pro %}{% include "amount.html" %}{% endwith %}
+<ul><li>كل مميزات Standard</li><li>منيو وأسعار وصلاحيات مستقلة لكل فرع</li><li>التنقل بين الفروع ومتابعة التحصيل لكل فرع</li></ul><a class="btn" href="/demo/">تجربة الكاشير ←</a></article></div></section>
+<section id="faq"><div class="wrap"><h2>أسئلة قبل التشغيل</h2>
+<details><summary>إزاي أفعّل حسابي بعد شراء الترخيص؟</summary>استخدم اسم المستخدم ورمز الدعوة لاختيار كلمة المرور من <a href="/control/invite/">صفحة التفعيل</a>. مفتاح تثبيت Windows منفصل عن رمز الدعوة.</details>
+<details><summary>هل أقدر أتابع الكافيه من موبايل؟</summary>نعم، افتح <a href="/owner/">بوابة المالك</a> وسجّل الدخول لحسابك لمتابعة بيانات الفروع المتصلة بالخادم.</details>
+<details><summary>هل التجربة بتسجل طلبات حقيقية؟</summary>التجربة منفصلة عن بيانات الكافيه. جرّب إضافة الأصناف وتعديلها وإنهاء الطلب بدون تحصيل مبالغ.</details>
+</div></section></main><footer class="wrap row">{% include "brand.html" %}<a href="/control/">إدارة التراخيص</a><a href="/control/invite/">تفعيل حساب</a></footer></body></html>

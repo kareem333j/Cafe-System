@@ -6,6 +6,7 @@ from .backups import backup
 from .catalog import catalog
 from .counter import counter, counter_image
 from .customer import customer
+from .demo_assets import demo
 from .orders import orders
 from .photos import photos
 from .preparation import preparation
@@ -17,6 +18,7 @@ from .receipt import (
 )
 from .sales import sales
 from .seller import seller
+from .showcase import home, owner
 from .team import team
 from .views import branch_detail
 from .visit_menu import visit_menu
@@ -28,6 +30,10 @@ work = "api/v1/staff/<uuid:branch>/preparation/"
 visit = "api/v1/customer/orders/<uuid:target>/menu/"
 public_branch_menu = "api/v1/<slug:site>/branches/<slug:branch>/menu"
 urlpatterns = [
+    path("", home),
+    path("owner/", owner),
+    path("demo/", demo),
+    path("demo/<path:asset>", demo),
     path("api/v1/management/<uuid:grant_id>/backup/", backup),
     path("control/", seller),
     path("control/invite/", seller, {"invite": True}),

@@ -1,0 +1,1 @@
+<div class="price">{% if amount %}<bdi>{{ amount }} {{ pricing.currency }}</bdi> <small>{% if pricing.period == "month" %}شهريًا{% elif pricing.period == "year" %}سنويًا{% else %}دفعة واحدة{% endif %}</small>{% else %}السعر عند الطلب{% endif %}</div>

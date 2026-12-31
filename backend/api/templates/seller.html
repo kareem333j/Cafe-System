@@ -8,7 +8,7 @@
 </head>
 <body>
 <header><div class="bar">
-<strong dir="ltr"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12h19v7a9 9 0 0 1-9 9h-1a9 9 0 0 1-9-9zM23 14h2a4 4 0 0 1 0 8h-2M9 8q-3-2 0-5M16 8q-3-2 0-5"/></svg>Custom Cafe</strong>
+{% include "brand.html" %}
 {% if view == "dashboard" %}<form method="post" action="/control/">{% csrf_token %}<button class="exit" name="action" value="logout">تسجيل الخروج</button></form>{% else %}<span>بوابة التراخيص</span>{% endif %}
 </div></header>
 <main>
@@ -20,7 +20,7 @@
 <article>باقة Pro<b>{{ stats.pro }}</b></article>
 <article>تراخيص موقوفة<b>{{ stats.paused }}</b></article>
 </div>
-<div class="layout">
+<nav class="places"><a href="#clients">العملاء</a><a href="#issue">إصدار ترخيص</a><a href="#pricing">أسعار الموقع</a><a href="/#pricing">معاينة الموقع ↗</a></nav><div id="clients" class="layout">
 <section>
 <form class="search" method="get"><input type="search" name="q" value="{{ query }}" maxlength="80" aria-label="بحث العملاء" placeholder="ابحث باسم الكافيه أو المستخدم"><button>بحث</button>{% if query %}<a href="/control/">مسح</a>{% endif %}</form>
 {% for row in accounts %}{% with place=row.trial.tenant %}
@@ -58,19 +58,26 @@
 <label>وضع التشغيل<select name="mode"><option value="online">أونلاين</option><option value="offline">محلي</option><option value="hybrid">مزدوج</option></select></label>
 <button class="primary" name="action" value="issue">إنشاء الحساب وإصدار المفتاح</button>
 </form></section>
+<section id="pricing"><h2>أسعار الموقع</h2>{% if pricing.version %}<small>نسخة الأسعار المنشورة رقم {{ pricing.version }}</small>{% endif %}<p>اترك سعر الباقة فارغًا لعرض «السعر عند الطلب». التغيير يخص صفحة العرض فقط.</p>
+<form method="post" action="/control/">{% csrf_token %}<input type="hidden" name="key" value="{{ price_key }}"><input type="hidden" name="revision" value="{{ pricing.version }}">
+<label>سعر Standard<input type="number" min="0.01" max="999999999.99" step="0.01" name="standard" value="{{ pricing.standard }}" dir="ltr"></label>
+<label>سعر Pro<input type="number" min="0.01" max="999999999.99" step="0.01" name="pro" value="{{ pricing.pro }}" dir="ltr"></label>
+<label>العملة<select name="currency"><option {% if pricing.currency == "EGP" %}selected{% endif %}>EGP</option><option {% if pricing.currency == "SAR" %}selected{% endif %}>SAR</option><option {% if pricing.currency == "AED" %}selected{% endif %}>AED</option><option {% if pricing.currency == "USD" %}selected{% endif %}>USD</option><option {% if pricing.currency == "EUR" %}selected{% endif %}>EUR</option></select></label>
+<label>دورية السعر<select name="period"><option value="month">شهريًا</option><option value="year" {% if pricing.period == "year" %}selected{% endif %}>سنويًا</option><option value="once" {% if pricing.period == "once" %}selected{% endif %}>دفعة واحدة</option></select></label>
+<button class="primary" name="action" value="prices">نشر الأسعار</button></form><a href="/#pricing">معاينة الباقات ←</a></section>
 <section><h2>آخر الإجراءات</h2>
 {% for event in events %}<div class="event"><strong>{{ event.account.trial.tenant.name }}</strong> · {% if event.action == "issue" %}إصدار{% elif event.action == "offer" %}عرض ترقية{% elif event.action == "suspend" %}تعليق{% elif event.action == "invite" %}استبدال دعوة{% else %}استئناف{% endif %}<small>{{ event.created_at|date:"Y-m-d H:i" }} UTC · مشغّل {{ event.operator }}</small>{% if event.reason %}<small>{{ event.reason }}</small>{% endif %}</div>{% empty %}<p>لا توجد إجراءات بعد.</p>{% endfor %}
 </section></aside></div>
 {% else %}
-<section class="card">
+{% if view == "login" or view == "invite" %}<div class="auth-panel">{% include "story.html" %}{% endif %}<section class="card">
 {% if view == "login" %}
-<h1>دخول البائع</h1><p>لإدارة حسابات الكافيهات وتراخيص التشغيل.</p>
+<h1>دخول البائع</h1><p>لإدارة العملاء وتراخيص التشغيل وأسعار الباقات.</p>
 {% if failed %}<p role="alert">راجع بيانات الدخول {% if require_otp %}ورمز التحقق {% endif %}وصلاحية إدارة المنصة.</p>{% endif %}
 <form method="post" action="/control/">{% csrf_token %}
 <label>اسم المستخدم<input name="username" required autocomplete="username" maxlength="150"></label>
 <label>كلمة المرور<input type="password" name="password" required autocomplete="current-password" maxlength="1024"></label>
 {% if require_otp %}<label>رمز تطبيق المصادقة<input name="otp" inputmode="numeric" pattern="[0-9]{6}" required autocomplete="one-time-code"></label>{% endif %}
-<button class="primary" name="action" value="login">تسجيل الدخول</button></form>
+<button class="primary" name="action" value="login">تسجيل الدخول</button></form><a href="/owner/">صاحب كافيه؟ افتح بوابة المالك ←</a>
 <a href="/control/invite/">استلمت دعوة لفتح كافيه؟</a>
 {% elif view == "invite" %}
 <h1>تجهيز حساب المالك</h1><p>استخدم رمز الدعوة خلال ٢٤ ساعة. اختَر كلمة مرور من ٨ أحرف على الأقل.</p>
@@ -88,10 +95,10 @@
 <h2>رمز دعوة المالك</h2><code id="owner-code">{{ code }}</code>
 <p>يفتح المالك صفحة <a href="/control/invite/">تجهيز الحساب</a> خلال ٢٤ ساعة ويحدد كلمة مروره بنفسه.</p>
 <a class="primary" href="/control/">عودة إلى التراخيص</a>
-{% elif view == "done" %}<h1>الحساب جاهز</h1><p>افتح محطة العمل المقترنة وسجّل الدخول باسم المستخدم وكلمة المرور.</p>
+{% elif view == "done" %}<h1>الحساب جاهز</h1><p>افتح محطة العمل المقترنة أو <a href="/owner/">تابع كافيهاتك من المتصفح</a>.</p>
 {% else %}<h1>تعذر تنفيذ الطلب</h1>
 {% if view == "limited" %}<p>انتظر دقيقة قبل إعادة المحاولة.</p>{% elif view == "conflict" %}<p>راجع قائمة العملاء أولًا. قد يكون الطلب محفوظًا أو الاسم محجوزًا أو الترخيص تغيّر.</p>{% else %}<p>راجع البيانات المطلوبة قبل المحاولة مرة أخرى.</p>{% endif %}
 <a href="/control/">العودة للوحة</a>{% endif %}
-</section>
+</section>{% if view == "login" or view == "invite" %}</div>{% endif %}
 {% endif %}
 </main></body></html>

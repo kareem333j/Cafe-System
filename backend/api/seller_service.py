@@ -14,6 +14,7 @@ from core.src.modules.identity.infrastructure.management import (
 )
 from core.src.modules.identity.infrastructure.sessions import lock_live_session
 from core.src.modules.platform.infrastructure.activation import issue
+from core.src.modules.platform.infrastructure.prices import prices, publish
 from core.src.modules.platform.infrastructure.subscriptions import (
     dashboard,
     enroll,
@@ -56,15 +57,22 @@ def process(request: HttpRequest) -> dict[str, object]:
         action == "issue",
     )
     if request.method == "GET":
-        return dashboard(
-            request.GET.get("q", "").strip()[:80],
-            max(1, min(10000, int(request.GET.get("page", "1")))),
+        return dict(
+            pricing=prices(),
+            price_key=str(uuid4()),
+            **dashboard(
+                request.GET.get("q", "").strip()[:80],
+                max(1, min(10000, int(request.GET.get("page", "1")))),
+            ),
         )
     key = UUID(data.pop("key"))
     if key.version != 4:
         raise ValueError
     digest = sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
     if replay(actor.pk, key, digest):
+        return {}
+    if action == "prices":
+        publish(actor.pk, key, digest, data)
         return {}
     if action == "issue":
         if set(data) != {"action", "name", "username", "plan", "mode"}:

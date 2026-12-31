@@ -50,7 +50,7 @@ def page(
         templates.get_template("seller.html").render(context), status=status
     )
     response["Content-Security-Policy"] = (
-        f"default-src 'none'; style-src 'nonce-{nonce}'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+        f"default-src 'none'; style-src 'nonce-{nonce}'; font-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
     )
     response["Referrer-Policy"] = "same-origin"
     return response
@@ -121,6 +121,8 @@ def seller(request: HttpRequest, invite: bool = False) -> HttpResponse:
         result = process(request)
         if request.method == "GET":
             return page(request, "dashboard", **result)
+        if action == "prices":
+            return HttpResponseRedirect("/control/#pricing")
         if result:
             return page(request, "issued", **result)
         return HttpResponseRedirect("/control/")

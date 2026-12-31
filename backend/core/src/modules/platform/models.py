@@ -97,3 +97,15 @@ class SubscriptionEvent(models.Model):
                 fields=["account", "version"], name="subscription_revision"
             )
         ]
+
+
+class PricePublication(models.Model):
+    version = models.PositiveBigIntegerField(primary_key=True)
+    operator = models.PositiveBigIntegerField()
+    request_id = models.UUIDField(unique=True)
+    digest = models.CharField(max_length=64)
+    standard = models.PositiveBigIntegerField(null=True)
+    pro = models.PositiveBigIntegerField(null=True)
+    currency = models.CharField(max_length=3)
+    period = models.CharField(max_length=10)
+    created_at = models.DateTimeField(auto_now_add=True)

@@ -99,7 +99,7 @@ export function productSrc(
     return null;
   }
   const width = size === "card" || size === "hero" ? 320 : 160;
-  return `/menu/media/${encodeURIComponent(image)}-${width}.webp`;
+  return `/${branch === "demo" ? "demo" : "menu"}/media/${encodeURIComponent(image)}-${width}.webp`;
 }
 
 export function itemTile(

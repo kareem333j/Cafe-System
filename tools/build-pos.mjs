@@ -8,6 +8,8 @@ const output = base + "dist/site/";
 const font = base + "node_modules/@fontsource-variable/alexandria/";
 const files = ["index.html", "pos.css"];
 const modules = [
+  "shell/demo.js",
+  "shell/showroom.js",
   "shell/devices.js",
   "shell/main.js",
   "shell/orders.js",
@@ -46,6 +48,8 @@ for (const subset of ["arabic", "latin"]) {
   files.push(subset + ".woff2");
 }
 await copyFile(font + "LICENSE", output + "Alexandria-LICENSE.txt");
+await copyFile(base + "src/shell/demo.html", output + "demo.html");
+files.push("demo.html");
 const html = await readFile(base + "src/shell/index.html", "utf8");
 await writeFile(
   output + "index.html",

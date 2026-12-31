@@ -19,6 +19,7 @@ import {
 } from "./controls.js";
 import { ar, desk as d } from "./ar.js";
 
+import { sampleMenu } from "./showroom.js";
 type Item = PublishedMenu["menu"]["items"][number];
 type Line = { row: CartRow; item: Item; note: string };
 type Payload = Record<string, unknown>;
@@ -31,6 +32,7 @@ type Draft = {
 };
 
 type Context = {
+  sample?: boolean;
   branch: string;
   branchName: () => string;
   receiptTemplate: () => ReceiptTemplate | undefined;
@@ -46,6 +48,7 @@ type Context = {
 export function register(
   host: HTMLElement,
   {
+    sample = false,
     branch,
     branchName,
     receiptTemplate,
@@ -102,6 +105,7 @@ export function register(
 
   function loadDraft(): Draft | null {
     try {
+      if (sample) return null;
       const raw = sessionStorage.getItem(draftKey);
       if (!raw) return null;
       const parsed = JSON.parse(raw) as Partial<Draft>;
@@ -139,6 +143,7 @@ export function register(
   }
 
   function saveDraft() {
+    if (sample) return;
     try {
       if (!rows.length && !name.value && !phone.value) {
         sessionStorage.removeItem(draftKey);
@@ -158,6 +163,7 @@ export function register(
   }
 
   function clearDraftStorage() {
+    if (sample) return;
     try {
       sessionStorage.removeItem(draftKey);
     } catch {
@@ -218,7 +224,21 @@ export function register(
 
   const controls = el("div");
   controls.className = "finder";
-  controls.append(search, refresh);
+  const density = button(d.compact, () => {
+    const on = picker.classList.toggle("compact");
+    density.setAttribute("aria-pressed", String(on));
+  });
+  density.setAttribute("aria-pressed", "false");
+  controls.append(search, density);
+  if (!sample)
+    controls.append(
+      button(d.demo, () => openSample()),
+      refresh,
+    );
+  else {
+    identity.hidden = true;
+    printDraftBtn.hidden = true;
+  }
   picker.append(controls, tabs, info, products);
 
   const clearBtn = button(d.clear, () => {
@@ -274,6 +294,13 @@ export function register(
   }
 
   async function price() {
+    if (sample) {
+      const total = rows.reduce(
+        (sum, l) => sum + (estimateUnit(l.item, l.row) ?? 0) * l.row.quantity,
+        0,
+      );
+      return { subtotal: total, total, discount: 0, tax: 0, service: 0 };
+    }
     return (await api<{ bill: Bill }>({ action: "quote", ...payload() })).bill;
   }
 
@@ -295,7 +322,7 @@ export function register(
 
   async function checkout() {
     if (!rows.length) return;
-    for (const f of [name, phone])
+    for (const f of sample ? [] : [name, phone])
       if (!f.value.trim()) {
         f.focus();
         f.setCustomValidity(d.invalid);
@@ -309,7 +336,7 @@ export function register(
     const current = ++quoteId;
     const sale = {
       ...payload(),
-      name: name.value.trim(),
+      name: sample ? d.sampleGuest : name.value.trim(),
       phone: phone.value.trim(),
     };
     dialog(d.review);
@@ -368,17 +395,30 @@ export function register(
       reviewActions.className = "dialog-actions";
       const printPreviewBtn = button(d.printDraft, () => printDraft(bill));
       printPreviewBtn.prepend(printIcon());
-      reviewActions.append(
-        button(
-          d.save,
-          async () => {
-            if (await command({ action: "create", ...sale, bill }, attempt))
+      if (sample) {
+        reviewActions.append(
+          button(
+            d.finishDemo,
+            () => {
+              modal.close();
               clear();
-          },
-          true,
-        ),
-        printPreviewBtn,
-      );
+              info.textContent = d.demoDone + " · " + money(bill.total);
+            },
+            true,
+          ),
+        );
+      } else
+        reviewActions.append(
+          button(
+            d.save,
+            async () => {
+              if (await command({ action: "create", ...sale, bill }, attempt))
+                clear();
+            },
+            true,
+          ),
+          printPreviewBtn,
+        );
       anchor.append(guestCard, itemsList, summary(bill), reviewActions);
     } catch (e) {
       if (anchor.isConnected) notice.textContent = failure(e);
@@ -715,6 +755,7 @@ export function register(
 
   function list() {
     products.replaceChildren();
+    products.scrollTop = 0;
     const q = search.value.trim().toLowerCase();
     for (const item of data?.menu.items ?? []) {
       if (
@@ -784,6 +825,8 @@ export function register(
       });
       b.setAttribute("aria-pressed", String(c.id === category));
       tabs.append(b);
+      if (category && c.id === category)
+        b.scrollIntoView({ block: "nearest", inline: "nearest" });
     }
   }
 
@@ -792,7 +835,9 @@ export function register(
     refresh.disabled = true;
     info.textContent = ar.busy;
     try {
-      const result = await api<PublishedMenu>(undefined, undefined, "?menu=1");
+      const result = sample
+        ? sampleMenu()
+        : await api<PublishedMenu>(undefined, undefined, "?menu=1");
       if (disposed || id !== fetchId) return;
       const versionChanged =
         rows.length > 0 &&
@@ -840,5 +885,75 @@ export function register(
       clearTimeout(timer);
       host.replaceChildren();
     },
+  };
+}
+
+export function openSample(target?: HTMLElement) {
+  const overlay = el("dialog");
+  const shell = target ?? overlay;
+  shell.classList.add("showroom");
+  const bar = el("div"),
+    body = el("div"),
+    modal = el("dialog"),
+    notice = el("p");
+  modal.className = "counter-dialog";
+  notice.role = "status";
+  bar.className = "showroom-bar";
+  body.className = "sample-grid";
+  bar.append(
+    el("strong", d.demoTitle),
+    el("span", d.demoNote),
+    button(d.back, () => {
+      if (target) location.assign("/");
+      else overlay.close();
+    }),
+  );
+  shell.append(bar, body, modal);
+  if (!target) {
+    document.body.append(overlay);
+    overlay.showModal();
+  }
+  const offline = async (): Promise<never> => {
+    throw Error(d.demoNote);
+  };
+  const desk = register(body, {
+    sample: true,
+    branch: "demo",
+    branchName: () => d.demoTitle,
+    receiptTemplate: () => undefined,
+    receiptLogoUrl: () => null,
+    modal,
+    notice,
+    dialog: (title) => {
+      const head = el("header");
+      head.append(
+        el("h2", title),
+        button(ar.close, () => modal.close()),
+      );
+      notice.textContent = "";
+      modal.replaceChildren(head, notice);
+      modal.showModal();
+    },
+    failure: () => d.demoNote,
+    api: offline,
+    command: offline,
+  });
+  function keyboard(e: KeyboardEvent) {
+    if (!shell.contains(e.target as Node)) return;
+    e.stopPropagation();
+    if (modal.open) return;
+    if (e.key === "F2") {
+      e.preventDefault();
+      desk.focus();
+    }
+    if (e.key === "F8") {
+      e.preventDefault();
+      desk.review();
+    }
+  }
+  shell.addEventListener("keydown", keyboard);
+  overlay.onclose = () => {
+    desk.destroy();
+    overlay.remove();
   };
 }
