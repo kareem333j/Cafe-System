@@ -775,3 +775,29 @@ body {
   margin-inline-start: auto;
   background: #ffdc39;
 }
+
+.signin .mark {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+.signin .mark span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.signin .mark img {
+  flex: none;
+  background: white;
+  border-radius: 10px;
+}
+@media (max-height: 510px) {
+  .signin form {
+    padding-bottom: 16px;
+  }
+  .signin .mark {
+    padding-block: 12px;
+    margin-bottom: 15px;
+  }
+}

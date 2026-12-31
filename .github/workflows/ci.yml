@@ -64,3 +64,6 @@ jobs:
           python tests/windows/check_trial.py $probe
       - name: Build the Windows installer
         run: node tools/windows.mjs
+      - name: Verify personalized Windows package
+        shell: powershell
+        run: tests/windows/check_setup.ps1

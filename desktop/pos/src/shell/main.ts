@@ -4,6 +4,19 @@ import { mountDevices } from "./devices.js";
 import type { StaffSession } from "@cafe/contracts";
 import { staffClient, StaffFailure } from "../connectivity/staff.js";
 import { ar } from "./ar.js";
+const stationName = (window as Window & { cafeStationName?: string })
+  .cafeStationName;
+if (stationName) {
+  const logo = new Image(34, 34);
+  logo.src = "/station-logo.png";
+  logo.alt = "";
+  document.querySelector(".brand-mark")?.replaceChildren(logo);
+  const text = document.querySelector(".brand-text");
+  if (text?.firstChild) text.firstChild.textContent = stationName;
+  document.title = stationName;
+  const sample = document.querySelector("#ticket > strong");
+  if (sample?.textContent === ar.brand) sample.textContent = stationName;
+}
 const api = staffClient(
   window.fetch.bind(window),
   () => document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/)?.[1] ?? "",

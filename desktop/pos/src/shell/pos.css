@@ -2778,3 +2778,13 @@ dialog::backdrop {
     grid-template-columns: minmax(0, 1fr) auto !important;
   }
 }
+
+body .logo .brand-mark:has(img) {
+  background: white;
+  overflow: hidden;
+  box-shadow: none;
+}
+.logo .brand-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

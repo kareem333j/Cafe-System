@@ -3,7 +3,7 @@ import type { ManagementGrant, PlaceSetup } from "@cafe/contracts";
 import { f } from "../features/floor/ar.js";
 import { m } from "../features/catalog/ar.js";
 import { r as receiptText } from "../features/printing/ar.js";
-import { ar as t, teamText as group } from "./ar.js";
+import { ar as t, stationName, teamText as group } from "./ar.js";
 import "./admin-shell.css";
 
 export type AdminPage =
@@ -115,15 +115,19 @@ export function AdminShell({
         <div className="adm-topbar-start">
           <div className="adm-brand">
             <span className="adm-brand-mark" aria-hidden="true">
-              <svg viewBox="0 0 28 28">
-                <path d="M5 11h14v7a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6v-7z" />
-                <path d="M19 12.5h2.5a3 3 0 0 1 0 6H19" />
-                <path d="M9.5 7.5c0-1.4 1.2-2 1.2-3.5" />
-                <path d="M14.5 7.5c0-1.4 1.2-2 1.2-3.5" />
-              </svg>
+              {stationName ? (
+                <img width="34" height="34" src="/station-logo.png" alt="" />
+              ) : (
+                <svg viewBox="0 0 28 28">
+                  <path d="M5 11h14v7a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6v-7z" />
+                  <path d="M19 12.5h2.5a3 3 0 0 1 0 6H19" />
+                  <path d="M9.5 7.5c0-1.4 1.2-2 1.2-3.5" />
+                  <path d="M14.5 7.5c0-1.4 1.2-2 1.2-3.5" />
+                </svg>
+              )}
             </span>
             <span className="adm-brand-text">
-              <strong>{place.name || t.brand}</strong>
+              <strong>{stationName || place.name || t.brand}</strong>
               <small>{place.owner ? t.owner : t.manager}</small>
             </span>
           </div>

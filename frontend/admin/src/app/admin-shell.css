@@ -479,3 +479,15 @@
   min-width: 0;
   flex: 1 1 260px;
 }
+
+.adm-brand-mark:has(img) {
+  background: white;
+  overflow: hidden;
+  box-shadow: none;
+}
+.adm-brand-text strong {
+  max-width: 16ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -130,6 +130,10 @@ function icon() {
   writeFileSync(resolve(output, "station.ico"), Buffer.concat([header, png]));
 }
 icon();
+writeFileSync(
+  resolve(output, "cup.png"),
+  readFileSync(resolve(output, "station.ico")).subarray(22),
+);
 run(
   resolve(
     process.env.SystemRoot,
@@ -147,6 +151,7 @@ run(
   ...libs.map((name) => "/r:dist\\" + name),
   "/resource:ar.txt,ar.txt",
   "Station.cs",
+  "Brand.cs",
   "TrialActivation.cs",
   "TrialDialog.cs",
 );
@@ -163,12 +168,37 @@ run(
   resolve(wix, "tools/light.exe"),
   "-nologo",
   "-out",
-  "dist\\CafeStation-x64.msi",
+  "dist\\StationTemplate.msi",
   "dist\\Station.wixobj",
 );
 console.log(
   "MSI SHA-256",
   createHash("sha256")
-    .update(readFileSync(resolve(output, "CafeStation-x64.msi")))
+    .update(readFileSync(resolve(output, "StationTemplate.msi")))
+    .digest("hex"),
+);
+
+run(
+  resolve(
+    process.env.SystemRoot,
+    "Microsoft.NET/Framework64/v4.0.30319/csc.exe",
+  ),
+  "/nologo",
+  "/target:winexe",
+  "/platform:x64",
+  "/optimize+",
+  "/out:dist\\CustomCafeSetup.exe",
+  "/win32icon:dist\\station.ico",
+  "/resource:dist\\StationTemplate.msi,Station.msi",
+  "/resource:setup-ar.txt,setup.txt",
+  "/resource:dist\\cup.png,cup.png",
+  "Setup.cs",
+  "Package.cs",
+  "Brand.cs",
+);
+console.log(
+  "Setup SHA-256",
+  createHash("sha256")
+    .update(readFileSync(resolve(output, "CustomCafeSetup.exe")))
     .digest("hex"),
 );

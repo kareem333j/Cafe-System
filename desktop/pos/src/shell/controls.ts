@@ -398,7 +398,13 @@ export function openReceiptPrinter(
         const wrap = el("div");
         wrap.className = "rp-sec rp-brand";
         if (tpl.showBrand) {
-          const title = el("strong", tpl.brandText || ar.brand);
+          const title = el(
+            "strong",
+            tpl.brandText ||
+              (window as Window & { cafeStationName?: string })
+                .cafeStationName ||
+              ar.brand,
+          );
           title.className = `rp-brand-title sz-${tpl.brandSize} ${tpl.brandBold ? "is-bold" : "is-reg"}`;
           wrap.append(title);
         }

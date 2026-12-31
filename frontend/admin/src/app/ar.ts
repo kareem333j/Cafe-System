@@ -1,3 +1,7 @@
+export const stationName = (
+  globalThis as typeof globalThis & { cafeStationName?: string }
+).cafeStationName;
+
 export const ar = {
   linkLoading: "جارٍ تحديث بيانات الرابط…",
   linkDenied: "صلاحية إدارة الرابط غير متاحة للحساب الحالي.",

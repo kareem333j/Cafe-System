@@ -13,6 +13,9 @@ internal sealed class Station : ApplicationContext
     private static readonly string Home = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CafeSys", "Station");
     private static readonly string Profile = Path.Combine(Home, "station.dat");
     private static readonly string[] Texts = LoadStrings();
+    private static readonly string DisplayName = Brand.Read("DisplayName");
+    private static readonly Bitmap Logo = Brand.SavedLogo();
+    private static readonly bool Branded = Brand.Valid(DisplayName) && Logo != null;
     private readonly Panel surface = new Panel { Dock = DockStyle.Fill };
     private bool workspace;
     private readonly WebView2 view = new WebView2();
@@ -54,7 +57,7 @@ internal sealed class Station : ApplicationContext
         card.Padding = new Padding(28);
         card.BackColor = Color.White;
         card.RightToLeft = RightToLeft.Yes;
-        card.Controls.Add(new Label { Text = Texts[0], Font = new Font(surface.Font.FontFamily, 19, FontStyle.Bold), AutoSize = true, Padding = new Padding(0,0,0,18) });
+        card.Controls.Add(new Label { Text = Branded ? DisplayName : Texts[0], UseMnemonic = false, Font = new Font(surface.Font.FontFamily, 19, FontStyle.Bold), AutoSize = true, Padding = new Padding(0,0,0,18) });
         notice.MaximumSize = new Size(440,0);
         notice.AutoSize = true;
         notice.Padding = new Padding(0,0,0,18);
@@ -86,6 +89,11 @@ internal sealed class Station : ApplicationContext
         };
         surface.Controls.Add(view);
         view.BringToFront();
+        surface.Controls.Add(new Label {
+            Text = "Developed by Custom Cafe", Dock = DockStyle.Bottom, Height = 21,
+            Font = new Font("Segoe UI", 9), TextAlign = ContentAlignment.MiddleCenter,
+            ForeColor = Color.FromArgb(112,92,83), BackColor = Color.FromArgb(246,243,238)
+        });
         MainForm.Shown += delegate {
             try {
                 if (!File.Exists(Profile)) { Status(2,false); return; }
@@ -98,12 +106,17 @@ internal sealed class Station : ApplicationContext
     private static Form CreateWindow(bool signedIn, Rectangle area)
     {
         var window = new Form {
-            Text = signedIn ? Texts[0] : Texts[11],
+            Text = Branded ? DisplayName + "  |  " + Texts[signedIn ? 26 : 27] : (signedIn ? Texts[0] : Texts[11]),
             StartPosition = FormStartPosition.Manual,
             BackColor = Color.FromArgb(246,243,238),
             MaximizeBox = signedIn,
             FormBorderStyle = signedIn ? FormBorderStyle.Sizable : FormBorderStyle.FixedDialog
         };
+        if (Branded) {
+            using (var stream = new MemoryStream(Brand.IconBytes(Logo)))
+            using (var icon = new Icon(stream,32,32))
+                window.Icon = (Icon)icon.Clone();
+        }
         if (signedIn) {
             window.MinimumSize = new Size(720,540);
             window.Size = new Size(Math.Min(1280,area.Width), Math.Min(850,area.Height));
@@ -219,9 +232,21 @@ internal sealed class Station : ApplicationContext
                 string path = new Uri(e.Uri).AbsolutePath;
                 if (path != "/manage/" && path != "/pos/") e.Cancel = true;
             };
+            if (Branded) {
+                var json = new System.Web.Script.Serialization.JavaScriptSerializer();
+                await core.AddScriptToExecuteOnDocumentCreatedAsync(
+                    "if(self===top && location.origin===" + json.Serialize(origin.GetLeftPart(UriPartial.Authority)) +
+                    ") Object.defineProperty(window,'cafeStationName',{value:" + json.Serialize(DisplayName) + "});");
+            }
             core.AddWebResourceRequestedFilter("*",CoreWebView2WebResourceContext.All);
             core.WebResourceRequested += (s,e) => {
-                if (Trusted(e.Request.Uri)) e.Request.Headers.SetHeader("X-Cafe-Device",token);
+                if (!Trusted(e.Request.Uri)) return;
+                if (Branded && new Uri(e.Request.Uri).AbsolutePath == "/station-logo.png") {
+                    e.Response = core.Environment.CreateWebResourceResponse(
+                        new MemoryStream(Brand.Png(Logo,72)),200,"OK","Content-Type: image/png\r\nCache-Control: no-store");
+                    return;
+                }
+                e.Request.Headers.SetHeader("X-Cafe-Device",token);
             };
             core.NavigationCompleted += (s,e) => {
                 if (e.WebErrorStatus == CoreWebView2WebErrorStatus.OperationCanceled) return;
