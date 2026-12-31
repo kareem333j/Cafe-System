@@ -192,6 +192,8 @@ run(
   "/resource:dist\\StationTemplate.msi,Station.msi",
   "/resource:setup-ar.txt,setup.txt",
   "/resource:dist\\cup.png,cup.png",
+  "/resource:setup-cafe.jpg,cafe.jpg",
+  "SetupDesign.cs",
   "Setup.cs",
   "Package.cs",
   "Brand.cs",

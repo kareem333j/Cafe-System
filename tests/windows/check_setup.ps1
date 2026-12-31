@@ -2,6 +2,13 @@ $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.Drawing,System.Windows.Forms
 $setup = (Resolve-Path 'desktop/pos/windows/dist/CustomCafeSetup.exe').Path
 $assembly = [Reflection.Assembly]::LoadFile($setup)
+$photo = $assembly.GetManifestResourceStream('cafe.jpg')
+if (!$photo -or $photo.Length -gt 400000) { throw 'Invalid installation artwork budget' }
+try {
+    $art = [Drawing.Image]::FromStream($photo)
+    if ($art.Width * 3 -ne $art.Height * 2 -or $art.Width -lt 800) { throw 'Invalid installation artwork geometry' }
+    $art.Dispose()
+} finally { $photo.Dispose() }
 $flags = [Reflection.BindingFlags]'NonPublic,Static'
 $valid = $assembly.GetType('Brand').GetMethod('Valid',$flags)
 $load = $assembly.GetType('Setup').GetMethod('LoadLogo',$flags)

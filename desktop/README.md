@@ -20,7 +20,7 @@ The Windows Forms host uses the installed Evergreen WebView2 Runtime and .NET Fr
 
 ## Local branding
 
-Distribute only CustomCafeSetup.exe. StationTemplate.msi is a build input. The setup accepts a Windows shortcut name of up to 40 characters representable in code page 1256 and a PNG or JPEG of up to 5 MiB and 4096 pixels per side. Run setup again to change the branding. A local name does not rename a server tenant. Use one Windows user profile per cafe. See [the branding decision](../docs/adr/0031-station-brand.md).
+Distribute only CustomCafeSetup.exe. The setup wizard embeds an original illustration of the mobile menu and point of sale. No network request is needed for its artwork. Drop a single image onto the identity screen or use the file picker. The preview updates locally. The progress bar indicates activity until Windows Installer returns a result. StationTemplate.msi is a build input. The setup accepts a Windows shortcut name of up to 40 characters representable in code page 1256 and a PNG or JPEG of up to 5 MiB and 4096 pixels per side. Run setup again to change the branding. A local name does not rename a server tenant. Use one Windows user profile per cafe. See [the branding decision](../docs/adr/0031-station-brand.md).
 
 ## Device provisioning
 
