@@ -530,23 +530,25 @@
     max-width: 100%;
     flex-wrap: wrap;
   }
-  [data-frame="joined"] .adm-topbar {
-    padding: 0 var(--station-brand) 0 var(--station-controls);
-    height: var(--station-toolbar);
-    min-height: var(--station-toolbar);
-    border-top: 0;
-    gap: 10px;
-  }
-  [data-frame="joined"] .adm-topbar-end {
-    max-width: 55%;
-    flex-wrap: nowrap;
-  }
-  [data-frame="joined"] .adm-topbar .adm-select {
-    min-width: 78px;
-    max-width: 152px;
-  }
-  [data-frame="joined"] .adm-topbar .adm-logout {
-    padding-inline: 9px;
+  @media (min-width: 1121px) and (resolution: 1dppx) {
+    [data-frame="joined"] .adm-topbar {
+      padding: 0 var(--station-brand) 0 var(--station-controls);
+      height: var(--station-toolbar);
+      min-height: var(--station-toolbar);
+      border-top: 0;
+      gap: 10px;
+    }
+    [data-frame="joined"] .adm-topbar-end {
+      max-width: 55%;
+      flex-wrap: nowrap;
+    }
+    [data-frame="joined"] .adm-topbar .adm-select {
+      min-width: 78px;
+      max-width: 152px;
+    }
+    [data-frame="joined"] .adm-topbar .adm-logout {
+      padding-inline: 9px;
+    }
   }
   [data-station] .adm-topbar .adm-dock button[aria-current="page"]:hover,
   [data-station] .adm-topbar .adm-dock button[aria-current="page"] {

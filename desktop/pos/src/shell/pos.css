@@ -2819,23 +2819,25 @@ body .logo .brand-mark:has(img) {
 }
 
 @media screen {
-  [data-frame="joined"] body:has(#ready:not([hidden])) {
-    grid-template-rows: var(--station-toolbar) minmax(0, 1fr);
-  }
-  [data-frame="joined"]
-    body:has(#ready:not([hidden]))
-    :is(aside, main > header) {
-    height: var(--station-toolbar);
-    border-top: 0;
-  }
-  [data-frame="joined"] body:has(#ready:not([hidden])) aside {
-    padding-right: var(--station-brand);
-    padding-left: 4px;
-  }
-  [data-frame="joined"] body:has(#ready:not([hidden])) main > header {
-    padding-left: var(--station-controls);
-    padding-right: 4px;
-    gap: 6px;
+  @media (min-width: 1121px) and (resolution: 1dppx) {
+    [data-frame="joined"] body:has(#ready:not([hidden])) {
+      grid-template-rows: var(--station-toolbar) minmax(0, 1fr);
+    }
+    [data-frame="joined"]
+      body:has(#ready:not([hidden]))
+      :is(aside, main > header) {
+      height: var(--station-toolbar);
+      border-top: 0;
+    }
+    [data-frame="joined"] body:has(#ready:not([hidden])) aside {
+      padding-right: var(--station-brand);
+      padding-left: 4px;
+    }
+    [data-frame="joined"] body:has(#ready:not([hidden])) main > header {
+      padding-left: var(--station-controls);
+      padding-right: 4px;
+      gap: 6px;
+    }
   }
   [data-station] #workspace button[aria-pressed="true"]:hover,
   [data-station] #workspace button[aria-pressed="true"] {
