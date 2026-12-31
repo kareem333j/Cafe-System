@@ -7,7 +7,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-internal sealed class Setup : Form
+internal sealed class Setup : CafeWindow
 {
     readonly string[] words;
     readonly TextBox name = new TextBox { MaxLength=40, BorderStyle=BorderStyle.None };
@@ -19,7 +19,10 @@ internal sealed class Setup : Form
     readonly ProgressBar progress = new ProgressBar();
     readonly SetupArt art;
     readonly int left;
-    bool busy, installed, dragging, restart;
+    bool busy, installed, dragging, restart, review;
+    readonly Panel body=new Panel {AutoScroll=true};
+    readonly Panel canvas=new Panel();
+    readonly string[] labels=WindowBar.Words;
 
     [STAThread]
     static void Main()
@@ -41,25 +44,27 @@ internal sealed class Setup : Form
     {
         var button = new SetupButton { Text=words[label],Primary=primary };
         button.SetBounds(x,y,width,primary?52:42);
-        Controls.Add(button);
+        canvas.Controls.Add(button);
         return button;
     }
 
-    internal Setup()
+    internal Setup() : base(false)
     {
         using (var reader = new StreamReader(typeof(Setup).Assembly.GetManifestResourceStream("setup.txt")))
             words = reader.ReadToEnd().Replace("\r","").Split('\n');
         Text=words[0];
         Font=new Font("Segoe UI",15,FontStyle.Regular,GraphicsUnit.Pixel);
         StartPosition=FormStartPosition.CenterScreen;
-        FormBorderStyle=FormBorderStyle.FixedDialog;
+
         MaximizeBox=false;
         AutoScaleMode=AutoScaleMode.None;
         var screen=Screen.PrimaryScreen.WorkingArea.Size;
         left=screen.Width>=800?Math.Min(400,screen.Width-550):0;
-        ClientSize=new Size(506+left,600);
-        AutoScroll=true;
-        AutoScrollMinSize=new Size(left+498,598);
+        ClientSize=new Size(506+left,600+WindowBar.BarHeight);
+        SetBody(body);
+        body.Controls.Add(canvas);
+        canvas.Size=new Size(506+left,600);
+        canvas.Paint+=DrawStage;
         MaximumSize=screen;
         RightToLeft=RightToLeft.Yes;
         ForeColor=Palette.Ink;
@@ -67,9 +72,9 @@ internal sealed class Setup : Form
         DoubleBuffered=true;
         art=new SetupArt(words,DefaultLogo()) { Visible=left>0 };
         art.SetBounds(0,0,left,600);
-        Controls.Add(art);
+        canvas.Controls.Add(art);
         entry.SetBounds(left+48,84,410,355);
-        Controls.Add(entry);
+        canvas.Controls.Add(entry);
         Caption(words[1],0,52,32,true);
         Caption(words[2],53,30,16,false);
         Caption(words[3],105,28,16,true);
@@ -107,7 +112,7 @@ internal sealed class Setup : Form
         entry.Paint+=DrawEntry;
         AllowDrop=true;
         DragEnter+=delegate(object sender,DragEventArgs e) {
-            dragging=!busy && !installed && e.Data.GetDataPresent(DataFormats.FileDrop);
+            dragging=!review && !busy && !installed && e.Data.GetDataPresent(DataFormats.FileDrop);
             e.Effect=dragging?DragDropEffects.Copy:DragDropEffects.None;
             entry.Invalidate();
         };
@@ -120,27 +125,32 @@ internal sealed class Setup : Form
         };
         status=new Label { ForeColor=Color.FromArgb(165,48,33),UseMnemonic=false,TextAlign=ContentAlignment.MiddleLeft };
         status.SetBounds(left+48,419,410,52);
-        Controls.Add(status);
+        canvas.Controls.Add(status);
         status.BringToFront();
         progress.SetBounds(left+78,374,350,7);
         progress.Style=ProgressBarStyle.Marquee;
         progress.MarqueeAnimationSpeed=22;
         progress.Visible=false;
-        Controls.Add(progress);
+        canvas.Controls.Add(progress);
         submit=ActionButton(6,left+180,481,278,true);
         cancel=ActionButton(17,left+48,481,118,false);
         cancel.Height=52;
         name.TextChanged+=delegate {
             art.Cafe=String.IsNullOrWhiteSpace(name.Text)?words[3]:name.Text.Trim();
             status.Text="";
+            UpdateIdentity();
             art.Invalidate();
         };
         var saved=Brand.Read("DisplayName");
         art.Cafe=words[3];
-        if(Brand.Valid(saved)) {name.Text=saved;submit.Text=words[19];}
+        if(Brand.Valid(saved)) name.Text=saved;
         var savedIcon=Brand.SavedLogo();
         SetLogo(savedIcon??DefaultLogo(),savedIcon!=null);
-        cancel.Click+=delegate {Close();};
+        Bar.Back=Edit;
+        Bar.SaveBrand=delegate {IdentityCopy.Save(this,name.Text.Trim(),logo.Image);};
+        Bar.RestoreBrand=Restore;
+        RefreshStage();
+        cancel.Click+=delegate {if(review && !installed) Edit(); else Close();};
         submit.Click+=delegate {Install();};
         FormClosing+=delegate(object sender,FormClosingEventArgs e) {e.Cancel=busy;};
         FormClosed+=delegate {logo.Image.Dispose();};
@@ -161,9 +171,8 @@ internal sealed class Setup : Form
             dragging?Palette.Gold:Color.FromArgb(198,181,161),true);
     }
 
-    protected override void OnPaint(PaintEventArgs e)
+    void DrawStage(object sender,PaintEventArgs e)
     {
-        base.OnPaint(e);
         if(words==null) return;
         var g=e.Graphics;
         g.SmoothingMode=SmoothingMode.AntiAlias;
@@ -177,6 +186,12 @@ internal sealed class Setup : Form
                 Palette.Center(g,(i+1).ToString(),new Rectangle(x-14,34,28,28),14,Palette.Ink,true);
             }
             Palette.Center(g,words[21+i],new Rectangle(x-97,31,80,34),15,i<=step?Palette.Ink:Palette.Quiet,i==step);
+        }
+        if(review && !busy && !installed) {
+            int mid=left+253;
+            g.DrawImage(logo.Image,mid-48,137,96,96);
+            Palette.Center(g,name.Text.Trim(),new Rectangle(left+38,246,430,55),25,Palette.Ink,true);
+            TextRenderer.DrawText(g,labels[24],Font,new Rectangle(left+64,318,378,78),Palette.Quiet,TextFormatFlags.WordBreak|TextFormatFlags.HorizontalCenter|TextFormatFlags.RightToLeft);
         }
         if(busy || installed) {
             int mid=left+253;
@@ -201,6 +216,7 @@ internal sealed class Setup : Form
         var prior=logo.Image;
         logo.Image=bitmap;
         art.Logo=bitmap;
+        UpdateIdentity();
         art.Invalidate();
         reset.Visible=custom;
         choose.Text=words[custom?30:4];
@@ -256,9 +272,38 @@ internal sealed class Setup : Form
 
     static readonly string Target=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"CafeSys","App","CafeStation.exe");
 
+    void UpdateIdentity()
+    {
+        Bar.Identity(name.Text.Trim(),logo.Image,installed?words[15]:busy?words[13]:review?labels[23]:labels[22]);
+    }
+
+    void Edit()
+    {
+        if(busy || installed) return;
+        review=false;
+        status.Text="";
+        RefreshStage();
+        name.Focus();
+    }
+
+    void Restore()
+    {
+        IdentityCopy.Restore(this,delegate(string label,Bitmap image) {
+            Edit();
+            name.Text=label;
+            SetLogo(image);
+        });
+    }
+
     void RefreshStage()
     {
-        entry.Visible=!busy && !installed;
+        UpdateIdentity();
+        Bar.Lock(busy);
+        Bar.Navigation(review && !busy && !installed,false,false);
+        Bar.RestoreBrand=installed?null:(Action)Restore;
+        entry.Visible=!review && !busy && !installed;
+        submit.Text=review?(Brand.Valid(Brand.Read("DisplayName"))?words[19]:words[6]):labels[26];
+        cancel.Text=review?labels[25]:words[17];
         progress.Visible=busy;
         submit.Visible=cancel.Visible=!busy;
         if(installed) {
@@ -266,7 +311,7 @@ internal sealed class Setup : Form
             submit.Enabled=!restart;
             cancel.Text=words[31];
         }
-        Invalidate();
+        canvas.Invalidate();
     }
 
     async void Install()
@@ -279,6 +324,7 @@ internal sealed class Setup : Form
         }
         string label=name.Text.Trim();
         if(!Brand.Valid(label)) {status.Text=words[9];name.Focus();return;}
+        if(!review) {review=true;status.Text="";RefreshStage();return;}
         if(Process.GetProcessesByName("CafeStation").Length!=0) {status.Text=words[12];return;}
         try {
             if(Conflict(label)) {status.Text=words[11];return;}

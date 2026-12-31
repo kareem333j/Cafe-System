@@ -67,3 +67,6 @@ jobs:
       - name: Verify personalized Windows package
         shell: powershell
         run: tests/windows/check_setup.ps1
+      - name: Test the native title bar and identity backup
+        shell: powershell
+        run: tests/windows/check_bar.ps1

@@ -1,3 +1,4 @@
+import json
 import os
 import secrets
 from pathlib import Path
@@ -81,12 +82,23 @@ class SellerBrowser(LiveServerTestCase):
                 station = browser.new_page(
                     extra_http_headers={"X-Cafe-Device": "c" * 64}
                 )
+                station.add_init_script(
+                    path=Path(__file__).resolve().parents[2]
+                    / "desktop/pos/windows/station-navigation.js"
+                )
                 station.goto(self.live_server_url + "/manage/")
                 station.locator("[name=username]").fill("tahrir.owner")
                 station.locator("[name=password]").fill(chosen)
                 station.keyboard.press("Enter")
                 station.locator(".license-summary button").click(timeout=6000)
                 expect(station.locator(".license-summary")).to_contain_text("Pro")
+                with station.expect_download(timeout=5000) as pending:
+                    station.evaluate("window.cafeNavigation.backup('failed')")
+                saved = json.loads(pending.value.path().read_text(encoding="utf8"))
+                self.assertEqual(saved["format"], "custom-cafe.branches.v1")
+                self.assertEqual(saved["branches"], [])
+                self.assertEqual(saved["cafe"], "قهوة التحرير")
+                self.assertEqual(set(saved), {"format", "created", "cafe", "branches"})
                 page.reload()
                 expect(page.locator("summary")).to_contain_text("Pro")
                 page.locator("[value=logout]").click()

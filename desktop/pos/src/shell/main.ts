@@ -125,6 +125,7 @@ async function render(session: StaffSession, choose = false) {
     const verified = await api.read(current.branch_id);
     el("confirmed").textContent = current.tenant + " · " + verified.name;
     el("switch").hidden = session.branches.length < 2;
+    workspace.dataset.stationScope = current.branch_id;
     panel("ready");
     const stopQueue = watchOrders(el("orders"), current.branch_id);
     const stopPrep = watchPreparation(

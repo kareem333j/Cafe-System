@@ -5,7 +5,7 @@ using System.Security.Cryptography;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-internal sealed class TrialDialog : Form
+internal sealed class TrialDialog : CafeWindow
 {
     private readonly TextBox server = new TextBox { MaxLength = 256 };
     private readonly TextBox secret = new TextBox { UseSystemPasswordChar = true, MaxLength = 64 };
@@ -15,25 +15,29 @@ internal sealed class TrialDialog : Form
     private readonly string[] words;
     private bool busy;
 
-    internal TrialDialog(string stationHome, string[] texts)
+    internal TrialDialog(string stationHome, string[] texts) : base(false)
     {
         home = Path.Combine(stationHome, "Trial");
         words = texts;
         Text = words[12];
         StartPosition = FormStartPosition.CenterScreen;
-        FormBorderStyle = FormBorderStyle.FixedDialog;
+        var badge=Brand.SavedLogo();
+        Bar.Identity(Brand.Read("DisplayName"),badge,WindowBar.Words[27]);
+        Disposed+=delegate { if(badge!=null) badge.Dispose(); };
+        Bar.Back=Close;
+        Bar.Navigation(true,false,false);
         MaximizeBox = false;
-        MinimizeBox = false;
+
         Font = new Font("Segoe UI", 11);
-        ClientSize = new Size(464, 464);
+        ClientSize = new Size(464, 464+WindowBar.BarHeight);
         RightToLeft = RightToLeft.Yes;
         BackColor = Color.FromArgb(248,245,239);
         ForeColor = Color.FromArgb(54,29,24);
         var panel = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1,
             Padding = new Padding(24, 16, 24, 16), AutoScroll = true };
         panel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        Controls.Add(panel);
-        panel.Controls.Add(new Label { Text = "Custom Cafe", AutoSize = true,
+        SetBody(panel);
+        panel.Controls.Add(new Label { Text = words[12], AutoSize = true,
             Font = new Font(Font.FontFamily, 19, FontStyle.Bold), Padding = new Padding(0,0,0,6) });
         int index = 13;
         foreach (var field in new [] { server, secret }) {
@@ -73,6 +77,7 @@ internal sealed class TrialDialog : Form
         if (MessageBox.Show(this, words[17] + Environment.NewLine + origin.AbsoluteUri, Text,
             MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
         busy = true;
+        Bar.Lock(true);
         submit.Enabled = server.Enabled = secret.Enabled = false;
         status.Text = words[19];
         int message;
@@ -85,6 +90,7 @@ internal sealed class TrialDialog : Form
           catch (Exception) { message = 24; }
         busy = false;
         if (IsDisposed) return;
+        Bar.Lock(false);
         status.Text = words[message];
         if (message == 20) {
             secret.Clear();

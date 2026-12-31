@@ -49,7 +49,7 @@ internal sealed class Station : ApplicationContext
     {
         MainForm = CreateWindow(false, Screen.PrimaryScreen.WorkingArea);
         surface.Font = new Font("Segoe UI", 12);
-        MainForm.Controls.Add(surface);
+        ((CafeWindow)MainForm).SetBody(surface);
         var panel = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 1 };
         card.AutoSize = true;
         card.Anchor = AnchorStyles.None;
@@ -103,15 +103,69 @@ internal sealed class Station : ApplicationContext
         };
     }
 
-    private static Form CreateWindow(bool signedIn, Rectangle area)
+    private void ConfigureBar(WindowBar bar,bool signedIn)
     {
-        var window = new Form {
+        bar.Identity(Branded?DisplayName:null,Logo,WindowBar.Words[signedIn?29:28]);
+        if(Branded) bar.SaveBrand=delegate { IdentityCopy.Save(MainForm,DisplayName,Logo); };
+        if(!signedIn) return;
+        bar.Back=delegate { Command("go(-1)"); };
+        bar.Forward=delegate { Command("go(1)"); };
+        bar.RefreshPage=delegate {
+            if(initialized && Confirm(20)) view.Reload();
+        };
+        bar.Export=delegate {
+            if(bar.CanExport && Confirm(38)) {
+                var json=new System.Web.Script.Serialization.JavaScriptSerializer();
+                Command("backup("+json.Serialize(WindowBar.Words[32])+")");
+            }
+        };
+        bar.Zoom=delegate(int delta) {
+            if(!initialized || !workspace) return;
+            bar.Percent=delta==0 ? 100 : Math.Max(80,Math.Min(160,bar.Percent+10*delta));
+            view.ZoomFactor=bar.Percent/100.0;
+        };
+    }
+
+    private bool Confirm(int index)
+    {
+        return MessageBox.Show(MainForm,WindowBar.Words[index],MainForm.Text,MessageBoxButtons.YesNo,
+            MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)==DialogResult.Yes;
+    }
+
+    private async void Command(string action)
+    {
+        if(!initialized || !workspace || !view.Visible || !Trusted(view.CoreWebView2.Source)) return;
+        try {
+            await view.CoreWebView2.ExecuteScriptAsync("void window.cafeNavigation?."+action);
+        } catch(InvalidOperationException) {
+            if(MainForm!=null && !MainForm.IsDisposed) Status(7,true);
+        }
+    }
+
+    private void UpdateBar()
+    {
+        if(!initialized || !workspace || MainForm==null || MainForm.IsDisposed) return;
+        var bar=((CafeWindow)MainForm).Bar;
+        var core=view.CoreWebView2;
+        string value=core.DocumentTitle ?? "";
+        bool valid=Trusted(core.Source) && Regex.IsMatch(value,@"^CC/[01]{3}/");
+        bool management=new Uri(core.Source).AbsolutePath=="/manage/";
+        bar.CanExport=valid && management && value[5]=='1';
+        bar.Navigation(valid && value[3]=='1',valid && value[4]=='1',true);
+        string section=WindowBar.Words[management?29:30];
+        if(valid && value.Length>7) section+="   /   "+value.Substring(7);
+        bar.Identity(Branded?DisplayName:null,Logo,section);
+    }
+
+    private CafeWindow CreateWindow(bool signedIn, Rectangle area)
+    {
+        var window = new CafeWindow(signedIn) {
             Text = Branded ? DisplayName + "  |  " + Texts[signedIn ? 26 : 27] : (signedIn ? Texts[0] : Texts[11]),
             StartPosition = FormStartPosition.Manual,
             BackColor = Color.FromArgb(246,243,238),
-            MaximizeBox = signedIn,
-            FormBorderStyle = signedIn ? FormBorderStyle.Sizable : FormBorderStyle.FixedDialog
+            WorkArea = area
         };
+        ConfigureBar(window.Bar,signedIn);
         if (Branded) {
             using (var stream = new MemoryStream(Brand.IconBytes(Logo)))
             using (var icon = new Icon(stream,32,32))
@@ -138,9 +192,10 @@ internal sealed class Station : ApplicationContext
         var next = CreateWindow(signedIn, Screen.FromControl(previous).WorkingArea);
         workspace = signedIn;
         MainForm = next;
-        next.Controls.Add(surface);
+        next.SetBody(surface);
         next.Show();
         previous.Close();
+        if(initialized) {view.ZoomFactor=1.0;UpdateBar();}
         view.Focus();
     }
 
@@ -215,6 +270,9 @@ internal sealed class Station : ApplicationContext
             var core = view.CoreWebView2;
             var settings = core.Settings;
             core.WebResourceResponseReceived += OnResponse;
+            core.DocumentTitleChanged += delegate { UpdateBar(); };
+            using(var script=new StreamReader(typeof(Station).Assembly.GetManifestResourceStream("navigation.js")))
+                await core.AddScriptToExecuteOnDocumentCreatedAsync(script.ReadToEnd());
             settings.IsZoomControlEnabled = false;
             settings.AreDevToolsEnabled = false;
             settings.AreDefaultContextMenusEnabled = false;
@@ -255,6 +313,7 @@ internal sealed class Station : ApplicationContext
                     return;
                 }
                 view.Visible = true;
+                UpdateBar();
                 view.Focus();
             };
             core.ProcessFailed += (s,e) => { initialized = false; Status(7,true); };

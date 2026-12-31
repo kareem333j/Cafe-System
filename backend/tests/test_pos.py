@@ -51,6 +51,10 @@ class PosTests(LiveServerTestCase):
                         output.mkdir(parents=True, exist_ok=True)
                         page.screenshot(path=output / (name + ".png"), caret="hide")
 
+                page.add_init_script(
+                    path=Path(__file__).resolve().parents[2]
+                    / "desktop/pos/windows/station-navigation.js"
+                )
                 page.goto(self.live_server_url + "/pos/")
                 expect(page.locator("#username")).to_be_visible()
                 page.evaluate("document.fonts.ready")
@@ -85,6 +89,14 @@ class PosTests(LiveServerTestCase):
                 expect(page.locator("#confirmed")).to_contain_text("الدقي")
                 capture("confirmed")
                 page.locator("#show-devices").click()
+                page.evaluate("window.cafeNavigation.go(-1)")
+                expect(page.locator("#show-orders")).to_have_attribute(
+                    "aria-pressed", "true"
+                )
+                page.evaluate("window.cafeNavigation.go(1)")
+                expect(page.locator("#show-devices")).to_have_attribute(
+                    "aria-pressed", "true"
+                )
                 page.locator("#sound-test").click()
                 expect(page.locator("#heard")).to_be_visible()
                 page.locator("#heard").click()

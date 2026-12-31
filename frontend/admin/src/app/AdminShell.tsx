@@ -110,7 +110,15 @@ export function AdminShell({
   ];
 
   return (
-    <div className="adm-shell">
+    <div
+      className="adm-shell"
+      data-owner={place.owner}
+      data-grant={scope}
+      data-station-scope={scope + "/" + (branchId ?? "")}
+      data-station-branch={
+        place.branches.find((b) => b.id === branchId)?.name || place.name
+      }
+    >
       <header className="adm-topbar screen-only">
         <div className="adm-topbar-start">
           <div className="adm-brand">
@@ -136,6 +144,7 @@ export function AdminShell({
             {items.map((item) => (
               <button
                 key={item.id}
+                data-page={item.id}
                 type="button"
                 aria-current={page === item.id ? "page" : undefined}
                 disabled={item.disabled}

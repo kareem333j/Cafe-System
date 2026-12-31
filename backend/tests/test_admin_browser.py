@@ -1,3 +1,4 @@
+import json
 import os
 import secrets
 from collections.abc import Callable
@@ -59,6 +60,10 @@ class ManagementBrowser(LiveServerTestCase):
                     result = visitor.request.get(self.live_server_url + route_path)
                     self.assertEqual(result.status, 404)
                 visitor.close()
+                page.add_init_script(
+                    path=Path(__file__).resolve().parents[2]
+                    / "desktop/pos/windows/station-navigation.js"
+                )
                 page.goto(self.live_server_url + "/manage/")
                 page.locator("[name=username]").fill("owner")
                 page.locator("[name=password]").fill(password)
@@ -108,6 +113,16 @@ class ManagementBrowser(LiveServerTestCase):
                     )
                 page.get_by_role("button", name="فريق العمل").click()
                 expect(page.locator(".team-grid")).to_be_visible()
+                page.evaluate("window.cafeNavigation.go(-1)")
+                expect(page.locator("main h1")).to_contain_text("نظرة عامة")
+                page.evaluate("window.cafeNavigation.go(1)")
+                expect(page.locator(".team-grid")).to_be_visible()
+                with page.expect_download() as event:
+                    page.evaluate("window.cafeNavigation.backup('failed')")
+                exported = json.loads(event.value.path().read_text(encoding="utf8"))
+                self.assertEqual(exported["branches"][0]["name"], "الدقي")
+                self.assertTrue(exported["branches"][0]["order_policy"]["enabled"])
+                self.assertNotIn("id", exported["branches"][0])
                 page.get_by_role("button", name="كاشير", exact=True).click()
                 expect(page.get_by_label("التحصيل وإدارة الشيفت")).to_be_checked()
                 employee = page.locator(".team-grid form")

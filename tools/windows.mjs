@@ -150,7 +150,12 @@ run(
   "/r:System.Web.Extensions.dll",
   ...libs.map((name) => "/r:dist\\" + name),
   "/resource:ar.txt,ar.txt",
+  "/resource:dist\\cup.png,cup.png",
+  "/resource:station-navigation.js,navigation.js",
   "Station.cs",
+  "/resource:chrome-ar.txt,chrome.txt",
+  "WindowBar.cs",
+  "IdentityCopy.cs",
   "Brand.cs",
   "TrialActivation.cs",
   "TrialDialog.cs",
@@ -196,6 +201,9 @@ run(
   "SetupDesign.cs",
   "Setup.cs",
   "Package.cs",
+  "/resource:chrome-ar.txt,chrome.txt",
+  "WindowBar.cs",
+  "IdentityCopy.cs",
   "Brand.cs",
 );
 console.log(
