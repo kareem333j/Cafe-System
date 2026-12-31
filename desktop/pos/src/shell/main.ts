@@ -6,13 +6,18 @@ import { staffClient, StaffFailure } from "../connectivity/staff.js";
 import { ar } from "./ar.js";
 const stationName = (window as Window & { cafeStationName?: string })
   .cafeStationName;
-if (stationName) {
+const desktop = "cafeNavigation" in window;
+if (desktop) document.documentElement.dataset.station = "true";
+if (desktop) document.querySelector("aside .logo")?.remove();
+if (stationName && !desktop) {
   const logo = new Image(34, 34);
   logo.src = "/station-logo.png";
   logo.alt = "";
   document.querySelector(".brand-mark")?.replaceChildren(logo);
   const text = document.querySelector(".brand-text");
   if (text?.firstChild) text.firstChild.textContent = stationName;
+}
+if (stationName) {
   document.title = stationName;
   const sample = document.querySelector("#ticket > strong");
   if (sample?.textContent === ar.brand) sample.textContent = stationName;
@@ -123,7 +128,9 @@ async function render(session: StaffSession, choose = false) {
   status("branch", current?.name ?? ar.waiting, !!current);
   if (current && !choose) {
     const verified = await api.read(current.branch_id);
-    el("confirmed").textContent = current.tenant + " · " + verified.name;
+    el("confirmed").textContent = desktop
+      ? verified.name
+      : current.tenant + " · " + verified.name;
     el("switch").hidden = session.branches.length < 2;
     workspace.dataset.stationScope = current.branch_id;
     panel("ready");

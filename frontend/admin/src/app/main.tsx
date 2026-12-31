@@ -23,6 +23,8 @@ import { api, Failure } from "../features/tenancy/api.js";
 import { AdminShell, type AdminPage } from "./AdminShell.js";
 import { ar as t } from "./ar.js";
 
+if ("cafeNavigation" in window)
+  document.documentElement.dataset.station = "true";
 const Floor = lazy(() =>
   import("../features/floor/Floor.js").then((mod) => ({ default: mod.Floor })),
 );

@@ -14,12 +14,14 @@ export function SignIn({
   return (
     <main className="signin">
       <form onSubmit={signIn}>
-        <div className="mark">
-          {stationName && (
-            <img src="/station-logo.png" width="38" height="38" alt="" />
-          )}
-          <span>{stationName || t.brand}</span>
-        </div>
+        {!("cafeNavigation" in window) && (
+          <div className="mark">
+            {stationName && (
+              <img src="/station-logo.png" width="38" height="38" alt="" />
+            )}
+            <span>{stationName || t.brand}</span>
+          </div>
+        )}
         <h1>{t.login}</h1>
         <p>{t.hint}</p>
         {msg}

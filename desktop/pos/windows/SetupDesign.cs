@@ -87,21 +87,20 @@ internal sealed class SetupButton : Button
 
 internal sealed class SetupArt : Control
 {
-    readonly Bitmap photo, cup;
+    readonly Bitmap photo;
     readonly string[] words;
     internal Image Logo;
     internal string Cafe;
-    internal SetupArt(string[] text,Bitmap mark)
+    internal SetupArt(string[] text)
     {
         words=text;
-        cup=mark;
         DoubleBuffered=true;
         using(var file=typeof(SetupArt).Assembly.GetManifestResourceStream("cafe.jpg"))
         using(var image=Image.FromStream(file)) photo=new Bitmap(image);
     }
     protected override void Dispose(bool disposing)
     {
-        if(disposing) { photo.Dispose(); cup.Dispose(); }
+        if(disposing) { photo.Dispose(); }
         base.Dispose(disposing);
     }
     protected override void OnPaint(PaintEventArgs e)
@@ -112,10 +111,8 @@ internal sealed class SetupArt : Control
         g.Clear(Color.FromArgb(24,6,2));
         int height=Width*photo.Height/photo.Width;
         g.DrawImage(photo,0,(Height-height)/2,Width,height);
-        g.DrawImage(cup,28,29,38,38);
-        Palette.Center(g,words[33],new Rectangle(76,24,142,46),22,Color.White,true);
-        Palette.Center(g,words[28],new Rectangle(14,84,Width-28,44),Width<340?22:28,Color.White,true);
-        Palette.Center(g,words[29],new Rectangle(14,127,Width-28,30),18,Color.FromArgb(255,218,146),false);
+        Palette.Center(g,words[28],new Rectangle(14,36,Width-28,44),Width<340?22:28,Color.White,true);
+        Palette.Center(g,words[29],new Rectangle(14,79,Width-28,30),18,Color.FromArgb(255,218,146),false);
         var box=new Rectangle(24,Height-102,Width-48,78);
         Palette.Rounded(g,box,15,Color.FromArgb(176,51,34,26),Color.FromArgb(110,220,195,154),false);
         Palette.Rounded(g,new Rectangle(Width-91,Height-88,50,50),10,Color.White,Color.White,false);

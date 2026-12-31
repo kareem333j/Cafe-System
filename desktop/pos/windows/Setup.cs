@@ -70,7 +70,7 @@ internal sealed class Setup : CafeWindow
         ForeColor=Palette.Ink;
         BackColor=Color.White;
         DoubleBuffered=true;
-        art=new SetupArt(words,DefaultLogo()) { Visible=left>0 };
+        art=new SetupArt(words) { Visible=left>0 };
         art.SetBounds(0,0,left,600);
         canvas.Controls.Add(art);
         entry.SetBounds(left+48,84,410,355);

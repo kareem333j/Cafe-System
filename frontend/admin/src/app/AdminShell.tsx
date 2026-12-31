@@ -115,31 +115,30 @@ export function AdminShell({
       data-owner={place.owner}
       data-grant={scope}
       data-station-scope={scope + "/" + (branchId ?? "")}
-      data-station-branch={
-        place.branches.find((b) => b.id === branchId)?.name || place.name
-      }
+      data-station-branch={place.branches.find((b) => b.id === branchId)?.name}
     >
       <header className="adm-topbar screen-only">
         <div className="adm-topbar-start">
-          <div className="adm-brand">
-            <span className="adm-brand-mark" aria-hidden="true">
-              {stationName ? (
-                <img width="34" height="34" src="/station-logo.png" alt="" />
-              ) : (
-                <svg viewBox="0 0 28 28">
-                  <path d="M5 11h14v7a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6v-7z" />
-                  <path d="M19 12.5h2.5a3 3 0 0 1 0 6H19" />
-                  <path d="M9.5 7.5c0-1.4 1.2-2 1.2-3.5" />
-                  <path d="M14.5 7.5c0-1.4 1.2-2 1.2-3.5" />
-                </svg>
-              )}
-            </span>
-            <span className="adm-brand-text">
-              <strong>{stationName || place.name || t.brand}</strong>
-              <small>{place.owner ? t.owner : t.manager}</small>
-            </span>
-          </div>
-
+          {!("cafeNavigation" in window) && (
+            <div className="adm-brand">
+              <span className="adm-brand-mark" aria-hidden="true">
+                {stationName ? (
+                  <img width="34" height="34" src="/station-logo.png" alt="" />
+                ) : (
+                  <svg viewBox="0 0 28 28">
+                    <path d="M5 11h14v7a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6v-7z" />
+                    <path d="M19 12.5h2.5a3 3 0 0 1 0 6H19" />
+                    <path d="M9.5 7.5c0-1.4 1.2-2 1.2-3.5" />
+                    <path d="M14.5 7.5c0-1.4 1.2-2 1.2-3.5" />
+                  </svg>
+                )}
+              </span>
+              <span className="adm-brand-text">
+                <strong>{stationName || place.name || t.brand}</strong>
+                <small>{place.owner ? t.owner : t.manager}</small>
+              </span>
+            </div>
+          )}
           <nav className="adm-dock" aria-label={t.title}>
             {items.map((item) => (
               <button

@@ -491,3 +491,32 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+@media screen {
+  [data-station] .adm-topbar {
+    background: #291b18;
+    border-top: 1px solid #ffffff14;
+    box-shadow: 0 2px 6px #24131014;
+  }
+  [data-station] .adm-dock {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    gap: 5px;
+    min-width: 0;
+  }
+  [data-station] .adm-dock button {
+    height: 38px;
+    border-radius: 8px;
+  }
+  [data-station] .adm-dock button svg {
+    width: 17px;
+    height: 17px;
+  }
+  [data-station] .adm-dock button[aria-current="page"] {
+    background: #49352a;
+    color: #ffda83;
+    box-shadow: inset 0 0 0 1px #ffda8326;
+  }
+}

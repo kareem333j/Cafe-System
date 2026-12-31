@@ -48,6 +48,8 @@ internal sealed class Station : ApplicationContext
     private Station()
     {
         MainForm = CreateWindow(false, Screen.PrimaryScreen.WorkingArea);
+        surface.BackColor = Color.FromArgb(246,243,238);
+        view.DefaultBackgroundColor = surface.BackColor;
         surface.Font = new Font("Segoe UI", 12);
         ((CafeWindow)MainForm).SetBody(surface);
         var panel = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 1 };
@@ -57,7 +59,7 @@ internal sealed class Station : ApplicationContext
         card.Padding = new Padding(28);
         card.BackColor = Color.White;
         card.RightToLeft = RightToLeft.Yes;
-        card.Controls.Add(new Label { Text = Branded ? DisplayName : Texts[0], UseMnemonic = false, Font = new Font(surface.Font.FontFamily, 19, FontStyle.Bold), AutoSize = true, Padding = new Padding(0,0,0,18) });
+        card.Controls.Add(new Label { Text = Texts[1], UseMnemonic = false, Font = new Font(surface.Font.FontFamily, 19, FontStyle.Bold), AutoSize = true, Padding = new Padding(0,0,0,18) });
         notice.MaximumSize = new Size(440,0);
         notice.AutoSize = true;
         notice.Padding = new Padding(0,0,0,18);
@@ -162,7 +164,6 @@ internal sealed class Station : ApplicationContext
         var window = new CafeWindow(signedIn) {
             Text = Branded ? DisplayName + "  |  " + Texts[signedIn ? 26 : 27] : (signedIn ? Texts[0] : Texts[11]),
             StartPosition = FormStartPosition.Manual,
-            BackColor = Color.FromArgb(246,243,238),
             WorkArea = area
         };
         ConfigureBar(window.Bar,signedIn);

@@ -88,6 +88,7 @@ class PosTests(LiveServerTestCase):
                 page.get_by_role("button", name="الدقي", exact=False).click()
                 expect(page.locator("#confirmed")).to_contain_text("الدقي")
                 capture("confirmed")
+                expect(page.locator("aside .logo")).to_have_count(0)
                 page.locator("#show-devices").click()
                 page.evaluate("window.cafeNavigation.go(-1)")
                 expect(page.locator("#show-orders")).to_have_attribute(

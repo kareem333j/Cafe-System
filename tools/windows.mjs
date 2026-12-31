@@ -155,6 +155,7 @@ run(
   "Station.cs",
   "/resource:chrome-ar.txt,chrome.txt",
   "WindowBar.cs",
+  "ChromeStyle.cs",
   "IdentityCopy.cs",
   "Brand.cs",
   "TrialActivation.cs",
@@ -203,6 +204,7 @@ run(
   "Package.cs",
   "/resource:chrome-ar.txt,chrome.txt",
   "WindowBar.cs",
+  "ChromeStyle.cs",
   "IdentityCopy.cs",
   "Brand.cs",
 );

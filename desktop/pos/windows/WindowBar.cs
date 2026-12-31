@@ -5,7 +5,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
-[assembly:System.Reflection.AssemblyVersion("1.0.5.0")]
+[assembly:System.Reflection.AssemblyVersion("1.0.6.0")]
 
 internal class CafeWindow : Form
 {
@@ -15,6 +15,7 @@ internal class CafeWindow : Form
     internal CafeWindow(bool workspace)
     {
         resizable=workspace;
+        BackColor=WindowBar.Dark;
         FormBorderStyle=FormBorderStyle.None;
         MaximizeBox=workspace;
         DoubleBuffered=true;
@@ -22,9 +23,16 @@ internal class CafeWindow : Form
         Bar=new WindowBar(this,workspace);
         Controls.Add(Bar);
         Resize+=delegate {
-            Padding=workspace && WindowState==FormWindowState.Normal ? new Padding(5) : Padding.Empty;
+            Padding=workspace && WindowState==FormWindowState.Normal ? new Padding(4) : Padding.Empty;
+            if(WindowState!=FormWindowState.Minimized) ChromeStyle.Round(this,WindowState==FormWindowState.Maximized);
             Bar.UpdateMax();
         };
+    }
+
+    protected override void OnHandleCreated(EventArgs e)
+    {
+        base.OnHandleCreated(e);
+        ChromeStyle.Round(this,WindowState==FormWindowState.Maximized);
     }
 
     internal void SetBody(Control body)
@@ -76,7 +84,7 @@ internal sealed class WindowBar : Control
 {
     internal const int BarHeight=52;
     internal static readonly string[] Words=Load();
-    internal static readonly Color Dark=Color.FromArgb(43,26,22);
+    internal static readonly Color Dark=Color.FromArgb(41,27,24);
     readonly CafeWindow host;
     readonly Font menuFont=new Font("Segoe UI",10);
     readonly ToolTip tips=new ToolTip();
@@ -107,6 +115,9 @@ internal sealed class WindowBar : Control
         BackColor=Dark;
         menu.Font=menuFont;
         menu.Padding=new Padding(6);
+        menu.Renderer=new CafeMenuRenderer();
+        menu.Opened+=delegate {ChromeStyle.Round(menu,false);};
+        ResizeRedraw=true;
         DoubleBuffered=true;
         RightToLeft=RightToLeft.No;
         Dock=DockStyle.Top;
@@ -203,7 +214,9 @@ internal sealed class WindowBar : Control
     void Item(int i,Action handler)
     {
         var item=menu.Items.Add(Words[i]);
-        item.Padding=new Padding(10,7,10,7);
+        item.Tag=i;
+        item.AutoSize=false;
+        item.Height=40;
         item.Click+=delegate {handler();};
     }
 
@@ -231,6 +244,11 @@ internal sealed class WindowBar : Control
                 Words[36]+"  "+Application.ProductVersion+Environment.NewLine+Words[37]+
                 Environment.NewLine+"Developed by Custom Cafe",Words[34],MessageBoxButtons.OK,MessageBoxIcon.Information);
         });
+        int width=276;
+        foreach(ToolStripItem item in menu.Items)
+            if(item.Tag!=null) width=Math.Max(width,TextRenderer.MeasureText(item.Text,menuFont).Width+70);
+        menu.MinimumSize=new Size(width,0);
+        foreach(ToolStripItem item in menu.Items) if(item.Tag!=null) item.Width=width;
         menu.Show(this,new Point(options.Left,Height-3),ToolStripDropDownDirection.BelowRight);
     }
 
@@ -244,13 +262,29 @@ internal sealed class WindowBar : Control
         int left=options.Right+12;
         int end=Width-61;
         if(end<left) return;
-        g.DrawImage(mark??cup,Width-49,9,34,34);
+        using(var tile=ChromeStyle.Box(Width-50,8,36,36,10)) {
+            var state=g.Save();
+            g.FillPath(Brushes.White,tile);
+            g.SetClip(tile);
+            g.DrawImage(mark??cup,Width-50,8,36,36);
+            g.Restore(state);
+        }
         var flags=TextFormatFlags.Right|TextFormatFlags.RightToLeft|TextFormatFlags.NoPrefix|
             TextFormatFlags.EndEllipsis|TextFormatFlags.SingleLine|TextFormatFlags.VerticalCenter;
         using(var bold=new Font("Segoe UI",16,FontStyle.Bold,GraphicsUnit.Pixel))
-        using(var small=new Font("Segoe UI",12,GraphicsUnit.Pixel)) {
-            TextRenderer.DrawText(g,title,bold,new Rectangle(left,4,end-left,24),Color.White,flags);
-            TextRenderer.DrawText(g,detail,small,new Rectangle(left,26,end-left,21),Color.FromArgb(241,205,148),flags);
+        using(var small=new Font("Segoe UI",13,GraphicsUnit.Pixel)) {
+            int span=end-left;
+            int labelWidth=TextRenderer.MeasureText(title,bold).Width+4;
+            Color muted=Color.FromArgb(221,199,177);
+            if(span>=labelWidth+160) {
+                int split=end-labelWidth-10;
+                TextRenderer.DrawText(g,title,bold,new Rectangle(end-labelWidth,0,labelWidth,Height),Color.White,flags);
+                using(var dot=new SolidBrush(Color.FromArgb(223,177,100))) g.FillEllipse(dot,split-2,24,4,4);
+                TextRenderer.DrawText(g,detail,small,new Rectangle(left,0,split-left-10,Height),muted,flags);
+            } else {
+                TextRenderer.DrawText(g,title,bold,new Rectangle(left,4,span,24),Color.White,flags);
+                TextRenderer.DrawText(g,detail,small,new Rectangle(left,26,span,21),muted,flags);
+            }
         }
     }
 
@@ -263,38 +297,41 @@ internal sealed class WindowBar : Control
     sealed class BarButton : Button
     {
         internal int Glyph;
+        readonly Timer fade=new Timer {Interval=16};
+        int level;
         bool hot;
-        internal BarButton() { FlatStyle=FlatStyle.Flat;DoubleBuffered=true;Cursor=Cursors.Hand; }
-        protected override void OnMouseEnter(EventArgs e) {base.OnMouseEnter(e);hot=true;Invalidate();}
-        protected override void OnMouseLeave(EventArgs e) {base.OnMouseLeave(e);hot=false;Invalidate();}
+        internal BarButton()
+        {
+            FlatStyle=FlatStyle.Flat;
+            DoubleBuffered=true;
+            Cursor=Cursors.Hand;
+            fade.Tick+=delegate {
+                level=Math.Max(0,Math.Min(6,level+(hot?1:-1)));
+                if(level==0 || level==6) fade.Stop();
+                Invalidate();
+            };
+        }
+        protected override void OnMouseEnter(EventArgs e) {base.OnMouseEnter(e);hot=true;fade.Start();}
+        protected override void OnMouseLeave(EventArgs e) {base.OnMouseLeave(e);hot=false;fade.Start();}
+        protected override void Dispose(bool disposing)
+        {
+            if(disposing) fade.Dispose();
+            base.Dispose(disposing);
+        }
         protected override void OnPaint(PaintEventArgs e)
         {
             var g=e.Graphics;
             g.SmoothingMode=SmoothingMode.AntiAlias;
             g.Clear(Dark);
-            if((hot||Focused)&&Enabled) {
-                using(var brush=new SolidBrush(Glyph==0?Color.FromArgb(186,62,53):Color.FromArgb(83,59,50)))
-                    g.FillEllipse(brush,1,1,33,33);
+            int amount=Enabled && Focused && ShowFocusCues?6:level;
+            if(Enabled && (amount>0 || Glyph==7)) {
+                Color tone=Glyph==0?Color.FromArgb(amount*38,197,57,53):
+                    Color.FromArgb((Glyph==7?22:0)+amount*6,255,243,221);
+                using(var brush=new SolidBrush(tone))
+                using(var box=ChromeStyle.Box(1,2,Width-3,Height-5,8))g.FillPath(brush,box);
             }
-            using(var pen=new Pen(Enabled?Color.WhiteSmoke:Color.Gray,1.55f)) {
-                pen.StartCap=pen.EndCap=LineCap.Round;
-                switch(Glyph) {
-                    case 0:g.DrawLine(pen,12,12,23,23);g.DrawLine(pen,12,23,23,12);break;
-                    case 1:g.DrawLine(pen,11,18,24,18);break;
-                    case 2:g.DrawRectangle(pen,12,12,11,11);break;
-                    case 3:g.DrawRectangle(pen,11,15,10,10);g.DrawLines(pen,new[]{new Point(14,12),new Point(24,12),new Point(24,21)});break;
-                    case 4:case 5:
-                        int x=Glyph==4?25:10,dx=Glyph==4?-6:6;
-                        g.DrawLine(pen,10,18,25,18);
-                        g.DrawLines(pen,new[]{new Point(x+dx,12),new Point(x,18),new Point(x+dx,24)});break;
-                    case 6:g.DrawArc(pen,11,11,14,14,-46,292);g.DrawLines(pen,new[]{new Point(19,14),new Point(24,14),new Point(24,9)});break;
-                    case 8:
-                        g.DrawLine(pen,18,9,18,20);
-                        g.DrawLines(pen,new[]{new Point(13,16),new Point(18,21),new Point(23,16)});
-                        g.DrawLines(pen,new[]{new Point(10,21),new Point(10,25),new Point(26,25),new Point(26,21)});break;
-                    case 7:for(int i=0;i<3;i++)g.FillEllipse(Brushes.White,9+i*7,16,3,3);break;
-                }
-            }
+            ChromeStyle.Icon(g,Glyph,(Width-24)/2,(Height-24)/2,
+                !Enabled?Color.Gray:Glyph==8?Color.FromArgb(255,215,136):Color.WhiteSmoke);
         }
     }
 }

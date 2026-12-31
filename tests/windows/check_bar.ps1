@@ -28,6 +28,27 @@ try {
     }
     $bar = $setup.BaseType.GetField('Bar',$instance).GetValue($form)
     if ($form.FormBorderStyle -ne 'None' -or $form.MaximizeBox -or !$bar.Visible) { throw 'Unexpected setup frame' }
+    $bar.GetType().GetMethod('ShowMenu',$instance).Invoke($bar,$null)
+    $menu = $bar.GetType().GetField('menu',$instance).GetValue($bar)
+    [Windows.Forms.Application]::DoEvents()
+    foreach ($item in $menu.Items) {
+        if ($item.Bounds.Right -gt $menu.Width -or $item.Bounds.Left -lt 0) { throw 'Clipped RTL menu' }
+    }
+    $menu.Close()
+    $work = [Activator]::CreateInstance($setup.BaseType,$instance,$null,@($true),$null)
+    try {
+        Show-TestWindow $work
+        $body = [Windows.Forms.Panel]::new()
+        $work.GetType().GetMethod('SetBody',$instance).Invoke($work,@($body))
+        $header = $work.GetType().GetField('Bar',$instance).GetValue($work)
+        foreach ($size in @(1080,720,950)) {
+            $work.Size = [Drawing.Size]::new($size,540)
+            [Windows.Forms.Application]::DoEvents()
+            if ($body.Top -ne $header.Bottom -or $work.BackColor -ne $header.BackColor -or $work.Padding.Left -lt 1) {
+                throw 'Frame mismatch or overlap'
+            }
+        }
+    } finally { $work.Dispose() }
     $name = $setup.GetField('name',$instance).GetValue($form)
     $name.Text = $label
     if (!$form.Text.Contains($label)) { throw 'Missing live title' }
