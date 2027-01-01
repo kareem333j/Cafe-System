@@ -113,13 +113,26 @@ export default function Payroll({
       cancel();
       say(t.entered);
       pending.current = { value: "", key: "" };
+      if (data.action === "archive") {
+        choose("");
+        selectStatus("");
+        show(1);
+      }
+      if (data.action === "resume" || data.action === "pause") {
+        selectStatus("");
+        show(1);
+      }
       if (data.action === "profile") {
         search("");
         filter("");
         selectStatus("");
         show(1);
         choose(
-          next.rows.find((p) => p.code === String(data.code).trim())?.id ?? "",
+          String(
+            data.employee ||
+              next.rows.find((p) => p.code === book.nextCode)?.id ||
+              "",
+          ),
         );
       }
     } catch (e) {
@@ -143,15 +156,20 @@ export default function Payroll({
         )}
       </div>
     );
-  const person = book.rows.find((p) => p.id === id);
-  const rows = book.rows.filter(
+  const roster = [...book.rows, ...book.paused];
+  const person = roster.find((p) => p.id === id);
+  const rows = (status === "pause" ? roster : book.rows).filter(
     (p) =>
       (!status ||
-        (status === "negative"
-          ? p.net < 0
-          : status === "paid"
-            ? !!book.paid[p.id]
-            : !book.paid[p.id] && p.net > 0)) &&
+        (status === "pause" || status === "archive"
+          ? p.status === status
+          : status === "active"
+            ? !p.status || p.status === "active"
+            : status === "negative"
+              ? p.net < 0
+              : status === "paid"
+                ? !!book.paid[p.id]
+                : !book.paid[p.id] && p.net > 0)) &&
       (!department || p.department === department) &&
       [p.name, p.phone, p.code, p.job]
         .join(" ")
@@ -253,17 +271,42 @@ export default function Payroll({
                   {retry}
                 </>
               )}
-              {!book.closed && (
+              {!book.closed && person?.status !== "archive" && (
                 <>
+                  {!person && (
+                    <button onClick={() => edit("department")}>
+                      {t.departments} · {book.departments.length}
+                    </button>
+                  )}
                   <button onClick={() => edit(person ? "profile" : "rules")}>
                     {person ? t.edit : t.settings}
                   </button>
-                  <button
-                    className="hr-primary"
-                    onClick={() => edit(person ? "move" : "profile")}
-                  >
-                    ＋ {person ? t.move : t.new}
-                  </button>
+                  {person && (
+                    <>
+                      <button
+                        onClick={() =>
+                          edit(person.status === "pause" ? "resume" : "pause")
+                        }
+                      >
+                        {person.status === "pause" ? t.resume : t.pause}
+                      </button>
+                      <button
+                        className="hr-danger"
+                        onClick={() => edit("archive")}
+                      >
+                        {t.archive}
+                      </button>
+                    </>
+                  )}
+                  {person?.status !== "pause" && (
+                    <button
+                      className="hr-primary"
+                      disabled={!person && !book.departments.length}
+                      onClick={() => edit(person ? "move" : "profile")}
+                    >
+                      ＋ {person ? t.move : t.new}
+                    </button>
+                  )}
                 </>
               )}
               {book.closed && person && !payment && person.net > 0 && (
@@ -276,6 +319,22 @@ export default function Payroll({
               </button>
             </div>
           </div>
+          {!book.closed && !book.departments.length && (
+            <div className="hr-banner">
+              {t.firstDept}
+              <button onClick={() => edit("department")}>＋ {t.addDept}</button>
+            </div>
+          )}
+          {person?.breaks?.length ? (
+            <div className="hr-banner">
+              <b>{t.stops}</b>
+              {person.breaks.map((p, i) => (
+                <span key={i}>
+                  <bdi>{p.from}</bdi> – <bdi>{p.until || t.ongoing}</bdi>
+                </span>
+              ))}
+            </div>
+          ) : null}
           {!book.configured && (
             <div className="hr-banner">
               {t.choose}{" "}
@@ -396,6 +455,24 @@ export default function Payroll({
             </>
           ) : (
             <>
+              {!book.closed && roster.some((p) => p.status === "pause") && (
+                <div className="hr-banner">
+                  <b>
+                    {t.pausedList} ·{" "}
+                    {roster.filter((p) => p.status === "pause").length}
+                  </b>
+                  <button
+                    onClick={() => {
+                      show(1);
+                      search("");
+                      filter("");
+                      selectStatus(status === "pause" ? "" : "pause");
+                    }}
+                  >
+                    {status === "pause" ? t.allStaff : t.pausedList}
+                  </button>
+                </div>
+              )}
               <section className="hr-card">
                 <div className="hr-tools">
                   <h2>
@@ -422,7 +499,7 @@ export default function Payroll({
                     <option value="">{t.all}</option>
                     {[
                       ...new Set(
-                        book.rows.map((p) => p.department).filter(Boolean),
+                        roster.map((p) => p.department).filter(Boolean),
                       ),
                     ].map((k) => (
                       <option key={k}>{k}</option>
@@ -437,6 +514,12 @@ export default function Payroll({
                     }}
                   >
                     <option value="">{t.allStaff}</option>
+                    <option value="active">{t.active}</option>
+                    <option value="pause">
+                      {t.pausedList} (
+                      {roster.filter((p) => p.status === "pause").length})
+                    </option>
+                    <option value="archive">{t.settlements}</option>
                     {book.closed && (
                       <>
                         <option value="paid">{t.paid}</option>
@@ -448,8 +531,8 @@ export default function Payroll({
                 </div>
                 {!rows.length && (
                   <div className="hr-empty">
-                    <h2>{book.rows.length ? t.none : t.empty}</h2>
-                    {book.rows.length ? (
+                    <h2>{roster.length ? t.none : t.empty}</h2>
+                    {roster.length ? (
                       <button
                         onClick={() => {
                           filter("");
@@ -476,7 +559,12 @@ export default function Payroll({
                 {rows.slice((page - 1) * 40, page * 40).map((p) => (
                   <div className="hr-row" key={p.id}>
                     <div>
-                      <b>{p.name}</b>
+                      <b>{p.name}</b>{" "}
+                      {p.status && p.status !== "active" && (
+                        <span className="hr-tag">
+                          {p.status === "pause" ? t.paused : t.archived}
+                        </span>
+                      )}
                       <small>
                         {p.code} · {p.job} {book.paid[p.id] && " · " + t.paid}
                       </small>

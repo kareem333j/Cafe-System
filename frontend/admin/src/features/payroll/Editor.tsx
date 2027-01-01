@@ -2,6 +2,10 @@ import { useState } from "react";
 import type { Statement, Employee, Movement } from "@cafe/contracts";
 import { t, cash, kinds, methods } from "./ar.js";
 export type Action =
+  | "department"
+  | "pause"
+  | "resume"
+  | "archive"
   | "profile"
   | "rules"
   | "move"
@@ -163,6 +167,10 @@ export function Editor({
       <h2>
         {
           {
+            department: t.addDept,
+            pause: t.pause,
+            resume: t.resume,
+            archive: t.archive,
             profile: person ? t.edit : t.new,
             move: t.move,
             rules: t.settings,
@@ -175,6 +183,43 @@ export function Editor({
       <small>
         {person?.name ?? book.branch} · {book.period}
       </small>
+      {action === "department" && (
+        <>
+          <label>
+            {t.deptName}
+            <input required name="department" maxLength={60} />
+          </label>
+          <div className="hr-tools">
+            {book.departments.map((name) => (
+              <span className="hr-tag" key={name}>
+                {name}
+              </span>
+            ))}
+          </div>
+        </>
+      )}
+      {(action === "pause" || action === "resume" || action === "archive") && (
+        <>
+          <p>
+            {action === "pause"
+              ? t.pausedHint
+              : action === "archive"
+                ? t.archiveHint
+                : t.resumeHint}
+          </p>
+          <label>
+            {t.effectiveDate}
+            <input
+              name="date"
+              type="date"
+              required
+              min={person?.since && person.since > start ? person.since : start}
+              max={book.asOf}
+              defaultValue={book.asOf}
+            />
+          </label>
+        </>
+      )}
       {action === "profile" && (
         <>
           <label>
@@ -187,13 +232,8 @@ export function Editor({
             />
           </label>
           <label>
-            {t.code}
-            <input
-              name="code"
-              required
-              maxLength={24}
-              defaultValue={person?.code}
-            />
+            {person ? t.code : t.autoCode}
+            <input readOnly value={person?.code ?? book.nextCode} dir="ltr" />
           </label>
           <label>
             {t.job}
@@ -206,11 +246,20 @@ export function Editor({
           </label>
           <label>
             {t.department}
-            <input
+            <select
               name="department"
-              maxLength={60}
-              defaultValue={person?.department}
-            />
+              required
+              defaultValue={person?.department ?? ""}
+            >
+              <option disabled value="">
+                {t.pick}
+              </option>
+              {book.departments.map((d) => (
+                <option key={d} value={d}>
+                  {d}
+                </option>
+              ))}
+            </select>
           </label>
           <label>
             {t.phone}
@@ -347,7 +396,14 @@ export function Editor({
       )}
       <div className="hr-tools">
         <button type="submit" className="hr-primary">
-          {action === "close" || action === "payment" ? t.confirm : t.save}
+          {action === "archive"
+            ? t.archive
+            : action === "close" ||
+                action === "pause" ||
+                action === "resume" ||
+                action === "payment"
+              ? t.confirm
+              : t.save}
         </button>
         <button type="button" onClick={cancel}>
           {t.cancel}

@@ -111,6 +111,11 @@ def validate(
         )
     if book["closed"]:
         raise Conflict
+    if kind == "department":
+        name = text(data["department"], 60)
+        if any(n.casefold() == name.casefold() for n in book["departments"]):
+            raise Conflict
+        return kind, None, {"department": name}
     if kind == "rules":
         basis = number(data["basis"], 0, 31)
         if (basis and basis < 20) or type(data["cap"]) is not bool:
@@ -137,9 +142,27 @@ def validate(
             },
         )
     employee = text(data["employee"], 36, False)
-    row = next((p for p in book["rows"] if p["id"] == employee), None)
+    row = next(
+        (p for p in [*book["rows"], *book["paused"]] if p["id"] == employee), None
+    )
     if employee and not row:
         raise ValueError
+    if row and row["status"] == "archive" and kind != "reverse":
+        raise Conflict
+    if kind in ("pause", "resume", "archive") and row:
+        effective = day(data["date"])
+        if not first <= effective <= min(today, end) or (
+            row["since"] and data["date"] < row["since"]
+        ):
+            raise ValueError
+        if (
+            kind == "resume"
+            and row["status"] != "pause"
+            or kind == "pause"
+            and row["status"] != "active"
+        ):
+            raise Conflict
+        return kind, UUID(employee), dict(date=effective.isoformat())
     if kind == "profile":
         start = day(data["start"])
         stop = day(data["end"]) if data["end"] else None
@@ -151,19 +174,17 @@ def validate(
             if not i.get("void")
         ):
             raise Conflict
-        code = text(data["code"], 24)
-        if any(
-            p["code"].casefold() == code.casefold() and p["id"] != employee
-            for p in book["rows"]
-        ):
-            raise Conflict
+        code = row["code"] if row else book["nextCode"]
+        department = text(data["department"], 60)
+        if department not in book["departments"]:
+            raise ValueError
         return (
             kind,
             UUID(employee) if employee else uuid4(),
             dict(
                 name=text(data["name"]),
                 job=text(data["job"], 64),
-                department=text(data["department"], 60, False),
+                department=department,
                 phone=text(data["phone"], 28, False),
                 code=code,
                 salary=number(data["salary"]),
@@ -186,6 +207,11 @@ def validate(
     if kind != "move" or data["type"] not in CREDITS + DEBITS:
         raise ValueError
     when = day(data["date"])
+    if any(
+        p["from"] <= data["date"] and (not p["until"] or data["date"] < p["until"])
+        for p in row["breaks"]
+    ):
+        raise Conflict
     if (
         not max(first, day(row["start"]))
         <= when

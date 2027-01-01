@@ -4,7 +4,7 @@ from datetime import date
 from hashlib import sha256
 from uuid import UUID
 
-from django.db.models import QuerySet
+from django.db.models import Q, QuerySet
 
 from ..application.commands import Conflict, validate
 from ..domain.salary import RULES, Record, last, salary
@@ -33,6 +33,9 @@ def statement(
         branch=branch,
         closed="",
         paid={},
+        paused=[],
+        departments=[],
+        nextCode="",
         template=template,
         configured=True,
     )
@@ -43,6 +46,21 @@ def statement(
             paid={str(p.employee): p.data for p in period.filter(kind="payment")},
         )
         return book
+    departments: set[str] = set()
+    codes: set[int] = set()
+    for department, code in (
+        entries.filter(kind__in=["profile", "department"])
+        .values_list("data__department", "data__code")
+        .distinct()
+    ):
+        if department:
+            departments.add(department)
+        if code and code.isdecimal():
+            codes.add(int(code))
+    number = 1
+    while number in codes:
+        number += 1
+    book.update(nextCode=f"{number:03}", departments=sorted(departments))
     effective = entries.filter(period__lte=first)
     rules = (
         effective.filter(kind="rules")
@@ -58,7 +76,18 @@ def statement(
     )
     moves: dict[UUID, list[Record]] = defaultdict(list)
     reverse: dict[str, str] = {}
-    for event in period.filter(kind__in=["move", "reverse"]).order_by("-revision"):
+    changes: dict[UUID, list[tuple[str, str]]] = defaultdict(list)
+    for event in (
+        effective.filter(
+            Q(period=first, kind__in=["move", "reverse"])
+            | Q(kind__in=["pause", "resume", "archive"])
+        )
+        .only("kind", "employee", "data")
+        .order_by("-revision")
+    ):
+        if event.employee and event.kind in ("pause", "resume", "archive"):
+            changes[event.employee].append((event.kind, event.data["date"]))
+            continue
         if event.kind == "reverse":
             reverse[event.data["target"]] = event.data["reason"]
         elif event.employee:
@@ -70,15 +99,32 @@ def statement(
     for key, person in profiles:
         if person["end"] and person["end"] < first.isoformat():
             continue
-        rows.append(
-            salary(
-                dict(person, id=str(key)),
-                rules or RULES,
-                first,
-                until,
-                moves[key] if key else [],
-            )
+        status = "active"
+        since = ""
+        breaks: list[dict[str, str]] = []
+        for action, when in reversed(changes[key] if key else []):
+            if action == "resume":
+                breaks[-1]["until"] = when
+            elif status == "active":
+                breaks.append({"from": when, "until": ""})
+            status = "active" if action == "resume" else action
+            since = when
+        result = salary(
+            dict(person, id=str(key), status=status, since=since, breaks=breaks),
+            rules or RULES,
+            first,
+            until,
+            moves[key] if key else [],
         )
+        if (
+            status != "active"
+            and not result["days"]
+            and not any(not item["void"] for item in result["items"])
+        ):
+            if status == "pause":
+                book["paused"].append(result)
+        else:
+            rows.append(result)
     book.update(
         configured=bool(rules),
         rules=rules or RULES,
@@ -115,6 +161,16 @@ def execute(
     if book["revision"] != data["revision"]:
         raise Conflict
     kind, employee, payload = validate(data, book, first, today)
+    if (
+        kind in ("pause", "resume", "archive")
+        and entries.filter(period__gt=first)
+        .filter(
+            Q(kind="close")
+            | Q(employee=employee, kind__in=["pause", "resume", "archive"])
+        )
+        .exists()
+    ):
+        raise Conflict
     if kind == "profile" and payload["end"]:
         if entries.filter(
             kind="move",

@@ -19,7 +19,17 @@ def rounded(value: int, divisor: int) -> int:
 def eligible(person: Record, first: date, until: date) -> int:
     start = max(first, date.fromisoformat(person["start"]))
     end = min(until, date.fromisoformat(person["end"]) if person["end"] else until)
-    return max(0, (end - start).days + 1)
+    days = max(0, (end - start).days + 1)
+    for pause in person.get("breaks", []):
+        lo = max(start, date.fromisoformat(pause["from"]))
+        hi = min(
+            end.toordinal() + 1,
+            date.fromisoformat(pause["until"]).toordinal()
+            if pause["until"]
+            else end.toordinal() + 1,
+        )
+        days -= max(0, hi - lo.toordinal())
+    return days
 
 
 def salary(

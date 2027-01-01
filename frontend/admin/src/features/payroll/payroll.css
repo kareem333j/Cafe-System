@@ -431,3 +431,23 @@
     background: white;
   }
 }
+
+.hr .hr-danger {
+  color: #94311f;
+  background: #fff2ec;
+  border-color: #ecc8b8;
+}
+.hr .hr-tag {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 9px;
+  font-size: 12px;
+  background: #f3e9d6;
+  color: #705332;
+}
+.hr .hr-form input[readonly] {
+  background: #f0f4ef;
+  color: #165747;
+  font-weight: 700;
+  text-align: right;
+}

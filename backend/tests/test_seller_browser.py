@@ -75,9 +75,16 @@ class SellerBrowser(LiveServerTestCase):
                         )
                     if i == 6:
                         payroll = page.locator(".hr")
-                        payroll.get_by_text("إضافة موظف", exact=False).first.click()
+                        add = payroll.get_by_role("button", name="إضافة موظف")
+                        expect(add).to_be_disabled()
+                        payroll.get_by_role("button", name="إضافة قسم").click()
+                        payroll.locator("input[name=department]").fill("Bar")
+                        submit = payroll.locator("button[type=submit]")
+                        submit.click()
+                        add.click()
+                        expect(payroll.locator("input[readonly]")).to_have_value("001")
+                        payroll.locator("select[name=department]").select_option("Bar")
                         for name, value in (
-                            ("code", "B1"),
                             ("job", "Barista"),
                             ("salary", "6000"),
                             ("name", "Hana"),
@@ -112,6 +119,23 @@ class SellerBrowser(LiveServerTestCase):
                         )
                         expect(payroll.locator(".hr-sheet")).to_contain_text("Hana")
                         payroll.get_by_text("رجوع", exact=True).click()
+                        payroll.locator(".hr-row button").click()
+                        payroll.get_by_role("button", name="تعديل الملف").click()
+                        payroll.locator("[name=name]").fill("Hana A")
+                        submit.click()
+                        expect(payroll.locator("h1")).to_have_text("Hana A")
+                        payroll.get_by_role("button", name="إيقاف الموظف").click()
+                        submit.click()
+                        payroll.get_by_role("button", name="إعادة للعمل").click()
+                        submit.click()
+                        expect(
+                            payroll.get_by_role("button", name="إيقاف الموظف")
+                        ).to_be_visible()
+                        payroll.get_by_role("button", name="حذف الموظف").click()
+                        submit.click()
+                        add.click()
+                        expect(payroll.locator("input[readonly]")).to_have_value("002")
+                        page.keyboard.press("Escape")
                 page.get_by_role("button", name="تعديل الاسم").click()
                 page.locator("[name=tenant]").fill("Bean House")
                 page.get_by_role("button", name="حفظ اسم المنشأة").click()

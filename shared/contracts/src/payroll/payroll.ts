@@ -41,6 +41,9 @@ export type Movement = {
   void: string;
 };
 export type Employee = {
+  status?: "active" | "pause" | "archive";
+  since?: string;
+  breaks?: { from: string; until: string }[];
   id: string;
   code: string;
   name: string;
@@ -60,6 +63,9 @@ export type Employee = {
   items: Movement[];
 };
 export type Statement = {
+  departments: string[];
+  nextCode: string;
+  paused: Employee[];
   period: string;
   today: string;
   rollover: string;
