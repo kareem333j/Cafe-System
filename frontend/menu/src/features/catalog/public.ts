@@ -1,3 +1,4 @@
+import { remember, takeView, restoreTop } from "../position.js";
 import type { MenuDirectory, PublicMenu } from "@cafe/contracts";
 import { c } from "./ar.js";
 import { amount, el, image } from "./display.js";
@@ -64,7 +65,18 @@ export async function browse(root: HTMLElement, site: string) {
     search.placeholder = c.search;
     search.setAttribute("aria-label", c.search);
     root.append(search, filters, grid, empty);
-    let category = "";
+    const scope = path,
+      view = takeView(scope);
+    let category =
+      menu.categories.find((c) => c.id === view.category)?.id ?? "";
+    remember(() => ({
+      scope,
+      category,
+      expanded: Array.from(
+        grid.querySelectorAll("details[open]"),
+        (d) => d.id,
+      ).join(","),
+    }));
     const cards = menu.items.map((item) => {
       const card = el("article"),
         d = item.details;
@@ -80,6 +92,9 @@ export async function browse(root: HTMLElement, site: string) {
       ] as const) {
         if (!choices.length) continue;
         const info = el("details");
+        info.id =
+          "option-" + item.id + "-" + (title === c.extras ? "extras" : "sizes");
+        info.open = view.expanded?.split(",").includes(info.id) ?? false;
         info.append(el("summary", title));
         for (const option of choices)
           info.append(
@@ -126,6 +141,7 @@ export async function browse(root: HTMLElement, site: string) {
       filters.append(button);
     }
     filter();
+    restoreTop(view);
   } catch (err) {
     const retry = el("button", c.reloadMenu);
     retry.onclick = () => void browse(root, site);

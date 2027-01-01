@@ -1,3 +1,4 @@
+import { view as position } from "./position.js";
 import type {
   Station,
   WorkTicket,
@@ -55,6 +56,7 @@ export function watchPreparation(
   root: HTMLElement,
   branch: string,
   workspace: HTMLElement,
+  onReady: () => void,
 ) {
   let changedView = false;
   function onView() {
@@ -88,6 +90,7 @@ export function watchPreparation(
   function select(s: Station) {
     if (busy) return;
     station = s;
+    position.station = s;
     clear();
     message.textContent = a.prepLoading;
     for (const el of nav.children)
@@ -232,9 +235,11 @@ export function watchPreparation(
         if (!response.ok) throw Error("stations");
         const { stations }: { stations: Station[] } = await response.json();
         if (stopped) return;
-        station = stations[0];
+        station = stations.find((s) => s === position.station) ?? stations[0];
         root.hidden = !station;
         if (!station) return;
+        position.station = station;
+        onReady();
         nav.replaceChildren(
           ...stations.map((s) => {
             const b = button(titles[s], () => select(s));

@@ -1,3 +1,4 @@
+import { remember, takeView } from "../position.js";
 import { resume } from "../orders/track.js";
 import { account } from "../identity/entry.js";
 import type { ScanCommand, Selection, Seat } from "@cafe/contracts";
@@ -6,7 +7,10 @@ const root = document.querySelector("main")!;
 document.title = t.title;
 const code = location.hash.slice(1);
 const site = /^\/api\/v1\/([a-z0-9-]+)\/menu$/.exec(location.pathname)?.[1];
-if (!site) history.replaceState(null, "", location.pathname);
+if (!site) {
+  if (code) takeView("");
+  history.replaceState(history.state, "", location.pathname);
+}
 function add<K extends keyof HTMLElementTagNameMap>(tag: K, text: string) {
   const el = document.createElement(tag);
   el.textContent = text;
@@ -32,6 +36,7 @@ function number(seat: Seat) {
 }
 function select(data: Selection, seat: Seat) {
   header(data);
+  remember(() => ({ scope: "seats", seat: seat.id }));
   number(seat);
   action(t.confirm, () => void load({ nonce: data.nonce, table: seat.id }));
   action(t.back, () => draw(data));
@@ -43,6 +48,10 @@ function draw(data: Selection) {
     account(root, data, () => void load());
     return;
   }
+  remember(() => ({}));
+  const view = takeView("seats");
+  const selected = data.available.find((s) => s.id === view.seat);
+  if (selected) return select(data, selected);
   add("h1", t.choose);
   add("p", data.available.length ? t.help : t.none);
   const seats = add("section", "");

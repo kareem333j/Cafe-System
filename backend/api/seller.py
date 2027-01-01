@@ -50,7 +50,7 @@ def page(
         templates.get_template("seller.html").render(context), status=status
     )
     response["Content-Security-Policy"] = (
-        f"default-src 'none'; style-src 'nonce-{nonce}'; font-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+        f"default-src 'none'; script-src 'nonce-{nonce}'; style-src 'nonce-{nonce}'; font-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
     )
     response["Referrer-Policy"] = "same-origin"
     return response

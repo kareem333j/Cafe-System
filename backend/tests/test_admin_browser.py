@@ -111,6 +111,10 @@ class ManagementBrowser(LiveServerTestCase):
                 page.locator(".notice button").click()
                 expect(page.locator(".good")).to_be_visible()
                 page.reload()
+                expect(page.locator(".adm-content")).to_have_attribute(
+                    "data-page", "branches"
+                )
+                page.locator('button[data-page="overview"]').click()
                 expect(page.locator("main h1")).to_contain_text("نظرة عامة")
                 if os.getenv("COUNTER_CAPTURE"):
                     page.locator(".sales-metrics").wait_for()
@@ -122,6 +126,11 @@ class ManagementBrowser(LiveServerTestCase):
                 page.locator('button[data-page="receipt"]').click()
                 tools = page.locator(".rd-tab-content")
                 expect(tools).to_be_visible()
+                tab = page.locator(".rd-tabs button").last
+                tab.click()
+                page.reload()
+                expect(tab).to_have_attribute("aria-pressed", "true")
+                page.locator(".rd-tabs button").first.click()
                 for width in (1440, 960, 720):
                     page.set_viewport_size({"width": width, "height": 670})
                     expect(page.locator("html")).to_have_attribute(
@@ -280,6 +289,8 @@ class ManagementBrowser(LiveServerTestCase):
                 expect(customer.locator(".account button")).to_have_count(2)
                 expect(customer.locator("main > button")).to_have_count(0)
                 customer.get_by_text("أول مرة", exact=False).click()
+                customer.reload()
+                expect(customer.locator("[name=password]")).to_have_value("")
                 customer.locator("[name=phone]").fill(PHONE)
                 customer.locator("[name=password]").fill(password)
                 customer.locator("[name=name]").fill("سارة")
@@ -304,6 +315,7 @@ class ManagementBrowser(LiveServerTestCase):
                 if os.getenv("FLOOR_CAPTURE") == "1":
                     customer.screenshot(path=folder / "shared.png")
                 customer.get_by_role("button", name="ترابيزة 12 · التراس").click()
+                customer.reload()
                 customer.get_by_role("button", name="تأكيد الترابيزة").click()
                 expect(customer.locator(".account h1")).to_contain_text("لسه مش متاح")
                 customer.get_by_text("تسجيل الخروج").click()
@@ -336,6 +348,9 @@ class ManagementBrowser(LiveServerTestCase):
                     page.locator(".adm-branch-select option:checked")
                 ).to_contain_text("المعادي")
                 page.reload()
+                expect(
+                    page.locator(".adm-branch-select option:checked")
+                ).to_contain_text("المعادي")
                 page.locator(".adm-branch-select").select_option(label="الدقي")
 
                 def click(label: str) -> None:
@@ -431,6 +446,10 @@ class ManagementBrowser(LiveServerTestCase):
                         product_image.evaluate("img=>getComputedStyle(img).objectFit"),
                         "contain",
                     )
+                category = guest.locator("nav button").last
+                category.click()
+                guest.reload()
+                expect(category).to_have_attribute("aria-pressed", "true")
                 guest.get_by_role("searchbox").fill("xyz-none")
                 expect(guest.locator("article").first).to_be_hidden()
                 guest.close()
@@ -486,8 +505,14 @@ class ManagementBrowser(LiveServerTestCase):
                     customer.get_by_role("button", name=label, exact=True).click()
 
                 dialog = customer.get_by_role("dialog")
-                for _ in range(2):
+                selected = customer.locator(".categories button").last
+                selected.click()
+                for attempt in range(2):
                     tap("اختار التفاصيل")
+                    if not attempt:
+                        customer.reload()
+                        expect(selected).to_have_attribute("aria-pressed", "true")
+                        expect(dialog).to_be_visible()
                     expect(
                         dialog.get_by_role("button", name="أضف للسلة")
                     ).to_be_disabled()
@@ -711,6 +736,8 @@ class ManagementBrowser(LiveServerTestCase):
                 expect(terminal.locator("#working article")).to_have_count(1)
                 expect(terminal.locator("#serving article")).to_have_count(0)
                 terminal.locator("#show-prep").click()
+                terminal.reload()
+                expect(terminal.locator("body")).to_have_attribute("data-view", "prep")
                 prep = terminal.locator("#preparation")
                 prep.get_by_text("تحديث التذاكر").click()
                 expect(prep.locator("article")).to_have_count(1)

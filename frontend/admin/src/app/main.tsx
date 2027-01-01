@@ -1,3 +1,4 @@
+import { last, forget, usePosition, restoreScroll } from "./position.js";
 import { PublicLink } from "./PublicLink.js";
 import { SignIn } from "../features/identity/SignIn.js";
 import { BranchFields } from "../features/tenancy/BranchFields.js";
@@ -119,6 +120,7 @@ function App() {
     pending.current = null;
   }
   function clear() {
+    forget();
     setTeam(false);
     setHr(false);
     setReceiptOpen(false);
@@ -139,7 +141,9 @@ function App() {
     setPlace(data);
     if (!data.branches.length) showOverview(false);
     setName(data.name);
-    choose(data.branches.find((b) => b.id === selected) ?? data.branches[0]);
+    const branch = data.branches.find((b) => b.id === selected);
+    choose(branch ?? data.branches[0]);
+    return !!branch;
   }
   async function init() {
     const { grants: rows, operations: allowed } = await api.session();
@@ -153,7 +157,29 @@ function App() {
       return;
     }
     setGrants(rows);
-    await load(rows.find((g) => g.id === scope)?.id ?? rows[0]!.id, form.id);
+    const grant = rows.find((g) => g.id === (scope || last.scope)) ?? rows[0]!;
+    const restoring = !scope && grant.id === last.scope;
+    const found = await load(
+      grant.id,
+      restoring ? last.catalogBranch || last.branch : form.id,
+    );
+    if (
+      restoring &&
+      found &&
+      last.page &&
+      [
+        "overview",
+        "branches",
+        "team",
+        "payroll",
+        "catalog",
+        "floor",
+        "receipt",
+      ].includes(last.page)
+    ) {
+      display(last.page as AdminPage);
+      restoreScroll();
+    } else forget();
   }
   async function run(
     operation: () => Promise<void>,
@@ -215,6 +241,7 @@ function App() {
     const password = f.elements.namedItem("password");
     if (password instanceof HTMLInputElement) password.value = "";
     void run(async () => {
+      forget();
       const result = await api.login(
         String(data.get("username")),
         String(data.get("password")),
@@ -278,6 +305,22 @@ function App() {
       )}
     </div>
   );
+  const activePage: AdminPage =
+    hr && form.id && place?.owner
+      ? "payroll"
+      : team && form.id && place?.owner
+        ? "team"
+        : floor && form.id
+          ? "floor"
+          : catalog && form.id
+            ? "catalog"
+            : receiptOpen && form.id
+              ? "receipt"
+              : overview
+                ? "overview"
+                : "branches";
+
+  usePosition(place ? { scope, branch: form.id ?? "", page: activePage } : {});
   if (!place && webOwner)
     return (
       <main className="owner-loading">
@@ -305,24 +348,13 @@ function App() {
       )}
     </section>
   );
-  const activePage: AdminPage =
-    hr && form.id && place.owner
-      ? "payroll"
-      : team && form.id && place.owner
-        ? "team"
-        : floor && form.id
-          ? "floor"
-          : catalog && form.id
-            ? "catalog"
-            : receiptOpen && form.id
-              ? "receipt"
-              : overview
-                ? "overview"
-                : "branches";
-
   function navigate(next: AdminPage) {
     if (next === activePage) return;
     if (activePage === "branches" && changed && !leave()) return;
+    forget();
+    display(next);
+  }
+  function display(next: AdminPage) {
     setHr(next === "payroll");
     setTeam(next === "team");
     setFloor(next === "floor");
@@ -487,6 +519,7 @@ function App() {
                   <button
                     disabled={frozen}
                     onClick={() => {
+                      forget();
                       choose(b);
                       showOverview(false);
                     }}
@@ -631,11 +664,17 @@ function App() {
       frozen={frozen}
       onNavigate={navigate}
       onScopeChange={(id) => {
-        if (leave()) void run(() => load(id));
+        if (leave()) {
+          forget();
+          void run(async () => {
+            await load(id);
+          });
+        }
       }}
       onBranchChange={(id) => {
         const nextBranch = place.branches.find((b) => b.id === id);
         if (nextBranch && leave()) {
+          forget();
           choose(nextBranch);
           if (!webOwner && activePage === "overview") showOverview(false);
         }

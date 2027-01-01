@@ -92,6 +92,8 @@ class SellerBrowser(LiveServerTestCase):
                             payroll.locator(f"[name={name}]").fill(value)
                         payroll.locator("button[type=submit]").click()
                         expect(payroll.locator("h1")).to_have_text("Hana")
+                        page.reload()
+                        expect(payroll.locator("h1")).to_have_text("Hana")
                         summary = payroll.locator(".hr-summary")
                         expect(summary.locator("dd")).to_have_count(10)
                         for width in (320, 390, 768, 1024, 1464):
@@ -251,6 +253,10 @@ class SellerBrowser(LiveServerTestCase):
                 for step in range(1, 5):
                     public.locator(f"label[for=step{step}]").click()
                     expect(public.locator(".stage article:visible")).to_have_count(1)
+                public.locator("details summary").first.click()
+                public.reload()
+                expect(public.locator("#step4")).to_be_checked()
+                expect(public.locator("details").first).to_have_attribute("open", "")
                 public.close()
                 page.locator("[name=name]").fill("قهوة التحرير")
                 page.locator("[name=username]").fill("tahrir.owner")
@@ -259,6 +265,8 @@ class SellerBrowser(LiveServerTestCase):
                 code = page.locator("#owner-code").inner_text()
                 page.locator("a.primary").click()
                 page.locator("summary").click()
+                page.reload()
+                expect(page.locator("details")).to_have_attribute("open", "")
                 for width in (1280, 360):
                     page.set_viewport_size({"width": width, "height": 820})
                     self.assertTrue(

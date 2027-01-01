@@ -1,3 +1,4 @@
+import { last, usePosition } from "../../app/position.js";
 import { useState, useEffect, useRef, lazy, Suspense } from "react";
 import type { Employee, Statement, Movement } from "@cafe/contracts";
 import { request, Failure } from "../tenancy/api.js";
@@ -103,7 +104,11 @@ export default function Payroll({
   company: string;
 }) {
   const [book, set] = useState<Statement>(),
-    [period, select] = useState("current"),
+    [period, select] = useState(
+      last.period && /^\d{4}-(0[1-9]|1[0-2])$/.test(last.period)
+        ? last.period
+        : "current",
+    ),
     [tick, refresh] = useState(0),
     [busy, lock] = useState(false),
     [error, fail] = useState(""),
@@ -114,8 +119,16 @@ export default function Payroll({
     [action, edit] = useState<Action>(),
     [target, mark] = useState<Movement>(),
     [print, preview] = useState(false),
-    [page, show] = useState(1),
+    [requestedPage, show] = useState(1),
     [notice, say] = useState("");
+  usePosition({
+    period,
+    employee: id,
+    roster: status,
+    rosterPage: String(requestedPage),
+    print: String(print),
+  });
+  const initial = useRef(true);
   const modal = useRef<HTMLDialogElement>(null),
     pending = useRef({ value: "", key: "" });
   useEffect(() => {
@@ -133,7 +146,28 @@ export default function Payroll({
     show(1);
     void request<Statement>(path + "/" + period)
       .then((v) => {
-        if (live) set(v);
+        if (!live) return;
+        set(v);
+        if (initial.current) {
+          initial.current = false;
+          const people = [...v.rows, ...v.paused];
+          if (last.employee && people.some((p) => p.id === last.employee))
+            choose(last.employee);
+          if (
+            last.roster &&
+            [
+              "pause",
+              "archive",
+              "active",
+              "negative",
+              ...(v.closed ? ["paid", "unpaid"] : []),
+            ].includes(last.roster)
+          )
+            selectStatus(last.roster);
+          const n = Number(last.rosterPage);
+          if (Number.isSafeInteger(n) && n > 0) show(n);
+          if (last.print === "true" && v.rows.length) preview(true);
+        }
       })
       .catch((e) => {
         if (live) fail(failure(e));
@@ -256,6 +290,10 @@ export default function Payroll({
         .join(" ")
         .toLowerCase()
         .includes(query.trim().toLowerCase()),
+  );
+  const page = Math.min(
+    requestedPage,
+    Math.max(1, Math.ceil(rows.length / 40)),
   );
   const current = person ? [person] : rows;
   const due = current.reduce((n, p) => n + p.net, 0),

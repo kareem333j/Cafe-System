@@ -1,3 +1,4 @@
+import { last, usePosition } from "./position.js";
 import { useState, useEffect, useRef, type FormEvent } from "react";
 import { request, Failure } from "../features/tenancy/api.js";
 import { ar as t, teamText as a } from "./ar.js";
@@ -32,12 +33,15 @@ export function Team({
   exit: () => void;
 }) {
   const [filter, filterBy] = useState(""),
-    [bin, showBin] = useState(false);
+    [bin, showBin] = useState(last.bin === "true");
+
   const [rows, set] = useState<Member[]>([]),
     [selected, choose] = useState<Member>(),
     [flags, change] = useState(role("")),
     [busy, wait] = useState(true),
     [message, tell] = useState("");
+  usePosition({ bin: String(bin), member: String(selected?.id ?? "") });
+  const restore = useRef(last.member);
   const form = useRef<HTMLFormElement>(null),
     attempt = useRef(crypto.randomUUID());
   function pick(member?: Member) {
@@ -50,7 +54,15 @@ export function Team({
   async function load() {
     wait(true);
     try {
-      set((await request<{ members: Member[] }>(path)).members);
+      const { members } = await request<{ members: Member[] }>(path);
+      set(members);
+      if (restore.current) {
+        const member = members.find(
+          (m) => String(m.id) === restore.current && !m.archived,
+        );
+        restore.current = undefined;
+        if (member) pick(member);
+      }
     } catch {
       set([]);
       tell(a.changed);

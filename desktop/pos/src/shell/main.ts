@@ -1,3 +1,4 @@
+import { begin, view } from "./position.js";
 import { watchPreparation } from "./preparation.js";
 import { watchOrders } from "./orders.js";
 import { mountDevices } from "./devices.js";
@@ -64,9 +65,12 @@ function status(id: string, text: string, ok: boolean) {
 }
 let stopOrders: (() => void) | undefined;
 const workspace = el("workspace");
-function switchView(id: string) {
+let resumePrep = false;
+function switchView(id: string, notify = true) {
+  resumePrep = false;
+  view.page = id;
   document.body.dataset.view = id;
-  workspace.dispatchEvent(new Event("viewchange"));
+  if (notify) workspace.dispatchEvent(new Event("viewchange"));
   for (const button of workspace.children)
     button.setAttribute("aria-pressed", String(button.id === "show-" + id));
   document.querySelector("h1")!.textContent =
@@ -131,7 +135,8 @@ async function render(session: StaffSession, choose = false) {
     (b) => b.branch_id === session.selected,
   );
   status("branch", current?.name ?? ar.waiting, !!current);
-  if (current && !choose) {
+  const restore = begin(current?.branch_id ?? "");
+  if (current && !choose && restore.page !== "choose") {
     const verified = await api.read(current.branch_id);
     el("confirmed").textContent = desktop
       ? verified.name
@@ -139,11 +144,16 @@ async function render(session: StaffSession, choose = false) {
     el("switch").hidden = session.branches.length < 2;
     workspace.dataset.stationScope = current.branch_id;
     panel("ready");
+    if (restore.page === "devices") switchView("devices");
+    resumePrep = restore.page === "prep";
     const stopQueue = watchOrders(el("orders"), current.branch_id);
     const stopPrep = watchPreparation(
       el("preparation"),
       current.branch_id,
       workspace,
+      () => {
+        if (resumePrep) switchView("prep", false);
+      },
     );
     stopOrders = () => {
       stopQueue();
@@ -172,6 +182,7 @@ async function render(session: StaffSession, choose = false) {
     branches.append(button);
   }
   panel("choose");
+  view.page = "choose";
 }
 function recover() {
   status("server", ar.offline, false);

@@ -1,3 +1,4 @@
+import { last, usePosition } from "../../app/position.js";
 import { ar as labels } from "../../app/ar.js";
 import { m } from "../catalog/ar.js";
 import { useEffect, useRef, useState } from "react";
@@ -56,6 +57,8 @@ export function Floor({
         denied();
         return;
       }
+      if (!plan && last.areaId)
+        pick(result.areas.find((a) => a.id === last.areaId)?.name ?? "");
       set(result);
       fail(false);
       tick((n) => n + 1);
@@ -89,6 +92,7 @@ export function Floor({
       });
   }
   const frozen = busy || !!pending;
+  usePosition({ areaId: plan?.areas.find((a) => a.name === filter)?.id ?? "" });
   const tables = plan?.tables.filter((t) => !filter || t.area === filter) ?? [];
   function label(id: string | null, heading: string) {
     const code = plan?.codes.find((c) => c.table === id);

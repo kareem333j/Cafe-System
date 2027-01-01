@@ -16,6 +16,7 @@ DEMO_FILES = DEMO_IMAGES | frozenset(
         "arabic.woff2",
         "latin.woff2",
         "shell/demo.js",
+        "shell/position.js",
         "shell/register.js",
         "shell/pricing.js",
         "shell/controls.js",

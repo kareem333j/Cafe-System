@@ -98,6 +98,7 @@ export function basket(
   let recovery: AbortController | undefined;
   dialog.addEventListener("close", () => recovery?.abort());
   function screen(title: string) {
+    delete dialog.dataset.product;
     recovery?.abort();
     dialog.className = "cart bottom-sheet";
     dialog.style.transform = "";
@@ -139,6 +140,7 @@ export function basket(
     const replacing = previous && previous.row.id !== item.id;
     const d = item.details;
     screen(d.name);
+    if (!prior && mode === "all") dialog.dataset.product = item.id;
     dialog.classList.add("detail");
     const back = () => {
       if (returnToHistory) {

@@ -9,6 +9,7 @@ const font = base + "node_modules/@fontsource-variable/alexandria/";
 const files = ["index.html", "pos.css"];
 const modules = [
   "shell/demo.js",
+  "shell/position.js",
   "shell/showroom.js",
   "shell/devices.js",
   "shell/main.js",
@@ -30,9 +31,16 @@ for (const path of modules) {
   );
   files.push(path);
 }
-await copyFile(
-  "shared/contracts/dist/pricing/cart.js",
+// The unbundled POS maps runtime contract imports to this local module.
+await writeFile(
   output + "shell/pricing.js",
+  (
+    await Promise.all(
+      ["pricing/cart", "reload"].map((name) =>
+        readFile("shared/contracts/dist/" + name + ".js", "utf8"),
+      ),
+    )
+  ).join("\n"),
 );
 files.push("shell/pricing.js");
 await mkdir(output + "devices", { recursive: true });

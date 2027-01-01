@@ -39,7 +39,7 @@ def render(template: str, status: int = 200, **data: object) -> HttpResponse:
         status=status,
     )
     response["Content-Security-Policy"] = (
-        f"default-src 'none'; style-src 'nonce-{nonce}'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+        f"default-src 'none'; script-src 'nonce-{nonce}'; style-src 'nonce-{nonce}'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
     )
     response["Referrer-Policy"] = "same-origin"
     return response

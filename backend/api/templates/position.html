@@ -1,0 +1,21 @@
+<script nonce="{{ nonce }}">
+(() => {
+  const panels = [...document.querySelectorAll("details")];
+  const stages = [...document.querySelectorAll('input[name="stage"]')];
+  const key = (panel, index) => panel.dataset.place || String(index);
+  const view = history.state?.position;
+  if (performance.getEntriesByType("navigation")[0]?.type === "reload" && view) {
+    panels.forEach((panel, i) => {
+      panel.open = Array.isArray(view.open) && view.open.includes(key(panel, i));
+    });
+    for (const stage of stages) if (stage.id === view.stage) stage.checked = true;
+  }
+  function save() {
+    const open = panels.flatMap((panel, i) => panel.open ? [key(panel, i)] : []);
+    const stage = stages.find(input => input.checked)?.id;
+    history.replaceState({ ...history.state, position: { open, stage } }, "");
+  }
+  for (const panel of panels) panel.addEventListener("toggle", save);
+  for (const stage of stages) stage.addEventListener("change", save);
+})();
+</script>

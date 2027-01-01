@@ -1,3 +1,4 @@
+import { remember, takeView } from "../position.js";
 import type {
   CustomerResult,
   CustomerCommand,
@@ -14,6 +15,7 @@ export function account(
   const lines: Line[] = [];
   const seat = selection.table;
   if (!seat) return;
+  const scope = "welcome:" + seat.id;
   const heading = selection.mode === "fixed" ? "fixed" : "shared";
   const panel = document.createElement("section");
   panel.className = "account";
@@ -158,7 +160,13 @@ export function account(
           void request();
           return;
         case "welcome":
-          welcome();
+          {
+            const view = takeView(scope);
+            remember(() => ({ scope, form: panel.dataset.form }));
+            if (view.form === "register" || view.form === "login")
+              form(view.form);
+            else welcome();
+          }
           return;
         case "verify":
           form("verify");

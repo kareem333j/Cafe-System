@@ -24,7 +24,7 @@
 <section>
 <form class="search" method="get"><input type="search" name="q" value="{{ query }}" maxlength="80" aria-label="بحث العملاء" placeholder="ابحث باسم الكافيه أو المستخدم"><button>بحث</button>{% if query %}<a href="/control/">مسح</a>{% endif %}</form>
 {% for row in accounts %}{% with place=row.trial.tenant %}
-<details>
+<details data-place="{{ place.pk }}">
 <summary><span><strong>{{ place.name }}</strong> <small><bdi>{{ row.owner.username }}</bdi></small></span>
 <span>{% if place.plan == "pro" %}Pro{% else %}Standard{% endif %}{% if place.pro_pending %} · ترقية معروضة{% endif %}</span>
 {% if place.suspended %}<mark class="paused">موقوف</mark>{% elif row.trial.activated %}<mark>مفعّل</mark>{% elif row.trial.expires and row.trial.expires <= now %}<mark class="paused">انتهى الحجز</mark>{% elif row.trial.attempt %}<mark class="pending">محجوز</mark>{% else %}<mark class="pending">بانتظار التفعيل</mark>{% endif %}<i aria-hidden="true">⌄</i></summary>
@@ -101,4 +101,4 @@
 <a href="/control/">العودة للوحة</a>{% endif %}
 </section>{% if view == "login" or view == "invite" %}</div>{% endif %}
 {% endif %}
-</main></body></html>
+</main>{% if view == "dashboard" %}{% include "position.html" %}{% endif %}</body></html>

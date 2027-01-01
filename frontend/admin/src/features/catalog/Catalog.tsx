@@ -1,3 +1,4 @@
+import { forget, last, usePosition } from "../../app/position.js";
 import { ChoicePreview } from "./ChoicePreview.js";
 import { ar as labels } from "../../app/ar.js";
 import { f } from "../floor/ar.js";
@@ -40,17 +41,23 @@ function Workspace({
   logout,
 }: Props & { id: string; open: (id: string) => void }) {
   const branch = place.branches.find((b) => b.id === id)!;
-  const [releases, setReleases] = useState(false);
+  const [releases, setReleases] = useState(last.releases === "true");
   const [code, enter] = useState(""),
     [menu, setMenu] = useState<BranchMenu>(),
     [preview, view] = useState(false),
-    [category, pick] = useState(""),
+    [category, pick] = useState(last.category ?? ""),
     [search, filter] = useState(""),
     [editing, edit] = useState<Editing>(),
     [message, tell] = useState(""),
     [busy, wait] = useState(true),
     [pending, retry] = useState<Attempt>(),
     [name, rename] = useState("");
+  usePosition({
+    catalogBranch: id,
+    category,
+    preview: String(preview),
+    releases: String(releases),
+  });
   const lock = useRef(false);
   const path = (d?: Destination) =>
     (d?.grant ?? scope) + "/catalog/" + (d?.branch_id ?? id);
@@ -102,7 +109,7 @@ function Workspace({
     }
   }
   useEffect(() => {
-    void run(false);
+    if (!releases) void run(last.preview === "true");
   }, []);
   useEffect(() => {
     if (!editing && !pending && !name) return;
@@ -180,7 +187,10 @@ function Workspace({
             disabled={blocked}
             value={id}
             onChange={(e) => {
-              if (leave()) open(e.target.value);
+              if (leave()) {
+                forget();
+                open(e.target.value);
+              }
             }}
           >
             {place.branches.map((b) => (
@@ -258,7 +268,10 @@ function Workspace({
                 (b) => b.id === code.trim().toLowerCase(),
               );
               if (!b?.id) tell(m.idError);
-              else if (leave()) open(b.id);
+              else if (leave()) {
+                forget();
+                open(b.id);
+              }
             }}
           >
             <label>

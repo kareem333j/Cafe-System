@@ -1,3 +1,4 @@
+export { reloadPosition } from "./reload.js";
 export const moduleIds = [
   "tenancy",
   "identity",

@@ -1,3 +1,4 @@
+import { view as position } from "./position.js";
 import {
   el,
   button,
@@ -275,7 +276,7 @@ export function watchOrders(root: HTMLElement, branch: string) {
     reading = false,
     serial = 0,
     timer: number | undefined,
-    past = false,
+    past = position.archive === "true",
     signature = "";
   const attempts = new Map<string, string>();
 
@@ -814,6 +815,7 @@ export function watchOrders(root: HTMLElement, branch: string) {
       ...(b.manual ? [button("＋ " + d.new, () => sale?.focus(), true)] : []),
       button(past ? d.live : d.archive, () => {
         past = !past;
+        position.archive = String(past);
         draw(b);
       }),
       ...(b.history ? [button(d.find, () => search())] : []),

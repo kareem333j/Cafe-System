@@ -1,3 +1,4 @@
+import { begin, view } from "./position.js";
 import {
   estimateUnit,
   type Bill,
@@ -61,6 +62,8 @@ export function register(
     command,
   }: Context,
 ) {
+  const position: typeof view =
+    sample && location.pathname !== "/demo/" ? {} : view;
   const draftKey = "cafe.pos.draft:" + branch;
   const name = input(d.name),
     phone = input(d.phone, "tel"),
@@ -820,6 +823,7 @@ export function register(
     ]) {
       const b = button(c.name, () => {
         category = c.id;
+        position.category = category;
         categories();
         list();
       });
@@ -846,7 +850,10 @@ export function register(
             restoredVersion !== result.version));
       data = result;
       restoredVersion = result.version;
-      category = "";
+      category =
+        result.menu.categories.find((c) => c.id === position.category)?.id ??
+        "";
+      position.category = category;
       info.textContent = versionChanged
         ? d.staleMenu
         : restoredBanner
@@ -916,6 +923,7 @@ export function openSample(target?: HTMLElement) {
   const offline = async (): Promise<never> => {
     throw Error(d.demoNote);
   };
+  if (target) begin("demo");
   const desk = register(body, {
     sample: true,
     branch: "demo",

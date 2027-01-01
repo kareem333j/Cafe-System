@@ -1,3 +1,4 @@
+import { remember, takeView, restoreTop } from "../position.js";
 import { el, amount, image, makeSheetHandle, dismissSheet } from "./display.js";
 import { showHistory } from "../orders/history.js";
 import { basket, type Line } from "../pricing/cart.js";
@@ -235,7 +236,33 @@ export function showMenu(
     hero.append(offer, cup);
     panel.append(hero);
   }
-  let category = "";
+  const scope = "table:" + selection.table?.id;
+  const view = takeView(scope);
+  let category =
+    data.menu.categories.find((c) => c.id === view.category)?.id ?? "";
+  if (view.filters === "true") toggle.click();
+  only.checked = view.only === "true";
+  low.checked = view.low === "true";
+  remember(() => {
+    if (!panel.contains(list)) return {};
+    const dialog = panel.querySelector<HTMLDialogElement>("dialog[open]");
+    return {
+      scope,
+      category,
+      filters: String(!filters.hidden),
+      only: String(only.checked),
+      low: String(low.checked),
+      menu: String(menu.hasAttribute("aria-current")),
+      product: dialog?.dataset.product,
+      section: profile.open
+        ? "account"
+        : dialog?.classList.contains("favorites")
+          ? "favorites"
+          : dialog?.classList.contains("history")
+            ? "history"
+            : "",
+    };
+  });
   for (const group of [{ id: "", name: c.all }, ...data.menu.categories]) {
     const button = el("button", group.name);
     button.setAttribute("aria-pressed", String(group.id === category));
@@ -330,6 +357,7 @@ export function showMenu(
   function openItemDetails(item: MenuItem) {
     const d = item.details;
     const dlg = el("dialog");
+    dlg.dataset.product = item.id;
     dlg.className = "cart item-details-sheet bottom-sheet";
     dlg.setAttribute("aria-label", d.name);
     const header = el("div");
@@ -490,5 +518,14 @@ export function showMenu(
   search.oninput = draw;
   panel.append(choices, heading, filters, applied, list, bag.open, tabs);
   draw();
+  if (view.menu === "true") menu.click();
+  const item = data.menu.items.find((i) => i.id === view.product);
+  if (item) {
+    if (item.orderable) bag.configure(item);
+    else openItemDetails(item);
+  } else if (view.section === "account") profile.showModal();
+  else if (view.section === "favorites") saved();
+  else if (view.section === "history") history();
+  restoreTop(view);
   void loadFavorites();
 }

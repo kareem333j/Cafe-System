@@ -1,3 +1,4 @@
+import { last, usePosition } from "../../app/position.js";
 import { useEffect, useRef, useState } from "react";
 import type {
   ReceiptBlockAlign,
@@ -52,7 +53,12 @@ export function ReceiptDesigner({
   const path = `${grantId}/receipt/${branchId}`;
   const logoEndpoint = `/api/v1/management/${grantId}/receipt/${branchId}/logo/`;
 
-  const [tab, setTab] = useState<Tab>("identity");
+  const [tab, setTab] = useState<Tab>(
+    last.tab === "blocks" || last.tab === "items" || last.tab === "layout"
+      ? last.tab
+      : "identity",
+  );
+  usePosition({ tab });
   const [template, setTemplate] = useState<ReceiptTemplate>(DEFAULT_TEMPLATE);
   const [version, setVersion] = useState(0);
   const [hasLogo, setHasLogo] = useState(false);

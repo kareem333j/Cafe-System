@@ -1,3 +1,4 @@
+import { last, usePosition } from "./position.js";
 import { useEffect, useState } from "react";
 import { webText as web, salesText as s } from "./ar.js";
 import { request } from "../features/tenancy/api.js";
@@ -26,7 +27,8 @@ type Month = { first: string; days: number; daily: Daily[] };
 function Monthly({ path }: { path: string }) {
   const [data, set] = useState<Month>(),
     [failed, fail] = useState(false),
-    [opened, open] = useState(false);
+    [opened, open] = useState(last.month === "true");
+  usePosition({ month: String(opened) });
   useEffect(() => {
     if (!opened) return;
     let live = true;
@@ -83,6 +85,7 @@ function Monthly({ path }: { path: string }) {
   }
   return (
     <details
+      open={opened}
       className="month-report"
       onToggle={(e) => open(e.currentTarget.open)}
     >
@@ -125,10 +128,16 @@ function Monthly({ path }: { path: string }) {
 }
 const isWeb = document.documentElement.dataset.owner === "true";
 function CompareSales({ path, report }: { path: string; report: Report }) {
-  const [date, choose] = useState(""),
+  const [comparison, expand] = useState(last.comparison === "true");
+  const [date, choose] = useState(
+      last.compareDate && /^\d{4}-\d{2}-\d{2}$/.test(last.compareDate)
+        ? last.compareDate
+        : "",
+    ),
     [other, show] = useState<Report>(),
     [error, failed] = useState(false),
     [retry, again] = useState(0);
+  usePosition({ comparison: String(comparison), compareDate: date });
   const prev = new Date(report.day + "T00:00:00Z");
   prev.setUTCDate(prev.getUTCDate() - 1);
   useEffect(() => {
@@ -149,7 +158,11 @@ function CompareSales({ path, report }: { path: string; report: Report }) {
   }, [path, date, retry]);
   const delta = report.total - (other?.total ?? 0);
   return (
-    <details className="owner-compare">
+    <details
+      className="owner-compare"
+      open={comparison}
+      onToggle={(e) => expand(e.currentTarget.open)}
+    >
       <summary>{web.compare}</summary>
       <div className="compare-actions">
         <input
@@ -205,12 +218,15 @@ export function Sales({
   name: string;
   zone: string;
 }) {
-  const [day, select] = useState(""),
+  const [day, select] = useState(
+      last.day && /^\d{4}-\d{2}-\d{2}$/.test(last.day) ? last.day : "",
+    ),
     [report, set] = useState<Report>(),
     [failure, fail] = useState(false),
     [auto, toggle] = useState(false),
     [updated, stampTime] = useState(""),
     [tick, reload] = useState(0);
+  usePosition({ day });
   useEffect(() => {
     if (!auto || day || !isWeb) return;
     const id = window.setInterval(() => {

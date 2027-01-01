@@ -1,9 +1,12 @@
+import { last, usePosition } from "./position.js";
 import { useState } from "react";
 import type { MenuLink } from "@cafe/contracts";
 import { Failure, request } from "../features/tenancy/api.js";
 import { ar as t } from "./ar.js";
 
 export function PublicLink({ path, name }: { path: string; name: string }) {
+  const [opened, open] = useState(last.publicLink === "true");
+  usePosition({ publicLink: String(opened) });
   const [current, setCurrent] = useState<MenuLink>();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -37,7 +40,9 @@ export function PublicLink({ path, name }: { path: string; name: string }) {
   return (
     <section className="public-link">
       <details
+        open={opened}
         onToggle={(e) => {
+          open(e.currentTarget.open);
           if (e.currentTarget.open && !current && !busy) void sync();
         }}
       >
