@@ -24,7 +24,6 @@ type Line = {
   extras: Record<string, number>;
   note: string;
   station: string;
-  allergens: string;
   image?: string;
 };
 
@@ -444,11 +443,6 @@ export function watchOrders(root: HTMLElement, branch: string) {
           const noteEl = el("p", d.noteLabel + ": " + l.note);
           noteEl.className = "line-note";
           body.append(noteEl);
-        }
-        if (l.allergens) {
-          const alg = el("small", ar.prepAllergens + ": " + l.allergens);
-          alg.className = "allergen-chip";
-          body.append(alg);
         }
       }
       const priceCol = el("div");

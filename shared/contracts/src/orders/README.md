@@ -14,7 +14,7 @@ A changed quote, closed branch, disabled policy, occupied table or conflicting r
 
 GET /api/v1/staff/{branch}/orders/ returns up to 50 pending tickets, oldest first. Select the branch first. The operator must have active read and receive permissions for the selected tenant and branch. POST the ticket id and version 1 with a UUID Idempotency-Key to accept it. Retrying the same acceptance is safe. Conflicting transitions return 409. Polling reads committed events. Acceptance leaves the visit open and does not collect payment.
 
-The server records the selected substitution name in optional line field `milk` and freezes the effective full statement in `details.allergens`. Clients submit only the extra name and count for this choice.
+The server records the selected substitution name in optional line field `milk`. Clients submit only the extra name and count for this choice.
 
 ## Branch history
 

@@ -7,6 +7,7 @@ from uuid import UUID
 from ..domain.menu import (
     Conflict,
     Missing,
+    current_details,
     estimate,
     identifier,
     product,
@@ -32,7 +33,7 @@ class Menu:
             dict(
                 id=p.id,
                 category=p.category_id,
-                details=p.details,
+                details=current_details(p.details),
                 version=p.version,
                 orderable=p.details["state"] == "available",
             )
@@ -135,7 +136,9 @@ class Menu:
         if kind == "quote" and set(data) == {"kind", "id", "version", "size", "extras"}:
             item = self.get_item(data)
             return dict(
-                price=estimate(item.details, data["size"], data["extras"]),
+                price=estimate(
+                    current_details(item.details), data["size"], data["extras"]
+                ),
                 currency="EGP",
             )
         digest = sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()

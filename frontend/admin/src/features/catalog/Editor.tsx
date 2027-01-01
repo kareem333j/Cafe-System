@@ -6,11 +6,33 @@ import type {
   MenuCategory,
   MenuCommand,
 } from "@cafe/contracts";
-import { useState, useRef } from "react";
+import { useState, useRef, useLayoutEffect, useMemo } from "react";
 import { amount, decimal, Picture, State } from "./fields.js";
-import { m } from "./ar.js";
+import { m, bulkText as b } from "./ar.js";
 export type Editing = { item?: MenuItem; copy: boolean };
+export type EditorDraft = {
+  details: ItemDetails;
+  price: string;
+  section: string;
+  sizes: { name: string; price: string }[];
+  extras: (Omit<ItemDetails["extras"][number], "price"> & {
+    price: string;
+    slot: number;
+  })[];
+  groups: (Omit<NonNullable<ItemDetails["groups"]>[number], "members"> & {
+    members: number[];
+  })[];
+  pairs: number[][];
+};
 type Props = {
+  batch?: {
+    review: (value: boolean) => void;
+    seed: ItemDetails;
+    price: string;
+    resume: EditorDraft | undefined;
+    remember: (value: EditorDraft) => void;
+    number: number;
+  };
   photoPath: string;
   denied: () => void;
   initial: Editing;
@@ -30,12 +52,12 @@ const empty: ItemDetails = {
   sizes: [],
   extras: [],
   description: "",
-  allergens: "",
   station: "bar",
   image: "",
   notes: true,
 };
 export function Editor({
+  batch,
   photoPath,
   denied,
   initial: { item, copy },
@@ -49,34 +71,58 @@ export function Editor({
   save,
 }: Props) {
   const [reviewing, review] = useState(false);
-  const start = item?.details ?? empty;
-  const [details, set] = useState(start),
-    [price, setPrice] = useState(item ? decimal(start.price) : ""),
+  const start = batch?.seed ?? item?.details ?? empty;
+  const resume = batch?.resume;
+  const [details, set] = useState(resume?.details ?? start),
+    [price, setPrice] = useState(
+      resume?.price ?? batch?.price ?? (item ? decimal(start.price) : ""),
+    ),
     [section, setSection] = useState(
-      item?.category || category || categories[0]?.id || "",
+      resume?.section || item?.category || category || categories[0]?.id || "",
     ),
     [destination, to] = useState(""),
     [error, fail] = useState("");
   const [sizes, resize] = useState(
-      start.sizes.map((s) => ({ ...s, price: decimal(s.price) })),
+      resume?.sizes ??
+        start.sizes.map((s) => ({ ...s, price: decimal(s.price) })),
     ),
     [extras, modify] = useState(
-      start.extras.map((o, slot) => ({ ...o, slot, price: decimal(o.price) })),
+      resume?.extras ??
+        start.extras.map((o, slot) => ({
+          ...o,
+          slot,
+          price: decimal(o.price),
+        })),
     );
-  const nextSlot = useRef(start.extras.length);
-  const [groups, setGroups] = useState(() =>
-    (start.groups ?? []).map((g) => ({
-      ...g,
-      members: g.members.map((n) =>
-        start.extras.findIndex((o) => o.name === n),
+  const nextSlot = useRef(Math.max(-1, ...extras.map((o) => o.slot)) + 1);
+  const [groups, setGroups] = useState(
+    () =>
+      resume?.groups ??
+      (start.groups ?? []).map((g) => ({
+        ...g,
+        members: g.members.map((n) =>
+          start.extras.findIndex((o) => o.name === n),
+        ),
+      })),
+  );
+  const [pairs, setPairs] = useState<number[][]>(
+    () =>
+      resume?.pairs ??
+      (start.conflicts ?? []).map((pair) =>
+        pair.map((name) => start.extras.findIndex((o) => o.name === name)),
       ),
-    })),
   );
-  const [pairs, setPairs] = useState<number[][]>(() =>
-    (start.conflicts ?? []).map((pair) =>
-      pair.map((name) => start.extras.findIndex((o) => o.name === name)),
-    ),
+  const state = useMemo(
+    () => ({ details, section, price, sizes, extras, groups, pairs }),
+    [details, section, price, sizes, extras, groups, pairs],
   );
+  const previous = useRef(state);
+  useLayoutEffect(() => {
+    if (batch && state !== previous.current) {
+      previous.current = state;
+      batch.remember(state);
+    }
+  }, [state, batch]);
   const ordinary = extras.filter((o) => !o.group);
   const sugar = extras.filter((o) => o.group === "sugar");
   function sugarChoice(name: string) {
@@ -109,10 +155,8 @@ export function Editor({
     }
     if (
       extras.some((o) => o.group === "milk") &&
-      (!details.allergens.trim() ||
-        extras.some((o) => o.group === "milk" && !o.allergens?.trim()) ||
-        new Set(extras.map((o) => o.name.trim().toLowerCase())).size !==
-          extras.length)
+      new Set(extras.map((o) => o.name.trim().toLowerCase())).size !==
+        extras.length
     ) {
       fail(m.milkError);
       return;
@@ -156,7 +200,6 @@ export function Editor({
           limit: o.limit,
           available: o.available,
           ...(o.group ? { group: o.group } : {}),
-          ...(o.allergens !== undefined ? { allergens: o.allergens } : {}),
           price: amount(o.price),
         })),
         ...(groups.length || start.groups
@@ -209,8 +252,26 @@ export function Editor({
     >
       <fieldset disabled={blocked}>
         <div className="editor-top">
-          <h2>{copy ? m.copy : item ? m.change : m.add}</h2>
-          <button type="button" onClick={cancel}>
+          <h2>
+            {batch
+              ? b.row + " " + batch.number + " · " + (details.name || m.add)
+              : copy
+                ? m.copy
+                : item
+                  ? m.change
+                  : m.add}
+          </h2>
+          <button
+            type="button"
+            onClick={() => {
+              if (
+                !batch ||
+                (!resume && !reviewing) ||
+                window.confirm(b.cancelRow)
+              )
+                cancel();
+            }}
+          >
             {m.cancel}
           </button>
         </div>
@@ -287,19 +348,10 @@ export function Editor({
             <label>
               {m.description}
               <input
+                name="description"
                 maxLength={500}
                 value={details.description}
                 onChange={(e) => patch({ description: e.target.value })}
-              />
-            </label>
-            <label>
-              {m.allergens}
-              <input
-                maxLength={250}
-                name="baseAllergens"
-                required={extras.some((o) => o.group === "milk")}
-                value={details.allergens}
-                onChange={(e) => patch({ allergens: e.target.value })}
               />
             </label>
             <label>
@@ -351,7 +403,10 @@ export function Editor({
                 initial={start.image}
                 value={details.image}
                 change={(image) => patch({ image })}
-                review={review}
+                review={(v) => {
+                  review(v);
+                  batch?.review(v);
+                }}
                 denied={denied}
               />
             )}
@@ -526,16 +581,6 @@ export function Editor({
                         onChange={(e) => update({ price: e.target.value })}
                       />
                     </label>
-                    <label>
-                      {m.milkStatement}
-                      <input
-                        name="milkAllergens"
-                        required
-                        maxLength={250}
-                        value={o.allergens ?? ""}
-                        onChange={(e) => update({ allergens: e.target.value })}
-                      />
-                    </label>
                     <label className="tick">
                       <input
                         type="checkbox"
@@ -568,7 +613,6 @@ export function Editor({
                       price: "",
                       limit: 1,
                       available: true,
-                      allergens: "",
                     },
                   ])
                 }
@@ -814,7 +858,7 @@ export function Editor({
           </p>
         )}
         <button disabled={reviewing} className="primary store">
-          {copy ? m.confirmCopy : m.save}
+          {batch ? b.applyRow : copy ? m.confirmCopy : m.save}
         </button>
       </fieldset>
     </form>

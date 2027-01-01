@@ -10,7 +10,7 @@ from django.views.decorators.http import require_http_methods
 
 from core.src.modules.catalog.domain.edition import fingerprint
 from core.src.modules.catalog.domain.menu import Conflict as MenuConflict
-from core.src.modules.catalog.domain.menu import Missing
+from core.src.modules.catalog.domain.menu import Missing, current_details
 from core.src.modules.floor.domain.plan import Conflict, identifier
 from core.src.modules.identity.infrastructure.customers import current, secret
 from core.src.modules.identity.infrastructure.grants import may_receive
@@ -21,6 +21,19 @@ from core.src.modules.tenancy.infrastructure.branches import lock_catalog_branch
 
 from .floor import body
 from .order_service import confirm
+
+
+def current_receipt(receipt: dict[str, object]) -> dict[str, object]:
+    """Project historical lines without changing stored financial snapshots."""
+    lines = receipt["lines"]
+    if not isinstance(lines, list):
+        raise ValueError
+    return {
+        **receipt,
+        "lines": [
+            {**line, "details": current_details(line["details"])} for line in lines
+        ],
+    }
 
 
 @sensitive_variables()
@@ -38,7 +51,9 @@ def handle(request: HttpRequest, branch: UUID | None, service: bool) -> JsonResp
             raise PermissionDenied
         book = Records(tenant, branch)
         if request.method == "GET":
-            return JsonResponse({"orders": book.pending()})
+            return JsonResponse(
+                {"orders": [current_receipt(order) for order in book.pending()]}
+            )
         data = body(request)
         if set(data) != {"id", "version"}:
             raise ValueError
@@ -142,7 +157,7 @@ def handle(request: HttpRequest, branch: UUID | None, service: bool) -> JsonResp
             and Payment.objects.filter(**book.scope, order=prior).exists()
         ):
             receipt["paid"] = True
-        return JsonResponse(receipt)
+        return JsonResponse(current_receipt(receipt))
     if request.headers.get("X-Selection") != str(nonce):
         raise PermissionDenied
     payload = body(request, limit=600000)
@@ -150,7 +165,7 @@ def handle(request: HttpRequest, branch: UUID | None, service: bool) -> JsonResp
     if prior:
         if prior.digest != digest:
             raise Stale
-        return JsonResponse(book.receipt(prior))
+        return JsonResponse(current_receipt(book.receipt(prior)))
     result = confirm(request, book, customer, key, nonce, digest, payload)
     return JsonResponse(
         result, status=409 if result["state"] in ("closed", "disabled") else 200

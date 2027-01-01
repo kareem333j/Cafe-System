@@ -108,9 +108,7 @@ def price_lines(
             dict(
                 **row,
                 note=note,
-                details={**details, "allergens": milk["allergens"]}
-                if milk
-                else details,
+                details=details,
                 **({"milk": milk["name"]} if milk else {}),
                 unit=price(row["id"], row["size"], row["extras"]),
             )

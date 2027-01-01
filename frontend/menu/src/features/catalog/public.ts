@@ -84,8 +84,6 @@ export async function browse(root: HTMLElement, site: string) {
       card.append(el("h3", d.name), el("strong", amount(d.price)));
       if (d.state !== "available") card.append(el("mark", c[d.state]));
       if (d.description) card.append(el("p", d.description));
-      if (d.allergens)
-        card.append(el("small", c.allergens + " · " + d.allergens));
       for (const [title, choices] of [
         [c.sizesLabel, d.sizes],
         [c.extras, d.extras.filter((x) => x.available)],
@@ -97,17 +95,7 @@ export async function browse(root: HTMLElement, site: string) {
         info.open = view.expanded?.split(",").includes(info.id) ?? false;
         info.append(el("summary", title));
         for (const option of choices)
-          info.append(
-            el(
-              "p",
-              option.name +
-                " · " +
-                amount(option.price) +
-                ("allergens" in option && option.allergens
-                  ? " · " + option.allergens
-                  : ""),
-            ),
-          );
+          info.append(el("p", option.name + " · " + amount(option.price)));
         card.append(info);
       }
       grid.append(card);

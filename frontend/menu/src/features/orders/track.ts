@@ -120,8 +120,6 @@ function visitMenu(root: HTMLElement, base: string) {
           );
           if (!item.orderable) card.append(el("small", c[d.state]));
           if (d.description) card.append(el("p", d.description));
-          if (d.allergens)
-            card.append(el("small", c.allergens + " · " + d.allergens));
           content.append(card);
         }
       }
@@ -220,7 +218,6 @@ function track(root: HTMLElement, key: string, initial?: Ticket) {
             ...Object.entries(l.extras).map(([name, n]) =>
               name === l.milk ? t.milk + " · " + name : n + " × " + name,
             ),
-            l.details.allergens && c.allergens + " · " + l.details.allergens,
           ]
             .filter(Boolean)
             .join(" · "),

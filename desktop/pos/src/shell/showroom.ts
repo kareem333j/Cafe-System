@@ -25,7 +25,6 @@ export function sampleMenu(): PublishedMenu {
           image,
           notes: true,
           description: d.demoNote,
-          allergens: "",
           station: hot ? "bar" : "kitchen",
           price: ((prices[group] ?? 65) + n * 5) * 100,
           state: "available",

@@ -372,10 +372,8 @@ class ManagementBrowser(LiveServerTestCase):
                 click("تفعيل اختيارات السكر")
                 click("إضافة بديل حليب")
                 for key, value in [
-                    ("baseAllergens", "الحليب واللوز"),
                     ("milkName", "حليب شوفان"),
                     ("milkPrice", "15"),
-                    ("milkAllergens", "الشوفان واللوز"),
                 ]:
                     page.locator(f"[name={key}]").fill(value)
                 click("＋ إضافة اختيار")
@@ -419,7 +417,6 @@ class ManagementBrowser(LiveServerTestCase):
                 preview.get_by_text("سكر واحدة", exact=True).click()
                 preview.get_by_text("حليب شوفان").click()
                 expect(preview).to_contain_text("100.00")
-                expect(preview).to_contain_text("الشوفان واللوز")
                 page.keyboard.press("Escape")
                 click("إدارة المنيو")
                 click("مراجعة ونشر")
@@ -470,13 +467,7 @@ class ManagementBrowser(LiveServerTestCase):
                     customer.set_viewport_size({"width": 390, "height": 844})
                 filters = customer.get_by_role("button", name="تصفية", exact=True)
                 filters.click()
-                excluded = customer.get_by_role(
-                    "textbox", name="استبعاد من بيانات الحساسية"
-                )
-                for query in ["حَلِيب", "فستق، شوفان"]:
-                    excluded.fill(query)
-                    expect(customer.locator(".products article")).to_have_count(0)
-                    expect(customer.locator(".storefront aside")).to_be_hidden()
+                customer.locator(".options input[type=checkbox]").first.check()
                 filters.click()
                 customer.get_by_role("button", name="مسح التصفية", exact=True).click()
                 expect(customer.locator(".products article")).to_have_count(1)
@@ -539,9 +530,7 @@ class ManagementBrowser(LiveServerTestCase):
                     dialog.get_by_text("سكر واحدة", exact=True).click()
                     dialog.get_by_text("حليب شوفان").click()
                     expect(dialog.locator("strong")).to_contain_text("100.00")
-                    expect(dialog).to_contain_text("الشوفان واللوز")
                     dialog.get_by_text("الحليب الأصلي").click()
-                    expect(dialog).to_contain_text("الحليب واللوز")
                     expect(dialog.locator("strong")).to_contain_text("85.00")
                     tap("أضف للسلة")
                 customer.route(
@@ -632,7 +621,6 @@ class ManagementBrowser(LiveServerTestCase):
                 dialog.get_by_text("حليب شوفان").click()
                 tap("حفظ التعديل")
                 expect(dialog).to_contain_text("مجموع الأصناف · 105.00")
-                expect(dialog).to_contain_text("الشوفان واللوز")
                 expect(dialog.locator(".bill")).to_contain_text("109.15")
                 click("تعديل")
                 page.locator("[name=extra]").nth(1).locator("xpath=../..").get_by_role(
@@ -746,8 +734,6 @@ class ManagementBrowser(LiveServerTestCase):
                 expect(prep).to_contain_text("بندق")
                 expect(prep).not_to_contain_text("فانيليا")
                 expect(prep).to_contain_text("بديل الحليب · حليب شوفان")
-                expect(prep).to_contain_text("الشوفان واللوز")
-                expect(prep).not_to_contain_text("الحليب واللوز")
                 expect(prep).to_contain_text("سكر واحدة")
                 expect(prep).not_to_contain_text("من غير سكر")
                 expect(prep).to_contain_text("تلج خفيف")

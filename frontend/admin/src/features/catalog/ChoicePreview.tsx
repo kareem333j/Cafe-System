@@ -4,7 +4,6 @@ import {
   choiceConflict,
   groupUsage,
   selectMilk,
-  choiceAllergens,
   selectSugar,
   type MenuItem,
 } from "@cafe/contracts";
@@ -91,11 +90,6 @@ function Choices({
           </button>
         </header>
         {d.description && <p>{d.description}</p>}
-        {!milk.length && d.allergens && (
-          <p>
-            {m.allergens} · {d.allergens}
-          </p>
-        )}
         <Picture path={path} item={d} width={320} />
         {!!d.sizes.length && (
           <fieldset className="preview-sizes">
@@ -159,9 +153,6 @@ function Choices({
                 ) : null}
               </label>
             ))}
-            <p aria-live="polite">
-              {m.allergens} · {choiceAllergens(d, extras)}
-            </p>
           </fieldset>
         )}
         {groups.map(({ group, count, remaining, rows }) => (

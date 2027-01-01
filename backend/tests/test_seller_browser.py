@@ -211,8 +211,49 @@ class SellerBrowser(LiveServerTestCase):
                 page.locator(".bulk-name").last.fill("espresso")
                 expect(page.locator(".bulk-bottom button")).to_be_disabled()
                 page.locator(".bulk-name").last.fill("Latte")
-                page.locator(".bulk-actions button").first.click()
-                page.locator(".bulk-detail input").first.fill("Double shot")
+                for width in (320, 768, 1024, 1440):
+                    page.set_viewport_size({"width": width, "height": 850})
+                    self.assertTrue(
+                        page.locator(".bulk-line").first.evaluate(
+                            "el => el.scrollWidth <= el.clientWidth+1"
+                        ),
+                        width,
+                    )
+                page.get_by_role("button", name="تخصيص الصنف").first.click()
+                page.locator("[name=description]").fill("Double shot")
+
+                def click(label: str) -> None:
+                    page.get_by_role("button", name=label, exact=True).click()
+
+                click("＋ إضافة حجم")
+                click("تفعيل اختيارات السكر")
+                click("إضافة بديل حليب")
+                for key, value in [
+                    ("milkName", "حليب شوفان"),
+                    ("milkPrice", "15"),
+                ]:
+                    page.locator(f"[name={key}]").fill(value)
+                click("＋ إضافة اختيار")
+                for field, value in [
+                    ("size", "كبير"),
+                    ("sizePrice", "75"),
+                    ("extra", "شوت"),
+                    ("extraPrice", "10"),
+                ]:
+                    page.locator(f"[name={field}]").fill(value)
+                for flavour, delta in [("فانيليا", "5"), ("بندق", "8")]:
+                    click("＋ إضافة اختيار")
+                    page.locator("[name=extra]").last.fill(flavour)
+                    page.locator("[name=extraPrice]").last.fill(delta)
+                click("إضافة مجموعة")
+                page.locator("[name=groupName]").fill("النكهات")
+                for key, value in [("minimum", "1"), ("maximum", "2"), ("free", "1")]:
+                    page.locator(f"[name={key}]").fill(value)
+                page.locator("[name=groupMember]").nth(2).check()
+                page.locator("[name=groupMember]").nth(1).check()
+                click("إضافة تعارض")
+                page.locator("[name=conflictLeft]").select_option(label="شوت")
+                page.locator("[name=conflictRight]").select_option(label="سكر اتنين")
                 for width in (320, 390, 768, 1440):
                     page.set_viewport_size({"width": width, "height": 850})
                     self.assertTrue(
@@ -228,11 +269,9 @@ class SellerBrowser(LiveServerTestCase):
                             full_page=True,
                         )
                 page.reload()
-                expect(page.locator(".bulk-detail input").first).to_have_value(
-                    "Double shot"
-                )
+                expect(page.locator("[name=description]")).to_have_value("Double shot")
                 page.context.set_offline(True)
-                page.locator(".bulk-price").first.fill("32")
+                page.locator("[name=price]").fill("32")
                 page.context.set_offline(False)
                 page.close()
                 fresh = context.new_page()
@@ -240,8 +279,21 @@ class SellerBrowser(LiveServerTestCase):
                 fresh.goto(self.live_server_url + "/owner/")
                 fresh.locator('[data-page="catalog"]').first.click()
                 fresh.get_by_role("button", name="استكمال الدفعة").click()
-                expect(fresh.locator(".bulk-price").first).to_have_value("32")
+                for field, value in [
+                    ("price", "32"),
+                    ("size", "كبير"),
+                    ("milkName", "حليب شوفان"),
+                    ("extra", "بندق"),
+                    ("groupName", "النكهات"),
+                ]:
+                    expect(fresh.locator(f"[name={field}]").last).to_have_value(value)
+                fresh.get_by_role("button", name="اعتماد الصنف في الدفعة").click()
+                expect(fresh.locator(".bulk-price").first).to_have_value("32.00")
                 expect(fresh.locator(".bulk-name").last).to_have_value("Latte")
+                fresh.get_by_role("button", name="نسخ السطر").first.click()
+                expect(fresh.locator(".bulk-choices")).to_have_count(2)
+                fresh.get_by_role("button", name="حذف السطر").nth(1).click()
+                expect(fresh.locator(".bulk-name")).to_have_count(2)
                 from playwright.sync_api import Route
 
                 def interrupt(route: Route) -> None:
@@ -258,6 +310,16 @@ class SellerBrowser(LiveServerTestCase):
                 expect(fresh.get_by_role("button", name="إضافة جماعية")).to_be_visible()
                 fresh.reload()
                 expect(fresh.locator(".prod-card")).to_have_count(2)
+                fresh.locator(".prod-card").filter(has_text="Espresso").get_by_role(
+                    "button", name="تعديل", exact=True
+                ).click()
+                expect(fresh.locator("[name=milkName]")).to_have_value("حليب شوفان")
+                expect(fresh.locator("[name=groupName]")).to_have_value("النكهات")
+                expect(fresh.locator("[name=size]")).to_have_value("كبير")
+                expect(
+                    fresh.locator("[name=conflictRight] option:checked")
+                ).to_have_text("سكر اتنين")
+                fresh.get_by_role("button", name="إلغاء", exact=True).click()
                 # Exercise the WebView message contract across a private-storage reset.
                 fresh.add_init_script("""(() => {
                     const listeners = new Set();

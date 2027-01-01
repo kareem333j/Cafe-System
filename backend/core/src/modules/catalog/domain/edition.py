@@ -3,7 +3,7 @@ from collections.abc import Callable
 from hashlib import sha256
 from typing import TypedDict
 
-from .menu import Missing, estimate, identifier, version
+from .menu import Missing, current_details, estimate, identifier, version
 
 
 class Entry(TypedDict):
@@ -41,7 +41,7 @@ def effective(
         items.append(
             {
                 **item,
-                "details": {**item["details"], "state": state},
+                "details": {**current_details(item["details"]), "state": state},
                 "orderable": state == "available",
             }
         )

@@ -119,45 +119,17 @@ export function showMenu(
   }
   const only = option(c.only),
     low = option(c.saving);
-  const exclusion = el("input"),
-    exclusionLabel = el("label", c.exclude),
-    hint = el("p", c.excludeHint),
-    applied = el("section"),
+  const applied = el("section"),
     clear = el("button", c.clearFilters),
     summary = el("span");
-  exclusion.type = "text";
-  exclusion.maxLength = 120;
-  exclusion.autocomplete = "off";
-  exclusion.placeholder = c.excludeExample;
-  exclusion.oninput = draw;
-  exclusionLabel.className = "exclusion";
-  hint.id = "exclusion-help";
-  exclusion.setAttribute("aria-describedby", hint.id);
-  exclusionLabel.append(exclusion);
-  filters.append(exclusionLabel, hint);
   applied.className = "applied";
   summary.role = "status";
   applied.append(summary, clear);
   clear.onclick = () => {
     only.checked = false;
-    exclusion.value = "";
     draw();
     toggle.focus();
   };
-  let terms: string[] = [];
-  function allowed(item: MenuItem) {
-    if (!terms.length) return true;
-    const declarations = [
-      item.details.allergens,
-      ...item.details.extras
-        .filter((o) => o.group === "milk")
-        .map((o) => o.allergens),
-    ];
-    return declarations.every((value) => {
-      const text = normalize(value ?? "");
-      return !!text && !terms.some((term) => text.includes(term));
-    });
-  }
   const net = (
     navigator as Navigator & {
       connection?: { saveData?: boolean; effectiveType?: string };
@@ -166,15 +138,7 @@ export function showMenu(
   low.checked =
     !!net?.saveData ||
     ["slow-2g", "2g", "3g"].includes(net?.effectiveType ?? "");
-  const bag = basket(
-    panel,
-    data,
-    selection,
-    lines,
-    refresh,
-    () => low.checked,
-    allowed,
-  );
+  const bag = basket(panel, data, selection, lines, refresh, () => low.checked);
   const saved = () =>
     showFavorites(panel, data, selection, low.checked, (item, row, version) =>
       bag.configure(
@@ -388,11 +352,6 @@ export function showMenu(
     statusRow.append(price, pill);
     dlg.append(statusRow);
     if (d.description) dlg.append(el("p", d.description));
-    if (d.allergens) {
-      const alg = el("p", c.allergens + ": " + d.allergens);
-      alg.className = "sheet-allergen";
-      dlg.append(alg);
-    }
     if (d.extras.length) {
       const listBox = el("div");
       listBox.className = "sheet-extras";
@@ -412,14 +371,8 @@ export function showMenu(
     dlg.showModal();
   }
   function draw() {
-    terms = exclusion.value.split(/[,،]/).map(normalize).filter(Boolean);
-    applied.hidden = !terms.length && !only.checked;
-    summary.textContent = applied.hidden
-      ? ""
-      : [c.filtered, only.checked ? c.only : "", terms.join("، ")]
-          .filter(Boolean)
-          .join(" · ");
-    hero.hidden = !!featured && !allowed(featured);
+    applied.hidden = !only.checked;
+    summary.textContent = only.checked ? c.filtered + " · " + c.only : "";
     favoriteButtons.clear();
     list.replaceChildren();
     for (const item of data.menu.items) {
@@ -427,7 +380,6 @@ export function showMenu(
       if (
         (category && category !== item.category) ||
         (only.checked && !item.orderable) ||
-        !allowed(item) ||
         !normalize(d.name).includes(normalize(search.value))
       )
         continue;

@@ -1,17 +1,20 @@
 import type { BranchMenu, ItemDetails, MenuCommand } from "@cafe/contracts";
 import { native, stationDraft } from "./stationDraft.js";
+import type { EditorDraft } from "./Editor.js";
 import { amount, states } from "./fields.js";
 import { bulkText as b } from "./ar.js";
 
-export type Row = Omit<
-  ItemDetails,
-  "price" | "sizes" | "extras" | "groups" | "conflicts"
-> & { key: string; category: string; price: string };
+export type Row = Omit<ItemDetails, "price"> & {
+  key: string;
+  category: string;
+  price: string;
+};
 export type Draft = {
   rows: Row[];
   category: string;
   expanded: string;
   pending?: string;
+  editor?: EditorDraft;
 };
 export const limit = 50;
 export const storageKey = (path: string) => "cafe.menu.bulk.v1:" + path;
@@ -47,7 +50,8 @@ export function row(category: string): Row {
     image: "",
     notes: true,
     description: "",
-    allergens: "",
+    sizes: [],
+    extras: [],
   };
 }
 export function load(key: string, category: string) {
@@ -76,18 +80,35 @@ export function load(key: string, category: string) {
           !states.includes(r.state) ||
           !["bar", "kitchen"].includes(r.station) ||
           typeof r.notes !== "boolean" ||
-          [
-            r.name,
-            r.key,
-            r.price,
-            r.category,
-            r.description,
-            r.allergens,
-            r.image,
-          ].some((v) => typeof v !== "string"),
+          [r.name, r.key, r.price, r.category, r.description, r.image].some(
+            (v) => typeof v !== "string",
+          ),
       )
     )
       return { draft: empty, raw, error: b.damaged };
+    const editor = draft.editor;
+    if (
+      editor !== undefined &&
+      (!editor?.details ||
+        !draft.rows.some((r) => r.key === draft.expanded) ||
+        typeof editor.section !== "string" ||
+        typeof editor.price !== "string" ||
+        !Array.isArray(editor.sizes) ||
+        editor.sizes.some((s) => !s) ||
+        !Array.isArray(editor.extras) ||
+        editor.extras.some((o) => !Number.isInteger(o?.slot)) ||
+        !Array.isArray(editor.groups) ||
+        editor.groups.some((g) => !Array.isArray(g?.members)) ||
+        !Array.isArray(editor.pairs) ||
+        editor.pairs.some((pair) => !Array.isArray(pair)))
+    )
+      return { draft: empty, raw, error: b.damaged };
+    for (const r of draft.rows) {
+      r.sizes ??= [];
+      r.extras ??= [];
+      if (!Array.isArray(r.sizes) || !Array.isArray(r.extras))
+        return { draft: empty, raw, error: b.damaged };
+    }
     return { draft, raw, error: "" };
   } catch {
     return { draft: empty, raw: null, error: b.lost };
@@ -128,36 +149,48 @@ export function issues(
     return "";
   });
 }
-export function command(rows: Row[]): MenuCommand {
+export function rowDetails(r: Row): ItemDetails {
+  const {
+    name,
+    station,
+    state,
+    image,
+    description,
+    notes,
+    sizes,
+    extras,
+    groups,
+    conflicts,
+  } = r;
+  return {
+    name,
+    station,
+    state,
+    image,
+    description,
+    notes,
+    sizes,
+    extras,
+    price: 0,
+    ...(groups ? { groups } : {}),
+    ...(conflicts ? { conflicts } : {}),
+  };
+}
+export function command(rows: Row[], retry = false): MenuCommand {
   return {
     kind: "bulk",
-    items: rows.map(
-      ({
-        category,
-        price,
-        name,
-        station,
-        state,
-        image,
-        description,
-        allergens,
-        notes,
-      }) => ({
-        category,
-        details: {
-          name: name.trim(),
-          price: amount(price),
-          station,
-          state,
-          image,
-          description,
-          allergens,
-          notes,
-          sizes: [],
-          extras: [],
-        },
-      }),
-    ),
+    items: rows.map((r) => ({
+      category: r.category,
+      details: {
+        ...rowDetails(r),
+        // Replay the exact pre-upgrade payload for an unresolved idempotency key.
+        ...(retry && "allergens" in r && typeof r.allergens === "string"
+          ? { allergens: r.allergens }
+          : {}),
+        name: r.name.trim(),
+        price: amount(r.price),
+      },
+    })),
   };
 }
 export function pasted(text: string, menu: BranchMenu, category: string) {

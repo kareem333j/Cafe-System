@@ -17,14 +17,7 @@ export type PublicMenu = {
     category: string;
     details: Pick<
       ItemDetails,
-      | "name"
-      | "description"
-      | "image"
-      | "price"
-      | "state"
-      | "allergens"
-      | "sizes"
-      | "extras"
+      "name" | "description" | "image" | "price" | "state" | "sizes" | "extras"
     >;
   }[];
 };

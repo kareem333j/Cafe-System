@@ -4,7 +4,6 @@ import {
   reviewChoices,
   groupUsage,
   selectMilk,
-  choiceAllergens,
   selectSugar,
 } from "@cafe/contracts";
 import type {
@@ -83,7 +82,6 @@ export function basket(
   lines: Line[],
   refresh: () => void,
   low: () => boolean,
-  allowed: (item: MenuItem) => boolean,
 ) {
   const dialog = el("dialog");
   dialog.className = "cart";
@@ -153,8 +151,6 @@ export function basket(
     if (returnToHistory && !favoriteVersion)
       dialog.append(el("p", o.repeatHint));
     if (d.description) dialog.append(el("p", d.description));
-    const declaration = el("p");
-    declaration.setAttribute("aria-live", "polite");
     if (d.image) dialog.append(image(item, data.id, low(), true));
     const proposal = prior ? reviewChoices(item, prior.row) : undefined;
     const row: CartRow = proposal
@@ -238,8 +234,6 @@ export function basket(
     const refreshGroups: Array<() => string> = [];
     function update() {
       const missing = refreshGroups.map((refresh) => refresh()).find(Boolean);
-      declaration.textContent =
-        c.allergens + " · " + choiceAllergens(d, row.extras);
       const price = unit(item, row);
       favorite.update(price !== undefined);
       const clash = choiceConflict(d, row.extras);
@@ -408,7 +402,6 @@ export function basket(
       }
       dialog.append(group);
     }
-    if (d.allergens) dialog.append(declaration);
     for (const group of d.groups ?? []) {
       const panel = el("section");
       panel.className = "extra-pool";
@@ -627,18 +620,6 @@ export function basket(
         ),
         price,
       );
-      if (
-        item &&
-        l.edition === data.id &&
-        item.details.allergens &&
-        unit(item, r) !== undefined
-      )
-        block.append(
-          el(
-            "p",
-            c.allergens + " · " + choiceAllergens(item.details, r.extras),
-          ),
-        );
       if (l.note) {
         const note = el("p", t.note + " · " + l.note);
         note.className = "line-note";
@@ -649,7 +630,7 @@ export function basket(
         blocked = true;
         block.append(el("p", t.blocked));
         const alternatives = data.menu.items.filter(
-          (v) => v.orderable && allowed(v) && v.id !== r.id,
+          (v) => v.orderable && v.id !== r.id,
         );
         if (!alternatives.length) block.append(el("small", t.noAlternative));
         else
@@ -739,10 +720,7 @@ export function basket(
       return;
     }
     const suggestion = data.menu.items.find(
-      (item) =>
-        item.orderable &&
-        allowed(item) &&
-        !lines.some((l) => l.row.id === item.id),
+      (item) => item.orderable && !lines.some((l) => l.row.id === item.id),
     );
     if (suggestion) {
       const offer = el("section");
@@ -893,8 +871,6 @@ export function basket(
         card.append(el("p", t.unavailable));
       } else {
         card.append(el("b", t.current + " " + amount(price * quantity)));
-        const statement = choiceAllergens(item.details, extras);
-        if (statement) card.append(el("p", c.allergens + " · " + statement));
         if (
           !commit(proposal, {
             name: item.details.name,

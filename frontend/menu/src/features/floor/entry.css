@@ -1657,22 +1657,6 @@ main.tracking {
 .applied[hidden] {
   display: none;
 }
-.options .exclusion {
-  display: block;
-  width: 100%;
-  font-weight: 700;
-}
-.options .exclusion input {
-  width: 100%;
-  height: 46px;
-  padding: 8px 12px;
-  margin: 6px 0 0;
-  border-radius: 12px;
-  border: 1px solid;
-  font: inherit;
-  background: white;
-  color: #371c19;
-}
 .options > p {
   font-size: 13px;
   margin: 0 0 10px;
@@ -2354,15 +2338,6 @@ body::after {
   margin: 0;
   font-size: 16px;
   color: #126452;
-}
-.sheet-allergen {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: 8px;
-  background: #fbeae7;
-  color: #a93226;
-  font-size: 13px;
-  font-weight: 600;
 }
 .item-details-sheet div.sheet-extras {
   display: flex;

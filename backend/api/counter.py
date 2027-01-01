@@ -162,7 +162,6 @@ def queue(book: Records, place: Branch, query: str | None) -> list[dict[str, obj
                         quantity=line["quantity"],
                         name=line["details"]["name"],
                         station=line["details"]["station"],
-                        allergens=line["details"]["allergens"],
                         unit=line["unit"],
                         size=line["size"],
                         extras=line["extras"],

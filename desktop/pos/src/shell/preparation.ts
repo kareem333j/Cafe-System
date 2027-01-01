@@ -147,8 +147,6 @@ export function watchPreparation(
           ),
         );
       if (l.note) info.append(node("strong", a.prepNote + " · " + l.note));
-      if (l.allergens)
-        info.append(node("strong", a.prepAllergens + " · " + l.allergens));
       row.append(info);
       const action =
         view === "handoff"

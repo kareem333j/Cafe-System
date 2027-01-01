@@ -597,11 +597,6 @@ export function register(
     stTag.className = "station-tag";
     heroMeta.append(stTag);
     if (detail.description) heroMeta.append(el("p", detail.description));
-    if (detail.allergens) {
-      const alg = el("small", d.allergenLabel + ": " + detail.allergens);
-      alg.className = "allergen-chip";
-      heroMeta.append(alg);
-    }
     hero.append(
       itemTile(detail.image, detail.name, "hero", branch, { itemId: item.id }),
       heroMeta,
@@ -653,11 +648,6 @@ export function register(
         choices.set(o.name, field);
         const textSpan = el("span", o.name);
         const priceSpan = el("strong", o.price ? money(o.price) : d.optional);
-        if (o.allergens) {
-          const al = el("small", o.allergens);
-          al.className = "option-allergen";
-          textSpan.append(al);
-        }
         label.append(field, textSpan, priceSpan);
         groupBox.append(label);
       }

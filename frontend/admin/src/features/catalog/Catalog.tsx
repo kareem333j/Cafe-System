@@ -507,13 +507,8 @@ function Workspace({
                           {d.description && (
                             <p className="prod-desc">{d.description}</p>
                           )}
-                          {(d.allergens || extraTags.length > 0) && (
+                          {extraTags.length > 0 && (
                             <div className="prod-chips">
-                              {d.allergens && (
-                                <span className="prod-chip is-allergen">
-                                  {m.allergens}: {d.allergens}
-                                </span>
-                              )}
                               {extraTags.slice(0, 4).map((o) => (
                                 <span key={o.name} className="prod-chip">
                                   + {o.name} ({decimal(o.price)})

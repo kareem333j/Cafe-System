@@ -2,10 +2,11 @@ import { useState, useRef, useMemo, useEffect } from "react";
 import type { BranchMenu } from "@cafe/contracts";
 import { Failure, request } from "../tenancy/api.js";
 import { usePosition } from "../../app/position.js";
-import { Picture, State } from "./fields.js";
-import { Upload } from "./Upload.js";
+import { decimal, State } from "./fields.js";
+import { Editor } from "./Editor.js";
 import { m, bulkText as b } from "./ar.js";
 import {
+  rowDetails,
   storageKey,
   load,
   limit,
@@ -188,7 +189,8 @@ export default function Bulk({
       !old.name &&
       !old.price &&
       !old.description &&
-      !old.allergens &&
+      !old.sizes.length &&
+      !old.extras.length &&
       !old.image;
     if (next.length + list.length - Number(replace) > limit) {
       tell(b.limit);
@@ -208,6 +210,11 @@ export default function Bulk({
   }
   async function submit() {
     if (busy || review || locked || (!pending && bad)) return;
+    const body = command(rows, !!pending);
+    if (new TextEncoder().encode(JSON.stringify(body)).length > 262144) {
+      tell(b.tooLarge);
+      return;
+    }
     const token = pending || crypto.randomUUID();
     const attempt = { ...draft, pending: token };
     wait(true);
@@ -218,7 +225,7 @@ export default function Bulk({
     set(attempt);
     tell("");
     try {
-      await request(path, command(rows), token);
+      await request(path, body, token);
       if (!(await persist(null))) {
         tell(b.savedElsewhere);
         return;
@@ -241,6 +248,66 @@ export default function Bulk({
     } finally {
       wait(false);
     }
+  }
+  const selected = rows.findIndex((r) => r.key === expanded);
+  const current = rows[selected];
+  if (current && !pending) {
+    function finish(next: Row[]) {
+      reviewing(false);
+      change({ rows: next, category: draft.category, expanded: "" });
+      focus(selected);
+    }
+    return (
+      <section className="batch-editor">
+        <div className="batch-editor-summary">
+          <strong>
+            {b.title} / {branch} · {selected + 1} / {rows.length}
+          </strong>
+          <small role={storage ? "alert" : "status"}>
+            {storage ||
+              (review
+                ? b.uploadHint
+                : writing
+                  ? b.writing
+                  : legacyStation
+                    ? b.oldStation
+                    : b.local)}
+          </small>
+        </div>
+        <Editor
+          key={current.key}
+          batch={{
+            seed: rowDetails(current),
+            price: current.price,
+            resume: draft.editor,
+            number: selected + 1,
+            remember: (editor) => change({ ...draft, editor }),
+            review: reviewing,
+          }}
+          initial={{ copy: false }}
+          categories={menu.categories}
+          destinations={[]}
+          category={current.category}
+          current={branch}
+          sourceId={menu.branch}
+          photoPath={path + "/photos"}
+          denied={denied}
+          blocked={locked}
+          cancel={() => finish(rows)}
+          save={(item) => {
+            if (item.kind !== "product") return;
+            const next = rows.slice();
+            next[selected] = {
+              ...item.details,
+              key: current.key,
+              category: item.category,
+              price: decimal(item.details.price),
+            };
+            finish(next);
+          }}
+        />
+      </section>
+    );
   }
   const options = menu.categories.map((c) => (
     <option key={c.id} value={c.id}>
@@ -421,15 +488,17 @@ export default function Bulk({
                   </label>
                   <div className="bulk-actions">
                     <button
-                      title={b.details}
-                      aria-label={b.details}
-                      aria-expanded={open}
+                      title={b.custom}
+                      aria-label={b.custom}
+                      className="bulk-custom"
                       disabled={review}
-                      onClick={() =>
-                        change({ ...draft, expanded: open ? "" : r.key })
-                      }
+                      onClick={() => {
+                        change({ ...draft, expanded: r.key });
+                        window.scrollTo(0, 0);
+                      }}
                     >
                       <Icon type="edit" />
+                      {b.custom}
                       {r.image && <i />}
                     </button>
                     <button
@@ -472,59 +541,14 @@ export default function Bulk({
                 {error && (r.name || r.price || error === b.badCategory) && (
                   <small className="bulk-error">{error}</small>
                 )}
-                {open && (
-                  <div className="bulk-detail">
-                    <label>
-                      {m.description}
-                      <input
-                        maxLength={500}
-                        value={r.description}
-                        onChange={(e) =>
-                          patch(i, { description: e.target.value })
-                        }
-                      />
-                    </label>
-                    <label>
-                      {m.allergens}
-                      <input
-                        maxLength={250}
-                        value={r.allergens}
-                        onChange={(e) =>
-                          patch(i, { allergens: e.target.value })
-                        }
-                      />
-                    </label>
-                    <label className="bulk-notes">
-                      <input
-                        type="checkbox"
-                        checked={r.notes}
-                        onChange={(e) => patch(i, { notes: e.target.checked })}
-                      />
-                      {m.notes}
-                    </label>
-                    <div>
-                      <small>{b.uploadHint}</small>
-                      {r.image && (
-                        <>
-                          <Picture path={path + "/photos"} item={r} />
-                          <button
-                            disabled={review}
-                            onClick={() => patch(i, { image: "" })}
-                          >
-                            {b.noImage}
-                          </button>
-                        </>
-                      )}
-                      <Upload
-                        path={path + "/photos"}
-                        initial=""
-                        value={r.image}
-                        change={(image) => patch(i, { image })}
-                        review={reviewing}
-                        denied={denied}
-                      />
-                    </div>
-                  </div>
+                {(r.sizes.length > 0 || r.extras.length > 0) && (
+                  <button
+                    className="bulk-choices"
+                    onClick={() => change({ ...draft, expanded: r.key })}
+                  >
+                    {m.sizes} · {r.sizes.length}　{m.extras} · {r.extras.length}
+                    　{m.groups} · {r.groups?.length ?? 0}
+                  </button>
                 )}
               </div>
             );
@@ -547,7 +571,8 @@ export default function Bulk({
                   !rows[0]!.name &&
                   !rows[0]!.price &&
                   !rows[0]!.description &&
-                  !rows[0]!.allergens &&
+                  !rows[0]!.sizes.length &&
+                  !rows[0]!.extras.length &&
                   !rows[0]!.image
                 )
                   next.splice(0, 1, undo.row);

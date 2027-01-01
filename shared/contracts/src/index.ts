@@ -102,7 +102,6 @@ export type {
 export {
   estimateUnit,
   selectSugar,
-  choiceAllergens,
   selectMilk,
   groupUsage,
   choiceConflict,

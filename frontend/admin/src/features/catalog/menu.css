@@ -479,10 +479,6 @@
   background: #e6f3ee;
   color: #126452;
 }
-.prod-chip.is-allergen {
-  background: #fbeae7;
-  color: #a93226;
-}
 .prod-meta-note {
   font-size: 11.5px;
   color: #795d51;
@@ -698,9 +694,6 @@
   grid-template-columns: repeat(auto-fit, minmax(min(105px, 100%), 1fr));
 }
 
-.choices label:has([name="milkAllergens"]) {
-  flex-basis: 100%;
-}
 .preview-sizes > p {
   grid-column: 1 / -1;
   overflow-wrap: anywhere;

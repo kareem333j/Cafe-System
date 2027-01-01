@@ -36,7 +36,6 @@ def board(book: Records, station: str) -> JsonResponse:
                     version=STEPS.index(stages[index]),
                     station=details["station"],
                     name=details["name"],
-                    allergens=details["allergens"],
                     size=line["size"],
                     quantity=line["quantity"],
                     extras=line["extras"],

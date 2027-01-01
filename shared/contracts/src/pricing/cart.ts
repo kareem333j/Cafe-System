@@ -30,11 +30,7 @@ export function estimateUnit(item: MenuItem, row: CartRow) {
   )
     return;
   const milk = selectedMilk(d, row.extras);
-  if (
-    milk.length > 1 ||
-    (milk.length && (!d.allergens?.trim() || !milk[0]?.allergens?.trim()))
-  )
-    return;
+  if (milk.length > 1) return;
   for (const [name, n] of Object.entries(row.extras)) {
     const o = d.extras.find((o) => o.name === name);
     if (!o?.available || !Number.isInteger(n) || n < 1 || n > o.limit) return;
@@ -65,12 +61,6 @@ function selectedMilk(d: MenuItem["details"], extras: CartRow["extras"]) {
   return d.extras.filter(
     (o) => o.group === "milk" && Object.hasOwn(extras, o.name),
   );
-}
-export function choiceAllergens(
-  d: MenuItem["details"],
-  extras: CartRow["extras"],
-) {
-  return selectedMilk(d, extras)[0]?.allergens ?? d.allergens;
 }
 export function selectMilk(
   extras: CartRow["extras"],

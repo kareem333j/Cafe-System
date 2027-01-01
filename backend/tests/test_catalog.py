@@ -22,7 +22,6 @@ def sample() -> dict[str, object]:
     return dict(
         name="Latte",
         description="Cold",
-        allergens="Milk",
         station="bar",
         price=6000,
         state="available",

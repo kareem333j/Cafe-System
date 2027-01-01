@@ -5,7 +5,6 @@ STATES = ("available", "hidden", "unavailable", "sold_out")
 FIELDS = {
     "name",
     "description",
-    "allergens",
     "station",
     "image",
     "state",
@@ -52,6 +51,21 @@ def version(value: object, actual: int) -> None:
         raise Conflict
 
 
+def current_details(data: dict[str, object]) -> dict[str, object]:
+    """Strip retired fields on read without rewriting historical releases."""
+    result = data.copy()
+    result.pop("allergens", None)
+    extras = result.get("extras")
+    if isinstance(extras, list):
+        result["extras"] = [
+            {k: v for k, v in o.items() if k != "allergens"}
+            if isinstance(o, dict)
+            else o
+            for o in extras
+        ]
+    return result
+
+
 def options(value: object, extra: bool) -> list[dict[str, object]]:
     if not isinstance(value, list) or len(value) > 60:
         raise ValueError
@@ -65,10 +79,9 @@ def options(value: object, extra: bool) -> list[dict[str, object]]:
             required.add("group")
             if row.get("limit") != 1:
                 raise ValueError
-            if row["group"] == "milk":
-                required.add("allergens")
-                row = {**row, "allergens": text(row.get("allergens"), 250)}
-            elif row["group"] != "sugar" or row.get("price") != 0:
+            if row["group"] != "milk" and (
+                row["group"] != "sugar" or row.get("price") != 0
+            ):
                 raise ValueError
         if not isinstance(row, dict) or set(row) != required:
             raise ValueError
@@ -90,6 +103,8 @@ def options(value: object, extra: bool) -> list[dict[str, object]]:
 
 
 def product(data: object) -> dict[str, object]:
+    if isinstance(data, dict):
+        data = current_details(data)
     if not isinstance(data, dict) or set(data) - {"groups", "conflicts"} != FIELDS:
         raise ValueError
     if (
@@ -108,12 +123,10 @@ def product(data: object) -> dict[str, object]:
         data = {**data, "groups": groups}
     if "conflicts" in data:
         check_conflicts(data["conflicts"], extras, groups)
-    milk = any(o.get("group") == "milk" for o in extras)
     return {
         **data,
         "name": text(data["name"]),
         "description": text(data["description"], 500, True),
-        "allergens": text(data["allergens"], 250, not milk),
         "price": money(data["price"]),
         "sizes": options(data["sizes"], False),
         "extras": extras,

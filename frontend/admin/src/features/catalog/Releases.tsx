@@ -33,10 +33,8 @@ function fields(item: MenuItem, category: string | undefined) {
       o.limit,
       o.available,
       o.group,
-      o.allergens,
     ]),
     description: d.description,
-    allergens: d.allergens,
     photo: d.image,
     notes: d.notes,
     station: d.station,
@@ -121,14 +119,8 @@ function Product({
             {o.group ? m[o.group] : m.extra} · {o.name} · {decimal(o.price)}{" "}
             {m.money} · {m.limit} {o.limit} ·{" "}
             {o.available ? m.available : m.unavailable}
-            {o.allergens && " · " + m.milkStatement + " · " + o.allergens}
           </p>
         ))}
-        {d.allergens && (
-          <p>
-            {m.allergens} · {d.allergens}
-          </p>
-        )}
         <p>
           {m[d.station]} · {d.notes ? m.withNotes : m.withoutNotes}
         </p>

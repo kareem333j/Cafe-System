@@ -11,7 +11,6 @@ export type WorkLine = {
   milk?: string;
   extras: Record<string, number>;
   note: string;
-  allergens: string;
   image: string;
 };
 export type WorkTicket = {

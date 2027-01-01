@@ -4,12 +4,6 @@ Managers publish menus and customers choose products, sizes and modifiers.
 
 [Backend module](../../../../../backend/core/src/modules/catalog/README.md) · [Data contracts](../../../../../shared/contracts/src/catalog/README.md)
 
-## Menu filters
-
-Comma-separated exclusions match substrings in the branch's original declaration and milk alternatives. An active exclusion hides missing declarations, matching products, their banner and their basket suggestions. This text search cannot establish ingredient absence. Terms live only in the current menu view. They do not change the saved basket, favorites, order history or server data.
-
-[Mobile filter review](../../../../../docs/design/review/filters.png)
-
 ## Design frames
 
 - [C04 — Menu](https://www.figma.com/design/J9NpK7ZPsF7WjUEtsXrxKL?node-id=1-16) · [Frame data 1:16](../../../../../CafeSys-Handoff/screens/1-16.json)

@@ -36,7 +36,6 @@ def listing(menu: Menu) -> JsonResponse:
                 "state",
                 "sizes",
                 "extras",
-                "allergens",
             )
         }
         fields["image"] = "public:" + image.split(":")[1] if ":" in image else image

@@ -1692,15 +1692,6 @@ body[data-view="devices"] .checks {
   border-radius: 4px;
   overflow-wrap: anywhere;
 }
-.allergen-chip {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--roast-red);
-  background: var(--roast-red-soft);
-  padding: 1px 7px;
-  border-radius: 6px;
-}
 .qty-pill {
   display: inline-flex;
   align-items: center;
@@ -2191,11 +2182,6 @@ dialog::backdrop {
   color: var(--emerald);
   font-size: 13px;
   font-variant-numeric: tabular-nums;
-}
-.option-allergen {
-  display: block;
-  font-size: 11px;
-  color: var(--roast-red);
 }
 .editor-footer {
   display: flex;
