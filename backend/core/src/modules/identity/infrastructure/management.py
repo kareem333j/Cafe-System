@@ -32,7 +32,7 @@ def grants(
     uid: int, device: object, grant_id: UUID | None = None
 ) -> list[ManagementGrant]:
     devices = apps.get_model("otp_totp", "TOTPDevice")
-    if device != "password" and (
+    if device not in ("password", "web_owner") and (
         not isinstance(device, int)
         or not devices.objects.select_for_update()
         .filter(pk=device, user_id=uid, confirmed=True, user__is_active=True)
@@ -46,6 +46,8 @@ def grants(
         .select_related("tenant")
         .select_for_update(of=("self",))
     )
+    if device == "web_owner":
+        rows = rows.filter(owner=True)
     if grant_id:
         rows = rows.filter(pk=grant_id)
     result = list(rows.order_by("id"))

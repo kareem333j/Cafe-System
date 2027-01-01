@@ -23,6 +23,7 @@ import { api, Failure } from "../features/tenancy/api.js";
 import { AdminShell, type AdminPage } from "./AdminShell.js";
 import { ar as t, backupText } from "./ar.js";
 
+const webOwner = document.documentElement.dataset.owner === "true";
 if ("cafeNavigation" in window)
   document.documentElement.dataset.station = "true";
 const Floor = lazy(() =>
@@ -141,6 +142,10 @@ function App() {
     const { grants: rows, operations: allowed } = await api.session();
     setOperations(allowed === true);
     if (!rows.length) {
+      if (webOwner) {
+        location.replace("/owner/");
+        return;
+      }
       clear();
       return;
     }
@@ -222,6 +227,10 @@ function App() {
   function signOut() {
     void run(async () => {
       await api.logout();
+      if (webOwner) {
+        location.replace("/owner/");
+        return;
+      }
       clear();
       await init();
     }, "logout");
@@ -266,6 +275,13 @@ function App() {
       )}
     </div>
   );
+  if (!place && webOwner)
+    return (
+      <main className="owner-loading">
+        {busy ? t.loading : msg}
+        <a href="/owner/">{t.reload}</a>
+      </main>
+    );
   if (!place)
     return <SignIn signIn={signIn} msg={msg} frozen={frozen} busy={busy} />;
 
@@ -607,7 +623,7 @@ function App() {
         const nextBranch = place.branches.find((b) => b.id === id);
         if (nextBranch && leave()) {
           choose(nextBranch);
-          if (activePage === "overview") showOverview(false);
+          if (!webOwner && activePage === "overview") showOverview(false);
         }
       }}
       onCreateBranch={() => {

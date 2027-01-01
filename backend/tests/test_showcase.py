@@ -64,6 +64,18 @@ class ShowcaseTests(TransactionTestCase):
             ).status_code,
             403,
         )
+        session = "/api/v1/management/session/"
+        entry = self.client.get(session, secure=True)
+        self.assertEqual(entry.status_code, 200)
+        self.assertEqual([row["id"] for row in entry.json()["grants"]], [str(own.pk)])
+        self.assertContains(self.client.get("/owner/", secure=True), "/manage/assets/")
+        self.assertEqual(
+            self.client.get(f"/api/v1/management/{other.pk}/", secure=True).status_code,
+            403,
+        )
+        self.assertEqual(
+            self.client.post("/api/v1/management/login/", secure=True).status_code, 404
+        )
         cafe.suspended = True
         cafe.save()
         self.assertEqual(self.client.get("/owner/", secure=True).status_code, 403)

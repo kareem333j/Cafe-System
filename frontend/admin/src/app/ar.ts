@@ -207,3 +207,19 @@ export const backupText = {
   error: "تعذّر إكمال العملية. راجع الاتصال وأعد المحاولة.",
   cancelled: "أُلغيت العملية.",
 } as const;
+
+export const webText = {
+  average: "متوسط الفاتورة",
+  auto: "تحديث كل دقيقة",
+  compare: "مقارنة بيوم آخر",
+  versus: "الفرق في التحصيل",
+  paid: "الفواتير المدفوعة",
+  updated: "آخر تحديث",
+  previous: "اليوم السابق",
+  retry: "إعادة المقارنة",
+  quick: "الوصول السريع",
+  close: "إغلاق",
+  comparison: "المقارنة",
+  noSales: "لا توجد فواتير مدفوعة",
+  current: "اليوم المحدد",
+} as const;

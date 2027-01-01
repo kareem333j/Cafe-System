@@ -18,7 +18,7 @@ from .receipt import (
 )
 from .sales import sales
 from .seller import seller
-from .showcase import home, owner
+from .showcase import asset, home, owner, workspace
 from .team import team
 from .views import branch_detail
 from .visit_menu import visit_menu
@@ -32,6 +32,10 @@ public_branch_menu = "api/v1/<slug:site>/branches/<slug:branch>/menu"
 urlpatterns = [
     path("", home),
     path("owner/", owner),
+    path("manage/", workspace),
+    path("manage/<path:path>", asset),
+    path("pos/", workspace, {"station": True}),
+    path("pos/<path:path>", asset, {"station": True}),
     path("demo/", demo),
     path("demo/<path:asset>", demo),
     path("api/v1/management/<uuid:grant_id>/backup/", backup),

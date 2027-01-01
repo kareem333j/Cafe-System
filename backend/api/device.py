@@ -23,10 +23,18 @@ def public_read(request: HttpRequest) -> bool:
         return False
 
 
-def require_device(
-    get_response: Callable[[HttpRequest], HttpResponse],
-) -> Callable[[HttpRequest], HttpResponse]:
-    def gate(request: HttpRequest) -> HttpResponse:
+def trusted_origin(request: HttpRequest) -> bool:
+    return request.is_secure() or (
+        request.META.get("REMOTE_ADDR") in ("127.0.0.1", "::1")
+        and request.get_host().split(":")[0] in ("localhost", "127.0.0.1")
+    )
+
+
+class require_device:
+    def __init__(self, get_response: Callable[[HttpRequest], HttpResponse]) -> None:
+        self.get_response = get_response
+
+    def __call__(self, request: HttpRequest) -> HttpResponse:
         path = request.path_info
         if (
             path.startswith(("/menu/", "/api/v1/customer/"))
@@ -47,7 +55,7 @@ def require_device(
             )
             or public_read(request)
         ):
-            return get_response(request)
+            return self.get_response(request)
         presented = request.headers.get("X-Cafe-Device", "")
         if not (
             len(presented) == 64
@@ -56,9 +64,45 @@ def require_device(
                 secrets.compare_digest(presented, key) for key in settings.DESKTOP_KEYS
             )
         ):
-            return HttpResponseNotFound(headers={"Cache-Control": "no-store"})
-        response = get_response(request)
+            # Session and authentication middleware run before process_view.
+            if not (
+                path.startswith(
+                    ("/api/v1/management/", "/api/v1/staff/", "/manage/", "/pos/")
+                )
+                and not path.endswith("/login/")
+                and settings.SESSION_COOKIE_NAME in request.COOKIES
+                and trusted_origin(request)
+            ):
+                return HttpResponseNotFound(headers={"Cache-Control": "no-store"})
+            request.META["cafe.owner_required"] = True
+        response = self.get_response(request)
         response["Cache-Control"] = "private, no-store"
         return response
 
-    return gate
+    def process_view(
+        self,
+        request: HttpRequest,
+        view: object,
+        args: object,
+        kwargs: dict[str, object],
+    ) -> HttpResponse | None:
+        if not request.META.get("cafe.owner_required"):
+            return None
+        if (
+            request.session.get("admin_device") != "web_owner"
+            or not request.user.is_authenticated
+        ):
+            return HttpResponseNotFound()
+        # Management endpoints lock the session and check owner grants in their own transactions.
+        if request.path_info.startswith("/api/v1/management/"):
+            return None
+        from core.src.modules.identity.models import ManagementGrant
+
+        owned = ManagementGrant.objects.filter(
+            user_id=request.user.pk, active=True, owner=True, tenant__suspended=False
+        )
+        if request.path_info.startswith("/api/v1/staff/"):
+            tenant = request.session.get("tenant_id")
+            if kwargs.get("branch") and tenant:
+                owned = owned.filter(tenant_id=tenant)
+        return None if owned.exists() else HttpResponseNotFound()

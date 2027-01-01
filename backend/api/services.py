@@ -19,8 +19,14 @@ def read_branch(
 
 
 @transaction.atomic(durable=True)
-def available_branches(user_id: int) -> list[dict[str, str]]:
-    return directory(user_id, staff_choices(user_id))
+def available_branches(user_id: int, owners_only: bool = False) -> list[dict[str, str]]:
+    choices = staff_choices(user_id)
+    if owners_only:
+        from core.src.modules.identity.infrastructure.management import grants
+
+        owned = {g.tenant_id for g in grants(user_id, "web_owner")}
+        choices = [pair for pair in choices if pair[0] in owned]
+    return directory(user_id, choices)
 
 
 def choose_branch(user_id: int, branch_id: UUID) -> UUID | None:

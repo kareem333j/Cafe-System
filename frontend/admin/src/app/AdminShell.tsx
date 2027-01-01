@@ -1,9 +1,14 @@
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { ManagementGrant, PlaceSetup } from "@cafe/contracts";
 import { f } from "../features/floor/ar.js";
 import { m } from "../features/catalog/ar.js";
 import { r as receiptText } from "../features/printing/ar.js";
-import { ar as t, stationName, teamText as group } from "./ar.js";
+import {
+  webText as web,
+  ar as t,
+  stationName,
+  teamText as group,
+} from "./ar.js";
 import "./admin-shell.css";
 import { Backups } from "./Backups.js";
 
@@ -110,6 +115,24 @@ export function AdminShell({
       : []),
   ];
 
+  const online = document.documentElement.dataset.owner === "true";
+  const quick = useRef<HTMLDialogElement>(null);
+  const [query, filter] = useState("");
+  useEffect(() => {
+    if (!online) return;
+    function keys(e: KeyboardEvent) {
+      if (
+        (e.ctrlKey || e.metaKey) &&
+        e.key.toLowerCase() === "k" &&
+        !document.querySelector("dialog[open]")
+      ) {
+        e.preventDefault();
+        quick.current?.showModal();
+      }
+    }
+    document.addEventListener("keydown", keys);
+    return () => document.removeEventListener("keydown", keys);
+  }, [online]);
   return (
     <div
       className="adm-shell"
@@ -160,6 +183,20 @@ export function AdminShell({
         </div>
 
         <div className="adm-topbar-end">
+          {online && (
+            <button
+              className="adm-logout fast-key"
+              title={web.quick + " · Ctrl K"}
+              aria-label={web.quick}
+              onClick={() => quick.current?.showModal()}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10" cy="10" r="7" />
+                <path d="m15 15 6 6" />
+              </svg>
+              <kbd>Ctrl K</kbd>
+            </button>
+          )}
           {grants.length > 1 && (
             <select
               className="adm-select"
@@ -222,6 +259,37 @@ export function AdminShell({
         </div>
       </header>
 
+      {online && (
+        <dialog
+          ref={quick}
+          className="fast-pages"
+          aria-label={web.quick}
+          onClose={() => filter("")}
+        >
+          <form method="dialog">
+            <input
+              type="search"
+              aria-label={web.quick}
+              placeholder={web.quick}
+              value={query}
+              onChange={(e) => filter(e.target.value)}
+            />
+            {items
+              .filter((i) => i.label.includes(query.trim()))
+              .map((i) => (
+                <button
+                  key={i.id}
+                  disabled={i.disabled}
+                  onClick={() => onNavigate(i.id)}
+                >
+                  {NAV_ICONS[i.id]}
+                  {i.label}
+                </button>
+              ))}
+            <button>{web.close}</button>
+          </form>
+        </dialog>
+      )}
       {place.owner && <Backups grant={scope} key={scope} />}
       <div className="adm-content" data-page={page}>
         {children}

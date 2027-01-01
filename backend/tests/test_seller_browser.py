@@ -16,6 +16,74 @@ from playwright.sync_api import expect, sync_playwright
     DESKTOP_KEYS=("c" * 64,),
 )
 class SellerBrowser(LiveServerTestCase):
+    def test_owner_workspace(self) -> None:
+        from uuid import uuid4
+
+        from django.db import transaction
+
+        from core.src.modules.identity.models import ManagementGrant
+        from core.src.modules.tenancy.infrastructure.setup import save, scope
+        from core.src.modules.tenancy.models import Tenant
+
+        from .test_setup import branch
+
+        password = secrets.token_urlsafe()
+        user = User.objects.create_user("manager.web", password=password)
+        tenant = Tenant.objects.create(name="Roastery", plan="pro")
+        own = ManagementGrant.objects.create(user=user, tenant=tenant, owner=True)
+        with transaction.atomic():
+            scope(tenant.pk, own.pk, None)
+            save(tenant.pk, None, own.pk, user.pk, uuid4(), branch())
+        with sync_playwright() as p:
+            edge = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
+            browser = p.chromium.launch(
+                executable_path=os.getenv("POS_BROWSER_PATH")
+                or (str(edge) if edge.is_file() else None)
+            )
+            try:
+                page = browser.new_page(viewport={"width": 390, "height": 844})
+                page.set_default_timeout(6500)
+                page.goto(self.live_server_url + "/owner/")
+                page.locator("[name=username]").fill(user.username)
+                page.locator("[name=password]").fill(password)
+                page.keyboard.press("Enter")
+                expect(page.locator(".sales-panel")).to_contain_text("Dokki")
+                expect(page.locator(".adm-dock button")).to_have_count(6)
+                page.locator(".owner-compare summary").click()
+                page.locator(".compare-actions button").click()
+                expect(page.locator(".compare-row")).to_have_count(2)
+                page.keyboard.press("Control+k")
+                expect(page.locator(".fast-pages")).to_be_visible()
+                page.keyboard.press("Escape")
+                for i in (0, 2, 3, 4, 5, 1):
+                    page.locator(".adm-dock button").nth(i).click()
+                    expect(page.locator(".adm-dock button").nth(i)).to_have_attribute(
+                        "aria-current", "page"
+                    )
+                    page.wait_for_load_state("networkidle")
+                    for width in (320, 390, 768, 1366):
+                        page.set_viewport_size({"width": width, "height": 840})
+                        self.assertTrue(
+                            page.evaluate(
+                                "document.documentElement.scrollWidth<=innerWidth+1"
+                            ),
+                            (
+                                i,
+                                width,
+                                page.evaluate("document.documentElement.scrollWidth"),
+                            ),
+                        )
+                page.get_by_role("button", name="تعديل الاسم").click()
+                page.locator("[name=tenant]").fill("Bean House")
+                page.get_by_role("button", name="حفظ اسم المنشأة").click()
+                expect(page.locator(".adm-content header")).to_contain_text(
+                    "Bean House"
+                )
+                page.locator(".adm-topbar-end button.adm-logout").last.click()
+                expect(page.locator("[name=username]")).to_be_visible()
+            finally:
+                browser.close()
+
     def test_demo_checkout(self) -> None:
         with sync_playwright() as p:
             edge = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
@@ -94,6 +162,17 @@ class SellerBrowser(LiveServerTestCase):
                 public.goto(self.live_server_url + "/")
                 expect(public.locator(".price").first).to_contain_text("249.50 EGP")
                 expect(public.locator(".price").last).to_contain_text("399.00 EGP")
+                public.emulate_media(reduced_motion="reduce")
+                for width in (320, 390, 768, 1024, 1440):
+                    public.set_viewport_size({"width": width, "height": 840})
+                    self.assertTrue(
+                        public.evaluate(
+                            "document.documentElement.scrollWidth<=innerWidth"
+                        )
+                    )
+                for step in range(1, 5):
+                    public.locator(f"label[for=step{step}]").click()
+                    expect(public.locator(".stage article:visible")).to_have_count(1)
                 public.close()
                 page.locator("[name=name]").fill("قهوة التحرير")
                 page.locator("[name=username]").fill("tahrir.owner")

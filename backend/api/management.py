@@ -104,7 +104,11 @@ def setup(
                     return JsonResponse({"code": "invalid_request"}, status=405)
                 return JsonResponse(
                     {
-                        "operations": bool(staff_choices(request.user.pk)),
+                        "operations": any(
+                            request.session["admin_device"] != "web_owner"
+                            or tenant_id in {g.tenant_id for g in available}
+                            for tenant_id, _ in staff_choices(request.user.pk)
+                        ),
                         "grants": [
                             {"id": row.pk, "name": row.tenant.name, "owner": row.owner}
                             for row in available

@@ -811,6 +811,8 @@ class ManagementBrowser(LiveServerTestCase):
                 terminal.keyboard.press("Escape")
                 terminal.locator("#show-orders").click()
                 desk("متابعة الطلبات")
+                # This branch has a fixed holiday. Exercise checkout independently of wall time.
+                self.enterContext(patch("api.counter.serving", return_value=True))
                 desk("＋ طلب جديد")
                 terminal.get_by_placeholder("اسم العميل").fill("سارة")
                 terminal.get_by_placeholder("رقم الموبايل").fill(PHONE)

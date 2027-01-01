@@ -109,9 +109,14 @@ function panel(id: string) {
 function showLogin() {
   signedIn = false;
   panel("");
-  location.replace("/manage/");
+  location.replace(
+    document.documentElement.dataset.owner ? "/owner/" : "/manage/",
+  );
 }
-el("management").onclick = () => location.replace("/manage/");
+el("management").onclick = () =>
+  location.replace(
+    document.documentElement.dataset.owner ? "/owner/" : "/manage/",
+  );
 async function render(session: StaffSession, choose = false) {
   status("server", ar.connected, true);
   if (!session.authenticated) {

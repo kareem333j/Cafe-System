@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { salesText as s } from "./ar.js";
+import { webText as web, salesText as s } from "./ar.js";
 import { request } from "../features/tenancy/api.js";
 type Report = {
   ratings: { id: string; stars: number; note: string }[];
@@ -123,6 +123,79 @@ function Monthly({ path }: { path: string }) {
     </details>
   );
 }
+const isWeb = document.documentElement.dataset.owner === "true";
+function CompareSales({ path, report }: { path: string; report: Report }) {
+  const [date, choose] = useState(""),
+    [other, show] = useState<Report>(),
+    [error, failed] = useState(false),
+    [retry, again] = useState(0);
+  const prev = new Date(report.day + "T00:00:00Z");
+  prev.setUTCDate(prev.getUTCDate() - 1);
+  useEffect(() => {
+    let live = true;
+    show(undefined);
+    failed(false);
+    if (!date) return;
+    void request<Report>(path + "/" + date)
+      .then((data) => {
+        if (live) show(data);
+      })
+      .catch(() => {
+        if (live) failed(true);
+      });
+    return () => {
+      live = false;
+    };
+  }, [path, date, retry]);
+  const delta = report.total - (other?.total ?? 0);
+  return (
+    <details className="owner-compare">
+      <summary>{web.compare}</summary>
+      <div className="compare-actions">
+        <input
+          type="date"
+          aria-label={web.comparison}
+          value={date}
+          onChange={(e) => choose(e.target.value)}
+        />
+        <button onClick={() => choose(prev.toISOString().slice(0, 10))}>
+          {web.previous}
+        </button>
+      </div>
+      {date &&
+        (error ? (
+          <button onClick={() => again(retry + 1)}>{web.retry}</button>
+        ) : other && other.day === date ? (
+          <div aria-live="polite">
+            {[report, other].map((r, i) => (
+              <div className="compare-row" key={i}>
+                <time>{r.day}</time>
+                <meter
+                  aria-label={i ? web.comparison : web.current}
+                  value={r.total}
+                  min={0}
+                  max={Math.max(report.total, other.total, 1)}
+                />
+                <strong>{money(r.total)}</strong>
+                <small>
+                  {web.paid} · {r.count}
+                </small>
+              </div>
+            ))}
+            <p>
+              {web.versus}{" "}
+              <bdi>
+                {delta < 0 ? "−" : delta > 0 ? "+" : ""}
+                {money(Math.abs(delta))}
+              </bdi>
+            </p>
+          </div>
+        ) : (
+          <p>…</p>
+        ))}
+    </details>
+  );
+}
 export function Sales({
   path,
   name,
@@ -135,14 +208,31 @@ export function Sales({
   const [day, select] = useState(""),
     [report, set] = useState<Report>(),
     [failure, fail] = useState(false),
+    [auto, toggle] = useState(false),
+    [updated, stampTime] = useState(""),
     [tick, reload] = useState(0);
   useEffect(() => {
+    if (!auto || day || !isWeb) return;
+    const id = window.setInterval(() => {
+      if (!document.hidden && navigator.onLine) reload((n) => n + 1);
+    }, 60000);
+    return () => window.clearInterval(id);
+  }, [auto, day]);
+  useEffect(() => {
     let live = true;
-    set(undefined);
+    set((old) => (auto && !day ? old : undefined));
     fail(false);
     void request<Report>(path + (day ? "/" + day : ""))
       .then((r) => {
-        if (live) set(r);
+        if (live) {
+          set(r);
+          stampTime(
+            new Date().toLocaleTimeString("ar-EG", {
+              hour: "2-digit",
+              minute: "2-digit",
+            }),
+          );
+        }
       })
       .catch(() => {
         if (live) fail(true);
@@ -150,7 +240,7 @@ export function Sales({
     return () => {
       live = false;
     };
-  }, [path, day, tick]);
+  }, [path, day, tick, auto]);
   function stamp(value: string) {
     return new Date(value).toLocaleString("ar-EG", {
       timeZone: zone || "UTC",
@@ -171,7 +261,10 @@ export function Sales({
           type="date"
           aria-label={s.date}
           value={day || report?.day || ""}
-          onChange={(e) => select(e.target.value)}
+          onChange={(e) => {
+            toggle(false);
+            select(e.target.value);
+          }}
         />
         <button
           onClick={() => {
@@ -183,6 +276,26 @@ export function Sales({
         </button>
         <button onClick={() => reload(tick + 1)}>{s.reload}</button>
       </div>
+      {isWeb && (
+        <div className="owner-tools">
+          {!day && (
+            <label>
+              <input
+                type="checkbox"
+                checked={auto}
+                onChange={(e) => toggle(e.target.checked)}
+              />
+              {web.auto}
+            </label>
+          )}
+          {report && (
+            <span>
+              {web.updated} · {updated}
+            </span>
+          )}
+          {failure && report && <b role="alert">{s.error}</b>}
+        </div>
+      )}
       {report ? (
         <>
           <div className="sales-metrics">
@@ -190,6 +303,16 @@ export function Sales({
               [s.total, money(report.total)],
               [s.count, report.count],
               [s.waiting, report.pending],
+              ...(isWeb
+                ? [
+                    [
+                      web.average,
+                      report.count
+                        ? money(Math.round(report.total / report.count))
+                        : "—",
+                    ] as const,
+                  ]
+                : []),
             ].map(([k, v]) => (
               <div key={k}>
                 <p>{k}</p>
@@ -197,6 +320,9 @@ export function Sales({
               </div>
             ))}
           </div>
+          {isWeb && (
+            <CompareSales key={path + report.day} path={path} report={report} />
+          )}
           {report.shifts.length ? (
             <div className="sales-table">
               <table>

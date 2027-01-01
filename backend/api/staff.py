@@ -44,7 +44,9 @@ def fields(request: HttpRequest, *names: str) -> dict[str, str] | None:
 @require_GET
 def session(request: HttpRequest) -> JsonResponse:
     if request.user.is_authenticated:
-        branches = available_branches(request.user.pk)
+        branches = available_branches(
+            request.user.pk, request.session.get("admin_device") == "web_owner"
+        )
         selected = request.session.get("branch_id")
         management = "admin_device" in request.session and can_manage(request.user.pk)
         if branches:
@@ -102,6 +104,13 @@ def select_branch(request: HttpRequest) -> JsonResponse:
     tenant_id = choose_branch(request.user.pk, branch_id)
     if tenant_id is None:
         return JsonResponse({"code": "not_found"}, status=404)
+    if request.session.get("admin_device") == "web_owner":
+        from core.src.modules.identity.infrastructure.management import grants
+
+        if not any(
+            g.tenant_id == tenant_id for g in grants(request.user.pk, "web_owner")
+        ):
+            return JsonResponse({"code": "not_found"}, status=404)
     request.session.cycle_key()
     request.session["tenant_id"] = str(tenant_id)
     request.session["branch_id"] = str(branch_id)
