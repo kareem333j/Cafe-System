@@ -5,7 +5,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
-[assembly:System.Reflection.AssemblyVersion("1.0.8.0")]
+[assembly:System.Reflection.AssemblyVersion("1.0.9.0")]
 
 internal class CafeWindow : Form
 {

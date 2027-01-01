@@ -65,6 +65,65 @@ class Menu:
             raise Missing
         return section
 
+    def create_batch(self, rows: object) -> Product:
+        # The caller holds the branch lock for the entire transaction.
+        if not isinstance(rows, list) or not 1 <= len(rows) <= 50:
+            raise ValueError
+        pending: list[Product] = []
+        categories: set[UUID] = set()
+        images: list[tuple[UUID, str]] = []
+        names: set[tuple[UUID, str]] = set()
+        for row in rows:
+            if not isinstance(row, dict) or set(row) != {"category", "details"}:
+                raise ValueError
+            category = identifier(row["category"])
+            details = product(row["details"])
+            name = (category, str(details["name"]).casefold())
+            if name in names:
+                raise Conflict
+            names.add(name)
+            categories.add(category)
+            image = str(details["image"])
+            if ":" in image:
+                key, mode = image.split(":")
+                images.append((identifier(key), mode))
+            pending.append(
+                Product(
+                    tenant_id=self.tenant,
+                    branch_id=self.branch,
+                    category_id=category,
+                    details=details,
+                )
+            )
+        if Category.objects.filter(
+            tenant_id=self.tenant, branch_id=self.branch, pk__in=categories
+        ).count() != len(categories):
+            raise Missing
+        if images:
+            manifests = dict(
+                Photo.objects.filter(
+                    tenant_id=self.tenant,
+                    branch_id=self.branch,
+                    status="ready",
+                    pk__in=[key for key, _ in images],
+                ).values_list("pk", "manifest")
+            )
+            if any(
+                mode + "-96.webp" not in manifests.get(key, {}).get("files", {})
+                for key, mode in images
+            ):
+                raise Missing
+        existing = Product.objects.filter(
+            tenant_id=self.tenant, branch_id=self.branch, category_id__in=categories
+        ).values_list("category_id", "details__name")
+        if any(
+            (category, str(name).casefold()) in names
+            for category, name in existing.iterator()
+        ):
+            raise Conflict
+        Product.objects.bulk_create(pending)
+        return pending[0]
+
     def apply(
         self,
         uid: int,
@@ -89,7 +148,9 @@ class Menu:
             return dict(id=prior.target, version=prior.version)
         edit = {"id", "version"} if "id" in data else set()
         target: Category | Product
-        if kind == "category" and set(data) == {"kind", "name"} | edit:
+        if kind == "bulk" and set(data) == {"kind", "items"}:
+            target = self.create_batch(data["items"])
+        elif kind == "category" and set(data) == {"kind", "name"} | edit:
             section = Category(tenant_id=self.tenant, branch_id=self.branch)
             if edit:
                 section = self.category(data["id"])
@@ -155,7 +216,8 @@ class Menu:
             )
         else:
             raise ValueError
-        target.save()
+        if kind != "bulk":
+            target.save()
         CatalogEvent.objects.create(
             tenant_id=self.tenant,
             branch_id=self.branch,

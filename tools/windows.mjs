@@ -153,6 +153,7 @@ run(
   "/resource:dist\\cup.png,cup.png",
   "/resource:station-navigation.js,navigation.js",
   "Station.cs",
+  "MenuDraft.cs",
   "/resource:chrome-ar.txt,chrome.txt",
   "WindowBar.cs",
   "ChromeStyle.cs",

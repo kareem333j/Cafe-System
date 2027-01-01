@@ -164,6 +164,132 @@ class SellerBrowser(LiveServerTestCase):
             finally:
                 browser.close()
 
+    def test_bulk_menu(self) -> None:
+        from uuid import uuid4
+
+        from django.db import transaction
+
+        from core.src.modules.identity.models import ManagementGrant
+        from core.src.modules.tenancy.infrastructure.setup import save, scope
+        from core.src.modules.tenancy.models import Tenant
+
+        from .test_setup import branch
+
+        password = secrets.token_urlsafe()
+        user = User.objects.create_user("manager.web", password=password)
+        tenant = Tenant.objects.create(name="Roastery", plan="pro")
+        own = ManagementGrant.objects.create(user=user, tenant=tenant, owner=True)
+        with transaction.atomic():
+            scope(tenant.pk, own.pk, None)
+            save(tenant.pk, None, own.pk, user.pk, uuid4(), branch())
+        with sync_playwright() as p:
+            edge = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
+            browser = p.chromium.launch(
+                executable_path=os.getenv("POS_BROWSER_PATH")
+                or (str(edge) if edge.is_file() else None)
+            )
+            try:
+                context = browser.new_context(viewport={"width": 390, "height": 844})
+                page = context.new_page()
+                page.set_default_timeout(6500)
+                page.goto(self.live_server_url + "/owner/")
+                page.locator("[name=username]").fill(user.username)
+                page.locator("[name=password]").fill(password)
+                page.keyboard.press("Enter")
+                expect(page.locator(".sales-panel")).to_contain_text("Dokki")
+                page.locator('[data-page="catalog"]').first.click()
+                page.locator("[name=category]").fill("Coffee")
+                page.get_by_role("button", name="إضافة قسم").click()
+                page.get_by_role("button", name="إضافة جماعية").click()
+                first = page.locator(".bulk-name").first
+                first.evaluate("""input => {
+                    const data = new DataTransfer();
+                    data.setData('text/plain', 'Espresso\\t25\\nLatte\\t٤٥٫٥٠\\tCoffee');
+                    input.dispatchEvent(new ClipboardEvent('paste',{bubbles:true,clipboardData:data}));
+                }""")
+                expect(page.locator(".bulk-name")).to_have_count(2)
+                page.locator(".bulk-name").last.fill("espresso")
+                expect(page.locator(".bulk-bottom button")).to_be_disabled()
+                page.locator(".bulk-name").last.fill("Latte")
+                page.locator(".bulk-actions button").first.click()
+                page.locator(".bulk-detail input").first.fill("Double shot")
+                for width in (320, 390, 768, 1440):
+                    page.set_viewport_size({"width": width, "height": 850})
+                    self.assertTrue(
+                        page.evaluate(
+                            "document.documentElement.scrollWidth <= innerWidth+1"
+                        ),
+                        width,
+                    )
+                    if os.getenv("COUNTER_CAPTURE") and width in (390, 1440):
+                        page.screenshot(
+                            path=Path(os.environ["COUNTER_CAPTURE"])
+                            / f"bulk-{width}.png",
+                            full_page=True,
+                        )
+                page.reload()
+                expect(page.locator(".bulk-detail input").first).to_have_value(
+                    "Double shot"
+                )
+                page.context.set_offline(True)
+                page.locator(".bulk-price").first.fill("32")
+                page.context.set_offline(False)
+                page.close()
+                fresh = context.new_page()
+                fresh.set_default_timeout(6500)
+                fresh.goto(self.live_server_url + "/owner/")
+                fresh.locator('[data-page="catalog"]').first.click()
+                fresh.get_by_role("button", name="استكمال الدفعة").click()
+                expect(fresh.locator(".bulk-price").first).to_have_value("32")
+                expect(fresh.locator(".bulk-name").last).to_have_value("Latte")
+                from playwright.sync_api import Route
+
+                def interrupt(route: Route) -> None:
+                    result = route.fetch()
+                    self.assertEqual(result.status, 200)
+                    route.abort()
+
+                fresh.route("**/catalog/*/", interrupt, times=1)
+                fresh.locator(".bulk-bottom button").click()
+                expect(fresh.locator(".bulk-bottom")).to_contain_text("الرد ما وصلش")
+                fresh.reload()
+                fresh.get_by_role("button", name="تأكيد الحفظ بنفس الطلب").click()
+                expect(fresh.locator(".prod-card")).to_have_count(2)
+                expect(fresh.get_by_role("button", name="إضافة جماعية")).to_be_visible()
+                fresh.reload()
+                expect(fresh.locator(".prod-card")).to_have_count(2)
+                # Exercise the WebView message contract across a private-storage reset.
+                fresh.add_init_script("""(() => {
+                    const listeners = new Set();
+                    window.cafeMenuDrafts = true;
+                    Object.defineProperty(window.chrome,'webview',{value:{
+                        addEventListener:(_,fn)=>listeners.add(fn),
+                        removeEventListener:(_,fn)=>listeners.delete(fn),
+                        postMessage:([kind,id,path,op,prior,value])=>{
+                            const current = sessionStorage.getItem(path);
+                            const ok = op==="read" || current===prior;
+                            if(ok && op==="write") {
+                                if(value===null) sessionStorage.removeItem(path);
+                                else sessionStorage.setItem(path,value);
+                            }
+                            queueMicrotask(()=>listeners.forEach(fn=>fn({data:[kind,id,ok?"ok":"conflict",op==="read"?current:null]})));
+                        }
+                    }});
+                })()""")
+                fresh.reload()
+                fresh.get_by_role("button", name="إضافة جماعية").click()
+                fresh.locator(".bulk-name").fill("Mocha")
+                fresh.locator(".bulk-price").fill("42")
+                expect(fresh.locator(".bulk-summary")).to_contain_text("محفوظة")
+                fresh.evaluate("localStorage.clear()")
+                fresh.reload()
+                expect(fresh.locator(".bulk-name")).to_have_value("Mocha")
+                fresh.locator(".bulk-bottom button").click()
+                expect(fresh.locator(".prod-card")).to_have_count(3)
+                fresh.close()
+            finally:
+                browser.close()
+
     def test_demo_checkout(self) -> None:
         with sync_playwright() as p:
             edge = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")

@@ -1,0 +1,352 @@
+.catalog .bulk-launch,
+.bulk .bulk-banner button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #fff;
+  background: #105c4e;
+  border-color: #105c4e;
+}
+.catalog .bulk-launch:hover:not(:disabled),
+.bulk .bulk-banner button:hover {
+  background: #084438;
+  color: white;
+}
+.bulk {
+  container-type: inline-size;
+  min-width: 0;
+  --cols: 30px minmax(155px, 1.6fr) minmax(100px, 0.85fr) minmax(125px, 1fr)
+    minmax(105px, 0.85fr) minmax(119px, 1fr) 122px;
+  --line: #e5ddd2;
+  --green: #105c4e;
+}
+.bulk-banner,
+.bulk-tools,
+.bulk-bottom,
+.bulk-summary,
+.bulk-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.bulk-banner,
+.bulk-bottom {
+  justify-content: space-between;
+}
+.bulk-banner {
+  background: #30201d;
+  color: #fffaf4;
+  padding: 22px 24px;
+  border-radius: 18px 18px 0 0;
+  border-bottom: 3px solid var(--sun);
+}
+.bulk-banner small {
+  color: #ffda63;
+  font-weight: 650;
+}
+.bulk-banner h2 {
+  font-size: 26px;
+  line-height: 1.6;
+}
+.bulk-banner p {
+  color: #f0e1d6;
+  font-size: 13px;
+}
+.bulk .bulk-banner button {
+  background: #493530;
+  border-color: #886f62;
+  font-size: 13px;
+}
+.bulk-summary {
+  padding: 14px 20px;
+  font-size: 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 0 0 16px 16px;
+}
+.bulk-summary span {
+  padding-inline-start: 14px;
+  border-inline-start: 1px solid var(--line);
+}
+.bulk-summary span:first-of-type,
+.bulk-summary small {
+  color: var(--green);
+  font-weight: 650;
+}
+.bulk-summary small,
+.bulk .bulk-clear {
+  margin-inline-start: auto;
+}
+.bulk-tools {
+  padding: 15px 0;
+  font-size: 13px;
+}
+.bulk-tools label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bulk label,
+.bulk select,
+.bulk input {
+  margin: 0;
+  min-width: 0;
+}
+.bulk input:not([type="checkbox"]),
+.bulk select {
+  height: 43px;
+  padding: 7px 10px;
+  font-size: 14px;
+  background: #fff;
+  border-radius: 9px;
+}
+.bulk .bulk-tools select {
+  width: min(44cqw, 200px);
+}
+.bulk-tools small {
+  flex: 1 1 205px;
+  font-size: 12px;
+  color: #674f43;
+}
+.bulk-list {
+  border: 1px solid var(--line);
+  border-radius: 0 0 14px 14px;
+  overflow: hidden;
+}
+.bulk-head,
+.bulk-line {
+  display: grid;
+  align-items: center;
+  grid-template-columns: var(--cols);
+  gap: 10px;
+  padding: 11px 14px;
+}
+.bulk-head {
+  font-size: 13px;
+  color: #534137;
+  background: #ebe3d8;
+  border-radius: 13px 13px 0 0;
+  font-weight: 700;
+}
+.bulk-row {
+  background: white;
+}
+.bulk-row + .bulk-row {
+  border-top: 1px solid var(--line);
+}
+.bulk-row:focus-within {
+  box-shadow: inset -3px 0 var(--green);
+  background: #f5faf7;
+}
+.bulk-line b {
+  color: #776153;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+.bulk-line label > span {
+  display: none;
+}
+.bulk-line .bulk-price {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.bulk-actions {
+  gap: 5px;
+}
+.bulk-actions button {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: white;
+  border-radius: 9px;
+  color: #49362d;
+}
+.bulk-actions button:last-child,
+.bulk .bulk-clear,
+.bulk .bulk-error,
+.bulk [role="alert"] {
+  color: #9e3027;
+}
+.bulk-actions button[aria-expanded="true"],
+.bulk-actions button:hover:not(:disabled) {
+  background: #e2f2ee;
+  color: #105c4e;
+  border-color: #589586;
+}
+.bulk-actions i {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  background: #0b795c;
+}
+.bulk-error {
+  display: block;
+  padding: 0 18px 9px;
+}
+.bulk [role="alert"] {
+  background: #fff0e9;
+  padding: 12px;
+  margin-top: 12px;
+  border-radius: 10px;
+}
+.bulk-detail {
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  background: #f9f6f1;
+  font-size: 13px;
+}
+.bulk-detail > div,
+.bulk-notes {
+  grid-column: 1/-1;
+}
+.bulk .bulk-notes {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.bulk-detail .picture {
+  margin-block: 8px;
+}
+.bulk-bottom {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  border-radius: 14px;
+  padding: 14px 18px;
+  background: white;
+  box-shadow: 0 -4px 24px #3220130b;
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
+.bulk-bottom div {
+  flex: 1 1 240px;
+}
+@container (max-width:850px) {
+  .bulk-head {
+    display: none;
+  }
+  .bulk-list {
+    border: none;
+    border-radius: 0;
+  }
+  .bulk-row,
+  .bulk-row + .bulk-row {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .bulk-line {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .bulk-line b {
+    grid-column: 1/-1;
+  }
+  .bulk-line label:first-of-type {
+    grid-column: span 2;
+  }
+  .bulk-line label > span {
+    display: block;
+    font-size: 12px;
+    color: #674f43;
+    margin-bottom: 4px;
+  }
+  .bulk-actions {
+    grid-column: 1/-1;
+    justify-content: flex-end;
+  }
+}
+@container (max-width:530px) {
+  .bulk-line {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 12px;
+    gap: 8px;
+  }
+  .bulk-banner,
+  .bulk-summary,
+  .bulk-bottom {
+    padding: 14px;
+  }
+  .bulk-summary {
+    font-size: 12px;
+    gap: 8px;
+  }
+  .bulk-summary small {
+    width: 100%;
+  }
+  .bulk-banner h2 {
+    font-size: 21px;
+  }
+  .bulk-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bulk-bottom button {
+    width: 100%;
+  }
+  .bulk-bottom {
+    gap: 5px;
+    font-size: 12px;
+  }
+  .bulk-tools small {
+    flex-basis: 100%;
+  }
+}
+
+.bulk :is(input, select, button) {
+  scroll-margin-block: 125px;
+}
+.bulk-detail .upload > label:has(input[type="file"]) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #105c4e;
+  border: 1px dashed #729c90;
+  border-radius: 10px;
+  background: #f1faf6;
+  padding: 13px;
+  cursor: pointer;
+  font-weight: 650;
+}
+.bulk-detail .upload > label:has(input[type="file"])::before {
+  content: "↑";
+  font-size: 18px;
+}
+.bulk-detail .upload > label:focus-within {
+  outline: 2px solid #105c4e;
+  outline-offset: 2px;
+}
+.bulk-detail .upload input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  height: 100%;
+}
+@container (max-width:530px) {
+  .bulk-bottom {
+    position: static;
+  }
+  .bulk-summary strong {
+    width: 100%;
+  }
+  .bulk-summary span:first-of-type {
+    padding: 0;
+    border: 0;
+  }
+}
+@media (max-height: 550px) {
+  .bulk-bottom {
+    position: static;
+  }
+}

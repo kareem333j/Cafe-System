@@ -13,7 +13,10 @@ import { useEffect, useState, useRef } from "react";
 import { Failure, request } from "../tenancy/api.js";
 import { Editor, type Editing } from "./Editor.js";
 import { decimal, Picture, State } from "./fields.js";
-import { m } from "./ar.js";
+import { m, bulkText as b } from "./ar.js";
+import { restoreStation, hasDraft } from "./batch.js";
+import { lazy, Suspense } from "react";
+const Bulk = lazy(() => import("./Bulk.js"));
 type Props = {
   place: PlaceSetup;
   initial: string;
@@ -41,6 +44,8 @@ function Workspace({
   logout,
 }: Props & { id: string; open: (id: string) => void }) {
   const branch = place.branches.find((b) => b.id === id)!;
+  const [stationOK, stationReady] = useState(true);
+  const [batch, showBatch] = useState(last.bulk === "true");
   const [releases, setReleases] = useState(last.releases === "true");
   const [code, enter] = useState(""),
     [menu, setMenu] = useState<BranchMenu>(),
@@ -87,6 +92,14 @@ function Workspace({
       if (data.branch !== id) {
         denied();
         return;
+      }
+      if (!customer) {
+        const ok = await restoreStation(path());
+        stationReady(ok);
+        if (!ok) {
+          showBatch(false);
+          tell(b.stationFail);
+        }
       }
       setMenu(data);
       if (!data.categories.some((c) => c.id === category)) pick("");
@@ -212,86 +225,119 @@ function Workspace({
         </button>
       </aside>
       <main>
-        <header>
-          <div>
-            <h1>
-              {preview ? m.preview : m.menu} · {branch.name}
-            </h1>
-            <p>{m.local}</p>
-            {!preview && <p>{m.draftLabel}</p>}
-          </div>
-          {!editing && (
-            <div className="actions">
-              {!preview && (
+        {!batch && (
+          <header>
+            <div>
+              <h1>
+                {preview ? m.preview : m.menu} · {branch.name}
+              </h1>
+              <p>{m.local}</p>
+              {!preview && <p>{m.draftLabel}</p>}
+            </div>
+            {!editing && (
+              <div className="actions">
+                {!preview && (
+                  <button
+                    disabled={blocked || !!name || !menu}
+                    onClick={() => setReleases(true)}
+                  >
+                    {m.releases}
+                  </button>
+                )}
                 <button
-                  disabled={blocked || !!name || !menu}
-                  onClick={() => setReleases(true)}
-                >
-                  {m.releases}
-                </button>
-              )}
-              <button
-                disabled={blocked}
-                onClick={() => {
-                  if (leave()) {
-                    rename("");
-                    filter("");
-                    pick("");
-                    void run(!preview);
-                  }
-                }}
-              >
-                {preview ? m.back : m.preview}
-              </button>
-              {!preview && (
-                <button
-                  className="primary"
-                  disabled={blocked || !menu?.categories.length}
+                  disabled={blocked}
                   onClick={() => {
-                    tell("");
-                    edit({ copy: false });
+                    if (leave()) {
+                      rename("");
+                      filter("");
+                      pick("");
+                      void run(!preview);
+                    }
                   }}
                 >
-                  ＋ {m.add}
+                  {preview ? m.back : m.preview}
                 </button>
-              )}
-            </div>
-          )}
-        </header>
-        <details className="branch-jump">
-          <summary>{m.addId}</summary>
-          <small dir="ltr">{id}</small>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              const b = place.branches.find(
-                (b) => b.id === code.trim().toLowerCase(),
-              );
-              if (!b?.id) tell(m.idError);
-              else if (leave()) {
-                forget();
-                open(b.id);
-              }
-            }}
-          >
-            <label>
-              {m.addId}
-              <input
-                dir="ltr"
-                required
-                value={code}
-                onChange={(e) => enter(e.target.value)}
-              />
-            </label>
-            <button disabled={blocked}>{m.open}</button>
-          </form>
-        </details>
+                {!preview && (
+                  <button
+                    className="bulk-launch"
+                    disabled={
+                      blocked ||
+                      !stationOK ||
+                      !!name ||
+                      !menu?.categories.length
+                    }
+                    onClick={() => {
+                      tell("");
+                      showBatch(true);
+                    }}
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="18"
+                      height="18"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      aria-hidden="true"
+                    >
+                      <rect x="3" y="4" width="18" height="16" rx="3" />
+                      <path d="M3 10h18M3 15h18M10 10v10" />
+                    </svg>
+                    {hasDraft(path()) ? b.resume : b.title}
+                  </button>
+                )}
+                {!preview && (
+                  <button
+                    className="primary"
+                    disabled={blocked || !menu?.categories.length}
+                    onClick={() => {
+                      tell("");
+                      edit({ copy: false });
+                    }}
+                  >
+                    ＋ {m.add}
+                  </button>
+                )}
+              </div>
+            )}
+          </header>
+        )}
+        {!batch && (
+          <details className="branch-jump">
+            <summary>{m.addId}</summary>
+            <small dir="ltr">{id}</small>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                const b = place.branches.find(
+                  (b) => b.id === code.trim().toLowerCase(),
+                );
+                if (!b?.id) tell(m.idError);
+                else if (leave()) {
+                  forget();
+                  open(b.id);
+                }
+              }}
+            >
+              <label>
+                {m.addId}
+                <input
+                  dir="ltr"
+                  required
+                  value={code}
+                  onChange={(e) => enter(e.target.value)}
+                />
+              </label>
+              <button disabled={blocked}>{m.open}</button>
+            </form>
+          </details>
+        )}
         <div role="status">
           {busy ? m.busy : message}
           {!busy && pending && (
             <button onClick={() => void run(false, pending)}>{m.retry}</button>
           )}
-          {!blocked && (!menu || message === m.incompatible) && (
+          {!blocked && (!menu || !stationOK || message === m.incompatible) && (
             <button
               onClick={() => {
                 if (leave()) {
@@ -306,7 +352,28 @@ function Workspace({
           )}
         </div>
         {menu &&
-          (editing ? (
+          (batch ? (
+            <Suspense fallback={m.busy}>
+              <Bulk
+                menu={menu}
+                path={path()}
+                category={category}
+                branch={branch.name}
+                denied={denied}
+                close={(count) => {
+                  showBatch(false);
+                  if (count) {
+                    pick("");
+                    filter("");
+                    void run(false).then(() => {
+                      if (!lock.current)
+                        tell((old) => old || b.done + " · " + count);
+                    });
+                  }
+                }}
+              />
+            </Suspense>
+          ) : editing ? (
             <Editor
               photoPath={path() + "/photos"}
               denied={denied}

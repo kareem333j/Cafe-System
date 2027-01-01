@@ -26,6 +26,7 @@ internal sealed class Station : ApplicationContext
     private Uri origin;
     private string token;
     private bool initialized;
+    private string draftScope;
 
     private static string[] LoadStrings()
     {
@@ -204,8 +205,15 @@ internal sealed class Station : ApplicationContext
 
     private void OnResponse(object sender, CoreWebView2WebResourceResponseReceivedEventArgs e)
     {
-        if (e.Request.Method != "POST" || !Trusted(e.Request.Uri)) return;
+        if (!Trusted(e.Request.Uri)) return;
         string path = new Uri(e.Request.Uri).AbsolutePath;
+        const string prefix = "/api/v1/management/";
+        if (e.Request.Method == "GET" && path.StartsWith(prefix, StringComparison.Ordinal)) {
+            string candidate = path.Substring(prefix.Length).TrimEnd('/');
+            if (MenuDraft.Valid(candidate)) draftScope = e.Response.StatusCode == 200 ? candidate : null;
+        }
+        if (e.Request.Method != "POST") return;
+        if (path.EndsWith("/logout/") || path.EndsWith("/login/")) draftScope = null;
         if (path == "/api/v1/management/login/" && e.Response.StatusCode == 200)
             surface.BeginInvoke(new Action(() => SwitchWindow(true)));
         else if ((path == "/api/v1/staff/logout/" || path == "/api/v1/management/logout/")
@@ -280,7 +288,20 @@ internal sealed class Station : ApplicationContext
             settings.AreDevToolsEnabled = false;
             settings.AreDefaultContextMenusEnabled = false;
             settings.AreHostObjectsAllowed = false;
-            settings.IsWebMessageEnabled = false;
+            settings.IsWebMessageEnabled = true;
+            core.WebMessageReceived += (sender, args) => {
+                if (!workspace || draftScope == null || !Trusted(args.Source) ||
+                    !Trusted(core.Source) || new Uri(args.Source).AbsolutePath != "/manage/" ||
+                    new Uri(core.Source).AbsolutePath != "/manage/") return;
+                try {
+                    string reply = MenuDraft.Handle(Path.Combine(Home, "MenuDrafts"),
+                        origin.GetLeftPart(UriPartial.Authority), draftScope, args.WebMessageAsJson);
+                    if (reply != null) core.PostWebMessageAsJson(reply);
+                } catch (ArgumentException) { return; }
+                  catch (InvalidOperationException) { return; }
+            };
+            await core.AddScriptToExecuteOnDocumentCreatedAsync(
+                "if(self===top && location.pathname==='/manage/') Object.defineProperty(window,'cafeMenuDrafts',{value:true});");
             settings.IsStatusBarEnabled = false;
             settings.IsPasswordAutosaveEnabled = false;
             settings.IsGeneralAutofillEnabled = false;

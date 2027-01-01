@@ -44,6 +44,7 @@ export type BranchMenu = {
 };
 type Versioned = { id: string; version: number };
 export type MenuCommand =
+  | { kind: "bulk"; items: { category: string; details: ItemDetails }[] }
   | ((
       | { kind: "category"; name: string }
       | { kind: "product"; details: ItemDetails; category: string }

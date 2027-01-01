@@ -50,10 +50,14 @@ def execute(
     data: dict[str, object] = {}
     source = None
     if request.method == "POST":
-        if request.content_type != "application/json" or len(request.body) > 65536:
+        if request.content_type != "application/json" or len(request.body) > 262144:
             raise ValueError
         data = json.loads(request.body)
         if not isinstance(data, dict):
+            raise ValueError
+        if len(request.body) > 65536 and not (
+            section == "catalog" and data.get("kind") == "bulk"
+        ):
             raise ValueError
         if section == "catalog" and data.get("kind") == "copy":
             source = identifier(data["source"])

@@ -79,6 +79,54 @@ class CatalogFixture(TransactionTestCase):
 
 
 class CatalogTests(CatalogFixture):
+    def test_bulk_is_atomic_scoped_and_retryable(self) -> None:
+        from django.test.utils import CaptureQueriesContext
+
+        rows = [
+            dict(category=self.category, details={**sample(), "name": f"Drink {i}"})
+            for i in range(50)
+        ]
+        body: dict[str, object] = dict(kind="bulk", items=rows)
+        key = str(uuid4())
+        with CaptureQueriesContext(connection) as queries:
+            response = self.send(self.first, body, key)
+        self.assertEqual(response.status_code, 200)
+        inserts = [q for q in queries if 'INSERT INTO "catalog_product"' in q["sql"]]
+        self.assertEqual(len(inserts), 1)
+        self.assertEqual(self.send(self.first, body, key).json(), response.json())
+        self.assertEqual(self.send(self.first, body).status_code, 409)
+        self.assertEqual(self.send(self.second, body).status_code, 404)
+        self.assertEqual(len(self.client.get(self.first).json()["items"]), 51)
+        self.assertEqual(len(self.client.get(self.second).json()["items"]), 0)
+        rows[0]["details"]["name"] = "Another"
+        self.assertEqual(self.send(self.first, body, key).status_code, 409)
+        rows.append(rows[0])
+        self.assertEqual(self.send(self.first, body).status_code, 400)
+
+    def test_bad_bulk_row_does_not_insert_the_first(self) -> None:
+        valid = dict(category=self.category, details={**sample(), "name": "Fresh"})
+        cases: list[tuple[dict[str, object], int]] = [
+            ({"price": -1}, 400),
+            ({"name": "fresh"}, 409),
+            ({"image": f"{uuid4()}:full"}, 404),
+        ]
+        for invalid, code in cases:
+            result = self.send(
+                self.first,
+                dict(
+                    kind="bulk",
+                    items=[
+                        valid,
+                        dict(
+                            category=self.category,
+                            details={**sample(), "name": "Second", **invalid},
+                        ),
+                    ],
+                ),
+            )
+            self.assertEqual(result.status_code, code)
+        self.assertEqual(len(self.client.get(self.first).json()["items"]), 1)
+
     def test_copy_is_explicit_and_independent(self) -> None:
         self.assertEqual(self.client.get(self.second).json()["items"], [])
         key = str(uuid4())
