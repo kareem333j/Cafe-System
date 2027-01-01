@@ -15,7 +15,9 @@
     const stage = stages.find(input => input.checked)?.id;
     history.replaceState({ ...history.state, position: { open, stage } }, "");
   }
-  for (const panel of panels) panel.addEventListener("toggle", save);
+  // The toggle event is queued and can arrive after an immediate reload.
+  const observer = new MutationObserver(save);
+  for (const panel of panels) observer.observe(panel, { attributeFilter: ["open"] });
   for (const stage of stages) stage.addEventListener("change", save);
 })();
 </script>
