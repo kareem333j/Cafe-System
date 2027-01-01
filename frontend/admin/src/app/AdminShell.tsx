@@ -19,6 +19,7 @@ export type AdminPage =
   | "floor"
   | "receipt"
   | "team"
+  | "partners"
   | "payroll";
 
 type Props = {
@@ -64,6 +65,11 @@ const NAV_ICONS: Record<AdminPage, ReactNode> = {
   receipt: (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M5 3h14v18l-4-2-3 2-3-2-4 2zM9 8h6m-6 4h6" />
+    </svg>
+  ),
+  partners: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 20V9m6 11V4m6 16v-6m6 6H2M14 5h7v6m0-6-8 8" />
     </svg>
   ),
   payroll: (
@@ -115,6 +121,11 @@ export function AdminShell({
           {
             id: "team" as AdminPage,
             label: group.title,
+            disabled: frozen || !hasBranch,
+          },
+          {
+            id: "partners" as AdminPage,
+            label: group.partners,
             disabled: frozen || !hasBranch,
           },
           {

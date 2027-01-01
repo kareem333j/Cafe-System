@@ -19,6 +19,7 @@ from core.src.modules.catalog.models import CatalogEvent, MenuRelease, Photo
 from core.src.modules.identity.models import ManagementGrant
 from core.src.modules.orders.models import Order, Payment, ShiftEvent
 from core.src.modules.payroll.models import Entry
+from core.src.modules.reporting.models import Journal
 from core.src.modules.tenancy.infrastructure.scope import bind_branch
 from core.src.modules.tenancy.models import Branch, Tenant
 from worker.archive import read_archive
@@ -199,6 +200,17 @@ class BackupTests(TransactionTestCase):
     def test_atomic_recovery(self) -> None:
         with transaction.atomic():
             bind_branch(self.cafe.pk, self.branch)
+            Journal.objects.create(
+                tenant=self.cafe,
+                branch_id=self.branch,
+                revision=1,
+                day=date(2024, 2, 1),
+                actor=self.user.pk,
+                command=uuid4(),
+                digest="b" * 64,
+                kind="purchase",
+                data={"amount": 3100, "replacement": 0},
+            )
             Entry.objects.create(
                 tenant=self.cafe,
                 branch_id=self.branch,
@@ -228,6 +240,7 @@ class BackupTests(TransactionTestCase):
         self.assertFalse(User.objects.get().is_active)
         with transaction.atomic():
             bind_branch(tenant, self.branch)
+            self.assertEqual(Journal.objects.get().data["amount"], 3100)
             self.assertEqual(Entry.objects.get().data["rows"][0]["net"], 9876)
             self.assertEqual(bytes(Branch.objects.get().receipt_logo), b"LOGO")
             photo = Photo.objects.get()

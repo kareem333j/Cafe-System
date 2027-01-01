@@ -59,25 +59,7 @@ def sales(
     if monthly:
         # Use local operating-day boundaries, including 23/25-hour days.
         first = start.replace(day=1)
-        stop = (first + timedelta(days=32)).replace(day=1)
-        days = (stop.date() - first.date()).days
-        daily = (
-            Payment.objects.filter(**scope, created_at__gte=first, created_at__lt=stop)
-            .annotate(
-                number=Case(
-                    *[
-                        When(created_at__lt=first + timedelta(days=i), then=Value(i))
-                        for i in range(1, days)
-                    ],
-                    default=Value(days),
-                    output_field=IntegerField(),
-                )
-            )
-            .values("number")
-            .annotate(total=Sum("amount"), count=Count("pk"))
-            .order_by("number")
-        )
-        return JsonResponse(dict(first=first.date(), days=days, daily=list(daily)))
+        return JsonResponse(monthly_sales(grant.tenant_id, branch, first))
     receipts = Payment.objects.filter(
         **scope, created_at__gte=start, created_at__lt=end
     )
@@ -122,3 +104,26 @@ def sales(
             ],
         )
     )
+
+
+def monthly_sales(tenant: UUID, branch: UUID, first: datetime) -> dict[str, object]:
+    scope = dict(tenant_id=tenant, branch_id=branch)
+    stop = (first + timedelta(days=32)).replace(day=1)
+    days = (stop.date() - first.date()).days
+    daily = (
+        Payment.objects.filter(**scope, created_at__gte=first, created_at__lt=stop)
+        .annotate(
+            number=Case(
+                *[
+                    When(created_at__lt=first + timedelta(days=i), then=Value(i))
+                    for i in range(1, days)
+                ],
+                default=Value(days),
+                output_field=IntegerField(),
+            )
+        )
+        .values("number")
+        .annotate(total=Sum("amount"), count=Count("pk"))
+        .order_by("number")
+    )
+    return dict(first=first.date(), days=days, daily=list(daily))

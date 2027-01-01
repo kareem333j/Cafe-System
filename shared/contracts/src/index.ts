@@ -128,3 +128,12 @@ export type {
   Employee,
   Statement,
 } from "./payroll/payroll.js";
+
+export {
+  breakdown,
+  type FinanceBook,
+  type Policy,
+  type Expense,
+  type Slot,
+  type MovementRow,
+} from "./finance.js";

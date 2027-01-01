@@ -43,6 +43,7 @@ const Catalog = lazy(() =>
 const Sales = lazy(() =>
   import("./Sales.js").then((mod) => ({ default: mod.Sales })),
 );
+const Finance = lazy(() => import("../features/reporting/Finance.js"));
 const Payroll = lazy(() => import("../features/payroll/Payroll.js"));
 const Team = lazy(() =>
   import("./Team.js").then((mod) => ({ default: mod.Team })),
@@ -85,6 +86,7 @@ const blank = (): OperatingSettings => ({
 type Pending = { scope: string; data: SetupChange; key: string };
 function App() {
   const [operations, setOperations] = useState(false);
+  const [finance, setFinance] = useState(false);
   const [hr, setHr] = useState(false);
   const [team, setTeam] = useState(false);
   const [receiptOpen, setReceiptOpen] = useState(false);
@@ -123,6 +125,7 @@ function App() {
     forget();
     setTeam(false);
     setHr(false);
+    setFinance(false);
     setReceiptOpen(false);
     showOverview(true);
     setFloor(false);
@@ -171,6 +174,7 @@ function App() {
         "overview",
         "branches",
         "team",
+        "partners",
         "payroll",
         "catalog",
         "floor",
@@ -306,19 +310,21 @@ function App() {
     </div>
   );
   const activePage: AdminPage =
-    hr && form.id && place?.owner
-      ? "payroll"
-      : team && form.id && place?.owner
-        ? "team"
-        : floor && form.id
-          ? "floor"
-          : catalog && form.id
-            ? "catalog"
-            : receiptOpen && form.id
-              ? "receipt"
-              : overview
-                ? "overview"
-                : "branches";
+    finance && form.id && place?.owner
+      ? "partners"
+      : hr && form.id && place?.owner
+        ? "payroll"
+        : team && form.id && place?.owner
+          ? "team"
+          : floor && form.id
+            ? "floor"
+            : catalog && form.id
+              ? "catalog"
+              : receiptOpen && form.id
+                ? "receipt"
+                : overview
+                  ? "overview"
+                  : "branches";
 
   usePosition(place ? { scope, branch: form.id ?? "", page: activePage } : {});
   if (!place && webOwner)
@@ -355,6 +361,7 @@ function App() {
     display(next);
   }
   function display(next: AdminPage) {
+    setFinance(next === "partners");
     setHr(next === "payroll");
     setTeam(next === "team");
     setFloor(next === "floor");
@@ -368,7 +375,15 @@ function App() {
   const title = form.name || t.new;
 
   let content = null;
-  if (activePage === "payroll" && form.id) {
+  if (activePage === "partners" && form.id) {
+    content = (
+      <Finance
+        key={scope + form.id}
+        path={scope + "/partners/" + form.id}
+        company={place.name}
+      />
+    );
+  } else if (activePage === "payroll" && form.id) {
     content = (
       <Payroll
         key={scope + form.id}
@@ -486,6 +501,18 @@ function App() {
                 </section>
               ))}
             </div>
+            {place.owner && form.id && (
+              <Finance
+                compact
+                key={"summary" + scope + form.id}
+                path={scope + "/partners/" + form.id}
+                company={place.name}
+                open={(period) => {
+                  navigate("partners");
+                  last.financeMonth = period;
+                }}
+              />
+            )}
             {place.owner && form.id && (
               <Sales
                 key={scope + form.id}
@@ -684,6 +711,7 @@ function App() {
           choose();
           setTeam(false);
           setHr(false);
+          setFinance(false);
           setFloor(false);
           setCatalog(false);
           setReceiptOpen(false);

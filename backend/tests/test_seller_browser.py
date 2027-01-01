@@ -48,14 +48,14 @@ class SellerBrowser(LiveServerTestCase):
                 page.locator("[name=password]").fill(password)
                 page.keyboard.press("Enter")
                 expect(page.locator(".sales-panel")).to_contain_text("Dokki")
-                expect(page.locator(".adm-dock button")).to_have_count(7)
+                expect(page.locator(".adm-dock button")).to_have_count(8)
                 page.locator(".owner-compare summary").click()
                 page.locator(".compare-actions button").click()
                 expect(page.locator(".compare-row")).to_have_count(2)
                 page.keyboard.press("Control+k")
                 expect(page.locator(".fast-pages")).to_be_visible()
                 page.keyboard.press("Escape")
-                for i in (0, 2, 3, 4, 5, 6, 1):
+                for i in (0, 2, 3, 4, 5, 6, 7, 1):
                     page.locator(".adm-dock button").nth(i).click()
                     expect(page.locator(".adm-dock button").nth(i)).to_have_attribute(
                         "aria-current", "page"
@@ -63,6 +63,21 @@ class SellerBrowser(LiveServerTestCase):
                     page.wait_for_load_state("networkidle")
                     for width in (320, 390, 768, 1366):
                         page.set_viewport_size({"width": width, "height": 840})
+                        self.assertTrue(
+                            page.locator(".adm-dock").evaluate(
+                                "el=>el.scrollWidth<=el.clientWidth+1"
+                            ),
+                            (i, width),
+                        )
+                        if i in (0, 6):
+                            financial = page.locator(".fn")
+                            expect(financial.locator(".fn-metrics")).to_be_visible()
+                            self.assertTrue(
+                                financial.evaluate(
+                                    "el=>el.clientWidth>=innerWidth*0.75"
+                                ),
+                                (i, width),
+                            )
                         self.assertTrue(
                             page.evaluate(
                                 "document.documentElement.scrollWidth<=innerWidth+1"
@@ -74,6 +89,71 @@ class SellerBrowser(LiveServerTestCase):
                             ),
                         )
                     if i == 6:
+                        finance = page.locator(".fn")
+                        expect(finance.locator(".fn-person")).to_have_count(1)
+                        finance.get_by_role(
+                            "button", name="إضافة شريك", exact=True
+                        ).click()
+                        partner_password = secrets.token_urlsafe()
+                        for field, value in [
+                            ("name", "Hana"),
+                            ("username", "second.owner"),
+                            ("password", partner_password),
+                            ("confirm", partner_password),
+                            ("current", password),
+                        ]:
+                            finance.locator(f"[name={field}]").fill(value)
+                        finance.get_by_role("button", name="حفظ", exact=True).click()
+                        expect(finance.locator(".fn-person")).to_have_count(2)
+                        finance.get_by_role(
+                            "button", name="بالتناوب", exact=True
+                        ).click()
+                        expect(
+                            finance.locator(".fn-calendar span").first
+                        ).to_be_visible()
+                        expect(
+                            finance.locator(".fn-calendar span").nth(7)
+                        ).to_contain_text("Hana")
+                        if os.getenv("COUNTER_CAPTURE"):
+                            page.evaluate("window.scrollTo(0,0)")
+                            page.screenshot(
+                                path=Path(os.environ["COUNTER_CAPTURE"])
+                                / "partners.png"
+                            )
+                            page.set_viewport_size({"width": 390, "height": 850})
+                            page.screenshot(
+                                path=Path(os.environ["COUNTER_CAPTURE"])
+                                / "partners-mobile.png"
+                            )
+                            page.set_viewport_size({"width": 1366, "height": 840})
+                        finance.locator("form select").last.select_option("yes")
+                        finance.get_by_role("button", name="حفظ التوزيع").click()
+                        expect(finance.locator(".fn-caption")).to_contain_text(
+                            "بالتناوب"
+                        )
+                        finance.locator(".fn-tabs").get_by_text("التلفيات").click()
+                        finance.locator("[name=name]").fill("Beans")
+                        finance.locator("[name=amount]").fill("25.20")
+                        finance.locator("[name=replacement]").fill("30")
+                        finance.get_by_role("button", name="تسجيل حركة").click()
+                        expect(finance.locator("[data-kind=net] strong")).to_have_text(
+                            "-55.20"
+                        )
+                        page.reload()
+                        expect(page.locator(".fn-entry")).to_contain_text("Beans")
+                        finance.locator(".fn-tabs").get_by_text("المشتريات").click()
+                        expect(page.locator(".fn-entry")).to_contain_text("شراء بديل")
+                        finance.get_by_role("button", name="معاينة وتصدير").click()
+                        expect(page.locator(".fn-paper")).to_contain_text("Beans")
+                        page.locator(".fn-controls select").select_option(index=1)
+                        page.emulate_media(media="print")
+                        expect(page.locator(".fn-paper")).to_be_visible()
+                        self.assertGreater(
+                            len(page.pdf(prefer_css_page_size=True)), 5000
+                        )
+                        page.emulate_media(media="screen")
+                        page.keyboard.press("Escape")
+                    if i == 7:
                         payroll = page.locator(".hr")
                         add = payroll.get_by_role("button", name="إضافة موظف")
                         expect(add).to_be_disabled()
