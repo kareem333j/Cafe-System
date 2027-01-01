@@ -17,6 +17,7 @@ INSTALLED_APPS = [
     "core.src.modules.catalog",
     "core.src.modules.floor",
     "core.src.modules.orders",
+    "core.src.modules.payroll",
     "core.src.modules.identity",
     "core.src.modules.audit",
     "worker",

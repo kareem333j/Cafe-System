@@ -8,6 +8,7 @@ from .counter import counter, counter_image
 from .customer import customer
 from .demo_assets import demo
 from .orders import orders
+from .payroll import payroll
 from .photos import photos
 from .preparation import preparation
 from .public_menu import browse
@@ -54,6 +55,9 @@ urlpatterns = [
         {"monthly": True},
     ),
     path("api/v1/management/<uuid:grant_id>/sales/<uuid:branch>/<str:day>/", sales),
+    path(
+        "api/v1/management/<uuid:grant_id>/payroll/<uuid:branch>/<str:period>/", payroll
+    ),
     path("api/v1/management/<uuid:grant_id>/team/<uuid:branch>/", team),
     path("api/v1/staff/<uuid:branch>/counter/logo/", staff_receipt_logo),
     path(

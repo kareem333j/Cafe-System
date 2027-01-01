@@ -1,5 +1,5 @@
 import secrets
-from datetime import timedelta
+from datetime import date, timedelta
 from io import BytesIO, StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -18,6 +18,7 @@ from django.utils import timezone
 from core.src.modules.catalog.models import CatalogEvent, MenuRelease, Photo
 from core.src.modules.identity.models import ManagementGrant
 from core.src.modules.orders.models import Order, Payment, ShiftEvent
+from core.src.modules.payroll.models import Entry
 from core.src.modules.tenancy.infrastructure.scope import bind_branch
 from core.src.modules.tenancy.models import Branch, Tenant
 from worker.archive import read_archive
@@ -196,6 +197,19 @@ class BackupTests(TransactionTestCase):
 
     @override_settings(CAFE_RECOVERY_TARGET=True)
     def test_atomic_recovery(self) -> None:
+        with transaction.atomic():
+            bind_branch(self.cafe.pk, self.branch)
+            Entry.objects.create(
+                tenant=self.cafe,
+                branch_id=self.branch,
+                revision=1,
+                period=date(2024, 2, 1),
+                actor=self.user.pk,
+                command=uuid4(),
+                digest="a" * 64,
+                kind="close",
+                data={"rows": [{"net": 9876}]},
+            )
         output = BytesIO()
         tenant = self.cafe.pk
         create(self.grant.pk, output)
@@ -214,6 +228,7 @@ class BackupTests(TransactionTestCase):
         self.assertFalse(User.objects.get().is_active)
         with transaction.atomic():
             bind_branch(tenant, self.branch)
+            self.assertEqual(Entry.objects.get().data["rows"][0]["net"], 9876)
             self.assertEqual(bytes(Branch.objects.get().receipt_logo), b"LOGO")
             photo = Photo.objects.get()
             self.assertEqual(bytes(photo.original), b"ORIGINAL")

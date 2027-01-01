@@ -48,14 +48,14 @@ class SellerBrowser(LiveServerTestCase):
                 page.locator("[name=password]").fill(password)
                 page.keyboard.press("Enter")
                 expect(page.locator(".sales-panel")).to_contain_text("Dokki")
-                expect(page.locator(".adm-dock button")).to_have_count(6)
+                expect(page.locator(".adm-dock button")).to_have_count(7)
                 page.locator(".owner-compare summary").click()
                 page.locator(".compare-actions button").click()
                 expect(page.locator(".compare-row")).to_have_count(2)
                 page.keyboard.press("Control+k")
                 expect(page.locator(".fast-pages")).to_be_visible()
                 page.keyboard.press("Escape")
-                for i in (0, 2, 3, 4, 5, 1):
+                for i in (0, 2, 3, 4, 5, 6, 1):
                     page.locator(".adm-dock button").nth(i).click()
                     expect(page.locator(".adm-dock button").nth(i)).to_have_attribute(
                         "aria-current", "page"
@@ -73,6 +73,45 @@ class SellerBrowser(LiveServerTestCase):
                                 page.evaluate("document.documentElement.scrollWidth"),
                             ),
                         )
+                    if i == 6:
+                        payroll = page.locator(".hr")
+                        payroll.get_by_text("إضافة موظف", exact=False).first.click()
+                        for name, value in (
+                            ("code", "B1"),
+                            ("job", "Barista"),
+                            ("salary", "6000"),
+                            ("name", "Hana"),
+                        ):
+                            payroll.locator(f"[name={name}]").fill(value)
+                        payroll.locator("button[type=submit]").click()
+                        expect(payroll.locator("h1")).to_have_text("Hana")
+                        payroll.get_by_text("إضافة حركة", exact=False).click()
+                        payroll.locator("[name=units]").fill("12.50")
+                        payroll.locator("button[type=submit]").click()
+                        expect(payroll.locator(".hr-line")).to_contain_text("12.50")
+                        payroll.get_by_text("مفردات الراتب", exact=True).click()
+                        expect(payroll.locator(".hr-sheet")).to_contain_text("Hana")
+                        payroll.locator(".hr-prefs select").nth(1).select_option(
+                            "landscape"
+                        )
+                        payroll.get_by_text("حفظ التصميم للفرع", exact=True).click()
+                        expect(payroll.locator('[role="status"]')).to_have_text(
+                            "تم الحفظ"
+                        )
+                        self.assertTrue(
+                            page.pdf(prefer_css_page_size=True).startswith(b"%PDF")
+                        )
+                        payroll.get_by_text("رجوع", exact=True).click()
+                        payroll.get_by_role("button", name="رجوع").click()
+                        payroll.get_by_text("تصميم وطباعة", exact=True).click()
+                        expect(
+                            payroll.locator(".hr-prefs select").nth(1)
+                        ).to_have_value("landscape")
+                        expect(payroll.locator(".hr-sheet")).to_contain_text(
+                            "تقرير الرواتب"
+                        )
+                        expect(payroll.locator(".hr-sheet")).to_contain_text("Hana")
+                        payroll.get_by_text("رجوع", exact=True).click()
                 page.get_by_role("button", name="تعديل الاسم").click()
                 page.locator("[name=tenant]").fill("Bean House")
                 page.get_by_role("button", name="حفظ اسم المنشأة").click()

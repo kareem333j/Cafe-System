@@ -42,6 +42,7 @@ const Catalog = lazy(() =>
 const Sales = lazy(() =>
   import("./Sales.js").then((mod) => ({ default: mod.Sales })),
 );
+const Payroll = lazy(() => import("../features/payroll/Payroll.js"));
 const Team = lazy(() =>
   import("./Team.js").then((mod) => ({ default: mod.Team })),
 );
@@ -83,6 +84,7 @@ const blank = (): OperatingSettings => ({
 type Pending = { scope: string; data: SetupChange; key: string };
 function App() {
   const [operations, setOperations] = useState(false);
+  const [hr, setHr] = useState(false);
   const [team, setTeam] = useState(false);
   const [receiptOpen, setReceiptOpen] = useState(false);
   const [overview, showOverview] = useState(true);
@@ -118,6 +120,7 @@ function App() {
   }
   function clear() {
     setTeam(false);
+    setHr(false);
     setReceiptOpen(false);
     showOverview(true);
     setFloor(false);
@@ -303,21 +306,24 @@ function App() {
     </section>
   );
   const activePage: AdminPage =
-    team && form.id && place.owner
-      ? "team"
-      : floor && form.id
-        ? "floor"
-        : catalog && form.id
-          ? "catalog"
-          : receiptOpen && form.id
-            ? "receipt"
-            : overview
-              ? "overview"
-              : "branches";
+    hr && form.id && place.owner
+      ? "payroll"
+      : team && form.id && place.owner
+        ? "team"
+        : floor && form.id
+          ? "floor"
+          : catalog && form.id
+            ? "catalog"
+            : receiptOpen && form.id
+              ? "receipt"
+              : overview
+                ? "overview"
+                : "branches";
 
   function navigate(next: AdminPage) {
     if (next === activePage) return;
     if (activePage === "branches" && changed && !leave()) return;
+    setHr(next === "payroll");
     setTeam(next === "team");
     setFloor(next === "floor");
     setCatalog(next === "catalog");
@@ -330,7 +336,15 @@ function App() {
   const title = form.name || t.new;
 
   let content = null;
-  if (activePage === "team" && form.id) {
+  if (activePage === "payroll" && form.id) {
+    content = (
+      <Payroll
+        key={scope + form.id}
+        path={scope + "/payroll/" + form.id}
+        company={place.name}
+      />
+    );
+  } else if (activePage === "team" && form.id) {
     content = (
       <Team
         branch={form.name}
@@ -630,6 +644,7 @@ function App() {
         if (leave()) {
           choose();
           setTeam(false);
+          setHr(false);
           setFloor(false);
           setCatalog(false);
           setReceiptOpen(false);

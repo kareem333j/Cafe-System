@@ -113,6 +113,7 @@ export const ar = {
 } as const;
 
 export const teamText = {
+  payroll: "الموارد البشرية",
   search: "بحث باسم المستخدم",
   all: "فريق الفرع",
   bin: "المحذوفون",

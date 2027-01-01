@@ -564,19 +564,24 @@
     outline: 2px solid #ffd383;
     outline-offset: -2px;
   }
-  @container (max-width: 780px) {
+  @container (max-width: 940px) {
     [data-station] .adm-dock button {
       padding-inline: 8px;
       font-size: 12px;
       gap: 4px;
     }
   }
-  @container (min-width:620px) and (max-width:710px) {
+  @container (max-width: 740px) {
+    [data-station] .adm-dock button {
+      padding-inline: 4px;
+    }
+  }
+  @container (min-width:650px) and (max-width:820px) {
     [data-station] .adm-dock button:not([aria-current]) svg {
       display: none;
     }
   }
-  @container (max-width: 619px) {
+  @container (max-width: 649px) {
     [data-station] .adm-dock button:not([aria-current]) span {
       display: none;
     }
@@ -584,7 +589,7 @@
       min-width: 36px;
     }
   }
-  @container (max-width: 335px) {
+  @container (max-width: 405px) {
     [data-station] .adm-dock button span {
       display: none;
     }
@@ -957,4 +962,18 @@
       min-width: 0;
     }
   }
+}
+
+@media screen and (max-width: 720px) {
+  html[data-owner] .adm-topbar .adm-dock {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    width: 100%;
+  }
+  html[data-owner] .adm-topbar .adm-dock button {
+    padding-inline: 0;
+    min-width: 0;
+  }
+  html[data-owner] .adm-topbar .adm-dock button span {display:none}
+  html[data-owner] .adm-topbar .adm-dock button svg {width:18px;height:18px}
 }

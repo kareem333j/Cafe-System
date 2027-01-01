@@ -54,6 +54,7 @@ BRANCH = (
     "orders.shiftevent",
     "orders.payment",
     "orders.visitsignal",
+    "payroll.entry",
 )
 LABELS = (*GLOBAL, "tenancy.setupevent", *BRANCH)
 

@@ -16,6 +16,7 @@ export const moduleIds = [
   "reporting",
   "loyalty",
   "platform",
+  "payroll",
 ] as const;
 export type ModuleId = (typeof moduleIds)[number];
 export type { BranchDetail, BranchReadError } from "./tenancy/branch.js";
@@ -119,3 +120,11 @@ export type BackupComparison = {
   archive_only: number;
   current_only: number;
 };
+
+export type {
+  Rule,
+  Paper,
+  Movement,
+  Employee,
+  Statement,
+} from "./payroll/payroll.js";
