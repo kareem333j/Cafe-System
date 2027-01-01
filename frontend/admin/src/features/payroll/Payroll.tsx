@@ -14,6 +14,87 @@ function failure(e: unknown) {
         : t.denied
     : t.fail;
 }
+function EmployeeSummary({
+  person,
+  period,
+}: {
+  person: Employee;
+  period: string;
+}) {
+  const identity = [
+    [t.code, person.code],
+    [t.job, person.job],
+    [t.department, person.department],
+    [t.phone, person.phone],
+    [t.start, person.start],
+    [
+      t.lastDay,
+      person.end || (person.status === "archive" ? t.notSet : t.continues),
+    ],
+  ] as const;
+  const pay = [
+    [t.salary, cash(person.salary)],
+    [t.daily, cash(person.daily)],
+    [t.days, person.days],
+    [t.base, cash(person.base)],
+  ] as const;
+  return (
+    <div className="hr-summary">
+      <section className="hr-panel">
+        <h2>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="15" rx="3" />
+            <circle cx="9" cy="11" r="2" />
+            <path d="M6 16q3-4 6 0m3-6h3m-3 4h2" />
+          </svg>
+          {t.employment}
+        </h2>
+        <dl>
+          {identity.map(([key, value]) => (
+            <div key={key}>
+              <dt>{key}</dt>
+              <dd className={!value ? "hr-muted" : undefined}>
+                <bdi
+                  dir={
+                    key === t.phone ||
+                    key === t.start ||
+                    key === t.code ||
+                    (key === t.lastDay && person.end)
+                      ? "ltr"
+                      : "auto"
+                  }
+                >
+                  {value || t.notSet}
+                </bdi>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <section className="hr-panel hr-pay">
+        <h2>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="5" y="2" width="14" height="20" rx="3" />
+            <path d="M9 7h6M9 12h.1m3 0h.1m3 0h.1M9 16h.1m3 0h.1m3 0h.1" />
+          </svg>
+          {t.calculation}
+          <bdi dir="ltr">{period}</bdi>
+        </h2>
+        <dl>
+          {pay.map(([key, value]) => (
+            <div key={key}>
+              <dt>{key}</dt>
+              <dd>
+                <bdi dir="ltr">{value}</bdi>
+                {key !== t.days && <span>{t.egp}</span>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </div>
+  );
+}
 export default function Payroll({
   path,
   company,
@@ -204,7 +285,12 @@ export default function Payroll({
     </>
   );
   const button = (p: Employee) => (
-    <button onClick={() => choose(p.id)}>{t.details} ←</button>
+    <button onClick={() => choose(p.id)}>
+      {t.details}
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 12H4m7-7-7 7 7 7" />
+      </svg>
+    </button>
   );
   return (
     <div className="hr" aria-busy={busy}>
@@ -341,7 +427,7 @@ export default function Payroll({
               <button onClick={() => edit("rules")}>{t.newRules}</button>
             </div>
           )}
-          <div className="hr-metrics">
+          <div className={book.closed ? "hr-metrics hr-settled" : "hr-metrics"}>
             {[
               [t.net, due],
               [t.gross, due + minus],
@@ -385,25 +471,7 @@ export default function Payroll({
           </div>
           {person ? (
             <>
-              <div className="hr-card hr-fields">
-                {[
-                  [t.code, person.code],
-                  [t.job, person.job],
-                  [t.department, person.department],
-                  [t.phone, person.phone],
-                  [t.start, person.start],
-                  [t.end, person.end],
-                  [t.salary, cash(person.salary)],
-                  [t.daily, cash(person.daily)],
-                  [t.days, person.days],
-                  [t.base, cash(person.base)],
-                ].map(([k, v]) => (
-                  <div key={k}>
-                    <small>{k}</small>
-                    <bdi>{v === "" ? "—" : v}</bdi>
-                  </div>
-                ))}
-              </div>
+              <EmployeeSummary person={person} period={book.period} />
               {payment && (
                 <p className="hr-banner">
                   {t.paid} · {payment.date} · {methods[payment.method]} ·{" "}
@@ -549,11 +617,17 @@ export default function Payroll({
                 )}
                 {rows.length > 0 && (
                   <div className="hr-row hr-label">
-                    {[t.name, t.days, t.base, t.plus, t.minus, t.net].map(
-                      (v) => (
-                        <span key={v}>{v}</span>
-                      ),
-                    )}
+                    {[
+                      t.name,
+                      t.days,
+                      t.base,
+                      t.plus,
+                      t.minus,
+                      t.net,
+                      t.employeeAction,
+                    ].map((v) => (
+                      <span key={v}>{v}</span>
+                    ))}
                   </div>
                 )}
                 {rows.slice((page - 1) * 40, page * 40).map((p) => (
@@ -566,7 +640,8 @@ export default function Payroll({
                         </span>
                       )}
                       <small>
-                        {p.code} · {p.job} {book.paid[p.id] && " · " + t.paid}
+                        <bdi>{p.code}</bdi> · {p.job}{" "}
+                        {book.paid[p.id] && " · " + t.paid}
                       </small>
                     </div>
                     {[
@@ -580,7 +655,7 @@ export default function Payroll({
                         <small>
                           {[t.days, t.base, t.plus, t.minus, t.net][i]}
                         </small>
-                        <bdi>{v}</bdi>
+                        <bdi dir="ltr">{v}</bdi>
                       </div>
                     ))}
                     {button(p)}

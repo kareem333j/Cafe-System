@@ -85,13 +85,24 @@ class SellerBrowser(LiveServerTestCase):
                         expect(payroll.locator("input[readonly]")).to_have_value("001")
                         payroll.locator("select[name=department]").select_option("Bar")
                         for name, value in (
-                            ("job", "Barista"),
-                            ("salary", "6000"),
+                            ("job", "باريستا"),
+                            ("salary", "15000"),
                             ("name", "Hana"),
                         ):
                             payroll.locator(f"[name={name}]").fill(value)
                         payroll.locator("button[type=submit]").click()
                         expect(payroll.locator("h1")).to_have_text("Hana")
+                        summary = payroll.locator(".hr-summary")
+                        expect(summary.locator("dd")).to_have_count(10)
+                        for width in (320, 390, 768, 1024, 1464):
+                            page.set_viewport_size({"width": width, "height": 880})
+                            self.assertTrue(
+                                summary.evaluate("""el => el.scrollWidth <= el.clientWidth + 1 &&
+                                [...el.querySelectorAll('dt')].every(dt => Math.abs(
+                                dt.getBoundingClientRect().right - dt.nextElementSibling.querySelector('bdi').getBoundingClientRect().right
+                                ) < 2)"""),
+                                width,
+                            )
                         payroll.get_by_text("إضافة حركة", exact=False).click()
                         payroll.locator("[name=units]").fill("12.50")
                         payroll.locator("button[type=submit]").click()
@@ -119,6 +130,10 @@ class SellerBrowser(LiveServerTestCase):
                         )
                         expect(payroll.locator(".hr-sheet")).to_contain_text("Hana")
                         payroll.get_by_text("رجوع", exact=True).click()
+                        self.assertTrue(
+                            payroll.evaluate("""el=>[...el.querySelectorAll('.hr-label span')].every((h,i)=>
+                            Math.abs(h.getBoundingClientRect().right - el.querySelector('.hr-row:not(.hr-label)').children[i].getBoundingClientRect().right)<2)""")
+                        )
                         payroll.locator(".hr-row button").click()
                         payroll.get_by_role("button", name="تعديل الملف").click()
                         payroll.locator("[name=name]").fill("Hana A")

@@ -1,4 +1,10 @@
 export const t = {
+  employment: "بيانات التوظيف",
+  calculation: "حساب الأجر الأساسي",
+  lastDay: "آخر يوم عمل",
+  notSet: "غير محدد",
+  continues: "مستمر",
+  employeeAction: "الملف",
   departments: "الأقسام",
   addDept: "إضافة قسم",
   deptName: "اسم القسم الجديد",
