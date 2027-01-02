@@ -47,7 +47,11 @@ class require_device:
                 "/control/",
                 "/control/invite/",
             )
-            or (request.method == "POST" and path == "/api/v1/platform/activation/")
+            or (
+                request.method == "POST"
+                and path
+                in ("/api/v1/platform/activation/", "/api/v1/platform/expense-sync/")
+            )
             or (
                 path.startswith("/demo/")
                 and request.method in ("GET", "HEAD")

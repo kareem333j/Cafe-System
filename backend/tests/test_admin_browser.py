@@ -5,16 +5,19 @@ from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from unittest.mock import patch
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from django.conf import settings
 from django.contrib.auth.models import User
 from django.core.management import call_command
-from django.db import connections
+from django.db import connections, transaction
 from django.test import LiveServerTestCase, override_settings
+from django.utils import timezone
 from playwright.sync_api import Route, expect, sync_playwright
 
 from core.src.modules.identity.models import BranchAccess, ManagementGrant
+from core.src.modules.reporting.models import SyncCursor
+from core.src.modules.tenancy.infrastructure.scope import bind_branch
 from core.src.modules.tenancy.models import Tenant
 
 from .test_customer import PHONE
@@ -162,7 +165,36 @@ class ManagementBrowser(LiveServerTestCase):
                 page.set_viewport_size({"width": 1440, "height": 900})
                 page.locator('.adm-dock button[data-page="partners"]').click()
                 choices = page.locator("#finance-pages")
-                choices.get_by_text("المشتريات والتلفيات").click()
+                with page.expect_response(
+                    lambda r: "/partners/" in r.url and not r.url.endswith("/summary/")
+                ) as ledger:
+                    choices.get_by_text("المشتريات والتلفيات").click()
+                expense_branch = UUID(ledger.value.url.split("/")[-3])
+                self.assertNotIn("syncEnabled", ledger.value.json())
+
+                def provision_sync() -> None:
+                    try:
+                        with transaction.atomic():
+                            bind_branch(tenant.pk, expense_branch)
+                            SyncCursor.objects.create(
+                                tenant=tenant,
+                                branch_id=expense_branch,
+                                trial=uuid4(),
+                                status="retry",
+                                due=timezone.now(),
+                            )
+                    finally:
+                        connections.close_all()
+
+                with ThreadPoolExecutor(max_workers=1) as pool:
+                    pool.submit(provision_sync).result()
+                page.locator(".fn-bar").get_by_role(
+                    "button", name="تحديث", exact=True
+                ).click()
+                sync = page.locator(".fn-sync")
+                expect(sync).to_contain_text("تعذر الاتصال")
+                sync.get_by_role("button", name="مزامنة الآن").click()
+                expect(sync).to_contain_text("في الانتظار")
                 expect(page.locator(".fn h2")).to_have_text("المشتريات والتلفيات")
                 page.locator('button[data-page="overview"]').click()
                 expect(page.locator("main h1")).to_contain_text("نظرة عامة")

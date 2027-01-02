@@ -30,6 +30,114 @@ function error(e: unknown) {
       return t.denied;
   }
 }
+type SyncInfo = {
+  enabled: boolean;
+  status: keyof typeof t.syncState;
+  success: string | null;
+  pending: number;
+  count: number;
+  issues: {
+    id: string;
+    kind: Expense | "void";
+    reason: keyof typeof t.syncReason;
+    day: string;
+    name: string;
+    amount: number;
+  }[];
+};
+function ExpenseSync({ path, revision }: { path: string; revision: number }) {
+  const [state, set] = useState<SyncInfo>(),
+    [busy, lock] = useState(false),
+    [failed, fail] = useState(false);
+  const sequence = useRef(0);
+  useEffect(() => {
+    let active = true;
+    async function poll() {
+      if (document.hidden) return;
+      const n = ++sequence.current;
+      try {
+        const data = await request<SyncInfo>(path + "/sync");
+        if (active && n === sequence.current) {
+          set(data);
+          fail(false);
+        }
+      } catch {
+        if (active && n === sequence.current) fail(true);
+      }
+    }
+    void poll();
+    const timer = window.setInterval(() => void poll(), 15000);
+    return () => {
+      active = false;
+      window.clearInterval(timer);
+    };
+  }, [path, revision]);
+  async function trigger() {
+    lock(true);
+    ++sequence.current;
+    try {
+      set(await request<SyncInfo>(path + "/sync", { action: "sync" }));
+      fail(false);
+    } catch {
+      fail(true);
+    } finally {
+      lock(false);
+    }
+  }
+  return (
+    <aside className="fn-sync">
+      <div className="fn-row">
+        <strong>{t.syncTitle}</strong>
+        <span role="status">
+          {failed
+            ? t.fail
+            : state?.enabled
+              ? t.syncState[state.status]
+              : t.working}
+        </span>
+        <button
+          disabled={busy || !state?.enabled}
+          onClick={() => void trigger()}
+        >
+          {t.syncNow}
+        </button>
+      </div>
+      {state?.enabled && (
+        <>
+          <div className="fn-row">
+            <small>
+              {t.syncLast} ·{" "}
+              {state.success
+                ? new Date(state.success).toLocaleString("ar-EG")
+                : t.syncNone}
+            </small>
+            <small>
+              {t.syncPending} · {state.pending}
+            </small>
+          </div>
+          {state.count > 0 && (
+            <details>
+              <summary>
+                {state.count} · {t.syncReview}
+              </summary>
+              {state.issues.map((i) => (
+                <div key={i.id} className="fn-row">
+                  <b>{t.syncReason[i.reason]}</b>
+                  <span>
+                    {i.day} · {i.kind === "void" ? t.syncVoid : t[i.kind]} ·{" "}
+                    {i.name}
+                  </span>
+                  {i.amount > 0 && money(i.amount)}
+                  <bdi>{i.id}</bdi>
+                </div>
+              ))}
+            </details>
+          )}
+        </>
+      )}
+    </aside>
+  );
+}
 export default function Finance({
   path,
   company,
@@ -199,6 +307,9 @@ export default function Finance({
           </button>
         </div>
       </div>
+      {pages.length > 0 && book.syncEnabled && !preview && (
+        <ExpenseSync key={path} path={path} revision={book.revision} />
+      )}
       {compact && (
         <>
           <Summary book={book} sheet={sheet} />

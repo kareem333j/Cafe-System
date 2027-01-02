@@ -1,6 +1,27 @@
 import type { Expense, FinanceBook } from "@cafe/contracts";
 export const expenses: Expense[] = ["purchase", "loss", "ad", "renewal"];
 export const t = {
+  syncTitle: "مزامنة المصروفات · كل الشهور",
+  syncNow: "مزامنة الآن",
+  syncLast: "آخر تبادل ناجح",
+  syncPending: "بانتظار الإرسال",
+  syncReview: "للمراجعة · أحدث ٢٠ حركة",
+  syncNone: "لم تتم بعد",
+  syncState: {
+    queued: "في الانتظار",
+    idle: "تم تبادل الدفعة",
+    sending: "جارٍ التبادل",
+    retry: "تعذر الاتصال أو التحقق، ستتم إعادة المحاولة",
+    denied: "رفض الخادم المزامنة",
+    rewound: "تغيّر سجل الخادم، راجع نقطة الاستعادة",
+  },
+  syncReason: {
+    command: "عملية مكررة ببيانات مختلفة",
+    identity: "اختلاف في بيانات الحركة",
+    parent: "الأصل غير متطابق",
+    void: "سبق إلغاء الحركة",
+  },
+  syncVoid: "إلغاء",
   partners: "الشركاء",
   purchase: "المشتريات",
   loss: "التلفيات",

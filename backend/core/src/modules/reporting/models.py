@@ -31,3 +31,35 @@ class Journal(models.Model):
                 fields=["branch", "kind", "-day", "-revision"], name="partner_policy"
             ),
         ]
+
+
+class SyncCursor(models.Model):
+    tenant = models.ForeignKey("tenancy.Tenant", on_delete=models.PROTECT)
+    branch = models.OneToOneField(
+        "tenancy.Branch", primary_key=True, on_delete=models.PROTECT
+    )
+    trial = models.UUIDField()
+    sent = models.PositiveBigIntegerField(default=0)
+    received = models.PositiveBigIntegerField(default=0)
+    anchor = models.UUIDField(null=True)
+    lease = models.UUIDField(null=True)
+    due = models.DateTimeField()
+    success = models.DateTimeField(null=True)
+    failures = models.PositiveIntegerField(default=0)
+    status = models.CharField(max_length=16, default="queued")
+
+
+class SyncReview(models.Model):
+    tenant = models.ForeignKey("tenancy.Tenant", on_delete=models.PROTECT)
+    branch = models.ForeignKey("tenancy.Branch", on_delete=models.PROTECT)
+    event = models.UUIDField()
+    reason = models.CharField(max_length=24)
+    incoming = models.JSONField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["branch", "event"], name="sync_review_event"
+            )
+        ]

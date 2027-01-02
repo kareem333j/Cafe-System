@@ -21,6 +21,7 @@ export type MovementRow = {
   void: string;
 };
 export type FinanceBook = {
+  syncEnabled?: boolean;
   branch: string;
   revision: number;
   selfId: string;

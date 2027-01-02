@@ -5,6 +5,7 @@ from django.contrib.auth import update_session_auth_hash
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import IntegrityError, transaction
 from django.http import HttpRequest, JsonResponse
+from django.utils import timezone
 from django.views.decorators.cache import never_cache
 from django.views.decorators.debug import sensitive_variables
 from django.views.decorators.http import require_http_methods
@@ -12,7 +13,8 @@ from django.views.decorators.http import require_http_methods
 from core.src.modules.identity.infrastructure.limits import allow_attempt
 from core.src.modules.identity.infrastructure.partners import credentials, owners
 from core.src.modules.reporting.infrastructure.book import Conflict, record, report
-from core.src.modules.reporting.models import Journal
+from core.src.modules.reporting.infrastructure.replication import KINDS
+from core.src.modules.reporting.models import Journal, SyncCursor, SyncReview
 from core.src.modules.tenancy.infrastructure.branches import lock_catalog_branches
 from core.src.modules.tenancy.infrastructure.scope import bind_branch
 from core.src.modules.tenancy.models import Branch
@@ -53,6 +55,46 @@ def partners(
             place = Branch.objects.only("name", "timezone", "day_start").get(
                 pk=branch, tenant_id=tenant
             )
+            if period == "sync":
+                cursor = SyncCursor.objects.filter(tenant_id=tenant, branch_id=branch)
+                if data is not None:
+                    if data != {"action": "sync"}:
+                        raise ValueError
+                    cursor.filter(lease__isnull=True).update(
+                        due=timezone.now(), status="queued"
+                    )
+                state = cursor.first()
+                if not state:
+                    return JsonResponse({"enabled": False})
+                issues = SyncReview.objects.filter(tenant_id=tenant, branch_id=branch)
+                pending = Journal.objects.filter(
+                    tenant_id=tenant,
+                    branch_id=branch,
+                    kind__in=KINDS,
+                    revision__gt=state.sent,
+                )
+                return JsonResponse(
+                    dict(
+                        enabled=True,
+                        status=state.status,
+                        success=state.success,
+                        pending=pending.count(),
+                        count=issues.count(),
+                        issues=[
+                            dict(
+                                id=r.event,
+                                reason=r.reason,
+                                day=r.incoming["day"],
+                                kind=r.incoming["kind"],
+                                name=r.incoming["data"].get(
+                                    "name", r.incoming["data"].get("reason", "")
+                                ),
+                                amount=r.incoming["data"].get("amount", 0),
+                            )
+                            for r in issues.order_by("-pk")[:20]
+                        ],
+                    )
+                )
             today = business_day(place).date()
             first = (
                 today.replace(day=1)
@@ -84,6 +126,13 @@ def partners(
                 tenant, branch, business_day(place, first.isoformat())
             )
             result = report(tenant, branch, first, members, totals, summary)
+            if (
+                not summary
+                and SyncCursor.objects.filter(
+                    tenant_id=tenant, branch_id=branch
+                ).exists()
+            ):
+                result["syncEnabled"] = True
             result.update(branch=place.name, today=today, selfId=grant_id)
         return JsonResponse(result, json_dumps_params={"ensure_ascii": False})
     except (PermissionDenied, Branch.DoesNotExist, Journal.DoesNotExist):

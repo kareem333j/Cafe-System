@@ -21,6 +21,7 @@ from .receipt import (
 from .sales import sales
 from .seller import seller
 from .showcase import asset, home, owner, workspace
+from .sync import expense_sync
 from .team import team
 from .views import branch_detail
 from .visit_menu import visit_menu
@@ -44,6 +45,7 @@ urlpatterns = [
     path("control/", seller),
     path("control/invite/", seller, {"invite": True}),
     path("api/v1/platform/activation/", activation),
+    path("api/v1/platform/expense-sync/", expense_sync),
     path(
         "api/v1/management/<uuid:grant_id>/public-menu/<uuid:public_branch>/",
         management.setup,
