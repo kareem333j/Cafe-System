@@ -114,7 +114,10 @@ export const ar = {
 
 export const teamText = {
   payroll: "الموارد البشرية",
-  partners: "الشركاء والمالية",
+  partners: "الشركاء",
+  finance: "المالية",
+  supplies: "المشتريات والتلفيات",
+  campaigns: "الإعلانات والتجديدات",
   search: "بحث باسم المستخدم",
   all: "فريق الفرع",
   bin: "المحذوفون",

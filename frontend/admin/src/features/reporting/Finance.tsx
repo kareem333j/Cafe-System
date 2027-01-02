@@ -2,7 +2,8 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { breakdown, type FinanceBook, type Expense } from "@cafe/contracts";
 import { last, usePosition } from "../../app/position.js";
 import { Failure, request } from "../tenancy/api.js";
-import { t, expenses } from "./ar.js";
+import type { FinancePage } from "../../app/AdminShell.js";
+import { t, money } from "./ar.js";
 import { Summary, Report } from "./Report.js";
 import "./finance.css";
 const Partners = lazy(() =>
@@ -11,7 +12,11 @@ const Partners = lazy(() =>
 const Expenses = lazy(() =>
   import("./Expenses.js").then((m) => ({ default: m.Expenses })),
 );
-const pages: ("partners" | Expense)[] = ["partners", ...expenses];
+const sections: Record<FinancePage, Expense[]> = {
+  partners: [],
+  supplies: ["purchase", "loss"],
+  campaigns: ["ad", "renewal"],
+};
 function error(e: unknown) {
   if (!(e instanceof Failure)) return t.fail;
   switch (e.status) {
@@ -28,18 +33,22 @@ function error(e: unknown) {
 export default function Finance({
   path,
   company,
-  compact = false,
+  section,
   open,
 }: {
   path: string;
   company: string;
-  compact?: boolean;
+  section?: FinancePage;
   open?: (period: string) => void;
 }) {
+  const compact = !section,
+    pages = section ? sections[section] : [];
   const [book, set] = useState<FinanceBook>(),
     [period, month] = useState(last.financeMonth || "current"),
     [tab, select] = useState(
-      pages.find((p) => p === last.financePage) ?? "partners",
+      pages.find((p) => p === last.financePage) ??
+        pages[0] ??
+        ("partners" as const),
     ),
     [preview, view] = useState(false),
     [busy, wait] = useState(true),
@@ -52,7 +61,12 @@ export default function Finance({
     let active = true;
     wait(true);
     tell("");
-    void request<FinanceBook>(path + "/" + period + (compact ? "/summary" : ""))
+    void request<FinanceBook>(
+      path +
+        "/" +
+        period +
+        (compact || section === "partners" ? "/summary" : ""),
+    )
       .then((data) => {
         if (active) set(data);
       })
@@ -65,7 +79,7 @@ export default function Finance({
     return () => {
       active = false;
     };
-  }, [path, period, retry, compact]);
+  }, [path, period, retry, compact, section]);
   const sheet = useMemo(() => (book ? breakdown(book) : undefined), [book]);
   useEffect(() => {
     if (!preview) return;
@@ -157,7 +171,7 @@ export default function Finance({
           <small>
             {book.branch} · {t.unit}
           </small>
-          <h2>{compact ? t.summary : t.heading}</h2>
+          <h2>{section ? t[section] : t.summary}</h2>
         </div>
         <div className="fn-row">
           <input
@@ -185,17 +199,29 @@ export default function Finance({
           </button>
         </div>
       </div>
-      <Summary book={book} sheet={sheet} />
-      <small>{t.noteNet}</small>
-      <div className="fn-row fn-caption">
-        <span>
-          {t.sales} · {t[book.sales.mode]}
-        </span>
-        <span>
-          {t.costs} · {t[book.costs.mode]}
-        </span>
-        <small>{t.noteShared}</small>
-      </div>
+      {compact && (
+        <>
+          <Summary book={book} sheet={sheet} />
+          <small>{t.noteNet}</small>
+        </>
+      )}
+      {(!section || section === "partners") && (
+        <div className="fn-row fn-caption">
+          <span>
+            {t.sales} · {t[book.sales.mode]}
+          </span>
+          <span>
+            {t.costs} · {t[book.costs.mode]}
+          </span>
+          <small>{section ? t.noteOwner : t.noteShared}</small>
+        </div>
+      )}
+      {section === "supplies" && (
+        <p className="fn-sub">
+          {t.costs} · {t[book.costs.mode]} — {t.noteOwner}
+        </p>
+      )}
+      {section === "campaigns" && <p className="fn-sub">{t.noteShared}</p>}
       {message && (
         <p className="fn-msg" role={message === t.ok ? "status" : "alert"}>
           {message}
@@ -203,20 +229,25 @@ export default function Finance({
       )}
       {!compact && (
         <fieldset disabled={busy}>
-          <div className="fn-row fn-tabs">
-            {pages.map((k) => (
-              <button
-                key={k}
-                aria-pressed={tab === k}
-                onClick={() => {
-                  tell("");
-                  select(k);
-                }}
-              >
-                {t[k]}
-              </button>
-            ))}
-          </div>
+          {!!pages.length && (
+            <div className="fn-row fn-tabs">
+              {pages.map((k) => (
+                <button
+                  key={k}
+                  aria-pressed={tab === k}
+                  onClick={() => {
+                    tell("");
+                    select(k);
+                  }}
+                >
+                  <span>{t[k]}</span>
+                  <bdi>
+                    {money(sheet.totals[k])} {t.currency}
+                  </bdi>
+                </button>
+              ))}
+            </div>
+          )}
           <Suspense fallback={t.working}>
             {tab === "partners" ? (
               <Partners key={book.period} book={book} save={save} />

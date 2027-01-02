@@ -57,6 +57,14 @@ class SellerBrowser(LiveServerTestCase):
                 page.keyboard.press("Escape")
                 for i in (0, 2, 3, 4, 5, 6, 7, 1):
                     page.locator(".adm-dock button").nth(i).click()
+                    if i == 6:
+                        picker = page.locator("#finance-pages")
+                        expect(picker.locator("button")).to_have_count(3)
+                        expect(picker).to_be_visible()
+                        page.keyboard.press("Escape")
+                        expect(picker).not_to_be_visible()
+                        page.locator(".adm-dock button").nth(i).click()
+                        picker.get_by_text("الشركاء", exact=True).click()
                     expect(page.locator(".adm-dock button").nth(i)).to_have_attribute(
                         "aria-current", "page"
                     )
@@ -71,7 +79,11 @@ class SellerBrowser(LiveServerTestCase):
                         )
                         if i in (0, 6):
                             financial = page.locator(".fn")
-                            expect(financial.locator(".fn-metrics")).to_be_visible()
+                            expect(
+                                financial.locator(
+                                    ".fn-metrics" if i == 0 else ".fn-person"
+                                ).first
+                            ).to_be_visible()
                             self.assertTrue(
                                 financial.evaluate(
                                     "el=>el.clientWidth>=innerWidth*0.75"
@@ -131,20 +143,44 @@ class SellerBrowser(LiveServerTestCase):
                         expect(finance.locator(".fn-caption")).to_contain_text(
                             "بالتناوب"
                         )
+                        expect(finance.locator(".fn-tabs")).to_have_count(0)
+                        trigger = page.locator('.adm-dock button[data-page="partners"]')
+                        picker = page.locator("#finance-pages")
+                        trigger.click()
+                        for width in (320, 390, 768, 1366):
+                            page.set_viewport_size({"width": width, "height": 840})
+                            expect(picker).to_be_in_viewport(ratio=1)
+                            if os.getenv("COUNTER_CAPTURE") and width in (390, 1366):
+                                page.screenshot(
+                                    path=Path(os.environ["COUNTER_CAPTURE"])
+                                    / f"nav-{width}.png"
+                                )
+                        picker.get_by_text("المشتريات والتلفيات").click()
+                        expect(finance.locator("h2")).to_have_text(
+                            "المشتريات والتلفيات"
+                        )
+                        expect(finance.locator(".fn-person")).to_have_count(0)
+                        expect(finance.locator(".fn-tabs button")).to_have_count(2)
                         finance.locator(".fn-tabs").get_by_text("التلفيات").click()
                         finance.locator("[name=name]").fill("Beans")
                         finance.locator("[name=amount]").fill("25.20")
                         finance.locator("[name=replacement]").fill("30")
                         finance.get_by_role("button", name="تسجيل حركة").click()
-                        expect(finance.locator("[data-kind=net] strong")).to_have_text(
-                            "-55.20"
+                        expect(finance.locator(".fn-tabs button").last).to_contain_text(
+                            "25.20"
                         )
+                        expect(
+                            finance.locator(".fn-tabs button").first
+                        ).to_contain_text("30.00")
                         page.reload()
                         expect(page.locator(".fn-entry")).to_contain_text("Beans")
                         finance.locator(".fn-tabs").get_by_text("المشتريات").click()
                         expect(page.locator(".fn-entry")).to_contain_text("شراء بديل")
                         finance.get_by_role("button", name="معاينة وتصدير").click()
                         expect(page.locator(".fn-paper")).to_contain_text("Beans")
+                        expect(
+                            page.locator(".fn-paper [data-kind=net] strong")
+                        ).to_have_text("-55.20")
                         page.locator(".fn-controls select").select_option(index=1)
                         page.emulate_media(media="print")
                         expect(page.locator(".fn-paper")).to_be_visible()
@@ -153,6 +189,21 @@ class SellerBrowser(LiveServerTestCase):
                         )
                         page.emulate_media(media="screen")
                         page.keyboard.press("Escape")
+                        trigger.click()
+                        picker.get_by_text("الإعلانات والتجديدات").click()
+                        expect(finance.locator("h2")).to_have_text(
+                            "الإعلانات والتجديدات"
+                        )
+                        expect(finance.locator(".fn-tabs button")).to_have_count(2)
+                        finance.locator(".fn-tabs").get_by_text("التجديدات").click()
+                        page.reload()
+                        expect(
+                            finance.locator(".fn-tabs [aria-pressed=true]")
+                        ).to_contain_text("التجديدات")
+                        expect(finance.locator(".fn-person")).to_have_count(0)
+                        expect(finance.locator(".fn-tabs")).not_to_contain_text(
+                            "التلفيات"
+                        )
                     if i == 7:
                         payroll = page.locator(".hr")
                         add = payroll.get_by_role("button", name="إضافة موظف")

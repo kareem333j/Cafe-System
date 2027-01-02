@@ -19,6 +19,8 @@ export type AdminPage =
   | "floor"
   | "receipt"
   | "team"
+  | "supplies"
+  | "campaigns"
   | "partners"
   | "payroll";
 
@@ -67,6 +69,16 @@ const NAV_ICONS: Record<AdminPage, ReactNode> = {
       <path d="M5 3h14v18l-4-2-3 2-3-2-4 2zM9 8h6m-6 4h6" />
     </svg>
   ),
+  supplies: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5v4" />
+    </svg>
+  ),
+  campaigns: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 9h5l11-5v16L8 15H3zM8 9v6l2 6H6l-2-6m17-5v4" />
+    </svg>
+  ),
   partners: (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M3 20V9m6 11V4m6 16v-6m6 6H2M14 5h7v6m0-6-8 8" />
@@ -87,6 +99,12 @@ const NAV_ICONS: Record<AdminPage, ReactNode> = {
   ),
 };
 
+const financePages = ["partners", "supplies", "campaigns"] as const;
+export type FinancePage = (typeof financePages)[number];
+export function isFinance(page: AdminPage): page is FinancePage {
+  return financePages.some((id) => id === page);
+}
+
 export function AdminShell({
   page,
   place,
@@ -106,6 +124,35 @@ export function AdminShell({
   const counts = new Map<string, number>();
   for (const b of place.branches)
     counts.set(b.name, (counts.get(b.name) ?? 0) + 1);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
+  const lastSection = useRef<FinancePage>("partners");
+  useEffect(() => {
+    if (isFinance(page)) lastSection.current = page;
+    menu.current?.hidePopover();
+  }, [page, branchId, scope]);
+  function position() {
+    const panel = menu.current,
+      anchor = trigger.current;
+    if (!panel || !anchor || !panel.matches(":popover-open")) return;
+    const rect = anchor.getBoundingClientRect();
+    panel.style.left =
+      Math.max(
+        8,
+        Math.min(
+          rect.right - panel.offsetWidth,
+          innerWidth - panel.offsetWidth - 8,
+        ),
+      ) + "px";
+    const bottom =
+      anchor.closest("header")?.getBoundingClientRect().bottom ?? rect.bottom;
+    panel.style.top = bottom + 6 + "px";
+    panel.style.maxHeight = Math.max(60, innerHeight - bottom - 14) + "px";
+  }
+  useEffect(() => {
+    window.addEventListener("resize", position);
+    return () => window.removeEventListener("resize", position);
+  }, []);
   const items: { id: AdminPage; label: string; disabled: boolean }[] = [
     {
       id: "overview",
@@ -125,7 +172,7 @@ export function AdminShell({
           },
           {
             id: "partners" as AdminPage,
-            label: group.partners,
+            label: group.finance,
             disabled: frozen || !hasBranch,
           },
           {
@@ -137,6 +184,11 @@ export function AdminShell({
       : []),
   ];
 
+  const shortcuts = items.flatMap((item) =>
+    item.id === "partners"
+      ? financePages.map((id) => ({ ...item, id, label: group[id] }))
+      : [item],
+  );
   const online = document.documentElement.dataset.owner === "true";
   const quick = useRef<HTMLDialogElement>(null);
   const [query, filter] = useState("");
@@ -189,19 +241,95 @@ export function AdminShell({
             {items.map((item) => (
               <button
                 key={item.id}
+                ref={item.id === "partners" ? trigger : undefined}
+                popoverTarget={
+                  item.id === "partners" ? "finance-pages" : undefined
+                }
                 data-page={item.id}
                 title={item.label}
                 aria-label={item.label}
                 type="button"
-                aria-current={page === item.id ? "page" : undefined}
+                aria-current={
+                  page === item.id ||
+                  (item.id === "partners" && isFinance(page))
+                    ? "page"
+                    : undefined
+                }
                 disabled={item.disabled}
-                onClick={() => onNavigate(item.id)}
+                onClick={(e) => {
+                  if (item.id !== "partners") {
+                    onNavigate(item.id);
+                    return;
+                  }
+                  // The Windows host replays its history with button.click().
+                  if (!e.nativeEvent.isTrusted && "cafeNavigation" in window) {
+                    e.preventDefault();
+                    onNavigate(lastSection.current);
+                  }
+                }}
               >
                 {NAV_ICONS[item.id]}
                 <span>{item.label}</span>
+                {item.id === "partners" && (
+                  <i className="finance-arrow" aria-hidden="true" />
+                )}
               </button>
             ))}
           </nav>
+          {place.owner && (
+            <div
+              id="finance-pages"
+              ref={menu}
+              popover="auto"
+              className="finance-pages"
+              role="group"
+              aria-label={group.finance}
+              onToggle={(e) => {
+                if (e.currentTarget.matches(":popover-open")) {
+                  position();
+                  const target =
+                    e.currentTarget.querySelector<HTMLButtonElement>(
+                      "button[aria-current]",
+                    ) ?? e.currentTarget.querySelector("button");
+                  target?.focus({ preventScroll: true });
+                }
+              }}
+              onKeyDown={(e) => {
+                if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key))
+                  return;
+                e.preventDefault();
+                const all = Array.from(
+                  e.currentTarget.querySelectorAll("button"),
+                );
+                const i = all.findIndex((b) => b === document.activeElement);
+                all[
+                  e.key === "Home"
+                    ? 0
+                    : e.key === "End"
+                      ? all.length - 1
+                      : (i + (e.key === "ArrowUp" ? -1 : 1) + all.length) %
+                        all.length
+                ]?.focus();
+              }}
+            >
+              {financePages.map((id) => (
+                <button
+                  type="button"
+                  key={id}
+                  disabled={frozen || !hasBranch}
+                  aria-current={page === id ? "page" : undefined}
+                  onClick={() => {
+                    menu.current?.hidePopover();
+                    trigger.current?.focus({ preventScroll: true });
+                    onNavigate(id);
+                  }}
+                >
+                  {NAV_ICONS[id]}
+                  {group[id]}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="adm-topbar-end">
@@ -296,7 +424,7 @@ export function AdminShell({
               value={query}
               onChange={(e) => filter(e.target.value)}
             />
-            {items
+            {shortcuts
               .filter((i) => i.label.includes(query.trim()))
               .map((i) => (
                 <button

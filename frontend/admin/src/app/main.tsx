@@ -21,7 +21,12 @@ import type {
   SetupChange,
 } from "@cafe/contracts";
 import { api, Failure } from "../features/tenancy/api.js";
-import { AdminShell, type AdminPage } from "./AdminShell.js";
+import {
+  AdminShell,
+  isFinance,
+  type FinancePage,
+  type AdminPage,
+} from "./AdminShell.js";
 import { ar as t, backupText } from "./ar.js";
 
 const webOwner = document.documentElement.dataset.owner === "true";
@@ -86,7 +91,7 @@ const blank = (): OperatingSettings => ({
 type Pending = { scope: string; data: SetupChange; key: string };
 function App() {
   const [operations, setOperations] = useState(false);
-  const [finance, setFinance] = useState(false);
+  const [finance, setFinance] = useState<FinancePage>();
   const [hr, setHr] = useState(false);
   const [team, setTeam] = useState(false);
   const [receiptOpen, setReceiptOpen] = useState(false);
@@ -125,7 +130,7 @@ function App() {
     forget();
     setTeam(false);
     setHr(false);
-    setFinance(false);
+    setFinance(undefined);
     setReceiptOpen(false);
     showOverview(true);
     setFloor(false);
@@ -175,13 +180,23 @@ function App() {
         "branches",
         "team",
         "partners",
+        "supplies",
+        "campaigns",
         "payroll",
         "catalog",
         "floor",
         "receipt",
       ].includes(last.page)
     ) {
-      display(last.page as AdminPage);
+      const previous =
+        last.page === "partners"
+          ? ["purchase", "loss"].includes(last.financePage ?? "")
+            ? "supplies"
+            : ["ad", "renewal"].includes(last.financePage ?? "")
+              ? "campaigns"
+              : "partners"
+          : last.page;
+      display(previous as AdminPage);
       restoreScroll();
     } else forget();
   }
@@ -311,7 +326,7 @@ function App() {
   );
   const activePage: AdminPage =
     finance && form.id && place?.owner
-      ? "partners"
+      ? finance
       : hr && form.id && place?.owner
         ? "payroll"
         : team && form.id && place?.owner
@@ -357,11 +372,16 @@ function App() {
   function navigate(next: AdminPage) {
     if (next === activePage) return;
     if (activePage === "branches" && changed && !leave()) return;
+    const month = document.querySelector<HTMLInputElement>(
+      ".fn input[type=month]",
+    )?.value;
     forget();
+    if (month && (isFinance(next) || next === "overview"))
+      last.financeMonth = month;
     display(next);
   }
   function display(next: AdminPage) {
-    setFinance(next === "partners");
+    setFinance(isFinance(next) ? next : undefined);
     setHr(next === "payroll");
     setTeam(next === "team");
     setFloor(next === "floor");
@@ -375,9 +395,10 @@ function App() {
   const title = form.name || t.new;
 
   let content = null;
-  if (activePage === "partners" && form.id) {
+  if (isFinance(activePage) && form.id) {
     content = (
       <Finance
+        section={activePage}
         key={scope + form.id}
         path={scope + "/partners/" + form.id}
         company={place.name}
@@ -503,7 +524,6 @@ function App() {
             </div>
             {place.owner && form.id && (
               <Finance
-                compact
                 key={"summary" + scope + form.id}
                 path={scope + "/partners/" + form.id}
                 company={place.name}
@@ -711,7 +731,7 @@ function App() {
           choose();
           setTeam(false);
           setHr(false);
-          setFinance(false);
+          setFinance(undefined);
           setFloor(false);
           setCatalog(false);
           setReceiptOpen(false);
