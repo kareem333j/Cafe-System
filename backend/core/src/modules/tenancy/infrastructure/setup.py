@@ -217,7 +217,7 @@ def subscription_change(tenant: UUID, action: str, confirm: str) -> None:
         place.pro_pending = True
     elif action in ("resume", "suspend") and place.suspended == (action == "resume"):
         place.suspended = action == "suspend"
-    elif action == "invite" and not place.suspended:
+    elif action in ("invite", "hybrid") and not place.suspended:
         return
     else:
         raise Conflict

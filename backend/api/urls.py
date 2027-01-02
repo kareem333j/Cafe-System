@@ -7,6 +7,7 @@ from .catalog import catalog
 from .counter import counter, counter_image
 from .customer import customer
 from .demo_assets import demo
+from .hybrid import consent, initial_sync
 from .orders import orders
 from .partners import partners
 from .payroll import payroll
@@ -46,6 +47,8 @@ urlpatterns = [
     path("control/invite/", seller, {"invite": True}),
     path("api/v1/platform/activation/", activation),
     path("api/v1/platform/expense-sync/", expense_sync),
+    path("api/v1/platform/initial-sync/", initial_sync),
+    path("api/v1/management/<uuid:grant_id>/hybrid/", consent),
     path(
         "api/v1/management/<uuid:grant_id>/public-menu/<uuid:public_branch>/",
         management.setup,

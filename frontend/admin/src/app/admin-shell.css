@@ -1047,3 +1047,16 @@
   content:"";width:7px;height:7px;border-radius:50%;margin-inline-start:auto;background:#996512
 }
 @media(max-width:720px){.adm-dock .finance-arrow{display:none}}
+
+.hy-box{margin:auto;max-width:min(450px,92vw);max-height:85dvh;padding:clamp(18px,4vw,30px);border:1px solid #e5d6c4;border-radius:20px;background:#fffdf9;color:#321c18;box-shadow:0 20px 60px #21120f30;text-align:start;line-height:1.8}
+.hy-box::backdrop{background:#20141080}
+.hy-box small{font-weight:700;color:#12604f}
+.hy-box h2{font-size:1.25rem;margin:.5rem 0}
+.hy-box p{font-size:.94rem;margin:.75rem 0}
+.hy-box footer{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-block-start:1rem}
+.hy-box progress{width:100%;accent-color:#12604f}
+.hy-box button,.hy-notice{cursor:pointer;border:1px solid #d8c4b1;color:#321c18;background:#fff9f2;padding:.65rem 1rem;border-radius:12px;font:inherit;font-weight:650}
+.hy-box .primary,.hy-notice{background:#104d41;color:#fff;border-color:#104d41}
+.hy-notice{position:fixed;z-index:45;inset-inline-end:16px;bottom:32px;max-width:min(80vw,25rem);box-shadow:0 3px 16px #20141026;font-size:.85rem}
+.hy-box button:hover,.hy-notice:hover{filter:brightness(.94)}
+@media print{.hy-box,.hy-notice{display:none}}

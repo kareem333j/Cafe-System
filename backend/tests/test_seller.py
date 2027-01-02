@@ -171,6 +171,32 @@ class SellerTests(TransactionTestCase):
         self.assertEqual(self.post(self.create).status_code, 403)
         self.assertFalse(Tenant.objects.exists())
 
+    def test_hybrid_upgrade(self) -> None:
+        self.assertEqual(self.post(dict(self.create, mode="offline")).status_code, 200)
+        tenant = Tenant.objects.get()
+        change = dict(
+            action="hybrid",
+            tenant=str(tenant.pk),
+            key=str(uuid4()),
+            version="1",
+            confirm=tenant.name,
+            reason="owner upgrade",
+        )
+        self.assertContains(
+            self.client.get(self.url, secure=True), 'value="hybrid" name="action"'
+        )
+        self.assertEqual(self.post(change).status_code, 302)
+        self.assertEqual(self.post(change).status_code, 302)
+        self.assertEqual(self.post(dict(change, key=str(uuid4()))).status_code, 409)
+        from core.src.modules.platform.models import ActivationTrial
+
+        self.assertEqual(ActivationTrial.objects.get().mode, "hybrid")
+        tenant.refresh_from_db()
+        self.assertFalse(tenant.pro_pending)
+        dashboard = self.client.get(self.url, secure=True)
+        self.assertContains(dashboard, "بانتظار بدء النقل من جهاز المالك")
+        self.assertContains(dashboard, "ترقية من محلي إلى مزدوج")
+
     def test_lifecycle(self) -> None:
         response = self.post(self.create)
         self.assertEqual(response.status_code, 200)

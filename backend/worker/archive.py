@@ -18,8 +18,9 @@ MAX_FRAME = 96 * 1024 * 1024
 type Record = list[object]
 
 
-def cipher(header: bytes) -> AESGCM:
-    master = settings.CAFE_BACKUP_KEY
+def cipher(header: bytes, master: str | None = None) -> AESGCM:
+    if master is None:
+        master = settings.CAFE_BACKUP_KEY
     if not isinstance(master, str) or len(master) < 32:
         raise ValueError("Recovery key not configured")
     key = HKDF(
@@ -38,9 +39,11 @@ def encode(value: object) -> bytes:
     ).encode()
 
 
-def write_archive(out: BinaryIO, tenant: UUID, rows: Iterable[Record]) -> str:
+def write_archive(
+    out: BinaryIO, tenant: UUID, rows: Iterable[Record], *, master: str | None = None
+) -> str:
     header = MAGIC + tenant.bytes + os.urandom(16)
-    aes = cipher(header)
+    aes = cipher(header, master)
     out.write(header)
     digest = sha256()
     count = 0
@@ -71,11 +74,13 @@ def write_archive(out: BinaryIO, tenant: UUID, rows: Iterable[Record]) -> str:
     return digest.hexdigest()
 
 
-def read_archive(src: BinaryIO, tenant: UUID) -> Iterator[Record]:
+def read_archive(
+    src: BinaryIO, tenant: UUID, *, master: str | None = None
+) -> Iterator[Record]:
     header = src.read(len(MAGIC) + 32)
     if len(header) != len(MAGIC) + 32 or not header.startswith(MAGIC + tenant.bytes):
         raise ValueError("Unknown format or different cafe")
-    aes = cipher(header)
+    aes = cipher(header, master)
     digest = sha256()
     count = 0
     while True:
@@ -86,8 +91,9 @@ def read_archive(src: BinaryIO, tenant: UUID) -> Iterator[Record]:
         compressed = aes.decrypt(
             count.to_bytes(12, "big"), src.read(size), header + flag
         )
-        block = zlib.decompress(compressed)
-        if len(block) > MAX_FRAME:
+        stream = zlib.decompressobj()
+        block = stream.decompress(compressed, MAX_FRAME + 1)
+        if len(block) > MAX_FRAME or not stream.eof or stream.unused_data:
             raise ValueError("Oversized frame")
         if flag == b"F":
             if block != digest.digest() or src.read(1):

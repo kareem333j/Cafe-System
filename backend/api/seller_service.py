@@ -24,6 +24,7 @@ from core.src.modules.platform.infrastructure.subscriptions import (
     redeem,
     replay,
     revise,
+    upgrade_hybrid,
 )
 from core.src.modules.tenancy.infrastructure.setup import (
     Conflict,
@@ -98,6 +99,8 @@ def process(request: HttpRequest) -> dict[str, object]:
     tenant = UUID(data["tenant"])
     account = revise(tenant, int(data["version"]))
     subscription_change(tenant, action, data["confirm"])
+    if action == "hybrid":
+        upgrade_hybrid(account)
     result: dict[str, object] = {}
     if action == "invite":
         result = dict(

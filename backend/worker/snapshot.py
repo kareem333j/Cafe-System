@@ -88,10 +88,27 @@ def scalar(value: object) -> object:
     return value
 
 
-def table(label: str, query: Q, group: str = "") -> Iterator[Record]:
+def table(
+    label: str, query: Q, group: str = "", *, accounts: bool = False
+) -> Iterator[Record]:
     model = apps.get_model(label)
     fields = (
-        ["id", "username"]
+        (
+            [
+                "id",
+                "username",
+                "first_name",
+                "last_name",
+                "email",
+                "password",
+                "is_active",
+                "is_staff",
+                "is_superuser",
+                "date_joined",
+            ]
+            if accounts
+            else ["id", "username"]
+        )
         if label == "auth.user"
         else [field.attname for field in model._meta.concrete_fields]
     )
@@ -104,7 +121,7 @@ def table(label: str, query: Q, group: str = "") -> Iterator[Record]:
         yield [group, label, {k: scalar(v) for k, v in row.items()}]
 
 
-def records(tenant: UUID, grant: UUID) -> Iterator[Record]:
+def records(tenant: UUID, grant: UUID, *, accounts: bool = False) -> Iterator[Record]:
     scope(tenant, grant, None)
     members = BranchAccess.objects.filter(tenant_id=tenant)
     managers = ManagementGrant.objects.filter(tenant_id=tenant)
@@ -116,7 +133,9 @@ def records(tenant: UUID, grant: UUID) -> Iterator[Record]:
         "identity.teamaction": Q(access_id__in=members.values("pk")),
     }
     for label in GLOBAL:
-        yield from table(label, filters.get(label, Q(tenant_id=tenant)))
+        yield from table(
+            label, filters.get(label, Q(tenant_id=tenant)), accounts=accounts
+        )
     for gid in managers.order_by("pk").values_list("pk", flat=True):
         scope(tenant, gid, None)
         yield from table(

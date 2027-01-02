@@ -50,7 +50,11 @@ class require_device:
             or (
                 request.method == "POST"
                 and path
-                in ("/api/v1/platform/activation/", "/api/v1/platform/expense-sync/")
+                in (
+                    "/api/v1/platform/activation/",
+                    "/api/v1/platform/expense-sync/",
+                    "/api/v1/platform/initial-sync/",
+                )
             )
             or (
                 path.startswith("/demo/")

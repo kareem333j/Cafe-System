@@ -8,6 +8,7 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import DatabaseError, close_old_connections
 
 from api.sync import Peer
+from core.src.modules.platform.models import HybridTransfer
 from worker.replicate import cycle, deliver
 
 
@@ -28,7 +29,18 @@ class Command(BaseCommand):
         while True:
             close_old_connections()
             try:
-                state = cycle(peer, lambda body: deliver(endpoint, key, body))
+                if (
+                    os.getenv("CAFE_HYBRID_TARGET")
+                    and not HybridTransfer.objects.filter(
+                        tenant_id=peer.tenant,
+                        trial=peer.trial,
+                        receiver=False,
+                        finished__isnull=False,
+                    ).exists()
+                ):
+                    state = "waiting"
+                else:
+                    state = cycle(peer, lambda body: deliver(endpoint, key, body))
             except (DatabaseError, PermissionDenied):
                 state = "blocked"
             if options["once"]:

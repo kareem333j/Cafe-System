@@ -28,7 +28,12 @@ class RemoteError(Exception):
 
 
 def deliver(
-    endpoint: str, key: str, body: Event, context: ssl.SSLContext | None = None
+    endpoint: str,
+    key: str,
+    body: Event,
+    context: ssl.SSLContext | None = None,
+    *,
+    path: str = PATH,
 ) -> Event:
     url = urlsplit(endpoint)
     if (
@@ -44,13 +49,13 @@ def deliver(
     client = HTTPSConnection(
         url.hostname,
         url.port,
-        timeout=10,
+        timeout=10 if path == PATH else 120,
         context=context or ssl.create_default_context(),
     )
     try:
         client.request(
             "POST",
-            PATH,
+            path,
             json.dumps(body, ensure_ascii=False).encode(),
             {"Authorization": "Bearer " + key, "Content-Type": "application/json"},
         )

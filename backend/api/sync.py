@@ -14,7 +14,11 @@ from django.views.decorators.debug import sensitive_variables
 from django.views.decorators.http import require_POST
 
 from core.src.modules.identity.infrastructure.management import live_grant
-from core.src.modules.platform.models import ActivationTrial
+from core.src.modules.platform.models import (
+    ActivationTrial,
+    HybridTransfer,
+    SubscriptionEvent,
+)
 from core.src.modules.reporting.infrastructure.replication import Event, merge, page
 from core.src.modules.reporting.models import Journal
 from core.src.modules.tenancy.infrastructure.branches import lock_catalog_branches
@@ -69,6 +73,18 @@ def exchange(peer: Peer, body: Event) -> JsonResponse:
         activated__isnull=False,
         tenant__suspended=False,
     ).exists():
+        raise PermissionDenied
+    if (
+        SubscriptionEvent.objects.filter(
+            account_id=peer.trial, action="hybrid"
+        ).exists()
+        and not HybridTransfer.objects.filter(
+            trial=peer.trial,
+            tenant_id=peer.tenant,
+            receiver=True,
+            finished__isnull=False,
+        ).exists()
+    ):
         raise PermissionDenied
     actor, today = peer.lock()
     after = body["after"]

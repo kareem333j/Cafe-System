@@ -109,3 +109,38 @@ class PricePublication(models.Model):
     currency = models.CharField(max_length=3)
     period = models.CharField(max_length=10)
     created_at = models.DateTimeField(auto_now_add=True)
+
+
+class HybridTransfer(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid4, editable=False)
+    tenant = models.ForeignKey("tenancy.Tenant", on_delete=models.PROTECT)
+    trial = models.UUIDField()
+    grant = models.UUIDField()
+    receiver = models.BooleanField(default=False)
+    phase = models.CharField(max_length=20, default="offered")
+    approved_by = models.PositiveBigIntegerField(null=True)
+    approved_at = models.DateTimeField(null=True)
+    seen = models.DateTimeField()
+    total = models.PositiveIntegerField(default=0)
+    position = models.PositiveIntegerField(default=0)
+    finished = models.DateTimeField(null=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["tenant", "trial", "receiver"], name="one_initial_upload"
+            )
+        ]
+
+
+class HybridPart(models.Model):
+    transfer = models.ForeignKey(HybridTransfer, on_delete=models.CASCADE)
+    number = models.PositiveIntegerField()
+    content = models.BinaryField()
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["transfer", "number"], name="initial_upload_part"
+            )
+        ]

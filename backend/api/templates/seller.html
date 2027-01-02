@@ -30,7 +30,8 @@
 {% if place.suspended %}<mark class="paused">موقوف</mark>{% elif row.trial.activated %}<mark>مفعّل</mark>{% elif row.trial.expires and row.trial.expires <= now %}<mark class="paused">انتهى الحجز</mark>{% elif row.trial.attempt %}<mark class="pending">محجوز</mark>{% else %}<mark class="pending">بانتظار التفعيل</mark>{% endif %}<i aria-hidden="true">⌄</i></summary>
 <div class="drawer">
 <p>رقم الترخيص <bdi>{{ row.pk }}</bdi></p>
-<p>وضع التشغيل المطلوب · {% if row.trial.mode == "online" %}أونلاين{% elif row.trial.mode == "offline" %}محلي{% else %}مزدوج{% endif %} · صدر في {{ row.trial.created_at|date:"Y-m-d" }}</p>
+<p>وضع الترخيص · {% if row.trial.mode == "online" %}أونلاين{% elif row.trial.mode == "offline" %}محلي{% else %}مزدوج{% endif %} · صدر في {{ row.trial.created_at|date:"Y-m-d" }}</p>
+{% if row.upgraded %}<p>المزامنة الأولى · {% if row.completed %}اكتمل النقل في <bdi>{{ row.completed|date:"Y-m-d H:i" }} UTC</bdi>{% elif row.parts %}استلمنا {{ row.uploaded }} من {{ row.parts }} دفعة{% else %}بانتظار بدء النقل من جهاز المالك{% endif %}</p>{% endif %}
 <p>حساب المالك · {% if not row.invite_digest %}تم إعداد كلمة المرور{% elif row.invite_expires <= now %}انتهت الدعوة{% else %}بانتظار إعداد كلمة المرور{% endif %}</p>
 <p>التعليق يمنع الطلبات الجديدة على الخادم. لا يوقف جهازًا منفصلًا عن الشبكة.</p>
 <form method="post" action="/control/">{% csrf_token %}
@@ -39,6 +40,7 @@
 <label>سبب التعديل<input name="reason" required maxlength="200"></label>
 <div class="actions">
 {% if place.suspended %}<button name="action" value="resume">استئناف الترخيص</button>{% else %}
+{% if row.trial.mode == "offline" %}<button value="hybrid" name="action">ترقية إلى مزدوج · المزامنة بعد موافقة المالك</button>{% endif %}
 {% if place.plan == "standard" and not place.pro_pending %}<button name="action" value="offer">عرض ترقية Pro</button>{% endif %}
 {% if row.invite_digest %}<button name="action" value="invite">استبدال الدعوة</button>{% endif %}
 <button name="action" class="danger" value="suspend">تعليق الترخيص</button>{% endif %}
@@ -66,7 +68,7 @@
 <label>دورية السعر<select name="period"><option value="month">شهريًا</option><option value="year" {% if pricing.period == "year" %}selected{% endif %}>سنويًا</option><option value="once" {% if pricing.period == "once" %}selected{% endif %}>دفعة واحدة</option></select></label>
 <button class="primary" name="action" value="prices">نشر الأسعار</button></form><a href="/#pricing">معاينة الباقات ←</a></section>
 <section><h2>آخر الإجراءات</h2>
-{% for event in events %}<div class="event"><strong>{{ event.account.trial.tenant.name }}</strong> · {% if event.action == "issue" %}إصدار{% elif event.action == "offer" %}عرض ترقية{% elif event.action == "suspend" %}تعليق{% elif event.action == "invite" %}استبدال دعوة{% else %}استئناف{% endif %}<small>{{ event.created_at|date:"Y-m-d H:i" }} UTC · مشغّل {{ event.operator }}</small>{% if event.reason %}<small>{{ event.reason }}</small>{% endif %}</div>{% empty %}<p>لا توجد إجراءات بعد.</p>{% endfor %}
+{% for event in events %}<div class="event"><strong>{{ event.account.trial.tenant.name }}</strong> · {% if event.action == "issue" %}إصدار{% elif event.action == "hybrid" %}ترقية من محلي إلى مزدوج{% elif event.action == "offer" %}عرض ترقية{% elif event.action == "suspend" %}تعليق{% elif event.action == "invite" %}استبدال دعوة{% else %}استئناف{% endif %}<small>{{ event.created_at|date:"Y-m-d H:i" }} UTC · مشغّل {{ event.operator }}</small>{% if event.reason %}<small>{{ event.reason }}</small>{% endif %}</div>{% empty %}<p>لا توجد إجراءات بعد.</p>{% endfor %}
 </section></aside></div>
 {% else %}
 {% if view == "login" or view == "invite" %}<div class="auth-panel">{% include "story.html" %}{% endif %}<section class="card">

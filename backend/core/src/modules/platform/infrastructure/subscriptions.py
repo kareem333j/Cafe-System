@@ -5,10 +5,10 @@ from uuid import UUID
 from django.conf import settings
 from django.contrib.auth.models import User
 from django.core.exceptions import PermissionDenied
-from django.db.models import Count, Q
+from django.db.models import Count, Exists, OuterRef, Q, Subquery
 from django.utils import timezone
 
-from ..models import ActivationTrial, Subscription, SubscriptionEvent
+from ..models import ActivationTrial, HybridTransfer, Subscription, SubscriptionEvent
 from .activation import fingerprint
 
 
@@ -127,6 +127,17 @@ def dashboard(query: str, page: int) -> dict[str, object]:
             | Q(trial__tenant__name__icontains=query)
         )
     start = (page - 1) * 20
+    uploads = HybridTransfer.objects.filter(
+        trial=OuterRef("pk"), tenant_id=OuterRef("trial__tenant_id"), receiver=True
+    )
+    rows = rows.annotate(
+        upgraded=Exists(
+            SubscriptionEvent.objects.filter(account_id=OuterRef("pk"), action="hybrid")
+        ),
+        uploaded=Subquery(uploads.values("position")[:1]),
+        parts=Subquery(uploads.values("total")[:1]),
+        completed=Subquery(uploads.values("finished")[:1]),
+    )
     result = list(rows.order_by("-trial__created_at", "pk")[start : start + 21])
     return dict(
         accounts=result[:20],
@@ -140,3 +151,10 @@ def dashboard(query: str, page: int) -> dict[str, object]:
             "account__trial__tenant"
         ).order_by("-id")[:6],
     )
+
+
+def upgrade_hybrid(account: Subscription) -> None:
+    if not ActivationTrial.objects.filter(pk=account.trial_id, mode="offline").update(
+        mode="hybrid"
+    ):
+        raise FileExistsError

@@ -17,6 +17,10 @@ if __name__ == "__main__":
     server = ["preview.py", "runserver", "localhost:8000", "--noreload"]
     with ExitStack() as stack:
         jobs = []
+        if os.getenv("CAFE_HYBRID_TARGET") and os.getenv("CAFE_HYBRID_KEY"):
+            jobs.append(["hybrid_worker"])
+        if os.getenv("CAFE_SYNC_TARGET") and os.getenv("CAFE_SYNC_KEY"):
+            jobs.append(["sync_worker"])
         if "--photos" in sys.argv:
             jobs.append(["photo_worker"])
         if directory := os.getenv("CAFE_SERVER_BACKUPS"):

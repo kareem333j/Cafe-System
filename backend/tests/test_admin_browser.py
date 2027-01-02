@@ -16,6 +16,7 @@ from django.utils import timezone
 from playwright.sync_api import Route, expect, sync_playwright
 
 from core.src.modules.identity.models import BranchAccess, ManagementGrant
+from core.src.modules.platform.models import HybridTransfer
 from core.src.modules.reporting.models import SyncCursor
 from core.src.modules.tenancy.infrastructure.scope import bind_branch
 from core.src.modules.tenancy.models import Tenant
@@ -37,6 +38,49 @@ HEADERS = {"X-Cafe-Device": DEVICE}
     **customer_preview(),
 )
 class ManagementBrowser(LiveServerTestCase):
+    def test_hybrid_prompt(self) -> None:
+        password = secrets.token_urlsafe()
+        user = User.objects.create_user("owner", password=password)
+        tenant = Tenant.objects.create(name="Roast", plan="standard")
+        grant = ManagementGrant.objects.create(user=user, tenant=tenant, owner=True)
+        job = HybridTransfer.objects.create(
+            tenant=tenant, grant=grant.pk, trial=uuid4(), seen=timezone.now()
+        )
+        with sync_playwright() as p:
+            edge = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
+            browser = p.chromium.launch(
+                executable_path=os.getenv("POS_BROWSER_PATH")
+                or (str(edge) if edge.is_file() else None)
+            )
+            try:
+                page = browser.new_page(
+                    extra_http_headers=HEADERS, viewport={"width": 390, "height": 710}
+                )
+                page.goto(self.live_server_url + "/manage/")
+                page.locator("[name=username]").fill("owner")
+                page.locator("[name=password]").fill(password)
+                page.keyboard.press("Enter")
+                dialog = page.locator(".hy-box")
+                expect(dialog).to_be_visible()
+                self.assertTrue(
+                    dialog.evaluate(
+                        "el=>el.scrollWidth<=el.clientWidth && el.offsetWidth<=innerWidth"
+                    )
+                )
+                dialog.get_by_text("لاحقًا").click()
+                expect(dialog).not_to_be_visible()
+                page.reload()
+                expect(dialog).to_be_visible()
+                dialog.get_by_text("مزامنة الآن").click()
+                expect(dialog).to_contain_text("تجهيز النسخة")
+                dialog.get_by_text("متابعة العمل").click()
+                expect(dialog).not_to_be_visible()
+            finally:
+                browser.close()
+        job.refresh_from_db()
+        self.assertEqual(job.approved_by, user.pk)
+        self.assertEqual(job.phase, "queued")
+
     def test_setup(self) -> None:
         password = secrets.token_urlsafe()
         user = User.objects.create_user("owner", password=password)

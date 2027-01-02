@@ -10,6 +10,7 @@ import {
   teamText as group,
 } from "./ar.js";
 import "./admin-shell.css";
+import { Hybrid } from "./Hybrid.js";
 import { Backups } from "./Backups.js";
 
 export type AdminPage =
@@ -439,6 +440,9 @@ export function AdminShell({
             <button>{web.close}</button>
           </form>
         </dialog>
+      )}
+      {place.owner && !online && (
+        <Hybrid grant={scope} key={"hybrid" + scope} />
       )}
       {place.owner && <Backups grant={scope} key={scope} />}
       <div className="adm-content" data-page={page}>
